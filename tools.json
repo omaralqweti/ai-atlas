@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "General assistance",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "url": "https://claude.ai",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Long documents",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "url": "https://gemini.google.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Multimodal assistance",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "microsoft-copilot",
+    "name": "Microsoft Copilot",
+    "url": "https://copilot.microsoft.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Everyday assistance",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "le-chat",
+    "name": "Le Chat",
+    "url": "https://chat.mistral.ai",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "General assistance",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "poe",
+    "name": "Poe",
+    "url": "https://poe.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Multiple models",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "url": "https://chat.deepseek.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Reasoning",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "qwen",
+    "name": "Qwen",
+    "url": "https://chat.qwen.ai",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Multilingual assistance",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "huggingchat",
+    "name": "HuggingChat",
+    "url": "https://huggingface.co/chat",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Open models",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "you-com",
+    "name": "You.com",
+    "url": "https://you.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Research assistance",
+    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "url": "https://perplexity.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Source discovery",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "elicit",
+    "name": "Elicit",
+    "url": "https://elicit.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Literature review",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "consensus",
+    "name": "Consensus",
+    "url": "https://consensus.app",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Scientific questions",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "scite",
+    "name": "Scite",
+    "url": "https://scite.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Citation context",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "researchrabbit",
+    "name": "ResearchRabbit",
+    "url": "https://researchrabbit.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Paper discovery",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "connected-papers",
+    "name": "Connected Papers",
+    "url": "https://connectedpapers.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Paper relationships",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "semantic-scholar",
+    "name": "Semantic Scholar",
+    "url": "https://semanticscholar.org",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Academic search",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "scispace",
+    "name": "SciSpace",
+    "url": "https://scispace.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Paper explanation",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "notebooklm",
+    "name": "NotebookLM",
+    "url": "https://notebooklm.google.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Source-based notes",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "wolfram-alpha",
+    "name": "Wolfram Alpha",
+    "url": "https://wolframalpha.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Computational answers",
+    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "url": "https://midjourney.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Artistic imagery",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "adobe-firefly",
+    "name": "Adobe Firefly",
+    "url": "https://firefly.adobe.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Creative imagery",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "ideogram",
+    "name": "Ideogram",
+    "url": "https://ideogram.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Text in images",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "leonardo-ai",
+    "name": "Leonardo AI",
+    "url": "https://leonardo.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Visual assets",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "recraft",
+    "name": "Recraft",
+    "url": "https://recraft.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Vector design",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "krea",
+    "name": "Krea",
+    "url": "https://krea.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Visual exploration",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "playground",
+    "name": "Playground",
+    "url": "https://playground.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Design assets",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "freepik",
+    "name": "Freepik",
+    "url": "https://freepik.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Creative assets",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "nightcafe",
+    "name": "NightCafe",
+    "url": "https://nightcafe.studio",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Digital art",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "dreamstudio",
+    "name": "DreamStudio",
+    "url": "https://dreamstudio.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Image generation",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "clipdrop",
+    "name": "Clipdrop",
+    "url": "https://clipdrop.co",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Image editing",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "photoroom",
+    "name": "Photoroom",
+    "url": "https://photoroom.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Product photos",
+    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "runway",
+    "name": "Runway",
+    "url": "https://runwayml.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Video generation",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "pika",
+    "name": "Pika",
+    "url": "https://pika.art",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Short clips",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "luma",
+    "name": "Luma",
+    "url": "https://lumalabs.ai",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Motion generation",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "kling",
+    "name": "Kling",
+    "url": "https://klingai.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Video generation",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "synthesia",
+    "name": "Synthesia",
+    "url": "https://synthesia.io",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Presenter videos",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "heygen",
+    "name": "HeyGen",
+    "url": "https://heygen.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Avatar videos",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "veed",
+    "name": "VEED",
+    "url": "https://veed.io",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Video editing",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "kapwing",
+    "name": "Kapwing",
+    "url": "https://kapwing.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Social videos",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "descript",
+    "name": "Descript",
+    "url": "https://descript.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Transcript editing",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "opusclip",
+    "name": "OpusClip",
+    "url": "https://opus.pro",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Short clips",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "invideo",
+    "name": "InVideo",
+    "url": "https://invideo.io",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Script to video",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "fliki",
+    "name": "Fliki",
+    "url": "https://fliki.ai",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Narrated videos",
+    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "url": "https://cursor.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code editing",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "github-copilot",
+    "name": "GitHub Copilot",
+    "url": "https://github.com/features/copilot",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code suggestions",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "windsurf",
+    "name": "Windsurf",
+    "url": "https://windsurf.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "IDE assistance",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "replit",
+    "name": "Replit",
+    "url": "https://replit.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Browser development",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "tabnine",
+    "name": "Tabnine",
+    "url": "https://tabnine.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code completion",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "continue",
+    "name": "Continue",
+    "url": "https://continue.dev",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "IDE integration",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "aider",
+    "name": "Aider",
+    "url": "https://aider.chat",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Terminal coding",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "sourcegraph",
+    "name": "Sourcegraph",
+    "url": "https://sourcegraph.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code search",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "v0",
+    "name": "v0",
+    "url": "https://v0.dev",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "UI prototypes",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "bolt",
+    "name": "Bolt",
+    "url": "https://bolt.new",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Web prototypes",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "lovable",
+    "name": "Lovable",
+    "url": "https://lovable.dev",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "App prototypes",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "coderabbit",
+    "name": "CodeRabbit",
+    "url": "https://coderabbit.ai",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code review",
+    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "grammarly",
+    "name": "Grammarly",
+    "url": "https://grammarly.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Grammar",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "quillbot",
+    "name": "QuillBot",
+    "url": "https://quillbot.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Paraphrasing",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "wordtune",
+    "name": "Wordtune",
+    "url": "https://wordtune.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Rewriting",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "jasper",
+    "name": "Jasper",
+    "url": "https://jasper.ai",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Marketing copy",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "copy-ai",
+    "name": "Copy.ai",
+    "url": "https://copy.ai",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Business copy",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "writesonic",
+    "name": "Writesonic",
+    "url": "https://writesonic.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Content drafts",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "sudowrite",
+    "name": "Sudowrite",
+    "url": "https://sudowrite.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Creative writing",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "languagetool",
+    "name": "LanguageTool",
+    "url": "https://languagetool.org",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Proofreading",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "prowritingaid",
+    "name": "ProWritingAid",
+    "url": "https://prowritingaid.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Editing",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "rytr",
+    "name": "Rytr",
+    "url": "https://rytr.me",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Short drafts",
+    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Voice synthesis",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "murf",
+    "name": "Murf",
+    "url": "https://murf.ai",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Narration",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "playht",
+    "name": "PlayHT",
+    "url": "https://play.ht",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Voice synthesis",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "speechify",
+    "name": "Speechify",
+    "url": "https://speechify.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Reading aloud",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "auphonic",
+    "name": "Auphonic",
+    "url": "https://auphonic.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Audio cleanup",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "krisp",
+    "name": "Krisp",
+    "url": "https://krisp.ai",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Noise reduction",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "adobe-podcast",
+    "name": "Adobe Podcast",
+    "url": "https://podcast.adobe.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech enhancement",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "suno",
+    "name": "Suno",
+    "url": "https://suno.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Music generation",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "udio",
+    "name": "Udio",
+    "url": "https://udio.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Music generation",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "soundraw",
+    "name": "Soundraw",
+    "url": "https://soundraw.io",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Background music",
+    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "url": "https://canva.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Graphic design",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "gamma",
+    "name": "Gamma",
+    "url": "https://gamma.app",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Presentations",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "beautiful-ai",
+    "name": "Beautiful.ai",
+    "url": "https://beautiful.ai",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Slide layouts",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "pitch",
+    "name": "Pitch",
+    "url": "https://pitch.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Presentations",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "slidesai",
+    "name": "SlidesAI",
+    "url": "https://slidesai.io",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Slide drafts",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "url": "https://figma.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Interface design",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "uizard",
+    "name": "Uizard",
+    "url": "https://uizard.io",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "UI mockups",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "framer",
+    "name": "Framer",
+    "url": "https://framer.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Web design",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "relume",
+    "name": "Relume",
+    "url": "https://relume.io",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Site planning",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "looka",
+    "name": "Looka",
+    "url": "https://looka.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Logo concepts",
+    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "notion-ai",
+    "name": "Notion AI",
+    "url": "https://notion.so",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Workspace writing",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "clickup",
+    "name": "ClickUp",
+    "url": "https://clickup.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Task management",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "url": "https://asana.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Project workflows",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "monday",
+    "name": "Monday",
+    "url": "https://monday.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Work management",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "zapier",
+    "name": "Zapier",
+    "url": "https://zapier.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Automation",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "make",
+    "name": "Make",
+    "url": "https://make.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Workflow automation",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "otter",
+    "name": "Otter",
+    "url": "https://otter.ai",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Meeting notes",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "fireflies",
+    "name": "Fireflies",
+    "url": "https://fireflies.ai",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Meeting summaries",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "fathom",
+    "name": "Fathom",
+    "url": "https://fathom.video",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Meeting notes",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "tactiq",
+    "name": "Tactiq",
+    "url": "https://tactiq.io",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Transcripts",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "mem",
+    "name": "Mem",
+    "url": "https://mem.ai",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Knowledge notes",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "taskade",
+    "name": "Taskade",
+    "url": "https://taskade.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Task planning",
+    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "khan-academy",
+    "name": "Khan Academy",
+    "url": "https://khanacademy.org",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Guided learning",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "quizlet",
+    "name": "Quizlet",
+    "url": "https://quizlet.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Flashcards",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "photomath",
+    "name": "Photomath",
+    "url": "https://photomath.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Math explanations",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "socratic",
+    "name": "Socratic",
+    "url": "https://socratic.org",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Study support",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "url": "https://duolingo.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Language practice",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "deepl",
+    "name": "DeepL",
+    "url": "https://deepl.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Translation",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "google-translate",
+    "name": "Google Translate",
+    "url": "https://translate.google.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Translation",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "mathway",
+    "name": "Mathway",
+    "url": "https://mathway.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Math practice",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "brisk-teaching",
+    "name": "Brisk Teaching",
+    "url": "https://briskteaching.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Teaching support",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "magicschool",
+    "name": "MagicSchool",
+    "url": "https://magicschool.ai",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Lesson planning",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "diffit",
+    "name": "Diffit",
+    "url": "https://diffit.me",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Learning materials",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "explainpaper",
+    "name": "Explainpaper",
+    "url": "https://explainpaper.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Paper explanations",
+    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "julius-ai",
+    "name": "Julius AI",
+    "url": "https://julius.ai",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Data exploration",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "rows",
+    "name": "Rows",
+    "url": "https://rows.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Spreadsheets",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "akkio",
+    "name": "Akkio",
+    "url": "https://akkio.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Analytics",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "datarobot",
+    "name": "DataRobot",
+    "url": "https://datarobot.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Predictive analytics",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "obviously-ai",
+    "name": "Obviously AI",
+    "url": "https://obviously.ai",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Predictive modeling",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "tableau",
+    "name": "Tableau",
+    "url": "https://tableau.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Visual analytics",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "power-bi",
+    "name": "Power BI",
+    "url": "https://powerbi.microsoft.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Business analytics",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "hex",
+    "name": "Hex",
+    "url": "https://hex.tech",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Data notebooks",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "dataiku",
+    "name": "Dataiku",
+    "url": "https://dataiku.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Data workflows",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "h2o-ai",
+    "name": "H2O.ai",
+    "url": "https://h2o.ai",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Machine learning",
+    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "pricing": "unknown"
+  }
+]
