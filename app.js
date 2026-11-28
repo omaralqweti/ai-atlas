@@ -364,7 +364,94 @@ function openAtlasWorkflows() {
 const workflowNav=$('atlas-workflows');
 if(workflowNav)workflowNav.onclick=openAtlasWorkflows;
 
-function labels(){if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
+function personalList(key) {
+  try {
+    const list=JSON.parse(preferences.get(key)||'[]');
+    return Array.isArray(list)?list:[];
+  } catch { return []; }
+}
+function openCollections(){
+  const name=el('input');
+  name.placeholder=t('اسم المجموعة','Collection name');
+  name.setAttribute('aria-label',name.placeholder);
+  name.maxLength=60;
+  const status=el('p');
+  status.setAttribute('role','status');
+  const panel=el('div');
+  panel.className='profile-grid';
+  let groups=personalList('atlas-collections');
+  function update(){
+    panel.replaceChildren();
+    for(const group of groups){
+      const card=el('section');
+      card.className='profile-section';
+      card.append(el('h3',group.name));
+      const picker=el('select');
+      picker.setAttribute('aria-label',t('أداة لإضافتها','Tool to add')+' · '+group.name);
+      for(const tool of tools)picker.add(new Option(tool.name,tool.id));
+      const list=el('ul');
+      for(const id of group.tools){
+        const tool=tools.find(x=>x.id===id);
+        if(!tool)continue;
+        const item=el('li');
+        const remove=button(t('إزالة','Remove'),()=>{
+          group.tools=group.tools.filter(value=>value!==id);
+          save();
+        });
+        remove.setAttribute('aria-label',t('إزالة','Remove')+' '+tool.name);
+        item.append(button(tool.name,()=>details(tool)),remove);
+        list.append(item);
+      }
+      const add=button(t('أضف الأداة','Add tool'),()=>{
+        if(picker.value&&!group.tools.includes(picker.value)){
+          group.tools.push(picker.value);
+          save();
+        }
+      });
+      card.append(picker,add,list);
+      panel.append(card);
+    }
+  }
+  function save(){
+    preferences.set('atlas-collections',JSON.stringify(groups));
+    update();
+  }
+  const create=button(t('إنشاء مجموعة','Create collection'),()=>{
+    const value=name.value.trim();
+    if(!value||groups.some(group=>group.name===value)){
+      status.textContent=t('أدخل اسمًا مختلفًا.','Enter a different name.');
+      return;
+    }
+    groups.push({name:value,tools:[]});
+    name.value='';
+    save();
+    status.textContent=t('أُنشئت المجموعة.','Collection created.');
+  });
+  update();
+  show(el('h2',t('مجموعاتي','My collections')),el('p',t('تُحفظ على هذا المتصفح.','Saved in this browser.')),name,create,status,panel);
+}
+function openAcademy(){
+  const grid=el('div');
+  grid.className='profile-grid';
+  const lessons=[
+    ['اكتب طلبًا واضحًا','Write a clear prompt','اذكر الهدف، والسياق، وشكل الإجابة. جرّب: اشرح مفهومًا في ثلاث نقاط لطالب مبتدئ مع مثال واحد.','Specify the goal, context and output. Try asking for a beginner explanation in three points with one example.'],
+    ['تحقق من الإجابة','Verify an answer','اختر ادعاءً واحدًا وابحث عنه في مصدر أصلي. قارن التاريخ والأرقام قبل استخدام الإجابة.','Pick one claim and check a primary source. Check dates and figures before using the answer.'],
+    ['احمِ بياناتك','Protect your data','قبل رفع مستند، احذف بيانات التعريف الشخصية وكلمات المرور، وراجع سياسة الاحتفاظ بالملفات للأداة.','Before uploading a file, remove identifiers and passwords and review the tool’s retention policy.']
+  ];
+  for(const lesson of lessons){
+    const card=el('section');
+    card.className='profile-section';
+    card.append(el('h3',t(lesson[0],lesson[1])),el('p',t(lesson[2],lesson[3])));
+    grid.append(card);
+  }
+  show(el('h2',t('أكاديمية أطلس','Atlas Academy')),grid,button(t('تدرّب بقالب جاهز','Practice with a prompt'),openPromptLibrary));
+}
+const collectionsNav=$('atlas-collections');
+const academyNav=$('atlas-academy');
+if(collectionsNav)collectionsNav.onclick=openCollections;
+if(academyNav)academyNav.onclick=openAcademy;
+
+function labels(){if(collectionsNav)collectionsNav.textContent=t('مجموعاتي','Collections');if(academyNav)academyNav.textContent=t('الأكاديمية','Academy');if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
 $('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(priceSummary)]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
 function rankAdvisor(query, category, freeOnly) {
