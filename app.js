@@ -262,7 +262,60 @@ function render() {
     grid.append(card);
   }
 }
-function labels(){renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
+const promptLibrary = [
+  ['الدراسة','Study','مراجعة درس','Review a lesson','اشرح [الموضوع] لطالب في [الصف]. أعطني مثالًا ثم ثلاثة أسئلة قصيرة، واعرض الإجابات في النهاية.','Explain [topic] for a student in [grade]. Give one example, then three questions with answers at the end.'],
+  ['الكتابة','Writing','مراجعة مسودة','Review a draft','راجع [المسودة] للجمهور [الجمهور]. حافظ على المعنى، واقترح ثلاثة تعديلات مع سبب كل تعديل.','Review [draft] for [audience]. Preserve the meaning and suggest three edits with reasons.'],
+  ['التصميم','Design','تخطيط عرض','Plan a presentation','خطط لعرض من [عدد] شرائح عن [الموضوع]. اقترح عنوانًا ونقطة رئيسية ورسمًا توضيحيًا لكل شريحة.','Plan [number] slides about [topic]. Suggest a title, one key point, and a visual for each slide.'],
+  ['البرمجة','Coding','مراجعة كود','Review code','راجع [الكود] بحثًا عن أخطاء منطقية. صف أثر كل خطأ واقترح إصلاحًا واختبارًا.','Review [code] for logic errors. Describe the impact, suggest a fix, and propose a test.'],
+  ['البحث','Research','تلخيص مصدر','Summarize a source','لخّص [المصدر] في خمس نقاط. ميّز بين استنتاجات المصدر والأسئلة التي تحتاج إلى تحقق.','Summarize [source] in five points. Separate its conclusions from questions requiring verification.']
+];
+
+function openPromptLibrary() {
+  const heading = el('h2',t('مكتبة أوامر أطلس','Atlas Prompt Library'));
+  const search = el('input');
+  search.type = 'search';
+  search.setAttribute('aria-label',t('ابحث عن أمر','Search prompts'));
+  search.placeholder = t('ابحث عن أمر أو مجال','Search prompts or categories');
+  const results = el('div');
+  results.className = 'profile-grid';
+  function update() {
+    const query = normalizeSearch(search.value);
+    results.replaceChildren();
+    for (const row of promptLibrary) {
+      if (!normalizeSearch(row.join(' ')).includes(query)) continue;
+      const item = el('section');
+      item.className = 'profile-section';
+      const name = t(row[2],row[3]);
+      const editor = el('textarea');
+      editor.value = t(row[4],row[5]);
+      editor.rows = 5;
+      editor.style.cssText = 'width:100%;margin-block:8px;resize:vertical';
+      editor.setAttribute('aria-label',name);
+      const status = el('p');
+      status.setAttribute('role','status');
+      const copy = button(t('نسخ الأمر','Copy prompt'),async()=>{
+        try {
+          await navigator.clipboard.writeText(editor.value);
+          status.textContent = t('تم النسخ.','Copied.');
+        } catch {
+          editor.focus();
+          editor.select();
+          status.textContent = t('النص محدد. انسخه من قائمة النسخ.','Text selected. Use your device’s copy command.');
+        }
+      });
+      item.append(el('h3',name),el('small',t(row[0],row[1])),editor,copy,status);
+      results.append(item);
+    }
+    if (!results.children.length) results.append(el('p',t('لم نجد أوامر مطابقة.','No matching prompts.')));
+  }
+  search.oninput = update;
+  update();
+  show(heading,search,results);
+}
+const promptNav = $('atlas-prompts');
+if (promptNav) promptNav.onclick = openPromptLibrary;
+
+function labels(){if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
 $('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(priceSummary)]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
 function rankAdvisor(query, category, freeOnly) {
