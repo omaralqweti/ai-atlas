@@ -72,20 +72,72 @@ function toolHeader(tag, tool) {
   return header;
 }
 
+const featuredTools = {
+  chatgpt: ['شرح المفاهيم، تلخيص المستندات، وتوليد المسودات والأفكار.', 'المحادثة وتحليل الملفات والصور حسب الخطة.', 'https://help.openai.com/', 'Explain concepts, summarize documents and draft ideas.', 'Chat, file and image analysis depending on plan.'],
+  claude: ['تلخيص تقارير طويلة، مراجعة النصوص ومناقشة الأكواد.', 'التعامل مع المستندات الطويلة وإنشاء مخرجات قابلة للمراجعة.', 'https://support.claude.com/', 'Summarize long reports, review writing and discuss code.', 'Long-document workflows and reviewable outputs.'],
+  gemini: ['شرح الصور والإجابة عن الأسئلة وصياغة المسودات.', 'مدخلات نصية وبصرية وتكاملات تختلف حسب الحساب.', 'https://support.google.com/gemini/', 'Explain images, answer questions and draft content.', 'Text and visual inputs, with account-dependent integrations.'],
+  perplexity: ['استكشاف موضوع والعثور على مصادر للمراجعة.', 'إجابات تتضمن روابط للمصادر كي ترجع إليها.', 'https://www.perplexity.ai/help-center', 'Explore a topic and find sources for review.', 'Answers include links to sources you can inspect.'],
+  notebooklm: ['مذاكرة ملفاتك وتجميع ملاحظات من المصادر المضافة.', 'تلخيص المصادر وطرح أسئلة مرتبطة بمحتواها.', 'https://support.google.com/notebooklm/', 'Study your files and synthesize notes from your sources.', 'Source summaries and questions grounded in uploaded material.'],
+  midjourney: ['عمل تصورات فنية ولوحات مرجعية وأفكار بصرية.', 'توليد صور من أوصاف وإعادة تجربة التكوين والأسلوب.', 'https://docs.midjourney.com/', 'Create artistic concepts, reference boards and visual ideas.', 'Prompt-based image generation and style exploration.'],
+  canva: ['تصميم منشورات وعروض وملصقات.', 'قوالب قابلة للتحرير وتعاون وأدوات تصميم مدعومة بالذكاء الاصطناعي.', 'https://www.canva.com/help/', 'Design posts, presentations and posters.', 'Editable templates, collaboration and AI-assisted design tools.'],
+  cursor: ['فهم مشروع برمجي، تعديل ملفات واقتراح أكواد.', 'محرر برمجي يدمج المساعدة مع سياق المشروع.', 'https://cursor.com/docs', 'Understand a project, edit files and draft code.', 'Coding assistance integrated into an editor with project context.'],
+  elevenlabs: ['إعداد تعليق صوتي وقراءة النصوص بأصوات مولّدة.', 'تحويل النص إلى كلام وخيارات تخصيص تختلف حسب الخدمة.', 'https://elevenlabs.io/docs', 'Produce narration and read text in generated voices.', 'Text-to-speech with service-dependent customization.'],
+  runway: ['عمل لقطات قصيرة وتجربة أفكار لمشاهد مرئية.', 'أدوات لتوليد الفيديو والعمل على الأصول البصرية.', 'https://help.runwayml.com/', 'Make short clips and explore scene ideas.', 'Tools for video generation and working with visual assets.']
+};
+
+const toolInputs = {
+  Chat: ['سؤال أو نص أو ملف إذا كانت الأداة تدعمه.', 'A question, text or supported file.'],
+  Research: ['سؤال بحثي أو عنوان دراسة أو كلمات مفتاحية.', 'A research question, paper title or keywords.'],
+  Images: ['وصف بصري أو صورة مرجعية تملك حق استخدامها.', 'A visual brief or a reference image you can use.'],
+  Video: ['سيناريو قصير أو وصف مشهد أو مادة مرئية.', 'A short script, scene brief or visual material.'],
+  Code: ['مهمة برمجية أو مقتطف كود أو مشروع تجريبي.', 'A coding task, snippet or sample project.'],
+  Writing: ['مسودة أو فكرة، مع تحديد الجمهور والنبرة.', 'A draft or idea, with an audience and tone.'],
+  Audio: ['نص أو تسجيل تملك حق استخدامه.', 'Text or a recording you have permission to use.'],
+  Design: ['فكرة ومقاس ومحتوى مرئي أو نصي.', 'A brief, dimensions and visual or written content.'],
+  Productivity: ['مهمة أو عملية عمل أو ملاحظات اجتماع.', 'A task, workflow or meeting notes.'],
+  Learning: ['موضوع أو نص أو سؤال للمراجعة.', 'A topic, text or question to review.'],
+  Data: ['بيانات تجريبية وسؤال واضح للتحليل.', 'Sample data and a specific analysis question.']
+};
+
 function details(tool) {
   const detail = el('div');
   detail.className = 'tool-detail';
-  const example = examples[tool.category];
-  const steps = el('ol');
-  for (const step of (ar ? workflows : enSteps)[tool.category] || []) {
-    steps.append(el('li', step));
+  detail.append(toolHeader('h2', tool));
+  const profile = featuredTools[tool.id];
+  const grid = el('div');
+  grid.className = 'profile-grid';
+
+  function section(title, ...nodes) {
+    const group = el('section');
+    group.className = 'profile-section';
+    group.append(el('h3', title), ...nodes);
+    grid.append(group);
   }
+
   const description = ar && tool.description_ar && !tool.description_ar.startsWith('أداة ضمن مجال') ? tool.description_ar : '';
-  detail.append(toolHeader('h2', tool), el('h3', t('الاستخدام الأساسي', 'Primary use')), el('p', focus(tool)));
-  if (description) detail.append(el('p', description));
-  if (example) detail.append(el('h3', t('فكرة للتجربة حسب المجال', 'Example for this category')), el('p', t(...example)));
-  if (steps.children.length) detail.append(el('h3', t('خطوات للبدء', 'Getting started')), steps);
-  detail.append(el('h3', t('الخطط والأسعار', 'Plans and pricing')), el('p', t('راجع الموقع الرسمي لمعرفة الخطط المتاحة وحدود الاستخدام.', 'Check the official site for available plans and usage limits.')), link(tool));
+  const primary = el('p', focus(tool));
+  section(t('الاستخدامات الأساسية', 'Main uses'), primary, ...(profile ? [el('p', ar ? profile[0] : profile[3])] : description ? [el('p', description)] : []));
+
+  if (profile) section(t('أهم الميزات', 'Key features'), el('p', ar ? profile[1] : profile[4]));
+  const inputs = toolInputs[tool.category];
+  if (inputs) section(t('ماذا تجهّز قبل البدء؟', 'What to prepare'), el('p', t(...inputs)));
+
+  const steps = el('ol');
+  for (const step of (ar ? workflows : enSteps)[tool.category] || []) steps.append(el('li', step));
+  if (steps.children.length) section(t('خطوات مقترحة حسب المجال', 'Suggested category workflow'), steps);
+
+  const links = el('div');
+  links.className = 'profile-links';
+  links.append(link(tool));
+  if (profile) {
+    const help = el('a', t('الدعم والتوثيق ↗', 'Help and documentation ↗'));
+    help.href = profile[2];
+    help.target = '_blank';
+    help.rel = 'noopener noreferrer';
+    links.append(help);
+  }
+  section(t('الروابط والخطط', 'Links and plans'), links, el('p', t('تحقق من الخطط والأسعار والميزات المتاحة في الموقع الرسمي.', 'Check the official site for plans, pricing and available features.')));
+  detail.append(grid);
   show(detail);
 }
 
