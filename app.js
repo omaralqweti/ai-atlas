@@ -116,12 +116,12 @@ const toolInputs = {
 };
 
 const atlasTasks = [["تلخيص مستند","Summarize a document","chatgpt claude gemini notebooklm"],["البحث عن مصادر","Find sources","perplexity elicit consensus semantic-scholar scite"],["تصميم عرض","Design a presentation","canva gamma beautiful-ai pitch slidesai"],["إنشاء صور","Generate images","midjourney adobe-firefly ideogram leonardo-ai recraft"],["صناعة فيديو","Create video","runway pika luma kling synthesia heygen"],["تعليق صوتي","Create narration","elevenlabs murf playht fliki"],["مساعدة برمجية","Get coding help","cursor github-copilot windsurf replit continue"],["تحليل جدول","Analyze a spreadsheet","julius-ai rows tableau power-bi hex"],["تصحيح الكتابة","Proofread writing","grammarly languagetool prowritingaid quillbot"],["تعلّم ومراجعة","Study and review","notebooklm quizlet khan-academy photomath duolingo"],["تنظيم العمل","Organize work","notion-ai clickup asana taskade monday"],["إزالة ضوضاء الصوت","Clean audio","auphonic krisp adobe-podcast"]];
-const atlasPricing = {"chatgpt":["20","https://chatgpt.com/pricing/","Plus"],"claude":["20","https://claude.com/pricing","Pro"]}; 
+const atlasPricing = {"chatgpt":["20","https://chatgpt.com/pricing/","Plus",true],"claude":["20","https://claude.com/pricing","Pro",true],"github-copilot":["10","https://github.com/features/copilot/plans","Pro",true],"midjourney":["10","https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans","Basic",false]};
 const taskTags = tool => atlasTasks.filter(row => row[2].split(' ').includes(tool.id));
 const verifiedPrice = tool => atlasPricing[tool.id];
 const priceSummary = tool => {
   const price = verifiedPrice(tool);
-  return price ? t('مجاني · '+price[2]+' بـ '+price[0]+' دولار/شهر','Free · '+price[2]+' at USD '+price[0]+'/month') : t('راجع الموقع الرسمي','Check official site');
+  return price ? t((price[3]?'مجاني · ':'')+price[2]+' بـ '+price[0]+' دولار/شهر',(price[3]?'Free · ':'')+price[2]+' at USD '+price[0]+'/month') : t('راجع الموقع الرسمي','Check official site');
 };
 function renderTaskPicker() {
   const picker = $('task-picker');
@@ -456,7 +456,7 @@ $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{
 $('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(priceSummary)]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
 function rankAdvisor(query, category, freeOnly) {
   const words = normalizeSearch(query).split(/\s+/).filter(word => word.length >= 3);
-  return tools.filter(tool => (!category || tool.category === category) && (!freeOnly || verifiedPrice(tool)))
+  return tools.filter(tool => (!category || tool.category === category) && (!freeOnly || verifiedPrice(tool)?.[3]))
     .map(tool => {
       const info = normalizeSearch([tool.name, focus(tool), tool.focus, cat(tool), ...taskTags(tool).flatMap(task => task.slice(0,2))].join(' '));
       return {tool, matches: words.filter(word => info.includes(word))};
