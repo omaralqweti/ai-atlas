@@ -18,4 +18,19 @@
 .tool-detail h3{margin:22px 0 5px}.tool-detail p{margin:0;line-height:1.65}
 .tool-detail li{margin-bottom:7px;color:var(--muted)}.tool-detail>a{display:inline-block;margin-top:10px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-</style></head><body><header><strong>✦ AI ATLAS</strong><button id="lang">EN</button><button id="theme" aria-label="تبديل المظهر / Toggle theme">◐</button><button id="fav"></button><button id="account"></button></header><main><div class="hero"><h1 id="headline"></h1><p id="intro"></p><input id="search" type="search"></div><div class="bar"><select id="category"></select><button id="recommend" class="primary"></button><button id="compare"></button><span id="count"></span></div><p id="status" role="status"></p><div id="grid"></div><section id="admin" hidden></section></main><footer>AI Atlas · <span id="disclaimer"></span></footer><dialog id="modal"><button id="close" aria-label="إغلاق / Close">×</button><div id="content"></div></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js?v=atlas-cards-1"></script></body></html>
+
+#modal:has(.auth-panel){max-width:min(94vw,460px);padding:0;border-radius:24px}
+#modal:has(.auth-panel)::backdrop{background:#080616b8;backdrop-filter:blur(5px)}
+#modal:has(.auth-panel)>#close{position:absolute;inset-block-start:14px;inset-inline-end:14px;padding:5px 11px;font-size:1.2rem;line-height:1.25;z-index:1}
+.auth-panel{margin:0;padding:clamp(20px,5vw,32px);border:0;border-radius:0;background:linear-gradient(160deg,var(--panel),var(--bg))}
+.auth-panel h2{margin:0;padding-inline-end:32px;font-size:clamp(1.35rem,5vw,1.8rem)}
+.auth-panel>p{margin:8px 0 20px;line-height:1.6}
+.auth-form,.auth-field{display:grid;gap:12px}.auth-field{gap:6px;font-weight:600;font-size:.95rem}
+.auth-field input{width:100%;min-width:0;font-size:1rem}
+.auth-password-row{display:flex;align-items:stretch;gap:6px}.auth-password-row button{flex:none;font-size:.88rem}
+.auth-submit{width:100%;color:#fff;background:#6745c8;border-color:transparent;font-weight:700}
+.auth-submit:disabled{opacity:.65;cursor:wait}.auth-secondary{padding:4px 0;background:none;border:0;color:var(--accent);font-weight:650;justify-self:start}
+.auth-forgot{margin-top:-5px}.auth-message{margin:0;line-height:1.5}.auth-message:empty{display:none}
+.auth-message[data-state=error]{color:#f39797}body.light .auth-message[data-state=error]{color:#aa2436}
+.auth-footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:.92rem}
+</style></head><body><header><strong>✦ AI ATLAS</strong><button id="lang">EN</button><button id="theme" aria-label="تبديل المظهر / Toggle theme">◐</button><button id="fav"></button><button id="account"></button></header><main><div class="hero"><h1 id="headline"></h1><p id="intro"></p><input id="search" type="search"></div><div class="bar"><select id="category"></select><button id="recommend" class="primary"></button><button id="compare"></button><span id="count"></span></div><p id="status" role="status"></p><div id="grid"></div><section id="admin" hidden></section></main><footer>AI Atlas · <span id="disclaimer"></span></footer><dialog id="modal"><button id="close" aria-label="إغلاق / Close">×</button><div id="content"></div></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js?v=atlas-auth-2"></script></body></html>
