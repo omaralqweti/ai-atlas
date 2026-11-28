@@ -315,7 +315,56 @@ function openPromptLibrary() {
 const promptNav = $('atlas-prompts');
 if (promptNav) promptNav.onclick = openPromptLibrary;
 
-function labels(){if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
+const atlasFlows = [
+  ['study','مراجعة درس','Study a lesson','شرح الدرس | جهّز ملخصك واطلب شرح أهم ثلاث أفكار مع مثال. | اختبار الفهم | اطلب أسئلة قصيرة وأجب عنها قبل مراجعة الحل. | مراجعة الأخطاء | أعد حل الأسئلة التي أخطأت فيها بعد مراجعة المفهوم.','Explain | Ask for the three main ideas and an example. | Practice | Answer short questions before viewing solutions. | Review | Revisit concepts behind your mistakes.','chatgpt claude notebooklm'],
+  ['slides','إعداد عرض تقديمي','Build a presentation','تحديد الهدف | حدّد الجمهور والمدة والرسالة الرئيسية. | كتابة مخطط | اطلب عنوانًا وفكرة واحدة لكل شريحة. | التصميم والمراجعة | صمّم الشرائح وتحقق من صحة الأرقام والمصادر.','Set the goal | Define audience, duration and the main message. | Outline | Ask for a title and one idea per slide. | Design and verify | Design the slides and check figures and sources.','chatgpt canva gamma'],
+  ['site','إنشاء موقع بسيط','Build a simple website','التخطيط | اكتب هدف الموقع والصفحات التي يحتاجها الزائر. | بناء نموذج | أنشئ صفحة أولية ثم جرّب التنقل على الهاتف. | الاختبار والنشر | افحص الروابط والتباين ثم انشر النسخة التي اختبرتها.','Plan | List the site goals and pages visitors need. | Prototype | Build a page and test navigation on mobile. | Test and publish | Check links and contrast before deployment.','cursor replit framer']
+];
+function openAtlasWorkflows() {
+  const picker = el('select');
+  picker.setAttribute('aria-label',t('اختر مسار عمل','Choose a workflow'));
+  for(const row of atlasFlows)picker.add(new Option(t(row[1],row[2]),row[0]));
+  const body = el('div');
+  body.className = 'profile-grid';
+  picker.onchange = () => {
+    const row=atlasFlows.find(flow=>flow[0]===picker.value);
+    const parts=t(row[3],row[4]).split(' | ');
+    const indicators=[];
+    const progress=el('p');
+    progress.setAttribute('role','status');
+    const update=()=>{progress.textContent=indicators.filter(input=>input.checked).length+' / '+indicators.length+' '+t('خطوات مكتملة','steps completed')};
+    body.replaceChildren();
+    for(let i=0;i<parts.length;i+=2){
+      const item=el('section');
+      item.className='profile-section';
+      const key='atlas-flow:'+row[0]+':'+i;
+      const check=el('input');
+      check.type='checkbox';
+      check.checked=preferences.get(key)==='1';
+      check.onchange=()=>{preferences.set(key,check.checked?'1':'0');update()};
+      indicators.push(check);
+      const caption=el('label');
+      caption.append(check,document.createTextNode(t(' اكتملت الخطوة',' Step complete')));
+      item.append(el('h3',(i/2+1)+'. '+parts[i]),el('p',parts[i+1]),caption);
+      body.append(item);
+    }
+    const resources=el('section');
+    resources.className='profile-section';
+    resources.append(el('h3',t('أدوات مقترحة','Suggested tools')));
+    for(const id of row[5].split(' ')){
+      const tool=tools.find(candidate=>candidate.id===id);
+      if(tool)resources.append(button(tool.name,()=>details(tool)));
+    }
+    body.append(resources,progress);
+    update();
+  };
+  picker.onchange();
+  show(el('h2',t('مسارات عمل أطلس','Atlas Workflows')),picker,body);
+}
+const workflowNav=$('atlas-workflows');
+if(workflowNav)workflowNav.onclick=openAtlasWorkflows;
+
+function labels(){if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
 $('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(priceSummary)]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
 function rankAdvisor(query, category, freeOnly) {
