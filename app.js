@@ -265,7 +265,62 @@ function render() {
 function labels(){renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
 $('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(priceSummary)]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
-$('recommend').onclick=()=>{let s=$('category').cloneNode(true),q=el('input');q.placeholder=t('كلمة مفتاحية بالإنجليزية','Optional keyword');let result=el('div');show(el('h2',t('حدد مجال احتياجك','Choose your task category')),s,q,button(t('عرض المرشحات','Find matches'),()=>{let a=tools.filter(x=>!s.value||x.category===s.value).map(x=>({x,score:q.value.trim()&&x.focus.toLowerCase().includes(q.value.toLowerCase().trim())?1:0})).sort((a,b)=>b.score-a.score).slice(0,5);result.replaceChildren(el('p',t('ترشيحات حسب تطابق المجال والكلمات، وليست ترتيب جودة مختبراً.','Matches by category and keyword, not tested quality rankings.')),...a.map(({x})=>button(x.name+' · '+focus(x),()=>details(x))))}),result)};
+function rankAdvisor(query, category, freeOnly) {
+  const words = normalizeSearch(query).split(/\s+/).filter(word => word.length >= 3);
+  return tools.filter(tool => (!category || tool.category === category) && (!freeOnly || verifiedPrice(tool)))
+    .map(tool => {
+      const info = normalizeSearch([tool.name, focus(tool), tool.focus, cat(tool), ...taskTags(tool).flatMap(task => task.slice(0,2))].join(' '));
+      return {tool, matches: words.filter(word => info.includes(word))};
+    })
+    .filter(row => !words.length || row.matches.length)
+    .sort((a,b) => b.matches.length - a.matches.length)
+    .slice(0,5);
+}
+
+$('recommend').onclick = () => {
+  const panel = el('div');
+  panel.className = 'tool-detail';
+  const form = el('form');
+  form.style.cssText = 'display:grid;gap:10px';
+  const query = el('input');
+  query.type = 'search';
+  query.maxLength = 200;
+  query.placeholder = t('مثال: تلخيص مستند أو تصميم عرض','Example: summarize a document');
+  query.setAttribute('aria-label', t('المهمة التي تريد إنجازها','Task you want to complete'));
+  const category = $('category').cloneNode(true);
+  category.removeAttribute('id');
+  category.value = '';
+  const free = el('input');
+  free.type = 'checkbox';
+  const budget = el('label');
+  budget.append(free, document.createTextNode(t(' خطة مجانية موثقة فقط',' Verified free plans only')));
+  const submit = el('button', t('اعرض الترشيحات','Find matches'));
+  submit.type = 'submit';
+  submit.className = 'primary';
+  const result = el('div');
+  result.setAttribute('aria-live','polite');
+  form.append(query,category,budget,submit);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const results = rankAdvisor(query.value,category.value,free.checked);
+    result.replaceChildren();
+    if(!results.length){
+      result.append(el('p',t('لم نجد مطابقة. جرّب وصفًا أقصر أو اختر مجالًا أوسع.','No matches. Try a shorter task or a broader category.')));
+      return;
+    }
+    for(const row of results){
+      const group = el('section');
+      group.className = 'profile-section';
+      group.append(toolTitle('h3',row.tool),el('p',focus(row.tool)),el('p',priceSummary(row.tool)));
+      if(row.matches.length)group.append(el('p',t('كلمات مطابقة','Matched keywords')+' · '+row.matches.join('، ')));
+      group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
+      result.append(group);
+    }
+  };
+  panel.append(el('h2',t('مستشار أطلس','Atlas Advisor')),el('p',t('ترشيح محلي حسب وصف المهمة والمجال والخطط الموثقة.','Local matching by task description, category and verified plans.')),form,result);
+  show(panel);
+  query.focus();
+};
 let recoveryPending = false;
 const accountRedirect = () => location.origin + location.pathname;
 
