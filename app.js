@@ -4,7 +4,7 @@ let ar=localStorage.lang!=='en', tools=[], chosen=new Set(), favorites=new Set(J
 const t=(a,b)=>ar?a:b, cat=x=>ar?x.category_ar:x.category;
 const workflows={Chat:['حدد السؤال والسياق','اطلب إجابة أو مثالاً','راجع الحقائق والمصادر'],Research:['حدد سؤال البحث','ابحث عن الدراسات والكلمات المفتاحية','راجع المصادر الأصلية'],Images:['صف الصورة المطلوبة','اختر الإعدادات المتاحة وجرب','راجع النتيجة وحقوق الاستخدام'],Video:['جهز وصف المشهد أو ملفاً تملك حقوقه','جرب إعدادات الفيديو المتاحة','راجع المقطع قبل التصدير'],Code:['حدد المشكلة وبيئة العمل','اطلب اقتراحاً للكود','اختبر الكود وراجع الأمان'],Writing:['أدخل مسودة غير حساسة','حدد الجمهور والنبرة','راجع الصياغة بنفسك'],Audio:['جهز نصاً أو تسجيلاً مصرحاً به','اختر ميزة الصوت المناسبة','راجع الجودة والحقوق'],Design:['حدد الهدف والمقاس','أنشئ مسودة تصميم','راجع النصوص والتنسيق'],Productivity:['حدد المهمة','جرب الميزة على بيانات غير حساسة','راجع النتائج قبل اعتمادها'],Learning:['حدد المفهوم الذي تريد تعلمه','اطلب شرحاً وتمريناً','تحقق من فهمك بحل مستقل'],Data:['جهز بيانات غير حساسة','حدد سؤال التحليل','تحقق من الحسابات والنتائج']};
 const enSteps={Chat:['Define your question and context','Request an answer or example','Verify facts and sources'],Research:['Define a research question','Search for papers and keywords','Check original sources'],Images:['Describe the desired image','Try available settings','Review output and usage rights'],Video:['Prepare a scene description or authorized asset','Try available video settings','Review before exporting'],Code:['Define the problem and environment','Request a code suggestion','Test and review security'],Writing:['Enter a non-sensitive draft','Specify audience and tone','Review the wording'],Audio:['Prepare authorized text or audio','Choose the relevant audio feature','Check quality and rights'],Design:['Define goal and dimensions','Create a design draft','Review layout and text'],Productivity:['Define the task','Try with non-sensitive data','Review before adopting'],Learning:['Choose a concept','Request an explanation and practice','Solve independently to check understanding'],Data:['Prepare non-sensitive data','Define an analysis question','Verify calculations and results']};
-function button(label,fn){let b=el('button',label);b.onclick=fn;return b}function show(...nodes){$('content').replaceChildren(...nodes);if(!$('modal').open)$('modal').showModal()}$('close').onclick=()=>$('modal').close();
+function button(label,fn){let b=el('button',label);b.onclick=fn;return b}function show(...nodes){$('modal').removeAttribute('aria-labelledby');$('content').replaceChildren(...nodes);if(!$('modal').open)$('modal').showModal()}$('close').onclick=()=>$('modal').close();
 function link(x){let a=el('a',t('الموقع الرسمي ↗','Official website ↗'));try{let u=new URL(x.url);if(u.protocol==='https:')a.href=u.href}catch{}a.target='_blank';a.rel='noopener noreferrer';return a}
 const toolFocus = new Map([["General assistance","المساعدة العامة"],["Long documents","قراءة المستندات الطويلة"],["Multimodal assistance","المساعدة بالنص والصور"],["Everyday assistance","المهام اليومية"],["Multiple models","تجربة نماذج متعددة"],["Reasoning","الاستدلال وحل المسائل"],["Multilingual assistance","المساعدة بلغات متعددة"],["Open models","تجربة نماذج مفتوحة"],["Research assistance","المساعدة في البحث"],["Source discovery","العثور على المصادر"],["Literature review","مراجعة الأدبيات"],["Scientific questions","الأسئلة العلمية"],["Citation context","فهم سياق الاستشهادات"],["Paper discovery","اكتشاف الدراسات"],["Paper relationships","تتبّع العلاقات بين الأبحاث"],["Academic search","البحث الأكاديمي"],["Paper explanation","شرح الأوراق البحثية"],["Source-based notes","إعداد ملاحظات من المصادر"],["Computational answers","حل المسائل بالحوسبة"],["Artistic imagery","إنشاء صور فنية"],["Creative imagery","إنشاء صور إبداعية"],["Text in images","كتابة نص داخل الصور"],["Visual assets","إنشاء عناصر بصرية"],["Vector design","تصميم رسوم متجهة"],["Visual exploration","استكشاف أفكار بصرية"],["Design assets","إعداد مواد للتصميم"],["Creative assets","مواد بصرية إبداعية"],["Digital art","إنشاء فن رقمي"],["Image generation","توليد الصور"],["Image editing","تحرير الصور"],["Product photos","إعداد صور المنتجات"],["Video generation","توليد الفيديو"],["Short clips","إنشاء مقاطع قصيرة"],["Motion generation","إنشاء مشاهد متحركة"],["Presenter videos","إنشاء فيديو بمقدّم"],["Avatar videos","إنشاء فيديو بأفاتار"],["Video editing","تحرير الفيديو"],["Social videos","إعداد مقاطع للتواصل الاجتماعي"],["Transcript editing","تحرير الفيديو من النص المفرّغ"],["Script to video","تحويل النص إلى فيديو"],["Narrated videos","إنتاج فيديو بسرد صوتي"],["Code editing","تحرير الأكواد"],["Code suggestions","اقتراح الأكواد"],["IDE assistance","المساعدة داخل محرر البرمجة"],["Browser development","التطوير من المتصفح"],["Code completion","إكمال الأكواد"],["IDE integration","الدمج مع محرر البرمجة"],["Terminal coding","البرمجة من سطر الأوامر"],["Code search","البحث في الأكواد"],["UI prototypes","إنشاء نماذج للواجهات"],["Web prototypes","إنشاء نماذج لمواقع الويب"],["App prototypes","إنشاء نماذج للتطبيقات"],["Code review","مراجعة الأكواد"],["Grammar","تصحيح القواعد"],["Paraphrasing","إعادة الصياغة"],["Rewriting","تحسين الصياغة"],["Marketing copy","كتابة المحتوى التسويقي"],["Business copy","كتابة المحتوى التجاري"],["Content drafts","إعداد مسودات المحتوى"],["Creative writing","الكتابة الإبداعية"],["Proofreading","التدقيق اللغوي"],["Editing","تحرير النصوص"],["Short drafts","كتابة مسودات قصيرة"],["Voice synthesis","توليد الصوت"],["Narration","التعليق الصوتي"],["Reading aloud","قراءة النص بصوت مسموع"],["Audio cleanup","تنظيف التسجيلات الصوتية"],["Noise reduction","تقليل ضوضاء الخلفية"],["Speech enhancement","تحسين وضوح الكلام"],["Music generation","توليد الموسيقى"],["Background music","إنتاج موسيقى خلفية"],["Graphic design","التصميم الجرافيكي"],["Presentations","إنشاء العروض التقديمية"],["Slide layouts","تنسيق الشرائح"],["Slide drafts","إعداد مسودات الشرائح"],["Interface design","تصميم الواجهات"],["UI mockups","تخطيط نماذج الواجهات"],["Web design","تصميم صفحات الويب"],["Site planning","تخطيط هيكل المواقع"],["Logo concepts","ابتكار أفكار للشعارات"],["Workspace writing","الكتابة داخل مساحة العمل"],["Task management","إدارة المهام"],["Project workflows","تنظيم سير المشاريع"],["Work management","تنظيم العمل"],["Automation","أتمتة المهام"],["Workflow automation","أتمتة سير العمل"],["Meeting notes","إعداد ملاحظات للاجتماعات"],["Meeting summaries","تلخيص الاجتماعات"],["Transcripts","تفريغ المحادثات"],["Knowledge notes","تنظيم ملاحظات المعرفة"],["Task planning","تخطيط المهام"],["Guided learning","التعلّم الموجّه"],["Flashcards","المراجعة ببطاقات التعلّم"],["Math explanations","شرح مسائل الرياضيات"],["Study support","المساعدة في الدراسة"],["Language practice","ممارسة اللغات"],["Translation","ترجمة النصوص"],["Math practice","التدرّب على الرياضيات"],["Teaching support","مساعدة المعلمين"],["Lesson planning","تخطيط الدروس"],["Learning materials","إعداد مواد تعليمية"],["Paper explanations","شرح الأوراق البحثية"],["Data exploration","استكشاف البيانات"],["Spreadsheets","العمل على جداول البيانات"],["Analytics","تحليل البيانات"],["Predictive analytics","التحليل التنبؤي"],["Predictive modeling","بناء نماذج تنبؤية"],["Visual analytics","تحليل البيانات بصريًا"],["Business analytics","تحليل بيانات الأعمال"],["Data notebooks","تحليل البيانات في دفاتر تفاعلية"],["Data workflows","تنظيم سير معالجة البيانات"],["Machine learning","تعلّم الآلة"]]);
 const examples = {
@@ -168,7 +168,7 @@ function authMessage(error) {
   }
 }
 
-function accountForm(mode) {
+function accountForm(mode, addressHint = '') {
   const signup = mode === 'signup';
   const reset = mode === 'reset';
   const recovery = mode === 'recovery';
@@ -180,49 +180,114 @@ function accountForm(mode) {
   }[mode];
 
   const form = el('form');
+  form.className = 'auth-form';
   const email = el('input');
+  email.id = 'auth-email';
+  email.name = 'email';
   email.type = 'email';
-  email.autocomplete = 'email';
+  email.dir = 'ltr';
+  email.autocomplete = 'username';
   email.required = true;
-  email.placeholder = t('البريد الإلكتروني', 'Email address');
-  email.setAttribute('aria-label', email.placeholder);
+  email.placeholder = 'name@example.com';
 
-  const password = el('input');
-  password.type = 'password';
-  password.required = true;
-  password.autocomplete = signup || recovery ? 'new-password' : 'current-password';
-  password.placeholder = signup || recovery
-    ? t('كلمة المرور (12 حرفًا على الأقل)', 'Password (at least 12 characters)')
-    : t('كلمة المرور', 'Password');
-  password.setAttribute('aria-label', password.placeholder);
-  if (signup || recovery) password.minLength = 12;
+  function field(label, input) {
+    const group = el('div');
+    group.className = 'auth-field';
+    const caption = el('label', label);
+    caption.htmlFor = input.id;
+    group.append(caption, input);
+    return group;
+  }
 
+  function passwordField(id, label) {
+    const input = el('input');
+    input.id = id;
+    input.name = id === 'auth-password' ? 'password' : 'password_confirmation';
+    input.type = 'password';
+    input.dir = 'ltr';
+    input.required = true;
+    input.autocomplete = signup || recovery ? 'new-password' : 'current-password';
+    if (signup || recovery) input.minLength = 12;
+    const group = field(label, input);
+    const row = el('div');
+    row.className = 'auth-password-row';
+    const toggle = button(t('إظهار', 'Show'), () => {
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      toggle.textContent = visible ? t('إخفاء', 'Hide') : t('إظهار', 'Show');
+      toggle.setAttribute('aria-pressed', visible);
+    });
+    toggle.type = 'button';
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.setAttribute('aria-label', t('إظهار أو إخفاء', 'Show or hide') + ' · ' + label);
+    row.append(input, toggle);
+    group.append(row);
+    return {input, group};
+  }
+
+  const {input: password, group: passwordGroup} = passwordField('auth-password',
+    recovery ? t('كلمة المرور الجديدة', 'New password') : t('كلمة المرور', 'Password'));
+  const {input: confirmation, group: confirmationGroup} = passwordField('auth-confirmation', t('تأكيد كلمة المرور', 'Confirm password'));
   const message = el('p');
+  message.className = 'auth-message';
   message.setAttribute('role', 'status');
   const submit = el('button', reset ? t('إرسال رابط الاستعادة', 'Send reset link') : title);
   submit.type = 'submit';
-  if (!recovery) form.append(email);
-  if (!reset) form.append(password);
-  form.append(submit, message);
+  submit.className = 'auth-submit';
+
+  const panel = el('section');
+  panel.className = 'auth-panel';
+  const heading = el('h2', title);
+  heading.id = 'auth-heading';
+  const intro = {
+    login: t('أدخل بريدك وكلمة المرور للدخول إلى حسابك.', 'Enter your email and password to access your account.'),
+    signup: t('استخدم بريدًا يمكنك الوصول إليه لتأكيد حسابك.', 'Use an email you can access to confirm your account.'),
+    reset: t('أدخل بريد حسابك وسنرسل إليه رابطًا لتعيين كلمة مرور جديدة.', 'Enter the email for your account to receive a password reset link.'),
+    recovery: t('اختر كلمة مرور جديدة من 12 حرفًا على الأقل، ثم أكدها.', 'Choose a new password of at least 12 characters, then confirm it.')
+  }[mode];
+  panel.append(heading, el('p', intro), form);
 
   function switchTo(label, target) {
-    const control = button(label, () => {
-      const address = email.value;
-      accountForm(target).value = address;
-    });
+    const control = button(label, () => accountForm(target, email.value));
     control.type = 'button';
-    form.append(control);
+    control.className = 'auth-secondary';
+    return control;
+  }
+
+  if (!recovery) {
+    email.value = addressHint;
+    form.append(field(t('البريد الإلكتروني', 'Email address'), email));
+  }
+  if (!reset) form.append(passwordGroup);
+  if (signup || recovery) {
+    form.append(confirmationGroup);
+    if (signup) form.append(el('small', t('استخدم 12 حرفًا على الأقل.', 'Use at least 12 characters.')));
   }
   if (mode === 'login') {
-    switchTo(t('إنشاء حساب', 'Create account'), 'signup');
-    switchTo(t('نسيت كلمة المرور؟', 'Forgot password?'), 'reset');
+    const forgot = switchTo(t('نسيت كلمة المرور؟', 'Forgot password?'), 'reset');
+    forgot.classList.add('auth-forgot');
+    form.append(forgot);
+  }
+  form.append(submit, message);
+  if (mode === 'login') {
+    const foot = el('div');
+    foot.className = 'auth-footer';
+    foot.append(el('span', t('جديد في AI Atlas؟', 'New to AI Atlas?')), switchTo(t('إنشاء حساب', 'Create account'), 'signup'));
+    form.append(foot);
   } else if (!recovery) {
-    switchTo(t('العودة إلى تسجيل الدخول', 'Back to sign in'), 'login');
+    form.append(switchTo(t('العودة إلى تسجيل الدخول', 'Back to sign in'), 'login'));
   }
 
   form.onsubmit = async event => {
     event.preventDefault();
     if (submit.disabled) return;
+    if ((signup || recovery) && password.value !== confirmation.value) {
+      message.dataset.state = 'error';
+      message.textContent = t('كلمتا المرور غير متطابقتين.', 'The passwords do not match.');
+      confirmation.focus();
+      return;
+    }
+    delete message.dataset.state;
     submit.disabled = true;
     form.setAttribute('aria-busy', 'true');
     message.textContent = t('جارٍ تنفيذ الطلب…', 'Working…');
@@ -241,11 +306,13 @@ function accountForm(mode) {
         result = await db.auth.signInWithPassword(credentials);
       }
       if (result.error) {
+        message.dataset.state = 'error';
         message.textContent = authMessage(result.error);
         return;
       }
 
       password.value = '';
+      confirmation.value = '';
       if (reset) {
         message.textContent = t('إذا كان البريد مرتبطًا بحساب، تحقق من صندوق الوارد والرسائل غير المرغوب فيها.', 'If this email is linked to an account, check your inbox and spam folder.');
       } else if (signup && !result.data.session) {
@@ -257,13 +324,15 @@ function accountForm(mode) {
         $('modal').close();
       }
     } catch (error) {
+      message.dataset.state = 'error';
       message.textContent = authMessage(error);
     } finally {
       submit.disabled = false;
       form.removeAttribute('aria-busy');
     }
   };
-  show(el('h2', title), form);
+  show(panel);
+  $('modal').setAttribute('aria-labelledby', heading.id);
   (recovery ? password : email).focus();
   return email;
 }
