@@ -6,13 +6,147 @@ const workflows={Chat:['حدد السؤال والسياق','اطلب إجابة
 const enSteps={Chat:['Define your question and context','Request an answer or example','Verify facts and sources'],Research:['Define a research question','Search for papers and keywords','Check original sources'],Images:['Describe the desired image','Try available settings','Review output and usage rights'],Video:['Prepare a scene description or authorized asset','Try available video settings','Review before exporting'],Code:['Define the problem and environment','Request a code suggestion','Test and review security'],Writing:['Enter a non-sensitive draft','Specify audience and tone','Review the wording'],Audio:['Prepare authorized text or audio','Choose the relevant audio feature','Check quality and rights'],Design:['Define goal and dimensions','Create a design draft','Review layout and text'],Productivity:['Define the task','Try with non-sensitive data','Review before adopting'],Learning:['Choose a concept','Request an explanation and practice','Solve independently to check understanding'],Data:['Prepare non-sensitive data','Define an analysis question','Verify calculations and results']};
 function button(label,fn){let b=el('button',label);b.onclick=fn;return b}function show(...nodes){$('content').replaceChildren(...nodes);if(!$('modal').open)$('modal').showModal()}$('close').onclick=()=>$('modal').close();
 function link(x){let a=el('a',t('الموقع الرسمي ↗','Official website ↗'));try{let u=new URL(x.url);if(u.protocol==='https:')a.href=u.href}catch{}a.target='_blank';a.rel='noopener noreferrer';return a}
-function details(x){let name=el('h2',x.name);name.translate=false;name.dir='auto';let ol=el('ol');for(let s of (ar?workflows:enSteps)[x.category]||[])ol.append(el('li',s));show(name,el('p',x.focus),el('p',t('خطوات مقترحة عامة للفئة، وليست توثيقاً مؤكداً لواجهة الأداة.','Suggested category workflow, not verified product UI documentation.')),ol,link(x))}
-const normalizeSearch=value=>value.normalize('NFKC').toLowerCase().replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').trim();
-function render(){let q=normalizeSearch($('search').value),c=$('category').value;let list=tools.filter(x=>(!c||x.category===c)&&(!onlyFav||favorites.has(x.id))&&q.split(/\s+/).every(word=>normalizeSearch([x.name,x.focus,x.category,x.category_ar,x.description_ar].join(' ')).includes(word)));$('count').textContent=list.length+t(' أداة',' tools');$('compare').textContent=t('مقارنة','Compare')+' ('+chosen.size+')';$('grid').replaceChildren();if(!list.length)$('grid').append(el('p',onlyFav?t('لا توجد أدوات مفضلة تطابق البحث.','No favorites match your search.'):t('لم نجد أدوات مطابقة. جرّب كلمات أخرى أو غيّر المجال.','No matching tools. Try different words or change the category.')));for(let x of list){let card=el('article');card.className='card';let logo=el('span',x.name.slice(0,2).toUpperCase());logo.translate=false;logo.setAttribute('aria-hidden','true');logo.className='logo';let img=el('img');img.width=32;img.height=32;img.alt='';img.loading='lazy';img.onload=()=>logo.replaceChildren(img);try{img.src='https://'+new URL(x.url).hostname+'/favicon.ico'}catch{}let name=el('h3',x.name);name.translate=false;name.dir='auto';card.append(logo,name,el('p',cat(x)+' · '+x.focus),el('small',t('السعر: تحقق من الموقع','Pricing: check website')),el('hr'),link(x),el('br'),button(t('التفاصيل','Details'),()=>details(x)),button(favorites.has(x.id)?'★':'☆',()=>{favorites.has(x.id)?favorites.delete(x.id):favorites.add(x.id);localStorage.atlasFavorites=JSON.stringify([...favorites]);render()}),button(chosen.has(x.id)?'✓':'+',()=>{if(chosen.has(x.id))chosen.delete(x.id);else if(chosen.size<4)chosen.add(x.id);render()}));$('grid').append(card)}}
+const toolFocus = new Map([["General assistance","المساعدة العامة"],["Long documents","قراءة المستندات الطويلة"],["Multimodal assistance","المساعدة بالنص والصور"],["Everyday assistance","المهام اليومية"],["Multiple models","تجربة نماذج متعددة"],["Reasoning","الاستدلال وحل المسائل"],["Multilingual assistance","المساعدة بلغات متعددة"],["Open models","تجربة نماذج مفتوحة"],["Research assistance","المساعدة في البحث"],["Source discovery","العثور على المصادر"],["Literature review","مراجعة الأدبيات"],["Scientific questions","الأسئلة العلمية"],["Citation context","فهم سياق الاستشهادات"],["Paper discovery","اكتشاف الدراسات"],["Paper relationships","تتبّع العلاقات بين الأبحاث"],["Academic search","البحث الأكاديمي"],["Paper explanation","شرح الأوراق البحثية"],["Source-based notes","إعداد ملاحظات من المصادر"],["Computational answers","حل المسائل بالحوسبة"],["Artistic imagery","إنشاء صور فنية"],["Creative imagery","إنشاء صور إبداعية"],["Text in images","كتابة نص داخل الصور"],["Visual assets","إنشاء عناصر بصرية"],["Vector design","تصميم رسوم متجهة"],["Visual exploration","استكشاف أفكار بصرية"],["Design assets","إعداد مواد للتصميم"],["Creative assets","مواد بصرية إبداعية"],["Digital art","إنشاء فن رقمي"],["Image generation","توليد الصور"],["Image editing","تحرير الصور"],["Product photos","إعداد صور المنتجات"],["Video generation","توليد الفيديو"],["Short clips","إنشاء مقاطع قصيرة"],["Motion generation","إنشاء مشاهد متحركة"],["Presenter videos","إنشاء فيديو بمقدّم"],["Avatar videos","إنشاء فيديو بأفاتار"],["Video editing","تحرير الفيديو"],["Social videos","إعداد مقاطع للتواصل الاجتماعي"],["Transcript editing","تحرير الفيديو من النص المفرّغ"],["Script to video","تحويل النص إلى فيديو"],["Narrated videos","إنتاج فيديو بسرد صوتي"],["Code editing","تحرير الأكواد"],["Code suggestions","اقتراح الأكواد"],["IDE assistance","المساعدة داخل محرر البرمجة"],["Browser development","التطوير من المتصفح"],["Code completion","إكمال الأكواد"],["IDE integration","الدمج مع محرر البرمجة"],["Terminal coding","البرمجة من سطر الأوامر"],["Code search","البحث في الأكواد"],["UI prototypes","إنشاء نماذج للواجهات"],["Web prototypes","إنشاء نماذج لمواقع الويب"],["App prototypes","إنشاء نماذج للتطبيقات"],["Code review","مراجعة الأكواد"],["Grammar","تصحيح القواعد"],["Paraphrasing","إعادة الصياغة"],["Rewriting","تحسين الصياغة"],["Marketing copy","كتابة المحتوى التسويقي"],["Business copy","كتابة المحتوى التجاري"],["Content drafts","إعداد مسودات المحتوى"],["Creative writing","الكتابة الإبداعية"],["Proofreading","التدقيق اللغوي"],["Editing","تحرير النصوص"],["Short drafts","كتابة مسودات قصيرة"],["Voice synthesis","توليد الصوت"],["Narration","التعليق الصوتي"],["Reading aloud","قراءة النص بصوت مسموع"],["Audio cleanup","تنظيف التسجيلات الصوتية"],["Noise reduction","تقليل ضوضاء الخلفية"],["Speech enhancement","تحسين وضوح الكلام"],["Music generation","توليد الموسيقى"],["Background music","إنتاج موسيقى خلفية"],["Graphic design","التصميم الجرافيكي"],["Presentations","إنشاء العروض التقديمية"],["Slide layouts","تنسيق الشرائح"],["Slide drafts","إعداد مسودات الشرائح"],["Interface design","تصميم الواجهات"],["UI mockups","تخطيط نماذج الواجهات"],["Web design","تصميم صفحات الويب"],["Site planning","تخطيط هيكل المواقع"],["Logo concepts","ابتكار أفكار للشعارات"],["Workspace writing","الكتابة داخل مساحة العمل"],["Task management","إدارة المهام"],["Project workflows","تنظيم سير المشاريع"],["Work management","تنظيم العمل"],["Automation","أتمتة المهام"],["Workflow automation","أتمتة سير العمل"],["Meeting notes","إعداد ملاحظات للاجتماعات"],["Meeting summaries","تلخيص الاجتماعات"],["Transcripts","تفريغ المحادثات"],["Knowledge notes","تنظيم ملاحظات المعرفة"],["Task planning","تخطيط المهام"],["Guided learning","التعلّم الموجّه"],["Flashcards","المراجعة ببطاقات التعلّم"],["Math explanations","شرح مسائل الرياضيات"],["Study support","المساعدة في الدراسة"],["Language practice","ممارسة اللغات"],["Translation","ترجمة النصوص"],["Math practice","التدرّب على الرياضيات"],["Teaching support","مساعدة المعلمين"],["Lesson planning","تخطيط الدروس"],["Learning materials","إعداد مواد تعليمية"],["Paper explanations","شرح الأوراق البحثية"],["Data exploration","استكشاف البيانات"],["Spreadsheets","العمل على جداول البيانات"],["Analytics","تحليل البيانات"],["Predictive analytics","التحليل التنبؤي"],["Predictive modeling","بناء نماذج تنبؤية"],["Visual analytics","تحليل البيانات بصريًا"],["Business analytics","تحليل بيانات الأعمال"],["Data notebooks","تحليل البيانات في دفاتر تفاعلية"],["Data workflows","تنظيم سير معالجة البيانات"],["Machine learning","تعلّم الآلة"]]);
+const examples = {
+  Chat: ['اطلب شرح فكرة أو مسودة، ثم راجع الإجابة.', 'Ask for an explanation or draft, then check the response.'],
+  Research: ['ابدأ بسؤال بحثي، ثم راجع الدراسات والمصادر الأصلية.', 'Start with a research question and review the original sources.'],
+  Images: ['جرّب وصفًا يحدد الموضوع والأسلوب والألوان.', 'Try a brief that specifies the subject, style, and colors.'],
+  Video: ['صف مشهدًا قصيرًا وحدد الحركة والمدة التقريبية.', 'Describe a short scene, its movement, and approximate duration.'],
+  Code: ['جرّب على مشروع صغير واختبر النتائج قبل اعتمادها.', 'Try it on a small project and test the results before adopting them.'],
+  Writing: ['اكتب فكرة أولية وحدد الجمهور والنبرة المطلوبة.', 'Start with an idea and specify your audience and tone.'],
+  Audio: ['جرّب عينة قصيرة تملك حق استخدامها وراجع جودة النتيجة.', 'Try a short sample you have permission to use and check the output quality.'],
+  Design: ['حدد نوع التصميم ومقاسه وابدأ بمسودة بسيطة.', 'Choose the format and dimensions before starting a draft.'],
+  Productivity: ['اختر مهمة متكررة وجرب تنظيمها أو أتمتة خطوة منها.', 'Pick a repeatable task and organize it or automate one step.'],
+  Learning: ['اختر مفهومًا للمراجعة ثم اختبر فهمك بتمرين.', 'Choose a concept to review and test your understanding with an exercise.'],
+  Data: ['ابدأ بجدول تجريبي وحدد السؤال الذي تريد الإجابة عنه.', 'Use a sample table and define the question you want to answer.']
+};
+const focus = tool => ar ? toolFocus.get(tool.focus) || tool.focus : tool.focus;
+
+function brandImage(tool) {
+  const badge = el('span', tool.name.slice(0, 2).toUpperCase());
+  badge.className = 'logo';
+  badge.translate = false;
+  badge.setAttribute('aria-hidden', 'true');
+  try {
+    const url = new URL(tool.url);
+    if (url.protocol !== 'https:') return badge;
+    const image = el('img');
+    image.alt = '';
+    image.width = 48;
+    image.height = 48;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.referrerPolicy = 'no-referrer';
+    badge.append(image);
+    image.onload = () => badge.classList.add('has-image');
+    image.onerror = () => {
+      if (image.dataset.fallback) {
+        image.remove();
+        return;
+      }
+      image.dataset.fallback = 'true';
+      image.src = url.origin + '/favicon.ico';
+    };
+    image.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(url.hostname) + '&sz=128';
+  } catch {
+    // Keep the initials when the official website is missing or invalid.
+  }
+  return badge;
+}
+
+function toolTitle(tag, tool) {
+  const heading = el(tag, tool.name);
+  heading.translate = false;
+  heading.dir = 'auto';
+  return heading;
+}
+
+function toolHeader(tag, tool) {
+  const header = el('div');
+  header.className = 'tool-header';
+  const title = el('div');
+  const category = el('span', cat(tool));
+  category.className = 'category-tag';
+  title.append(category, toolTitle(tag, tool));
+  header.append(brandImage(tool), title);
+  return header;
+}
+
+function details(tool) {
+  const detail = el('div');
+  detail.className = 'tool-detail';
+  const example = examples[tool.category];
+  const steps = el('ol');
+  for (const step of (ar ? workflows : enSteps)[tool.category] || []) {
+    steps.append(el('li', step));
+  }
+  const description = ar && tool.description_ar && !tool.description_ar.startsWith('أداة ضمن مجال') ? tool.description_ar : '';
+  detail.append(toolHeader('h2', tool), el('h3', t('الاستخدام الأساسي', 'Primary use')), el('p', focus(tool)));
+  if (description) detail.append(el('p', description));
+  if (example) detail.append(el('h3', t('فكرة للتجربة حسب المجال', 'Example for this category')), el('p', t(...example)));
+  if (steps.children.length) detail.append(el('h3', t('خطوات للبدء', 'Getting started')), steps);
+  detail.append(el('h3', t('الخطط والأسعار', 'Plans and pricing')), el('p', t('راجع الموقع الرسمي لمعرفة الخطط المتاحة وحدود الاستخدام.', 'Check the official site for available plans and usage limits.')), link(tool));
+  show(detail);
+}
+
+const normalizeSearch = value => value.normalize('NFKC').toLowerCase()
+  .replace(/[\u064b-\u065f\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').trim();
+
+function render() {
+  const words = normalizeSearch($('search').value).split(/\s+/);
+  const category = $('category').value;
+  const list = tools.filter(tool => {
+    if (category && tool.category !== category || onlyFav && !favorites.has(tool.id)) return false;
+    const text = normalizeSearch([tool.name, tool.focus, focus(tool), tool.category, tool.category_ar, tool.description_ar].join(' '));
+    return words.every(word => text.includes(word));
+  });
+  $('count').textContent = list.length + t(' أداة', ' tools');
+  $('compare').textContent = t('مقارنة', 'Compare') + ' (' + chosen.size + ')';
+  const grid = $('grid');
+  grid.replaceChildren();
+  if (!list.length) {
+    grid.append(el('p', onlyFav
+      ? t('لا توجد أدوات مفضلة تطابق البحث.', 'No favorites match your search.')
+      : t('لم نجد أدوات مطابقة. جرّب كلمات أخرى أو غيّر المجال.', 'No matching tools. Try different words or change the category.')));
+    return;
+  }
+  for (const tool of list) {
+    const card = el('article');
+    card.className = 'card';
+    const actions = el('div');
+    actions.className = 'tool-actions';
+    const open = button(t('التفاصيل', 'Details'), () => details(tool));
+    open.className = 'tool-open';
+    const favorite = favorites.has(tool.id);
+    const favoriteButton = button(favorite ? '★' : '☆', () => {
+      if (favorites.has(tool.id)) favorites.delete(tool.id);
+      else favorites.add(tool.id);
+      localStorage.atlasFavorites = JSON.stringify([...favorites]);
+      render();
+    });
+    favoriteButton.setAttribute('aria-label', t('المفضلة', 'Favorite') + ' · ' + tool.name);
+    favoriteButton.setAttribute('aria-pressed', favorite);
+    const compared = chosen.has(tool.id);
+    const compareButton = button(compared ? '✓' : '+', () => {
+      if (chosen.has(tool.id)) chosen.delete(tool.id);
+      else if (chosen.size < 4) chosen.add(tool.id);
+      render();
+    });
+    compareButton.setAttribute('aria-label', t('المقارنة', 'Compare') + ' · ' + tool.name);
+    compareButton.setAttribute('aria-pressed', compared);
+    compareButton.disabled = !compared && chosen.size >= 4;
+    actions.append(open, favoriteButton, compareButton);
+    const specialty = el('p', focus(tool));
+    specialty.className = 'tool-focus';
+    card.append(toolHeader('h3', tool), specialty, actions, link(tool));
+    grid.append(card);
+  }
+}
 function labels(){document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;localStorage.lang=ar?'ar':'en';labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');localStorage.atlasTheme=document.body.classList.contains('light')?'light':'dark'};if(localStorage.atlasTheme==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
-$('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(x=>x.focus)],[t('السعر','Pricing'),...xs.map(()=>t('غير متحقق','Unverified'))]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
-$('recommend').onclick=()=>{let s=$('category').cloneNode(true),q=el('input');q.placeholder=t('كلمة مفتاحية بالإنجليزية','Optional keyword');let result=el('div');show(el('h2',t('حدد مجال احتياجك','Choose your task category')),s,q,button(t('عرض المرشحات','Find matches'),()=>{let a=tools.filter(x=>!s.value||x.category===s.value).map(x=>({x,score:q.value.trim()&&x.focus.toLowerCase().includes(q.value.toLowerCase().trim())?1:0})).sort((a,b)=>b.score-a.score).slice(0,5);result.replaceChildren(el('p',t('ترشيحات حسب تطابق المجال والكلمات، وليست ترتيب جودة مختبراً.','Matches by category and keyword, not tested quality rankings.')),...a.map(({x})=>button(x.name+' · '+x.focus,()=>details(x))))}),result)};
+$('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(()=>t('غير متحقق','Unverified'))]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
+$('recommend').onclick=()=>{let s=$('category').cloneNode(true),q=el('input');q.placeholder=t('كلمة مفتاحية بالإنجليزية','Optional keyword');let result=el('div');show(el('h2',t('حدد مجال احتياجك','Choose your task category')),s,q,button(t('عرض المرشحات','Find matches'),()=>{let a=tools.filter(x=>!s.value||x.category===s.value).map(x=>({x,score:q.value.trim()&&x.focus.toLowerCase().includes(q.value.toLowerCase().trim())?1:0})).sort((a,b)=>b.score-a.score).slice(0,5);result.replaceChildren(el('p',t('ترشيحات حسب تطابق المجال والكلمات، وليست ترتيب جودة مختبراً.','Matches by category and keyword, not tested quality rankings.')),...a.map(({x})=>button(x.name+' · '+focus(x),()=>details(x))))}),result)};
 let recoveryPending = false;
 const accountRedirect = () => location.origin + location.pathname;
 
