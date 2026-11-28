@@ -174,6 +174,24 @@ function details(tool) {
   const links = el('div');
   links.className = 'profile-links';
   links.append(link(tool));
+  const address = new URL(location.pathname, location.origin);
+  address.searchParams.set('tool', tool.id);
+  const direct = el('a', t('رابط مباشر للأداة ↗', 'Direct tool link ↗'));
+  direct.href = address.href;
+  direct.target = '_blank';
+  direct.rel = 'noopener noreferrer';
+  links.append(direct);
+  const alternatives = tools.filter(candidate => candidate.id !== tool.id && candidate.category === tool.category);
+  alternatives.sort((a,b)=>taskTags(b).filter(tag=>tags.includes(tag)).length-taskTags(a).filter(tag=>tags.includes(tag)).length);
+  if(alternatives.length){
+    const related = el('ul');
+    for(const candidate of alternatives.slice(0,3)){
+      const item = el('li');
+      item.append(button(candidate.name,()=>details(candidate)));
+      related.append(item);
+    }
+    section(t('بدائل من المجال نفسه','Alternatives in this category'),related);
+  }
   if(price){const official=el('a',t('الأسعار الرسمية ↗','Official pricing ↗')); official.href=price[1]; official.target='_blank';official.rel='noopener noreferrer'; links.append(official); section(t('السعر المعلن','Published pricing'),el('p',priceSummary(tool)),el('small',t('تحققنا في 28 نوفمبر 2026. قد يختلف المبلغ حسب البلد والضرائب.','Checked November 28, 2026. Amount may vary by country and taxes.'))); }
   if (profile) {
     const help = el('a', t('الدعم والتوثيق ↗', 'Help and documentation ↗'));
@@ -461,4 +479,4 @@ $('account').onclick = () => {
 async function load(){let r=await fetch('tools.json');tools=await r.json();if(db){let d=await db.from('tools').select('*');if(!d.error&&d.data.length)tools=d.data;else $('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات غير جاهزة أو فارغة.','Showing local directory; database unavailable or empty.')}labels()}
 async function session(s){user=s?.user||null;isAdmin=false;if(user){let r=await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();isAdmin=!!r.data}labels();admin()}
 function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option('New tool',''));tools.forEach(x=>select.add(new Option(x.name,x.id)));let fields={};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=k}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));if(!x.id||!x.name||!/^https:\/\//.test(x.url)||!workflows[x.category])return msg.textContent='Invalid id, name, HTTPS URL or category';let r=await db.from('tools').upsert(x);msg.textContent=r.error?r.error.message:'Saved';if(!r.error)await load()}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm('Delete this tool?'))return;let r=await db.from('tools').delete().eq('id',select.value);msg.textContent=r.error?r.error.message:'Deleted';if(!r.error){await load();admin()}}),msg)}
-(async()=>{try{let c=window.ATLAS_CONFIG;if(c?.url&&c.anonKey&&window.supabase){db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((event,s)=>{if(event==='PASSWORD_RECOVERY'){recoveryPending=true;accountForm('recovery')}if(event==='SIGNED_OUT')recoveryPending=false;setTimeout(()=>session(s),0)})}await load()}catch(e){$('status').textContent='Unable to load directory: '+e.message}})();
+(async()=>{try{let c=window.ATLAS_CONFIG;if(c?.url&&c.anonKey&&window.supabase){db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((event,s)=>{if(event==='PASSWORD_RECOVERY'){recoveryPending=true;accountForm('recovery')}if(event==='SIGNED_OUT')recoveryPending=false;setTimeout(()=>session(s),0)})}await load();const requested=new URLSearchParams(location.search).get('tool');if(requested&&!recoveryPending){const selected=tools.find(tool=>tool.id===requested);if(selected)details(selected)}}catch(e){$('status').textContent='Unable to load directory: '+e.message}})();
