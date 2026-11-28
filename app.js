@@ -1,6 +1,22 @@
 'use strict';
 const $=id=>document.getElementById(id), el=(tag,txt)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x};
-let ar=localStorage.lang!=='en', tools=[], chosen=new Set(), favorites=new Set(JSON.parse(localStorage.atlasFavorites||'[]')), onlyFav=false, db=null,user=null,isAdmin=false;
+const preferences = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Storage may be blocked. */ }
+  }
+};
+function storedFavorites() {
+  try {
+    const data = JSON.parse(preferences.get('atlasFavorites') || '[]');
+    return new Set(Array.isArray(data) ? data.filter(value => typeof value === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+let ar=preferences.get('lang')!=='en', tools=[], chosen=new Set(), favorites=storedFavorites(), onlyFav=false, db=null,user=null,isAdmin=false;
 const t=(a,b)=>ar?a:b, cat=x=>ar?x.category_ar:x.category;
 const workflows={Chat:['حدد السؤال والسياق','اطلب إجابة أو مثالاً','راجع الحقائق والمصادر'],Research:['حدد سؤال البحث','ابحث عن الدراسات والكلمات المفتاحية','راجع المصادر الأصلية'],Images:['صف الصورة المطلوبة','اختر الإعدادات المتاحة وجرب','راجع النتيجة وحقوق الاستخدام'],Video:['جهز وصف المشهد أو ملفاً تملك حقوقه','جرب إعدادات الفيديو المتاحة','راجع المقطع قبل التصدير'],Code:['حدد المشكلة وبيئة العمل','اطلب اقتراحاً للكود','اختبر الكود وراجع الأمان'],Writing:['أدخل مسودة غير حساسة','حدد الجمهور والنبرة','راجع الصياغة بنفسك'],Audio:['جهز نصاً أو تسجيلاً مصرحاً به','اختر ميزة الصوت المناسبة','راجع الجودة والحقوق'],Design:['حدد الهدف والمقاس','أنشئ مسودة تصميم','راجع النصوص والتنسيق'],Productivity:['حدد المهمة','جرب الميزة على بيانات غير حساسة','راجع النتائج قبل اعتمادها'],Learning:['حدد المفهوم الذي تريد تعلمه','اطلب شرحاً وتمريناً','تحقق من فهمك بحل مستقل'],Data:['جهز بيانات غير حساسة','حدد سؤال التحليل','تحقق من الحسابات والنتائج']};
 const enSteps={Chat:['Define your question and context','Request an answer or example','Verify facts and sources'],Research:['Define a research question','Search for papers and keywords','Check original sources'],Images:['Describe the desired image','Try available settings','Review output and usage rights'],Video:['Prepare a scene description or authorized asset','Try available video settings','Review before exporting'],Code:['Define the problem and environment','Request a code suggestion','Test and review security'],Writing:['Enter a non-sensitive draft','Specify audience and tone','Review the wording'],Audio:['Prepare authorized text or audio','Choose the relevant audio feature','Check quality and rights'],Design:['Define goal and dimensions','Create a design draft','Review layout and text'],Productivity:['Define the task','Try with non-sensitive data','Review before adopting'],Learning:['Choose a concept','Request an explanation and practice','Solve independently to check understanding'],Data:['Prepare non-sensitive data','Define an analysis question','Verify calculations and results']};
@@ -207,7 +223,7 @@ function render() {
     const favoriteButton = button(favorite ? '★' : '☆', () => {
       if (favorites.has(tool.id)) favorites.delete(tool.id);
       else favorites.add(tool.id);
-      localStorage.atlasFavorites = JSON.stringify([...favorites]);
+      preferences.set('atlasFavorites', JSON.stringify([...favorites]));
       render();
     });
     favoriteButton.setAttribute('aria-label', t('المفضلة', 'Favorite') + ' · ' + tool.name);
@@ -229,7 +245,7 @@ function render() {
   }
 }
 function labels(){renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
-$('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;localStorage.lang=ar?'ar':'en';labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');localStorage.atlasTheme=document.body.classList.contains('light')?'light':'dark'};if(localStorage.atlasTheme==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
+$('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
 $('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(priceSummary)]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
 $('recommend').onclick=()=>{let s=$('category').cloneNode(true),q=el('input');q.placeholder=t('كلمة مفتاحية بالإنجليزية','Optional keyword');let result=el('div');show(el('h2',t('حدد مجال احتياجك','Choose your task category')),s,q,button(t('عرض المرشحات','Find matches'),()=>{let a=tools.filter(x=>!s.value||x.category===s.value).map(x=>({x,score:q.value.trim()&&x.focus.toLowerCase().includes(q.value.toLowerCase().trim())?1:0})).sort((a,b)=>b.score-a.score).slice(0,5);result.replaceChildren(el('p',t('ترشيحات حسب تطابق المجال والكلمات، وليست ترتيب جودة مختبراً.','Matches by category and keyword, not tested quality rankings.')),...a.map(({x})=>button(x.name+' · '+focus(x),()=>details(x))))}),result)};
 let recoveryPending = false;
