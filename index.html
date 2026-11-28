@@ -33,4 +33,80 @@
 .auth-forgot{margin-top:-5px}.auth-message{margin:0;line-height:1.5}.auth-message:empty{display:none}
 .auth-message[data-state=error]{color:#f39797}body.light .auth-message[data-state=error]{color:#aa2436}
 .auth-footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:.92rem}
-.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}.profile-section{padding:14px;margin:0;background:var(--bg);border-radius:14px}.tool-detail .profile-section h3{margin:0 0 8px;font-size:1rem}.profile-section p+p{margin-top:6px}.profile-section ol{margin:0;padding-inline-start:20px}.profile-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}</style></head><body><header><strong>✦ AI ATLAS</strong><button id="lang">EN</button><button id="theme" aria-label="تبديل المظهر / Toggle theme">◐</button><button id="fav"></button><button id="account"></button></header><main><div class="hero"><h1 id="headline"></h1><p id="intro"></p><input id="search" type="search"></div><div class="bar"><select id="category"></select><button id="recommend" class="primary"></button><button id="compare"></button><span id="count"></span></div><p id="status" role="status"></p><div id="grid"></div><section id="admin" hidden></section></main><footer>AI Atlas · <span id="disclaimer"></span></footer><dialog id="modal"><button id="close" aria-label="إغلاق / Close">×</button><div id="content"></div></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js?v=atlas-profiles-1"></script></body></html>
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}.profile-section{padding:14px;margin:0;background:var(--bg);border-radius:14px}.tool-detail .profile-section h3{margin:0 0 8px;font-size:1rem}.profile-section p+p{margin-top:6px}.profile-section ol{margin:0;padding-inline-start:20px}.profile-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+:root{--bg:#0b111b;--panel:#121d2c;--text:#edf5ff;--muted:#aabbd0;--line:#29394f;--accent:#87e6d1}
+body.light{--bg:#f3f8fc;--panel:#fff;--text:#152438;--muted:#465a70;--line:#cbd9e6;--accent:#086c60}
+html{scroll-behavior:smooth;scroll-padding-top:115px}body{font-family:system-ui,sans-serif}
+.site-header{max-width:none;padding:12px max(18px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:3;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line)}
+.atlas-brand{display:flex;gap:9px;align-items:center;text-decoration:none;direction:ltr}.atlas-brand strong{font-size:1.2rem;color:var(--text);white-space:nowrap}.atlas-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#87e6d1;color:#112536}
+.site-nav,.header-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.site-nav a,.site-nav button{padding:7px 10px;border:0;background:none;color:var(--muted);font-size:.92rem;text-decoration:none}.site-nav button[aria-pressed=true]{color:var(--accent);background:var(--panel)}
+.header-actions button{padding:7px 10px}.header-actions #account,.atlas-hero .primary,.tool-actions .tool-open{background:#13796c;color:white;border-color:transparent}
+.atlas-main{max-width:1280px}.atlas-hero{position:relative;overflow:hidden;isolation:isolate;min-height:365px;display:grid;align-items:center;padding:clamp(24px,6vw,76px);border:1px solid var(--line);border-radius:27px;text-align:start;background:linear-gradient(130deg,#11243a,#132237 56%,#124038);color:#f1f7ff}
+.hero-copy{position:relative;z-index:1;max-width:630px}.atlas-hero h1{margin:0;line-height:1.12;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.035em}.atlas-hero p{color:#c4d6e7;margin:15px 0 22px;line-height:1.65}
+.atlas-search{display:flex;align-items:center;gap:8px;background:#101b2c;border:1px solid #547085;padding-inline:12px;border-radius:13px;margin-bottom:12px;color:#bde4df}.atlas-search span{font-size:1.5rem}.atlas-search #search{width:100%;background:none;border:0;color:#f1f7ff}.atlas-search #search::placeholder{color:#bbcbdc}
+.hero-graphic{position:absolute;inset-inline-end:4%;top:50%;transform:translateY(-50%);width:min(37vw,380px);aspect-ratio:1;display:grid;place-items:center;color:#91ffe4}.hero-graphic i{position:absolute;border:1px solid #9effe35c;border-radius:50%;inset:4%}.hero-graphic i:nth-child(2){inset:19%}.hero-graphic i:nth-child(3){inset:34%}.hero-graphic span{font-size:clamp(40px,10vw,112px);text-shadow:0 0 34px #75eecd70}.hero-graphic b{position:absolute;width:8px;height:8px;border-radius:50%;background:#9effe3;top:14%;left:25%}.hero-graphic b:last-child{top:76%;left:82%}
+.field-section,.directory-section{border:0;background:none;padding:0;margin-top:30px}.field-section h2,.directory-section h2{margin:0 0 9px;font-size:clamp(1.3rem,3vw,1.8rem)}.field-list{display:flex;gap:8px;flex-wrap:wrap}.field-list button{padding:7px 13px;border-radius:30px;font-size:.9rem}.field-list button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.directory-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.directory-heading #count{color:var(--muted);font-size:.9rem}.directory-heading .bar button,.directory-heading select{padding:8px 10px}.atlas-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.atlas-footer a{text-decoration:none}
+@media(max-width:760px){.site-header{gap:8px}.site-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.hero-graphic{opacity:.35;inset-inline-end:-12%}.atlas-hero{min-height:280px}.directory-heading{align-items:start}.atlas-main{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><header class="site-header" id="top"><a class="atlas-brand" href="#top" aria-label="AI Atlas"><span class="atlas-mark" aria-hidden="true">✦</span><strong translate="no">AI Atlas</strong></a><nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي"><a href="#directory" data-ar="دليل الأدوات" data-en="Directory">دليل الأدوات</a><a href="#fields" data-ar="المجالات" data-en="Categories">المجالات</a><button type="button" id="fav" aria-pressed="false"></button><button type="button" id="nav-compare" data-ar="المقارنة" data-en="Compare">المقارنة</button></nav><div class="header-actions"><button type="button" id="lang" aria-label="Language / اللغة">EN</button><button type="button" id="theme" aria-label="تبديل المظهر / Toggle theme">◐</button><button type="button" id="account"></button></div></header>
+<main class="atlas-main">
+<div class="hero atlas-hero"><div class="hero-copy"><h1 id="headline"></h1><p id="intro"></p><label class="atlas-search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" aria-label="ابحث عن أداة أو مجال"></label><button id="recommend" class="primary"></button></div><div class="hero-graphic" aria-hidden="true"><i></i><i></i><i></i><span>✦</span><b></b><b></b><b></b></div></div>
+<section class="field-section" id="fields" aria-labelledby="fields-title"><h2 id="fields-title" data-ar="تصفح حسب المجال" data-en="Browse by category">تصفح حسب المجال</h2><div id="field-list" class="field-list"></div></section>
+<section class="directory-section" id="directory" aria-labelledby="directory-title"><div class="directory-heading"><div><h2 id="directory-title" data-ar="دليل الأدوات" data-en="Tool directory">دليل الأدوات</h2><span id="count" aria-live="polite"></span></div><div class="bar"><select id="category" aria-label="تصفية حسب المجال"></select><button id="compare"></button><button type="button" id="clear-filters" data-ar="مسح الفلاتر" data-en="Clear filters" hidden>مسح الفلاتر</button></div></div><p id="status" role="status"></p><div id="grid"></div></section><section id="admin" hidden></section></main>
+<footer class="atlas-footer"><a href="#top" translate="no">AI Atlas</a><span id="disclaimer"></span><a href="#top" data-ar="أعلى الصفحة ↑" data-en="Back to top ↑">أعلى الصفحة ↑</a></footer><dialog id="modal"><button id="close" aria-label="إغلاق / Close">×</button><div id="content"></div></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js?v=atlas-profiles-1"></script><script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const category = byId('category');
+  const fieldList = byId('field-list');
+  const search = byId('search');
+  const favorite = byId('fav');
+  const clear = byId('clear-filters');
+  const arabic = () => document.documentElement.lang !== 'en';
+  const local = (ar, en) => arabic() ? ar : en;
+  const favoritesOn = () => favorite.textContent.includes('✓');
+  const goToDirectory = () => byId('directory').scrollIntoView({block:'start'});
+
+  function sync() {
+    for (const label of document.querySelectorAll('[data-ar][data-en]')) label.textContent = local(label.dataset.ar, label.dataset.en);
+    const title = local('اكتشف أداة الذكاء الاصطناعي المناسبة لك', 'Find the right AI tool for your work');
+    byId('headline').textContent = title;
+    byId('intro').textContent = local('ابحث في الدليل، اكتشف الاستخدامات والميزات، وقارن الأدوات حسب احتياجك.', 'Explore the directory, discover uses and features, and compare tools for your needs.');
+    search.setAttribute('aria-label', local('ابحث عن أداة أو مجال', 'Search for a tool or category'));
+    category.setAttribute('aria-label', local('تصفية حسب المجال', 'Filter by category'));
+    favorite.setAttribute('aria-pressed', favoritesOn());
+    clear.hidden = !(search.value || category.value || favoritesOn());
+    for (const chip of fieldList.children) chip.setAttribute('aria-pressed', chip.value === category.value);
+  }
+
+  function buildFields() {
+    fieldList.replaceChildren();
+    for (const option of category.options) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.value = option.value;
+      chip.textContent = option.text;
+      chip.addEventListener('click', () => {
+        category.value = chip.value;
+        category.dispatchEvent(new Event('change'));
+        goToDirectory();
+      });
+      fieldList.append(chip);
+    }
+    sync();
+  }
+
+  new MutationObserver(buildFields).observe(category, {childList:true});
+  category.addEventListener('change', sync);
+  search.addEventListener('input', sync);
+  favorite.addEventListener('click', () => {sync(); goToDirectory()});
+  byId('nav-compare').addEventListener('click', () => byId('compare').click());
+  clear.addEventListener('click', () => {
+    search.value = '';
+    category.value = '';
+    if (favoritesOn()) favorite.click();
+    category.dispatchEvent(new Event('change'));
+  });
+  buildFields();
+})();
+</script></body></html>
