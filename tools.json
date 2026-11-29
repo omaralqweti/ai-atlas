@@ -290,16 +290,6 @@
     "pricing": "unknown"
   },
   {
-    "id": "dreamstudio",
-    "name": "DreamStudio",
-    "url": "https://dreamstudio.ai",
-    "category": "Images",
-    "category_ar": "الصور",
-    "focus": "Image generation",
-    "description_ar": "واجهة سابقة من Stability AI لتوليد الصور بنماذج Stable Diffusion، وقد توقفت وتحوّلت إلى منتجات أخرى من الشركة.",
-    "pricing": "unknown"
-  },
-  {
     "id": "clipdrop",
     "name": "Clipdrop",
     "url": "https://clipdrop.co",
@@ -677,16 +667,6 @@
     "category_ar": "الصوت",
     "focus": "Narration",
     "description_ar": "استوديو تعليق صوتي يحوّل النص إلى كلام بأصوات متعددة للعروض والفيديوهات.",
-    "pricing": "unknown"
-  },
-  {
-    "id": "playht",
-    "name": "PlayHT",
-    "url": "https://play.ht",
-    "category": "Audio",
-    "category_ar": "الصوت",
-    "focus": "Voice synthesis",
-    "description_ar": "خدمة سابقة لتحويل النص إلى كلام بأصوات مولّدة، توقفت بعد استحواذ Meta على شركتها الأم.",
     "pricing": "unknown"
   },
   {
