@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T16:44:34+00:00",
+  "feeds": [
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "lastSuccess": "2026-11-29T16:44:24+00:00",
+      "status": "ok"
+    },
+    {
+      "id": "github-ai",
+      "name": "GitHub AI & ML",
+      "url": "https://github.blog/ai-and-ml/feed/",
+      "lastSuccess": null,
+      "status": "inconclusive"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "lastSuccess": "2026-11-29T16:44:34+00:00",
+      "status": "ok"
+    }
+  ],
+  "items": [
+    {
+      "id": "c2bd7953104652e48b06",
+      "source": "huggingface",
+      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+      "url": "https://huggingface.co/blog/video-trainium3",
+      "published": "2026-11-27T00:00:00+00:00"
+    },
+    {
+      "id": "819f2bb8e324e5e7f3ab",
+      "source": "huggingface",
+      "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+      "url": "https://huggingface.co/blog/training-swarms",
+      "published": "2026-11-26T00:00:00+00:00"
+    },
+    {
+      "id": "df3be113c8aed13fbadf",
+      "source": "huggingface",
+      "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
+      "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+      "published": "2026-11-25T00:00:00+00:00"
+    },
+    {
+      "id": "0d108e7b71c406494d2f",
+      "source": "google-ai",
+      "title": "How Gemini is changing the game for Golden State's organization and fans.",
+      "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
+      "published": "2026-11-24T16:00:00+00:00"
+    },
+    {
+      "id": "d6fdac3c20f42b84f430",
+      "source": "google-ai",
+      "title": "A more tailored Google Search that’s uniquely yours",
+      "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+      "published": "2026-11-23T17:00:00+00:00"
+    },
+    {
+      "id": "00d52199bef25f9eda98",
+      "source": "huggingface",
+      "title": "How to build and maintain an agentic evaluation",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "published": "2026-11-23T00:00:00+00:00"
+    },
+    {
+      "id": "824c03b970f1dc58cad6",
+      "source": "huggingface",
+      "title": "Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup",
+      "url": "https://huggingface.co/blog/inkling2mini",
+      "published": "2026-11-20T00:00:00+00:00"
+    },
+    {
+      "id": "1b3aafed7dd5d45c6822",
+      "source": "google-ai",
+      "title": "Introducing Tool Retrieval in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+      "published": "2026-11-19T18:00:00+00:00"
+    },
+    {
+      "id": "d47c74f9a7ce43a8bb22",
+      "source": "google-ai",
+      "title": "Walter Isaacson on curiosity and creativity in the AI age.",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/",
+      "published": "2026-11-19T17:00:00+00:00"
+    },
+    {
+      "id": "00a064e6720eae62fd0b",
+      "source": "google-ai",
+      "title": "The Gemini app is now available on lower-memory Android devices.",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+      "published": "2026-11-18T17:00:00+00:00"
+    }
+  ],
+  "checks": {
+    "links": [],
+    "prices": [],
+    "checkedAt": null
+  }
+}
