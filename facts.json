@@ -1,0 +1,2995 @@
+{
+  "checked": "2026-11-29",
+  "currency": "USD",
+  "exchange": {
+    "currency": "OMR",
+    "usdPerUnit": 2.6008,
+    "source": "https://cbo.gov.om/Pages/FixedPeg.aspx"
+  },
+  "tools": {
+    "chatgpt": {
+      "sources": [
+        "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+        "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+        "https://help.openai.com/en/articles/8357869-how-to-change-your-language-setting-in-chatgpt"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "تختلف حدود الرسائل والأدوات حسب النموذج والحساب.",
+            "Message and tool limits vary by model and account."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Plus",
+          "monthly": 20,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "privacy",
+          "text": [
+            "يمكنك إيقاف استخدام محادثات الحساب الشخصي لتحسين النموذج من إعدادات البيانات.",
+            "Personal accounts can disable the use of chats for model improvement in Data controls."
+          ],
+          "source": 1
+        },
+        {
+          "key": "arabic",
+          "text": [
+            "تدعم واجهة الويب والتطبيق اللغة العربية.",
+            "The web and mobile interfaces support Arabic."
+          ],
+          "value": true,
+          "source": 2
+        },
+        {
+          "key": "api",
+          "text": [
+            "تُحاسب واجهة المطورين بشكل مستقل عن اشتراك Plus.",
+            "Developer API billing is separate from Plus."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "claude": {
+      "sources": [
+        "https://support.claude.com/en/articles/11049762-choose-a-claude-plan",
+        "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "سعة محدودة للاستخدام الشخصي.",
+            "Limited capacity for individual use."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 20,
+          "annual": 200,
+          "source": 0
+        },
+        {
+          "name": "Max 5x",
+          "monthly": 100,
+          "source": 0
+        },
+        {
+          "name": "Max 20x",
+          "monthly": 200,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "privacy",
+          "text": [
+            "يمكن تعديل تفضيل استخدام بيانات حساب Claude الشخصي لتحسين النماذج من إعدادات الخصوصية.",
+            "Consumer accounts can change model-improvement preferences in Privacy settings."
+          ],
+          "source": 1
+        }
+      ]
+    },
+    "gemini": {
+      "sources": [
+        "https://support.google.com/gemini/answer/16275805",
+        "https://support.google.com/gemini/answer/13575153",
+        "https://support.google.com/gemini/answer/13594961"
+      ],
+      "plans": [
+        {
+          "name": "Gemini",
+          "free": true,
+          "limit": [
+            "تختلف حدود الاستخدام حسب النموذج والميزة.",
+            "Limits depend on the model and feature."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "arabic",
+          "text": [
+            "تدعم نسخة الويب العربية.",
+            "The web app supports Arabic."
+          ],
+          "value": true,
+          "source": 1
+        },
+        {
+          "key": "region",
+          "text": [
+            "تُدرج Google سلطنة عُمان ضمن بلدان توفر نسخة الويب.",
+            "Google lists Oman among countries where the web app is available."
+          ],
+          "value": true,
+          "source": 1
+        },
+        {
+          "key": "privacy",
+          "text": [
+            "تفيد Google بأن المحادثات المؤقتة مستثناة من تدريب نماذجها.",
+            "Google says temporary chats are excluded from training its AI models."
+          ],
+          "source": 2
+        }
+      ]
+    },
+    "microsoft-copilot": {
+      "sources": [
+        "https://support.microsoft.com/ar-sa/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365"
+      ],
+      "plans": [
+        {
+          "name": "Copilot",
+          "free": true,
+          "limit": [
+            "دردشة أساسية للكتابة والتلخيص. سجّل الدخول لحفظ المحادثات وإنشاء الصور.",
+            "Basic chat supports drafting and summarizing. Sign in for history and image generation."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noSignup",
+          "text": [
+            "يمكن بدء محادثة شخصية أساسية دون تسجيل الدخول.",
+            "You can start a basic personal chat without signing in."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "github-copilot": {
+      "sources": [
+        "https://github.com/features/copilot/plans",
+        "https://docs.github.com/en/copilot/get-started/plans"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "حتى 2,000 إكمال برمجي في الشهر.",
+            "Up to 2,000 code completions per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 10,
+          "source": 0
+        },
+        {
+          "name": "Pro+",
+          "monthly": 39,
+          "source": 0
+        },
+        {
+          "name": "Max",
+          "monthly": 100,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "يمكن تفعيل Copilot Free دون بطاقة.",
+            "Copilot Free does not require a payment card."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "education",
+          "text": [
+            "تتوفر خطة Copilot Student مجانًا للطلاب الذين أتموا التحقق من أهليتهم.",
+            "Students verified by GitHub qualify for the free Copilot Student plan."
+          ],
+          "source": 1
+        }
+      ]
+    },
+    "midjourney": {
+      "sources": [
+        "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "monthly": 10,
+          "annualMonthly": 8,
+          "annual": 96,
+          "limit": [
+            "200 دقيقة توليد سريع شهريًا.",
+            "200 minutes of Fast GPU time each month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Standard",
+          "monthly": 30,
+          "annualMonthly": 24,
+          "annual": 288,
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 60,
+          "annualMonthly": 48,
+          "annual": 576,
+          "source": 0
+        },
+        {
+          "name": "Mega",
+          "monthly": 120,
+          "annualMonthly": 96,
+          "annual": 1152,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "privacy",
+          "text": [
+            "وضع Stealth لإخفاء الأعمال متاح في Pro وMega.",
+            "Stealth mode is available on Pro and Mega."
+          ],
+          "source": 0
+        },
+        {
+          "key": "commercial",
+          "text": [
+            "تشترط Midjourney خطة Pro أو Mega للشركات التي يتجاوز إجمالي دخلها السنوي مليون دولار.",
+            "Midjourney requires Pro or Mega for businesses earning over USD 1 million in annual gross revenue."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "elicit": {
+      "sources": [
+        "https://elicit.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "free": true,
+          "limit": [
+            "بحث غير محدود في الأوراق وتلخيصها، مع حصة محدودة لوكيل البحث وتقاريره.",
+            "Unlimited paper searches and summaries. Research Agent and Reports have separate limits."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Plus",
+          "annualMonthly": 11,
+          "annual": 132,
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "annualMonthly": 39,
+          "annual": 468,
+          "source": 0
+        },
+        {
+          "name": "Scale",
+          "annualMonthly": 89,
+          "annual": 1068,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "export",
+          "text": [
+            "تصدر Plus المراجع والجداول إلى RIS وCSV وBIB وPDF وDOCX.",
+            "Plus supports RIS, CSV, BIB, PDF and DOCX export."
+          ],
+          "source": 0
+        },
+        {
+          "key": "api",
+          "text": [
+            "تدرج Elicit الوصول إلى API ضمن Pro.",
+            "Elicit lists API access on Pro."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "consensus": {
+      "sources": [
+        "https://help.consensus.app/en/articles/10087865-subscription-plans"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "بحث غير محدود في الأوراق و10 رسائل Pro وثلاث مراجعات متعمّقة شهريًا.",
+            "Unlimited paper searches, 10 Pro messages and 3 Deep reviews per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 20,
+          "annualMonthly": 12,
+          "annual": 144,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "researchrabbit": {
+      "sources": [
+        "https://www.researchrabbit.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "حتى 50 ورقة كبداية للبحث، مع بحث ومجموعات غير محدودة.",
+            "Start from up to 50 seed papers, with unlimited searches and collections."
+          ],
+          "source": 0
+        },
+        {
+          "name": "ResearchRabbit+",
+          "monthly": 12.5,
+          "annualMonthly": 10,
+          "limit": [
+            "هذه أسعار الأساس وقد تسري أسعار محلية.",
+            "Base pricing. Country discounts may apply."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "connected-papers": {
+      "sources": [
+        "https://www.connectedpapers.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "خمس خرائط ترابط للأبحاث كل شهر.",
+            "Five literature graphs per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "semantic-scholar": {
+      "sources": [
+        "https://webflow.semanticscholar.org/faq/advantages",
+        "https://www.semanticscholar.org/product/api"
+      ],
+      "plans": [
+        {
+          "name": "Semantic Scholar",
+          "free": true,
+          "limit": [
+            "البحث واكتشاف المنشورات العلمية متاحان مجانًا.",
+            "Free scientific literature search and discovery."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "fullyFree",
+          "text": [
+            "توفر Ai2 محرك البحث الأكاديمي مجانًا.",
+            "Ai2 provides the literature search service free of charge."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "api",
+          "text": [
+            "تقدم واجهة Academic Graph بيانات الأوراق والمؤلفين والاستشهادات.",
+            "The Academic Graph API provides paper, author and citation metadata."
+          ],
+          "source": 1
+        }
+      ]
+    },
+    "notebooklm": {
+      "sources": [
+        "https://support.google.com/gemininotebook/answer/16213268"
+      ],
+      "plans": [
+        {
+          "name": "Standard",
+          "free": true,
+          "limit": [
+            "حتى 50 مصدرًا غير الملاحظات لكل دفتر، وللملاحظات حد مستقل.",
+            "Up to 50 non-note sources per notebook. Notes have a separate limit."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "wolfram-alpha": {
+      "sources": [
+        "https://www.wolframalpha.com/pro/pricing/"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "free": true,
+          "limit": [
+            "يتطلب الحساب المجاني التسجيل. الشرح المرحلي من خصائص Pro.",
+            "Basic requires sign-in. Step-by-step solutions are a Pro feature."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 9.99,
+          "annualMonthly": 5,
+          "annual": 60,
+          "source": 0
+        },
+        {
+          "name": "Pro Premium",
+          "monthly": 12,
+          "annualMonthly": 8.25,
+          "annual": 99,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "runway": {
+      "sources": [
+        "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
+        "https://app.runwayml.com/?plan=unlimited-yearly",
+        "https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "125 رصيدًا مرة واحدة عند البدء، دون تجدد شهري.",
+            "125 introductory credits once, without a monthly refill."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Standard",
+          "monthly": 15,
+          "annualMonthly": 12,
+          "source": 1
+        },
+        {
+          "name": "Pro",
+          "monthly": 35,
+          "annualMonthly": 28,
+          "source": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "export",
+          "text": [
+            "تحتوي فيديوهات الخطة المجانية على علامة Runway المائية.",
+            "Videos generated on Free carry a Runway watermark."
+          ],
+          "source": 2
+        }
+      ]
+    },
+    "synthesia": {
+      "sources": [
+        "https://www.synthesia.io/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "free": true,
+          "limit": [
+            "عشر دقائق من فيديو الاستوديو شهريًا. تظهر علامة Synthesia المائية.",
+            "Ten minutes of Studio video per month. Videos are watermarked."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Starter",
+          "monthly": 19,
+          "annualMonthly": 14,
+          "annual": 168,
+          "limit": [
+            "السعر المعتاد بعد عرض الشهر الأول.",
+            "Standard monthly price after any introductory offer."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "heygen": {
+      "sources": [
+        "https://www.heygen.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "ثلاثة فيديوهات بعلامة مائية شهريًا.",
+            "Three watermarked videos per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Creator",
+          "monthly": 29,
+          "limit": [
+            "600 رصيد في الشهر.",
+            "600 credits per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "kapwing": {
+      "sources": [
+        "https://www.kapwing.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "تصدير 720p بعلامة مائية، بحد أربع دقائق للفيديو.",
+            "Watermarked 720p exports up to four minutes per video."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 24,
+          "annualMonthly": 16,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "fliki": {
+      "sources": [
+        "https://fliki.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "ثلاثة أرصدة شهريًا.",
+            "Three credits per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "يمكن فتح الخطة المجانية دون بطاقة مصرفية.",
+            "The free plan does not require a card."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "elevenlabs": {
+      "sources": [
+        "https://elevenlabs.io/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "10,000 رصيد شهريًا.",
+            "10,000 credits per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Starter",
+          "monthly": 6,
+          "limit": [
+            "السعر المعتاد بعد العرض التمهيدي. 30,000 رصيد شهريًا.",
+            "Regular price after an introductory offer. 30,000 credits per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Creator",
+          "monthly": 22,
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 99,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "commercial",
+          "text": [
+            "تشمل Starter ترخيصًا للاستخدام التجاري وفق الشروط.",
+            "Starter includes a commercial-use license subject to its terms."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "auphonic": {
+      "sources": [
+        "https://auphonic.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Auphonic Free",
+          "free": true,
+          "limit": [
+            "ساعتان من الصوت شهريًا. تتضمن الملفات المنتجة شارة صوتية.",
+            "Two hours of audio processing per month. Free productions include an audio jingle."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "suno": {
+      "sources": [
+        "https://suno.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "50 رصيدًا للأغاني يوميًا.",
+            "50 song credits per day."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 10,
+          "annualMonthly": 8,
+          "annual": 96,
+          "source": 0
+        },
+        {
+          "name": "Premier",
+          "monthly": 30,
+          "annualMonthly": 24,
+          "annual": 288,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "commercial",
+          "text": [
+            "تدرج Suno ترخيص الاستعمال التجاري ضمن خططها المدفوعة.",
+            "Suno lists commercial-use licensing on its paid plans."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "canva": {
+      "sources": [
+        "https://www.canva.com/pricing/?tab=education"
+      ],
+      "plans": [
+        {
+          "name": "Canva Education",
+          "free": true,
+          "limit": [
+            "للمعلمين المؤهلين في التعليم المدرسي وطلابهم.",
+            "For eligible primary and secondary teachers and their students."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "education",
+          "text": [
+            "تتيح Canva Education ميزات تصميم مدفوعة عادةً للصفوف المدرسية المؤهلة مجانًا.",
+            "Qualifying K–12 classrooms can access premium design features through Canva Education."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "gamma": {
+      "sources": [
+        "https://gamma.app/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "حصة ابتدائية لإنشاء العروض.",
+            "A starter allowance for presentation creation."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "يمكن البدء بخطة Gamma المجانية دون بطاقة.",
+            "No card is required to start on Gamma Free."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "aider": {
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/main/LICENSE.txt",
+        "https://aider.chat/docs/llms.html"
+      ],
+      "plans": [
+        {
+          "name": "Aider CLI",
+          "free": true,
+          "limit": [
+            "العميل مفتوح المصدر. قد تفرض النماذج السحابية رسومًا مستقلة.",
+            "The client is open source. Cloud model providers can charge separately."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "openSource",
+          "text": [
+            "العميل منشور بترخيص Apache 2.0.",
+            "The client uses the Apache 2.0 license."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "offline",
+          "text": [
+            "يستطيع Aider الاتصال بنموذج مثبت على جهازك عبر Ollama.",
+            "Aider can use an installed local model through Ollama."
+          ],
+          "value": true,
+          "source": 1
+        }
+      ]
+    },
+    "continue": {
+      "sources": [
+        "https://github.com/continuedev/continue/blob/main/README.md",
+        "https://docs.continue.dev/guides/running-continue-without-internet"
+      ],
+      "plans": [
+        {
+          "name": "Local extension",
+          "free": true,
+          "limit": [
+            "يمكنك استخدام نموذج محلي بعد تثبيت الامتداد وتنزيل النموذج.",
+            "Install the extension and model to use local inference."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "openSource",
+          "text": [
+            "شفرة Continue مفتوحة المصدر بترخيص Apache 2.0.",
+            "Continue is published under Apache 2.0."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "offline",
+          "text": [
+            "تشرح الوثائق ضبط نموذج محلي وتعطيل القياس عن بُعد للعمل دون اتصال.",
+            "The guide covers local inference and disabling telemetry for offline use."
+          ],
+          "value": true,
+          "source": 1
+        }
+      ]
+    },
+    "languagetool": {
+      "sources": [
+        "https://github.com/languagetool-org/languagetool",
+        "https://dev.languagetool.org/http-server"
+      ],
+      "plans": [
+        {
+          "name": "LanguageTool Core",
+          "free": true,
+          "limit": [
+            "النسخة المحلية تقدم قواعد التدقيق مفتوحة المصدر.",
+            "The local edition uses the open-source proofreading rules."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "openSource",
+          "text": [
+            "تستخدم النواة ترخيص LGPL 2.1 أو أحدث.",
+            "The core is licensed under LGPL 2.1 or later."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "offline",
+          "text": [
+            "يمكن تشغيل خادم التدقيق محليًا بعد تنزيله وتثبيته.",
+            "After installation, the proofreading server can run locally."
+          ],
+          "value": true,
+          "source": 1
+        }
+      ]
+    },
+    "deepl": {
+      "sources": [
+        "https://www.deepl.com/en/blog/deepl-welcomes-arabic",
+        "https://support.deepl.com/hc/en-us/articles/18829544756636-Manage-access-to-the-free-version-of-DeepL-for-logged-in-users"
+      ],
+      "plans": [
+        {
+          "name": "DeepL Translator Free",
+          "free": true,
+          "source": 1
+        }
+      ],
+      "facts": [
+        {
+          "key": "arabic",
+          "text": [
+            "تدعم الترجمة العربية الفصحى على الويب والهاتف والحاسوب وعبر API.",
+            "Modern Standard Arabic is supported on web, mobile, desktop and API."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "privacy",
+          "text": [
+            "تميز DeepL بين حماية بيانات النسخة المجانية ونسخة Pro. يمكن لمشرف الفريق تقييد الوصول المجاني.",
+            "DeepL distinguishes Free data protection from Pro. Team admins can restrict free access."
+          ],
+          "source": 1
+        }
+      ]
+    },
+    "google-translate": {
+      "sources": [
+        "https://support.google.com/translate/answer/6142473",
+        "https://translate.google.com/about/"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "offline",
+          "text": [
+            "يترجم تطبيق Android دون اتصال للغات التي نزلت حزمها مسبقًا.",
+            "On Android, offline translation works for supported language packs downloaded in advance."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "mem": {
+      "sources": [
+        "https://get.mem.ai/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "أوقفت Mem الاشتراكات الجديدة. تصبح الملاحظات للقراءة فقط في 18 ديسمبر 2026، وتعلن الشركة إغلاقها في 15 يناير 2027. يمكن تصدير الملاحظات قبل الإغلاق.",
+            "Mem has stopped new subscriptions. Notes become read-only December 18, 2026. The service says it will close January 15, 2027. Export notes before then."
+          ],
+          "source": 0
+        }
+      ],
+      "availability": "windingDown"
+    },
+    "rows": {
+      "sources": [
+        "https://rows.com/blog/post/rows-is-joining-superhuman"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "حددت Rows يوم 31 مايو 2026 لإنهاء المنتج خلال انتقالها إلى Superhuman.",
+            "Rows announced a May 31, 2026 wind-down of its product as it joined Superhuman."
+          ],
+          "source": 0
+        }
+      ],
+      "availability": "retired"
+    },
+    "socratic": {
+      "sources": [
+        "https://socratic.org/"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "الرابط الرسمي يحوّل الزائر إلى Google Lens للبحث البصري.",
+            "The official Socratic link now redirects to Google Lens for visual search."
+          ],
+          "source": 0
+        }
+      ],
+      "availability": "redirected"
+    },
+    "perplexity": {
+      "sources": [
+        "https://www.perplexity.ai/pro"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "annualMonthly": 17,
+          "limit": [
+            "تعرض الصفحة مبلغًا شهريًا مقربًا عند الدفع السنوي.",
+            "The published monthly equivalent for annual billing is rounded."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "qwen": {
+      "sources": [
+        "https://qwen.ai/"
+      ],
+      "plans": [
+        {
+          "name": "Qwen Chat",
+          "free": true,
+          "limit": [
+            "محادثة عبر الهاتف والحاسوب.",
+            "Chat on mobile and desktop."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "deepseek": {
+      "sources": [
+        "https://www.deepseek.com/news/deepseek-app/",
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ],
+      "plans": [
+        {
+          "name": "DeepSeek App",
+          "free": true,
+          "limit": [
+            "تُدرج الشركة تطبيق المحادثة ضمن خدماتها المجانية.",
+            "The provider lists its consumer chat app as free."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "api",
+          "text": [
+            "تعتمد أسعار API على النموذج وحجم المدخلات والمخرجات ووقت الاستخدام.",
+            "API prices depend on model, input/output volume and time of use."
+          ],
+          "source": 1
+        }
+      ]
+    },
+    "poe": {
+      "sources": [
+        "https://help.poe.com/hc/en-us/articles/19945140063636-Poe-Purchases-FAQs"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "حصة رسائل أصغر من الاشتراك، وتعتمد تكلفة الرسالة على الأداة.",
+            "Free users have a smaller message allowance than subscribers. Usage depends on the bot."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "huggingchat": {
+      "sources": [
+        "https://huggingface.co/chat/"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "يمكن اختيار النموذج من بين النماذج المفتوحة المتاحة في واجهة المحادثة.",
+            "Choose an available open model directly in the chat interface."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "le-chat": {
+      "sources": [
+        "https://mistral.ai/pricing/"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "حصة محدودة للرسائل والبحث على الويب.",
+            "Limited chat messages and web searches."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "تعرض Mistral الخطط الحالية تحت اسم Vibe وتربطها بخدمة المحادثة على chat.mistral.ai.",
+            "Mistral lists the current plans under Vibe and links to its chat service at chat.mistral.ai."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "scite": {
+      "sources": [
+        "https://scite.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "annualMonthly": 12,
+          "limit": [
+            "تعرض الصفحة تجربة لمدة سبعة أيام.",
+            "The page offers a seven-day trial."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "annualMonthly": 40,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "api",
+          "text": [
+            "تشمل Pro الوصول إلى API وتخضع الاستدعاءات لنظام الأرصدة.",
+            "Pro includes API access subject to usage credits."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "adobe-firefly": {
+      "sources": [
+        "https://www.adobe.com/products/firefly/plans.html"
+      ],
+      "plans": [
+        {
+          "name": "Firefly Free",
+          "free": true,
+          "limit": [
+            "حصة يومية محدودة لإنشاء الصور والفيديو.",
+            "A limited daily allowance for image and video generation."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Firefly Standard",
+          "monthly": 9.99,
+          "limit": [
+            "2,000 رصيد توليد شهريًا وفق صفحة Adobe الأمريكية.",
+            "2,000 generative credits per month on the US Adobe page."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "ideogram": {
+      "sources": [
+        "https://docs.ideogram.ai/create/create"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "التوليد بالأرصدة الأسبوعية المجانية.",
+            "Generation uses a weekly credit allowance."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "privacy",
+          "text": [
+            "الصور المنشأة بالأرصدة الأسبوعية المجانية تكون عامة.",
+            "Images created with weekly free credits are public."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "leonardo-ai": {
+      "sources": [
+        "https://intercom.help/leonardo-ai/en/articles/9044700-tokens-frequently-asked-questions"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "150 وحدة توليد يوميًا.",
+            "150 tokens per day."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "recraft": {
+      "sources": [
+        "https://www.recraft.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "الصور الناتجة ظاهرة في المعرض العام.",
+            "Generated images appear in the public gallery."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "commercial",
+          "text": [
+            "لا تمنح Recraft ترخيص استخدام تجاري للصور المولّدة على Free.",
+            "Free-plan images are not licensed for commercial use."
+          ],
+          "source": 0
+        },
+        {
+          "key": "privacy",
+          "text": [
+            "تظهر صور Free في معرض المجتمع. تتاح الصور الخاصة ضمن الاشتراك المدفوع.",
+            "Free images are publicly visible. Paid subscriptions include private generation."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "krea": {
+      "sources": [
+        "https://www.krea.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "تعلن Krea أن البدء بالخطة المجانية متاح دون بطاقة.",
+            "Krea advertises its free tier without a payment card."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "playground": {
+      "sources": [
+        "https://help.playgroundai.com/en/articles/11434147-what-are-the-limits-on-the-free-plan"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "خمس تعديلات صور في Playground v3 كل ثلاث ساعات، وتنزيل تصميمين في اليوم.",
+            "Five Playground v3 image edits per three hours and two design downloads a day."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "nightcafe": {
+      "sources": [
+        "https://help.nightcafe.studio/portal/en/kb/articles/free-credits-questions"
+      ],
+      "plans": [
+        {
+          "name": "Daily credits",
+          "free": true,
+          "limit": [
+            "يمكن المطالبة بخمسة أرصدة مجانية يدويًا من صندوق الإشعارات كل يوم.",
+            "Claim five free daily credits manually from the notification inbox."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "dreamstudio": {
+      "sources": [
+        "https://kb.stability.ai/knowledge-base/credit-usage-across-our-products"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "تأتي أرصدة DreamStudio مع اشتراك شهري. أرصدة Stable Assistant منفصلة عنها.",
+            "DreamStudio uses monthly subscription credits. Stable Assistant credits are separate."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "clipdrop": {
+      "sources": [
+        "https://clipdrop.co/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "photoroom": {
+      "sources": [
+        "https://help.photoroom.com/en/articles/6976012-what-are-photoroom-s-plans"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "مساحة مجانية لتحرير صور المنتجات مع حد شهري لتصدير الصور.",
+            "A free space for product-image editing with a monthly image export limit."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "luma": {
+      "sources": [
+        "https://lumalabs.ai/learning-hub/licensing"
+      ],
+      "plans": [
+        {
+          "name": "Dream Machine Free",
+          "free": true,
+          "limit": [
+            "المخرجات للاستخدام الشخصي وفق دليل الترخيص.",
+            "Outputs are for personal use under the licensing guide."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "commercial",
+          "text": [
+            "يشترط دليل Dream Machine خطة مؤهلة مدفوعة للاستخدام التجاري، مثل Plus.",
+            "The Dream Machine guide permits commercial use on eligible paid plans such as Plus."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "veed": {
+      "sources": [
+        "https://support.veed.io/en/articles/10531327-how-to-export-your-project"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "يقتصر تصدير الفيديو على 720p.",
+            "Video export is limited to 720p."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "descript": {
+      "sources": [
+        "https://www.descript.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "ساعة من الوسائط المستوردة أو المسجلة لكل محرر شهريًا.",
+            "One hour of imported or recorded media per editor per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "opusclip": {
+      "sources": [
+        "https://www.opus.pro/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Starter",
+          "monthly": 15,
+          "limit": [
+            "150 رصيدًا في الشهر.",
+            "150 credits per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "annualMonthly": 14.5,
+          "annual": 174,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "invideo": {
+      "sources": [
+        "https://help.invideo.io/en/articles/9380226-can-i-use-invideo-ai-for-free"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "أرصدة محدودة تتجدد الإثنين من كل أسبوع عند منتصف الليل UTC.",
+            "A limited credit allowance resets Mondays at 00:00 UTC."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "يمكن استخدام الخطة المجانية دون إدخال بيانات بطاقة.",
+            "No payment card is required for the free plan."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "cursor": {
+      "sources": [
+        "https://cursor.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "طلبات محدودة للمحادثة والوكيل.",
+            "A limited number of chat and agent requests."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Plus",
+          "monthly": 8,
+          "limit": [
+            "تقتصر نماذج هذه الخطة على Grok وفق الصفحة الرسمية.",
+            "Only Grok models are available on this plan, according to the current official pricing page."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Premium",
+          "monthly": 30,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "تحسب تكلفة نماذج الجهات الخارجية بصورة منفصلة عن أسعار الاشتراك المعلنة.",
+            "Third-party model usage is billed separately from the listed subscription prices."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "windsurf": {
+      "sources": [
+        "https://windsurf.com/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "تحوّل صفحة تسعير Windsurf الرسمية إلى خطط Devin. تحقق من اسم المنتج والمزايا في الحساب قبل مقارنة أي سعر سابق.",
+            "The official Windsurf pricing page redirects to Devin plans. Check the current product and account features before comparing older prices."
+          ],
+          "source": 0
+        }
+      ],
+      "availability": "redirected"
+    },
+    "sourcegraph": {
+      "sources": [
+        "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "أوقفت Sourcegraph خطتي Cody Free وPro في 23 يوليو 2025. لم يشمل الإعلان عملاء Cody Enterprise.",
+            "Sourcegraph discontinued Cody Free and Pro on July 23, 2025. Its announcement excluded Cody Enterprise customers."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "v0": {
+      "sources": [
+        "https://v0.app/docs/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "سبع رسائل يوميًا. تحدد أهلية الحساب قيمة الأرصدة المجانية.",
+            "Seven messages per day. Included free credits depend on the offer for your account."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Premium",
+          "monthly": 20,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "lovable": {
+      "sources": [
+        "https://lovable.dev/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "خمسة أرصدة بناء يوميًا حتى 30 رصيدًا في الشهر.",
+            "Five daily build credits, capped at 30 per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "quillbot": {
+      "sources": [
+        "https://help.quillbot.com/hc/en-us/articles/35855733045143-What-is-the-difference-between-free-and-Premium-in-the-Quillbot-Paraphraser"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "يقبل معيد الصياغة 100 كلمة في كل مرة، مع وضعي Standard وFluency.",
+            "The paraphraser accepts 100 words per run, with Standard and Fluency modes."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "wordtune": {
+      "sources": [
+        "https://support.wordtune.com/en/articles/8262930-wordtune-s-plans-pricing"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "free": true,
+          "limit": [
+            "اقتراحات يومية محدودة وثلاثة ملخصات شهريًا.",
+            "Daily suggestions are limited, with three summaries per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "prowritingaid": {
+      "sources": [
+        "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free-and-premium"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "فحص نص يصل إلى 500 كلمة في المرة الواحدة.",
+            "Check up to 500 words at a time."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "copy-ai": {
+      "sources": [
+        "https://www.copy.ai/prices"
+      ],
+      "plans": [
+        {
+          "name": "Chat",
+          "monthly": 29,
+          "annualMonthly": 24,
+          "annual": 288,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "jasper": {
+      "sources": [
+        "https://help.jasper.ai/hc/en-us/articles/55322237498651-Annual-Plans"
+      ],
+      "plans": [
+        {
+          "name": "Pro",
+          "annualMonthly": 59,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "sudowrite": {
+      "sources": [
+        "https://docs.sudowrite.com/plans--account/wBnmhtSyMcWtk2BLzifGkz/what-plans-are-available/mwfVvj2rGcKYs1BQy4Pdcb"
+      ],
+      "plans": [
+        {
+          "name": "Hobby & Student",
+          "monthly": 19,
+          "annualMonthly": 10,
+          "limit": [
+            "225,000 رصيد.",
+            "225,000 credits."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Professional",
+          "monthly": 29,
+          "annualMonthly": 22,
+          "source": 0
+        },
+        {
+          "name": "Max",
+          "monthly": 59,
+          "annualMonthly": 44,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "rytr": {
+      "sources": [
+        "https://rytr.me/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "10,000 حرف شهريًا.",
+            "10,000 characters per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Lite",
+          "monthly": 9,
+          "source": 0
+        },
+        {
+          "name": "Personal",
+          "monthly": 19,
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 49,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "otter": {
+      "sources": [
+        "https://otter.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "free": true,
+          "limit": [
+            "300 دقيقة نسخ شهريًا وثلاثة استيرادات لملفات الصوت أو الفيديو طوال عمر الحساب.",
+            "300 monthly transcription minutes and three lifetime audio or video file imports."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 16.99,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "murf": {
+      "sources": [
+        "https://murf.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "عشر دقائق توليد صوتي لتجربة الاستوديو، دون تنزيل التسجيلات.",
+            "Ten minutes to test voice generation in Studio. Audio downloads are unavailable."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Creator",
+          "annualMonthly": 19,
+          "annual": 228,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "تعلن صفحة الاستوديو أن البدء مجاني دون بطاقة.",
+            "Studio advertises free access without a credit card."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "adobe-podcast": {
+      "sources": [
+        "https://podcast.adobe.com/en/features"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "لتحسين الكلام حد 30 دقيقة و500 ميغابايت للملف، وساعة إجمالية يوميًا.",
+            "Enhance Speech accepts files up to 30 minutes and 500 MB, with one hour total per day."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "krisp": {
+      "sources": [
+        "https://krisp.ai/pricing/",
+        "https://help.krisp.ai/hc/en-us/articles/360012035580-What-is-Krisp"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "يعرض Meeting AI تجربة لمدة سبعة أيام دون بطاقة، وتشمل الخدمة تدوين الاجتماعات وتقليل الضوضاء.",
+            "Meeting AI offers a seven-day trial without a card. Features include meeting notes and noise cancellation."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "speechify": {
+      "sources": [
+        "https://speechify.com/pricing/"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "قراءة النص بصوت مسموع.",
+            "Read text aloud."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "udio": {
+      "sources": [
+        "https://help.udio.com/en/articles/10739134-credits-and-credit-limits"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "10 أرصدة يوميًا، وبعد نفادها يمكن السحب من حصة إضافية بحد 100 رصيد شهريًا.",
+            "Ten daily credits, then an additional monthly pool capped at 100 credits."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "soundraw": {
+      "sources": [
+        "https://soundraw.io/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "export",
+          "text": [
+            "تتضمن Creator تنزيل ملفات MP3. تتيح بعض خطط الفنانين WAV ومسارات موسيقية منفصلة.",
+            "Creator includes MP3 downloads. Selected artist plans also offer WAV and stems."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "beautiful-ai": {
+      "sources": [
+        "https://www.beautiful.ai/pricing-plans"
+      ],
+      "plans": [
+        {
+          "name": "Pro",
+          "annualMonthly": 12,
+          "limit": [
+            "تجربة لمدة 14 يومًا قبل الاشتراك. السعر المعروض يعادل شهرًا عند الدفع السنوي.",
+            "A 14-day trial is offered. This is the monthly equivalent under annual billing."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "pitch": {
+      "sources": [
+        "https://pitch.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "لمجموعة تصل إلى خمسة أعضاء.",
+            "For a workspace of up to five members."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "slidesai": {
+      "sources": [
+        "https://www.slidesai.io/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "200 رصيد AI في الشهر.",
+            "200 AI credits each month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "annual": 120,
+          "annualMonthly": 10,
+          "source": 0
+        },
+        {
+          "name": "Premium",
+          "annual": 250,
+          "annualMonthly": 20.83,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "figma": {
+      "sources": [
+        "https://www.figma.com/pricing/"
+      ],
+      "plans": [
+        {
+          "name": "Starter",
+          "free": true,
+          "limit": [
+            "150 رصيد AI يوميًا، بحد 500 في الشهر.",
+            "150 AI credits per day, capped at 500 per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "uizard": {
+      "sources": [
+        "https://support.uizard.io/en/articles/6249189-understanding-subscriptions"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "مشروعان لكل مؤسسة مجانية.",
+            "Two projects per free organization."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "framer": {
+      "sources": [
+        "https://www.framer.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "نطاق Framer و500 رصيد AI شهريًا.",
+            "A Framer domain and 500 AI credits per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Basic",
+          "annualMonthly": 10,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "relume": {
+      "sources": [
+        "https://www.relume.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "نشر الموقع على نطاق فرعي تابع لـ Relume مع شارتها.",
+            "Publish to a Relume subdomain with a Relume badge."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "استضافة الموقع على نطاقك تباع لكل موقع، بينما ترتبط حصة توليد الذكاء الاصطناعي بحساب العمل.",
+            "Custom-domain hosting is per site. AI workspace usage is attached to the account."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "looka": {
+      "sources": [
+        "https://help.looka.com/en/articles/1370653-is-this-logo-free"
+      ],
+      "plans": [
+        {
+          "name": "Logo preview",
+          "free": true,
+          "limit": [
+            "التصميم والمعاينة مجانيان. يتطلب تنزيل الشعار شراء ملفاته.",
+            "Design and preview at no cost. Downloading the logo requires a purchase."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Basic Logo",
+          "oneTime": 20,
+          "comparable": false,
+          "limit": [
+            "ملف PNG واحد.",
+            "One logo PNG."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Premium Logo",
+          "oneTime": 65,
+          "comparable": false,
+          "limit": [
+            "ملفات متعددة وتنوعات من الشعار.",
+            "Multiple formats and logo variations."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "notion-ai": {
+      "sources": [
+        "https://www.notion.com/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "توفر خطة Notion المجانية تجربة محدودة لميزات Notion AI. تحقق من تغطية خطة مساحة العمل قبل الاعتماد على ميزة مدفوعة.",
+            "The free Notion workspace includes a limited AI trial. Check the workspace plan for continuing AI access."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "clickup": {
+      "sources": [
+        "https://clickup.com/brain/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "تتيح Free Forever بعض ميزات ClickUp Brain بصفة تجريبية. تتطلب خطط AI الموسعة ترقية.",
+            "Free Forever includes a trial of selected Brain features. Expanded AI access requires an upgrade."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "asana": {
+      "sources": [
+        "https://asana.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Personal",
+          "free": true,
+          "source": 0
+        },
+        {
+          "name": "Starter",
+          "monthly": 13.49,
+          "annualMonthly": 10.99,
+          "comparable": false,
+          "limit": [
+            "لكل مستخدم.",
+            "Per user."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "monday": {
+      "sources": [
+        "https://monday.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "شخصان وثلاث لوحات كحد أقصى.",
+            "Up to two seats and three boards."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "يمكن بدء خطة monday المجانية دون بطاقة.",
+            "No card is needed to start on monday."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "zapier": {
+      "sources": [
+        "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "100 مهمة شهريًا. كل Zap في الخطة المجانية يتكون من محفّز وإجراء واحد.",
+            "100 tasks per month. A free Zap has one trigger and one action."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "make": {
+      "sources": [
+        "https://www.make.com/en/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "1,000 رصيد شهريًا، وأقصر فاصل للتشغيل المجدول 15 دقيقة.",
+            "1,000 credits per month and a minimum 15-minute scheduling interval."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "fireflies": {
+      "sources": [
+        "https://guide.fireflies.ai/articles/3734844560-learn-about-the-fireflies-pricing-plans"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 18,
+          "annualMonthly": 10,
+          "source": 0
+        },
+        {
+          "name": "Business",
+          "monthly": 29,
+          "annualMonthly": 19,
+          "comparable": false,
+          "limit": [
+            "لكل مستخدم.",
+            "Per user."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "fathom": {
+      "sources": [
+        "https://help.fathom.video/en/articles/296448"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "يمكن تخزين عدد غير محدود من تسجيلات الاجتماعات وحذفها يدويًا.",
+            "Store unlimited meeting recordings and delete them manually."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "tactiq": {
+      "sources": [
+        "https://tactiq.io/buy"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "عشرة نصوص للاجتماعات وخمسة أرصدة AI شهريًا.",
+            "Ten meeting transcripts and five AI credits each month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "annualMonthly": 8,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "الخطة المجانية لا تتطلب بطاقة.",
+            "No card is required for the free plan."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "taskade": {
+      "sources": [
+        "https://www.taskade.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "نشر ثلاثة تطبيقات، دون حصة AI شهرية تلقائية.",
+            "Publish three apps. The free plan has no automatic monthly AI credit allowance."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "khan-academy": {
+      "sources": [
+        "https://support.khanacademy.org/hc/en-us/articles/25921448458893-What-features-are-available-in-the-Learner-Parent-and-Teacher-Khanmigo-subscription-plans"
+      ],
+      "plans": [
+        {
+          "name": "Khanmigo Teacher Tools",
+          "free": true,
+          "limit": [
+            "للمعلمين في البلدان المشمولة ببرنامج Khanmigo.",
+            "For teachers in supported Khanmigo regions."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Khanmigo Learner",
+          "monthly": 4,
+          "comparable": false,
+          "limit": [
+            "للأفراد في الولايات المتحدة فقط.",
+            "Individual sign-up is limited to the United States."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "education",
+          "text": [
+            "تختلف أهلية أدوات المعلم عن أهلية اشتراك المتعلم. تحقق من قائمة البلدان الخاصة بالبرنامج.",
+            "Teacher-tool eligibility differs from learner subscriptions. Consult the program’s list of supported countries."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "quizlet": {
+      "sources": [
+        "https://help.quizlet.com/hc/en-us/articles/360030555532-Signing-up-for-a-free-account"
+      ],
+      "plans": [
+        {
+          "name": "Quizlet account",
+          "free": true,
+          "limit": [
+            "يتطلب إنشاء الحساب بريدًا إلكترونيًا أو موفر تسجيل دخول تدعمه الخدمة.",
+            "Create an account using email or one of the supported sign-in providers."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "photomath": {
+      "sources": [
+        "https://www.photomath.com/"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "free": true,
+          "limit": [
+            "شرح خطوات الحل الأساسية.",
+            "Step-by-step explanations."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Photomath Plus",
+          "monthly": 9.99,
+          "annual": 69.99,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "duolingo": {
+      "sources": [
+        "https://blog.duolingo.com/is-duolingo-free/"
+      ],
+      "plans": [
+        {
+          "name": "Duolingo",
+          "free": true,
+          "limit": [
+            "الدورات متاحة مع الإعلانات. تُخصص بعض مزايا AI المتقدمة للاشتراكات.",
+            "Courses are available with ads. Selected advanced AI features require a subscription."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "mathway": {
+      "sources": [
+        "https://www.mathway.com/calculus"
+      ],
+      "plans": [
+        {
+          "name": "Mathway",
+          "free": true,
+          "limit": [
+            "حلول أساسية مجانية. يمكن للاشتراك كشف تفاصيل إضافية للخطوات.",
+            "Basic solutions are free. A subscription can unlock additional worked steps."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noSignup",
+          "text": [
+            "يمكن استخدام أداة حل المسائل الأساسية دون حساب.",
+            "Basic problem solving is available without an account."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "brisk-teaching": {
+      "sources": [
+        "https://www.briskteaching.com/plans"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "أدوات لإعداد مواد تعليمية وتكييفها وكتابة ملاحظات للطلاب.",
+            "Tools to create and adapt teaching materials and give feedback."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "magicschool": {
+      "sources": [
+        "https://www.magicschool.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "الأدوات الأساسية للمعلمين والطلاب.",
+            "Core tools for educators and students."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Plus",
+          "monthly": 12.99,
+          "annualMonthly": 8.33,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "diffit": {
+      "sources": [
+        "https://web.diffit.me/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Basic",
+          "free": true,
+          "limit": [
+            "تعديل مواد الدروس وتصديرها بصيغة PDF. يقتصر سجل المواد على 90 يومًا.",
+            "Adapt resources and export PDFs. The resource history covers 90 days."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "explainpaper": {
+      "sources": [
+        "https://www.explainpaper.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "شرح المقاطع المحددة في الأوراق البحثية.",
+            "Explanations of highlighted passages in research papers."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "julius-ai": {
+      "sources": [
+        "https://julius.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "تحليل البيانات وإعداد التقارير والعروض.",
+            "Data analysis, reports and presentation creation."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Plus",
+          "monthly": 20,
+          "annualMonthly": 16,
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "akkio": {
+      "sources": [
+        "https://www.akkio.com/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "عرض سعر مخصص لمنصة تحليل البيانات الموجهة لوكالات الإعلام، وفق احتياجات المؤسسة.",
+            "The analytics platform for media agencies uses a custom quote based on the organization’s needs."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "obviously-ai": {
+      "sources": [
+        "https://obviously.ai/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "api",
+          "text": [
+            "تدرج المنصة REST API كأحد سبل تقديم مخرجات النماذج إلى تطبيقات أخرى.",
+            "The platform lists REST APIs as an option for delivering model output to other applications."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "datarobot": {
+      "sources": [
+        "https://www.datarobot.com/trial/"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "تعرض DataRobot تجربة مدتها 30 يومًا. السعر بعد هذه الفترة غير محدد في صفحة التجربة.",
+            "DataRobot advertises a 30-day trial. The trial page does not specify an ongoing price."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "tableau": {
+      "sources": [
+        "https://www.tableau.com/products/public"
+      ],
+      "plans": [
+        {
+          "name": "Tableau Public",
+          "free": true,
+          "limit": [
+            "إنشاء تصورات بيانات ونشرها على الويب بصورة عامة.",
+            "Create data visualizations and publish them publicly on the web."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "privacy",
+          "text": [
+            "استخدم بيانات صالحة للنشر العام عند المشاركة على Tableau Public.",
+            "Use data suitable for public release when publishing to Tableau Public."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "power-bi": {
+      "sources": [
+        "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free account",
+          "free": true,
+          "limit": [
+            "إعداد تقارير للعرض الشخصي.",
+            "Author reports for personal use."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Power BI Pro",
+          "annualMonthly": 14,
+          "source": 0
+        },
+        {
+          "name": "Premium Per User",
+          "annualMonthly": 24,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "تذكر Microsoft أن الحساب المجاني لا يتطلب بطاقة.",
+            "Microsoft states that a free account requires no payment card."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "dataiku": {
+      "sources": [
+        "https://doc.dataiku.com/dss/latest/operations/license.html"
+      ],
+      "plans": [
+        {
+          "name": "DSS Free Edition",
+          "free": true,
+          "limit": [
+            "يصدر الترخيص المجاني بعد تعبئة النموذج في أول تشغيل.",
+            "The free license is issued after you complete the first-launch form."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "h2o-ai": {
+      "sources": [
+        "https://docs.h2o.ai/h2o-3/index.html"
+      ],
+      "plans": [
+        {
+          "name": "H2O-3",
+          "free": true,
+          "limit": [
+            "أداة تعلم آلي قابلة للتثبيت محليًا.",
+            "An installable machine learning toolkit."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "openSource",
+          "text": [
+            "يستخدم H2O-3 ترخيص Apache 2.0.",
+            "H2O-3 uses the Apache 2.0 license."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "offline",
+          "text": [
+            "يعمل H2O-3 على حاسوبك، بما في ذلك عبر R أو Python.",
+            "H2O-3 runs on your computer, including from R or Python."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "fullyFree",
+          "text": [
+            "يمكن تشغيل H2O-3 المفتوح المصدر على جهازك دون اشتراك في منصة H2O السحابية.",
+            "H2O-3 can run locally without an H2O cloud subscription."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "hex": {
+      "sources": [
+        "https://hex.tech/pricing/"
+      ],
+      "plans": [
+        {
+          "name": "Community",
+          "free": true,
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "education",
+          "text": [
+            "يمكن لطلاب الجامعات والمعسكرات التدريبية ومدرسيها طلب خطة Professional مجانية من دعم Hex.",
+            "University and bootcamp students and educators can request free Professional access from Hex support."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "you-com": {
+      "sources": [
+        "https://you.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Web Search API via MCP",
+          "free": true,
+          "limit": [
+            "100 طلب بحث في اليوم عبر MCP. هذا حد واجهة البحث الموجهة للمطورين.",
+            "100 daily search calls through MCP. This allowance applies to the developer search interface."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noSignup",
+          "text": [
+            "يعمل مستوى بحث MCP المجاني دون حساب.",
+            "The free MCP search tier can be used without an account."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "noCard",
+          "text": [
+            "لا يتطلب مستوى بحث MCP المجاني بطاقة.",
+            "The free MCP search tier does not require a payment card."
+          ],
+          "value": true,
+          "source": 0
+        },
+        {
+          "key": "api",
+          "text": [
+            "تسعّر You.com واجهات البحث المدفوعة حسب عدد الاستدعاءات.",
+            "Paid search APIs are priced per call."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "scispace": {
+      "sources": [
+        "https://scispace.com/pricing",
+        "https://scispace.com/typeset-pricing/"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "تعرض SciSpace خطط البحث المدعوم بالذكاء الاصطناعي وخطط محرر Typeset بصورة منفصلة. لم نثبت مبلغًا عامًا لخطة البحث.",
+            "SciSpace prices its research assistant and Typeset editor separately. A current public research-plan price could not be confirmed."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "freepik": {
+      "sources": [
+        "https://www.magnific.com/ai/docs/plans-and-pricing",
+        "https://www.freepik.com/ai/docs/is-freepik-for-free"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "للاستخدام الشخصي مع نسب المحتوى إلى مصدره بحسب شروط Magnific.",
+            "For personal use with attribution under Magnific’s terms."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "commercial",
+          "text": [
+            "تنص سياسة Magnific على اشتراط خطة Premium أو أعلى للاستخدام التجاري للمحتوى المشمول.",
+            "The provider requires Premium or higher for commercial use of covered content."
+          ],
+          "source": 0
+        },
+        {
+          "key": "status",
+          "text": [
+            "تعيد وثائق تسعير Freepik التوجيه إلى الاسم الحالي Magnific.",
+            "The Freepik pricing documentation now redirects to Magnific."
+          ],
+          "source": 1
+        }
+      ]
+    },
+    "pika": {
+      "sources": [
+        "https://pika.art/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Starter",
+          "monthly": 10,
+          "annualMonthly": 8,
+          "limit": [
+            "600 رصيد في الشهر.",
+            "600 credits per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Creator",
+          "monthly": 35,
+          "annualMonthly": 28,
+          "limit": [
+            "2,600 رصيد في الشهر.",
+            "2,600 credits per month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "تدرج Pika حسابًا مجانيًا دون أرصدة توليد شهرية. يتطلب التوليد ضمن هذا الحساب شراء حزم أرصدة.",
+            "Pika lists a free account with zero recurring generation credits. Generation on that tier uses purchased credit packs."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "kling": {
+      "sources": [
+        "https://apps.apple.com/us/app/kling-ai-ai-image-video-maker/id6738049229"
+      ],
+      "plans": [
+        {
+          "name": "Standard (US iOS)",
+          "monthly": 10,
+          "comparable": false,
+          "limit": [
+            "السعر في متجر Apple الأمريكي لنظام iOS، وقد تختلف أسعار عُمان والويب.",
+            "US Apple App Store on iOS. Oman and web pricing may differ."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro (US iOS)",
+          "monthly": 37,
+          "comparable": false,
+          "limit": [
+            "متجر Apple الأمريكي فقط.",
+            "US Apple App Store only."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Premier (US iOS)",
+          "monthly": 92,
+          "comparable": false,
+          "limit": [
+            "متجر Apple الأمريكي فقط.",
+            "US Apple App Store only."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "usage",
+          "text": [
+            "يمكن تنزيل تطبيق iOS مجانًا. تباع الأرصدة والاشتراكات داخله.",
+            "The iOS app is free to download. Credits and subscriptions are in-app purchases."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "replit": {
+      "sources": [
+        "https://docs.replit.com/billing/plans/starter-plan",
+        "https://replit.com/pricing"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "أغلقت Replit خطة Starter أمام المستخدمين الجدد في نوفمبر 2026. تُتاح لبعض الحسابات الجديدة تجربة Core لثلاثة أيام.",
+            "Replit closed Starter to new users in November 2026. Eligible new accounts can try Core for three days."
+          ],
+          "source": 0
+        }
+      ]
+    },
+    "tabnine": {
+      "sources": [
+        "https://www.tabnine.com/pricing/"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "تحوّل صفحة أسعار Tabnine إلى صفحة تواصل Tricentis. لم نتحقق من سعر اشتراك حالي منشور.",
+            "Tabnine’s pricing page redirects to Tricentis contact information. A current published subscription price could not be verified."
+          ],
+          "source": 0
+        }
+      ],
+      "availability": "redirected"
+    },
+    "bolt": {
+      "sources": [
+        "https://bolt.new/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "300,000 رمز في اليوم حتى مليون رمز في الشهر.",
+            "300,000 tokens per day, capped at one million per month."
+          ],
+          "source": 0
+        },
+        {
+          "name": "Pro",
+          "monthly": 25,
+          "source": 0
+        },
+        {
+          "name": "Teams",
+          "monthly": 30,
+          "comparable": false,
+          "limit": [
+            "لكل عضو.",
+            "Per member."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": [
+        {
+          "key": "noCard",
+          "text": [
+            "خطة Bolt المجانية متاحة دون بطاقة.",
+            "No card is required for Bolt’s free plan."
+          ],
+          "value": true,
+          "source": 0
+        }
+      ]
+    },
+    "coderabbit": {
+      "sources": [
+        "https://www.coderabbit.ai/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Open-source repositories",
+          "free": true,
+          "limit": [
+            "مراجعات مجانية للمستودعات العامة بعد تثبيت CodeRabbit عبر GitHub أو GitLab.",
+            "Free reviews for public repositories after installing CodeRabbit via GitHub or GitLab."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "grammarly": {
+      "sources": [
+        "https://www.grammarly.com/plans"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "free": true,
+          "limit": [
+            "100 أمر لتوليد النص شهريًا.",
+            "100 text-generation prompts each month."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "writesonic": {
+      "sources": [
+        "https://writesonic.com/pricing"
+      ],
+      "plans": [
+        {
+          "name": "Starter",
+          "annualMonthly": 79,
+          "limit": [
+            "يتضمن 15 مقالًا بالذكاء الاصطناعي شهريًا. السعر عند الدفع السنوي.",
+            "Includes 15 AI articles per month. The price applies to annual billing."
+          ],
+          "source": 0
+        }
+      ],
+      "facts": []
+    },
+    "playht": {
+      "sources": [
+        "https://docs.play.ht/reference/models"
+      ],
+      "plans": [],
+      "facts": [
+        {
+          "key": "status",
+          "text": [
+            "ما زالت وثائق النماذج الصوتية منشورة، لكننا لم نتمكن من تأكيد إتاحة التسجيل أو أسعار التشغيل الحالية.",
+            "The voice-model documentation remains available. Current signup availability and operating prices could not be confirmed."
+          ],
+          "source": 0
+        }
+      ],
+      "availability": "uncertain"
+    }
+  }
+}
