@@ -1,0 +1,77 @@
+name: Atlas Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 5 * * 2'
+
+permissions: {}
+concurrency:
+  group: atlas-pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'omaralqweti/ai-atlas' && !github.event.repository.private && (github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Refresh public snapshots
+        env:
+          RUN_AUDIT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          set -eu
+          options=()
+          if [[ "$RUN_AUDIT" = true ]]; then options+=(--check); fi
+          python3 scripts/refresh.py --previous --catalog "$RUNNER_TEMP/tools.json" "${options[@]}"
+      - name: Build and validate public pages
+        run: |
+          set -eu
+          python3 scripts/build.py --output _site --catalog "$RUNNER_TEMP/tools.json"
+          python3 -m unittest discover -s scripts -p 'test_publishing.py'
+          test -s _site/sitemap.xml
+          test -s _site/ar/index.html
+          test -s _site/en/index.html
+          test ! -e _site/db
+          test ! -e _site/.git
+          for script in _site/*.js; do node --check "$script"; done
+      - name: Test mobile, offline browsing, accounts and Lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/atlas-qa" --no-audit --no-fund lighthouse@13.6.0 @electric-sql/pglite@0.6.1
+          export NODE_PATH="$RUNNER_TEMP/atlas-qa/node_modules"
+          node --test tests/community.mjs tests/closure.mjs
+          node scripts/quality.mjs _site
+          cat _site/quality.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish verified static build
+        id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
