@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build shareable, bilingual static Atlas pages using the standard library."""
 
+import hashlib
 import argparse
 import base64
 from collections import defaultdict
@@ -290,6 +291,15 @@ def build(output, catalog, radar):
                                       + urls + '</urlset>\n')
     (output / 'robots.txt').write_text('User-agent: *\nAllow: /ai-atlas/\nSitemap: ' + SITE + 'sitemap.xml\n')
     (output / '.nojekyll').write_text('')
+    worker = output / 'sw.js'
+    if worker.is_file():
+        digest = hashlib.sha256()
+        for asset in sorted(output.iterdir()):
+            if asset.is_file() and asset.name != 'sw.js' and asset.suffix in ('.js', '.html', '.json', '.css', '.webmanifest'):
+                digest.update(asset.name.encode())
+                digest.update(asset.read_bytes())
+        version = 'atlas-public-' + digest.hexdigest()[:16]
+        worker.write_text(re.sub(r"const version = 'atlas-public-[^']+';", f"const version = '{version}';", worker.read_text(), count=1))
     print(f'Built home + {len(routes)} bilingual directory, category and tool pages ({len(tools)} tools).')
 
 
