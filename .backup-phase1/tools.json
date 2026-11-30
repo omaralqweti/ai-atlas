@@ -1,0 +1,1182 @@
+[
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "General assistance",
+    "description_ar": "مساعد محادثة من OpenAI للكتابة والتلخيص والبرمجة والإجابة عن الأسئلة، ويتعامل مع الملفات والصور حسب الخطة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "url": "https://claude.ai",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Long documents",
+    "description_ar": "مساعد ذكاء اصطناعي من Anthropic معروف بتعامله مع المستندات الطويلة، ويساعد في الكتابة والتحليل والبرمجة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "url": "https://gemini.google.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Multimodal assistance",
+    "description_ar": "مساعد ذكاء اصطناعي من Google يتعامل مع النصوص والصور والملفات، ويرتبط بخدمات Google المختلفة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "microsoft-copilot",
+    "name": "Microsoft Copilot",
+    "url": "https://copilot.microsoft.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Everyday assistance",
+    "description_ar": "مساعد من Microsoft للمحادثة والبحث والكتابة، ويرتبط بويندوز وتطبيقات Microsoft.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "le-chat",
+    "name": "Le Chat",
+    "url": "https://chat.mistral.ai",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "General assistance",
+    "description_ar": "مساعد محادثة من شركة Mistral AI الفرنسية للأسئلة والكتابة والبرمجة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "poe",
+    "name": "Poe",
+    "url": "https://poe.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Multiple models",
+    "description_ar": "منصة من Quora تجمع عدة نماذج وروبوتات ذكاء اصطناعي في مكان واحد لتجربتها ومقارنتها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "url": "https://chat.deepseek.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Reasoning",
+    "description_ar": "مساعد من شركة DeepSeek الصينية، معروف بقدراته في الاستدلال وحل المسائل والبرمجة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "qwen",
+    "name": "Qwen",
+    "url": "https://chat.qwen.ai",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Multilingual assistance",
+    "description_ar": "مساعد ذكاء اصطناعي من Alibaba يدعم عدة لغات، وتتوفر عدة نماذج من عائلته بأوزان مفتوحة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "huggingchat",
+    "name": "HuggingChat",
+    "url": "https://huggingface.co/chat",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Open models",
+    "description_ar": "واجهة محادثة من Hugging Face تتيح تجربة نماذج مفتوحة المصدر دون إعداد تقني.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "you-com",
+    "name": "You.com",
+    "url": "https://you.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Research assistance",
+    "description_ar": "محرك بحث ومساعد ذكي يجمع نتائج الويب مع إجابات محادثية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "url": "https://perplexity.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Source discovery",
+    "description_ar": "محرك إجابات يبحث في الويب ويقدم ردوداً مختصرة مع عرض المصادر التي اعتمد عليها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "elicit",
+    "name": "Elicit",
+    "url": "https://elicit.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Literature review",
+    "description_ar": "مساعد بحثي يساعد في العثور على الأوراق العلمية وتلخيصها واستخراج المعلومات منها للمراجعات الأدبية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "consensus",
+    "name": "Consensus",
+    "url": "https://consensus.app",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Scientific questions",
+    "description_ar": "محرك بحث أكاديمي يجيب عن الأسئلة العلمية اعتماداً على نتائج الأبحاث المنشورة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "scite",
+    "name": "Scite",
+    "url": "https://scite.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Citation context",
+    "description_ar": "يبيّن كيف استشهدت الأبحاث الأخرى بالورقة العلمية: بالتأييد أو التعارض أو مجرد الذكر.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "researchrabbit",
+    "name": "ResearchRabbit",
+    "url": "https://researchrabbit.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Paper discovery",
+    "description_ar": "أداة لاكتشاف الأوراق العلمية المرتبطة وبناء مجموعات قراءة وخرائط تربط الأبحاث والمؤلفين.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "connected-papers",
+    "name": "Connected Papers",
+    "url": "https://connectedpapers.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Paper relationships",
+    "description_ar": "يرسم خريطة بصرية للأوراق العلمية المرتبطة بورقة معينة لمساعدتك على اكتشاف الأبحاث القريبة منها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "semantic-scholar",
+    "name": "Semantic Scholar",
+    "url": "https://semanticscholar.org",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Academic search",
+    "description_ar": "محرك بحث أكاديمي من معهد Allen للذكاء الاصطناعي يعرض ملخصات قصيرة للأوراق العلمية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "scispace",
+    "name": "SciSpace",
+    "url": "https://scispace.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Paper explanation",
+    "description_ar": "يساعد على قراءة الأوراق العلمية وشرح مقاطعها والبحث في الأدبيات العلمية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "notebooklm",
+    "name": "NotebookLM",
+    "url": "https://notebooklm.google.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Source-based notes",
+    "description_ar": "أداة من Google تبني ملخصات وملاحظات وأسئلة وأجوبة من المصادر التي ترفعها أنت.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "wolfram-alpha",
+    "name": "Wolfram Alpha",
+    "url": "https://wolframalpha.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Computational answers",
+    "description_ar": "محرك معرفة حسابي يحل المسائل الرياضية والعلمية ويعرض حسابات وبيانات منظمة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "url": "https://midjourney.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Artistic imagery",
+    "description_ar": "مولّد صور بالذكاء الاصطناعي معروف بأسلوبه الفني، ينشئ الصور من وصف نصي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "adobe-firefly",
+    "name": "Adobe Firefly",
+    "url": "https://firefly.adobe.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Creative imagery",
+    "description_ar": "أدوات توليد الصور وتعديلها من Adobe، وتتكامل مع تطبيقات Adobe الإبداعية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "ideogram",
+    "name": "Ideogram",
+    "url": "https://ideogram.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Text in images",
+    "description_ar": "مولّد صور يتميز بقدرته على كتابة نصوص واضحة داخل الصور مثل الملصقات والشعارات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "leonardo-ai",
+    "name": "Leonardo AI",
+    "url": "https://leonardo.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Visual assets",
+    "description_ar": "منصة لتوليد الصور والأصول البصرية، تُستخدم كثيراً في التصميم وتطوير الألعاب.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "recraft",
+    "name": "Recraft",
+    "url": "https://recraft.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Vector design",
+    "description_ar": "مولّد صور وتصاميم يدعم إنشاء رسوم متجهة وتصاميم بأسلوب موحّد.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "krea",
+    "name": "Krea",
+    "url": "https://krea.ai",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Visual exploration",
+    "description_ar": "أداة لتوليد الصور وتحسينها ورفع دقتها، مع إمكانية التوليد الفوري أثناء الرسم.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "playground",
+    "name": "Playground",
+    "url": "https://playground.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Design assets",
+    "description_ar": "منصة لتوليد الصور وتعديلها وتصميم الأفكار البصرية بواجهة شبيهة بلوحة التصميم.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "freepik",
+    "name": "Freepik",
+    "url": "https://freepik.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Creative assets",
+    "description_ar": "منصة أصول بصرية من صور وأيقونات وقوالب، مع أدوات توليد صور وفيديو بالذكاء الاصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "nightcafe",
+    "name": "NightCafe",
+    "url": "https://nightcafe.studio",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Digital art",
+    "description_ar": "منصة لتوليد الفن الرقمي بعدة نماذج، مع مجتمع لمشاركة الأعمال.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "clipdrop",
+    "name": "Clipdrop",
+    "url": "https://clipdrop.co",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Image editing",
+    "description_ar": "أدوات سريعة لتعديل الصور بالذكاء الاصطناعي مثل إزالة الخلفية والعناصر ورفع الدقة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "photoroom",
+    "name": "Photoroom",
+    "url": "https://photoroom.com",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Product photos",
+    "description_ar": "تطبيق لتحرير صور المنتجات: إزالة الخلفية وإنشاء خلفيات ومشاهد مناسبة للمتاجر.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "runway",
+    "name": "Runway",
+    "url": "https://runwayml.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Video generation",
+    "description_ar": "منصة لتوليد الفيديو وتحريره بالذكاء الاصطناعي، تُستخدم في المحتوى الإبداعي والأفلام القصيرة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "pika",
+    "name": "Pika",
+    "url": "https://pika.art",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Short clips",
+    "description_ar": "أداة لتوليد مقاطع فيديو قصيرة من النص أو الصور مع مؤثرات إبداعية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "luma",
+    "name": "Luma",
+    "url": "https://lumalabs.ai",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Motion generation",
+    "description_ar": "أدوات من Luma لتوليد الفيديو والصور من النصوص والصور المرجعية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "kling",
+    "name": "Kling",
+    "url": "https://klingai.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Video generation",
+    "description_ar": "مولّد فيديو من شركة Kuaishou يحوّل النصوص أو الصور إلى مقاطع.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "synthesia",
+    "name": "Synthesia",
+    "url": "https://synthesia.io",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Presenter videos",
+    "description_ar": "ينتج فيديوهات بمقدّمين افتراضيين (أفاتار) يقرؤون نصاً تكتبه، مناسب للتدريب والعروض داخل الشركات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "heygen",
+    "name": "HeyGen",
+    "url": "https://heygen.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Avatar videos",
+    "description_ar": "ينشئ فيديوهات بأفاتار ناطق، ويدعم ترجمة الفيديو ودبلجته إلى عدة لغات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "veed",
+    "name": "VEED",
+    "url": "https://veed.io",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Video editing",
+    "description_ar": "محرر فيديو عبر المتصفح مع ترجمات تلقائية وأدوات ذكاء اصطناعي للتحسين.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "kapwing",
+    "name": "Kapwing",
+    "url": "https://kapwing.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Social videos",
+    "description_ar": "محرر فيديو عبر الويب لمحتوى التواصل الاجتماعي مع ترجمات وأدوات ذكية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "descript",
+    "name": "Descript",
+    "url": "https://descript.com",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Transcript editing",
+    "description_ar": "يحرر الفيديو والصوت عن طريق تعديل النص المفرَّغ منهما كأنه مستند.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "opusclip",
+    "name": "OpusClip",
+    "url": "https://opus.pro",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Short clips",
+    "description_ar": "يحوّل الفيديوهات الطويلة إلى مقاطع قصيرة جاهزة للنشر على منصات التواصل.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "invideo",
+    "name": "InVideo",
+    "url": "https://invideo.io",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Script to video",
+    "description_ar": "ينتج فيديو من نص أو فكرة تلقائياً مع مشاهد وتعليق صوتي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "fliki",
+    "name": "Fliki",
+    "url": "https://fliki.ai",
+    "category": "Video",
+    "category_ar": "الفيديو",
+    "focus": "Narrated videos",
+    "description_ar": "يحوّل النصوص والمقالات إلى فيديوهات بتعليق صوتي واقعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "url": "https://cursor.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code editing",
+    "description_ar": "محرر أكواد مبني حول الذكاء الاصطناعي، يتيح الدردشة مع مشروعك وتعديل الملفات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "github-copilot",
+    "name": "GitHub Copilot",
+    "url": "https://github.com/features/copilot",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code suggestions",
+    "description_ar": "مساعد برمجة من GitHub يقترح الأكواد داخل المحرر ويجيب عن أسئلة البرمجة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "windsurf",
+    "name": "Windsurf",
+    "url": "https://windsurf.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "IDE assistance",
+    "description_ar": "بيئة تطوير مدعومة بالذكاء الاصطناعي مع وكيل برمجي يساعد في تعديل المشاريع.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "replit",
+    "name": "Replit",
+    "url": "https://replit.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Browser development",
+    "description_ar": "بيئة برمجة داخل المتصفح مع مساعد ذكي لبناء التطبيقات ونشرها بسرعة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "tabnine",
+    "name": "Tabnine",
+    "url": "https://tabnine.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code completion",
+    "description_ar": "مساعد لإكمال الأكواد داخل المحرر، يركّز على الخصوصية ويوفر خيارات للمؤسسات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "continue",
+    "name": "Continue",
+    "url": "https://continue.dev",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "IDE integration",
+    "description_ar": "إضافة مفتوحة المصدر للمحررات تربط نماذج الذكاء الاصطناعي بمشروعك البرمجي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "aider",
+    "name": "Aider",
+    "url": "https://aider.chat",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Terminal coding",
+    "description_ar": "أداة مفتوحة المصدر تعمل من الطرفية لتعديل الكود بالتعاون مع نموذج ذكاء اصطناعي، وتحفظ التعديلات في git.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "sourcegraph",
+    "name": "Sourcegraph",
+    "url": "https://sourcegraph.com",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code search",
+    "description_ar": "منصة للبحث في قواعد الأكواد الكبيرة وفهمها وتتبع التغييرات فيها، مع مساعدات ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "v0",
+    "name": "v0",
+    "url": "https://v0.dev",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "UI prototypes",
+    "description_ar": "أداة من Vercel تولّد واجهات مواقع (React) من وصف نصي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "bolt",
+    "name": "Bolt",
+    "url": "https://bolt.new",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Web prototypes",
+    "description_ar": "يبني تطبيقات ويب من وصف نصي داخل المتصفح ويشغّلها فوراً.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "lovable",
+    "name": "Lovable",
+    "url": "https://lovable.dev",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "App prototypes",
+    "description_ar": "يحوّل فكرتك إلى تطبيق ويب عبر المحادثة، دون الحاجة إلى خبرة برمجية كبيرة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "coderabbit",
+    "name": "CodeRabbit",
+    "url": "https://coderabbit.ai",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Code review",
+    "description_ar": "مراجع أكواد آلي يعلّق على طلبات الدمج (Pull Requests) ويقترح تحسينات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "grammarly",
+    "name": "Grammarly",
+    "url": "https://grammarly.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Grammar",
+    "description_ar": "مدقق للكتابة يصحح القواعد والإملاء ويحسّن الأسلوب، ويعمل بشكل أساسي مع الإنجليزية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "quillbot",
+    "name": "QuillBot",
+    "url": "https://quillbot.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Paraphrasing",
+    "description_ar": "أداة لإعادة صياغة النصوص وتلخيصها وتدقيقها لغوياً.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "wordtune",
+    "name": "Wordtune",
+    "url": "https://wordtune.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Rewriting",
+    "description_ar": "يعيد صياغة الجمل ويقترح بدائل لتحسين الأسلوب والوضوح.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "jasper",
+    "name": "Jasper",
+    "url": "https://jasper.ai",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Marketing copy",
+    "description_ar": "منصة كتابة تسويقية للشركات مع قوالب ودعم لنبرة العلامة التجارية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "copy-ai",
+    "name": "Copy.ai",
+    "url": "https://copy.ai",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Business copy",
+    "description_ar": "يولّد نصوصاً تسويقية ويساعد في أتمتة مهام المحتوى والمبيعات للفرق.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "writesonic",
+    "name": "Writesonic",
+    "url": "https://writesonic.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Content drafts",
+    "description_ar": "منصة لكتابة المقالات والإعلانات والمحتوى التسويقي، مع أدوات لتحسين الظهور في محركات البحث.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "sudowrite",
+    "name": "Sudowrite",
+    "url": "https://sudowrite.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Creative writing",
+    "description_ar": "أداة كتابة إبداعية للروائيين تساعد في تطوير القصص والمشاهد والأفكار.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "languagetool",
+    "name": "LanguageTool",
+    "url": "https://languagetool.org",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Proofreading",
+    "description_ar": "مدقق إملائي ونحوي يدعم عشرات اللغات، ومنها العربية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "prowritingaid",
+    "name": "ProWritingAid",
+    "url": "https://prowritingaid.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Editing",
+    "description_ar": "محرر ومدقق للكتابة يقدم تقارير مفصلة عن الأسلوب والبنية، مفيد للكتّاب.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "rytr",
+    "name": "Rytr",
+    "url": "https://rytr.me",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Short drafts",
+    "description_ar": "أداة لكتابة مسودات قصيرة مثل المنشورات والإعلانات والرسائل بسرعة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Voice synthesis",
+    "description_ar": "تحويل النص إلى كلام بأصوات واقعية، مع استنساخ الأصوات والدبلجة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "murf",
+    "name": "Murf",
+    "url": "https://murf.ai",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Narration",
+    "description_ar": "استوديو تعليق صوتي يحوّل النص إلى كلام بأصوات متعددة للعروض والفيديوهات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "speechify",
+    "name": "Speechify",
+    "url": "https://speechify.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Reading aloud",
+    "description_ar": "تطبيق يقرأ لك النصوص والمستندات بصوت عالٍ، مفيد للدراسة وتوفير وقت القراءة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "auphonic",
+    "name": "Auphonic",
+    "url": "https://auphonic.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Audio cleanup",
+    "description_ar": "يحسّن جودة التسجيلات الصوتية تلقائياً: ضبط مستوى الصوت وتقليل الضجيج، مفيد للبودكاست.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "krisp",
+    "name": "Krisp",
+    "url": "https://krisp.ai",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Noise reduction",
+    "description_ar": "يزيل ضجيج الخلفية والصدى من المكالمات والاجتماعات، ويفرّغ الاجتماعات نصياً.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "adobe-podcast",
+    "name": "Adobe Podcast",
+    "url": "https://podcast.adobe.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech enhancement",
+    "description_ar": "أدوات من Adobe لتحسين الصوت البشري وإزالة الضجيج وجعل التسجيلات أوضح.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "suno",
+    "name": "Suno",
+    "url": "https://suno.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Music generation",
+    "description_ar": "يولّد أغاني كاملة بكلمات وموسيقى من وصف نصي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "udio",
+    "name": "Udio",
+    "url": "https://udio.com",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Music generation",
+    "description_ar": "يولّد موسيقى وأغاني من وصف نصي مع خيارات للأنماط والتعديل.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "soundraw",
+    "name": "Soundraw",
+    "url": "https://soundraw.io",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Background music",
+    "description_ar": "يولّد موسيقى خلفية قابلة للتخصيص في المدة والمزاج، مناسبة للفيديوهات والمشاريع.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "url": "https://canva.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Graphic design",
+    "description_ar": "منصة تصميم سهلة بالسحب والإفلات للعروض والمنشورات والشعارات، مع أدوات ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "gamma",
+    "name": "Gamma",
+    "url": "https://gamma.app",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Presentations",
+    "description_ar": "ينشئ عروضاً تقديمية ومستندات وصفحات ويب من وصف نصي بسرعة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "beautiful-ai",
+    "name": "Beautiful.ai",
+    "url": "https://beautiful.ai",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Slide layouts",
+    "description_ar": "أداة عروض تقديمية تنسّق الشرائح تلقائياً بحسب قوالب ذكية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "pitch",
+    "name": "Pitch",
+    "url": "https://pitch.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Presentations",
+    "description_ar": "أداة عروض تقديمية تعاونية للفرق، مع قوالب ومزايا ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "slidesai",
+    "name": "SlidesAI",
+    "url": "https://slidesai.io",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Slide drafts",
+    "description_ar": "يحوّل النصوص إلى مسودات شرائح عروض تقديمية جاهزة للتحرير.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "url": "https://figma.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Interface design",
+    "description_ar": "أداة لتصميم الواجهات والتعاون على التصاميم عبر المتصفح، مع مزايا ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "uizard",
+    "name": "Uizard",
+    "url": "https://uizard.io",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "UI mockups",
+    "description_ar": "ينتج نماذج أولية لواجهات التطبيقات والمواقع من وصف نصي أو رسم يدوي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "framer",
+    "name": "Framer",
+    "url": "https://framer.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Web design",
+    "description_ar": "أداة لتصميم المواقع ونشرها بصرياً، مع مزايا ذكاء اصطناعي لإنشاء الصفحات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "relume",
+    "name": "Relume",
+    "url": "https://relume.io",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Site planning",
+    "description_ar": "يخطط هيكل المواقع (خريطة الموقع والمخططات الأولية) بالذكاء الاصطناعي، ويصدّرها لأدوات مثل Figma وWebflow.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "looka",
+    "name": "Looka",
+    "url": "https://looka.com",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "Logo concepts",
+    "description_ar": "يولّد أفكاراً لشعارات وهوية بصرية بحسب اسم نشاطك واختياراتك.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "notion-ai",
+    "name": "Notion AI",
+    "url": "https://notion.so",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Workspace writing",
+    "description_ar": "مساعد ذكاء اصطناعي داخل Notion للكتابة والتلخيص والبحث في مساحة عملك.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "clickup",
+    "name": "ClickUp",
+    "url": "https://clickup.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Task management",
+    "description_ar": "منصة شاملة لإدارة المهام والمشاريع، مع مساعد ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "url": "https://asana.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Project workflows",
+    "description_ar": "أداة لإدارة المشاريع وسير العمل في الفرق، مع مزايا ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "monday",
+    "name": "Monday",
+    "url": "https://monday.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Work management",
+    "description_ar": "منصة بصرية لإدارة العمل والمشاريع، مع مزايا ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "zapier",
+    "name": "Zapier",
+    "url": "https://zapier.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Automation",
+    "description_ar": "يربط بين آلاف التطبيقات لأتمتة المهام المتكررة دون برمجة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "make",
+    "name": "Make",
+    "url": "https://make.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Workflow automation",
+    "description_ar": "منصة أتمتة مرئية تربط التطبيقات وتبني سيناريوهات عمل متقدمة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "otter",
+    "name": "Otter",
+    "url": "https://otter.ai",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Meeting notes",
+    "description_ar": "يسجّل الاجتماعات ويفرّغها نصياً ويلخصها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "fireflies",
+    "name": "Fireflies",
+    "url": "https://fireflies.ai",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Meeting summaries",
+    "description_ar": "يسجّل اجتماعات الفيديو ويفرّغها ويلخصها ويتيح البحث فيها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "fathom",
+    "name": "Fathom",
+    "url": "https://fathom.video",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Meeting notes",
+    "description_ar": "مساعد لتسجيل اجتماعات الفيديو وتلخيصها واستخراج النقاط المهمة منها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "tactiq",
+    "name": "Tactiq",
+    "url": "https://tactiq.io",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Transcripts",
+    "description_ar": "إضافة للمتصفح تفرّغ اجتماعات Google Meet وZoom وTeams نصياً وتلخصها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "mem",
+    "name": "Mem",
+    "url": "https://mem.ai",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Knowledge notes",
+    "description_ar": "تطبيق ملاحظات يرتّب أفكارك ويساعدك على استرجاعها بالذكاء الاصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "taskade",
+    "name": "Taskade",
+    "url": "https://taskade.com",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Task planning",
+    "description_ar": "مساحة عمل للمهام والملاحظات والخرائط الذهنية، مع وكلاء ذكاء اصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "khan-academy",
+    "name": "Khan Academy",
+    "url": "https://khanacademy.org",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Guided learning",
+    "description_ar": "منصة تعليمية مجانية بدروس وتمارين في مواد كثيرة، مع مساعد تعليمي بالذكاء الاصطناعي اسمه Khanmigo.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "quizlet",
+    "name": "Quizlet",
+    "url": "https://quizlet.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Flashcards",
+    "description_ar": "بطاقات تعليمية واختبارات للمراجعة والحفظ، مع أدوات مذاكرة ذكية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "photomath",
+    "name": "Photomath",
+    "url": "https://photomath.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Math explanations",
+    "description_ar": "يحل مسائل الرياضيات عبر تصويرها ويشرح خطوات الحل.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "socratic",
+    "name": "Socratic",
+    "url": "https://socratic.org",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Study support",
+    "description_ar": "تطبيق من Google يساعد طلاب المدارس على فهم الواجبات بشروحات ومصادر.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "url": "https://duolingo.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Language practice",
+    "description_ar": "تطبيق لتعلم اللغات بتمارين قصيرة وتحديات يومية.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "deepl",
+    "name": "DeepL",
+    "url": "https://deepl.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Translation",
+    "description_ar": "مترجم يشتهر بجودة صياغة الترجمة، ويدعم عدداً كبيراً من اللغات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "google-translate",
+    "name": "Google Translate",
+    "url": "https://translate.google.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Translation",
+    "description_ar": "مترجم من Google للنصوص والمواقع والمحادثات والصور بعدد كبير من اللغات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "mathway",
+    "name": "Mathway",
+    "url": "https://mathway.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Math practice",
+    "description_ar": "يحل مسائل الرياضيات ويعرض خطوات الحل.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "brisk-teaching",
+    "name": "Brisk Teaching",
+    "url": "https://briskteaching.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Teaching support",
+    "description_ar": "إضافة للمعلمين تساعد في إعداد الدروس والتقييم والتغذية الراجعة داخل أدوات مثل Google Docs.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "magicschool",
+    "name": "MagicSchool",
+    "url": "https://magicschool.ai",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Lesson planning",
+    "description_ar": "منصة تساعد المعلمين في تخطيط الدروس وإعداد الاختبارات والأنشطة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "diffit",
+    "name": "Diffit",
+    "url": "https://diffit.me",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Learning materials",
+    "description_ar": "ينشئ مواد تعليمية مكيّفة لمستويات القراءة المختلفة من نص أو موضوع.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "explainpaper",
+    "name": "Explainpaper",
+    "url": "https://explainpaper.com",
+    "category": "Learning",
+    "category_ar": "التعليم",
+    "focus": "Paper explanations",
+    "description_ar": "يشرح مقاطع الأوراق العلمية المعقدة بلغة أبسط.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "julius-ai",
+    "name": "Julius AI",
+    "url": "https://julius.ai",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Data exploration",
+    "description_ar": "يحلل البيانات ويرسم المخططات عبر الدردشة بعد رفع ملفات Excel أو CSV.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "rows",
+    "name": "Rows",
+    "url": "https://rows.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Spreadsheets",
+    "description_ar": "جدول بيانات حديث يتكامل مع مصادر البيانات ويضيف تحليلاً بالذكاء الاصطناعي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "akkio",
+    "name": "Akkio",
+    "url": "https://akkio.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Analytics",
+    "description_ar": "منصة تحليلات وتنبؤات للأعمال دون الحاجة إلى برمجة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "datarobot",
+    "name": "DataRobot",
+    "url": "https://datarobot.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Predictive analytics",
+    "description_ar": "منصة مؤسسية لبناء نماذج التعلم الآلي ونشرها وإدارتها.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "obviously-ai",
+    "name": "Obviously AI",
+    "url": "https://obviously.ai",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Predictive modeling",
+    "description_ar": "يبني نماذج تنبؤية من بياناتك دون كتابة كود.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "tableau",
+    "name": "Tableau",
+    "url": "https://tableau.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Visual analytics",
+    "description_ar": "أداة لعرض البيانات ولوحات المتابعة التفاعلية، تُستخدم كثيراً في المؤسسات.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "power-bi",
+    "name": "Power BI",
+    "url": "https://powerbi.microsoft.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Business analytics",
+    "description_ar": "أداة من Microsoft لتحليل البيانات وبناء التقارير ولوحات المتابعة.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "hex",
+    "name": "Hex",
+    "url": "https://hex.tech",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Data notebooks",
+    "description_ar": "مساحة عمل تعاونية لدفاتر البيانات (SQL وPython) مع لوحات ومساعد ذكي.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "dataiku",
+    "name": "Dataiku",
+    "url": "https://dataiku.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Data workflows",
+    "description_ar": "منصة مؤسسية لبناء مشاريع البيانات والتعلم الآلي بتعاون الفرق.",
+    "pricing": "unknown"
+  },
+  {
+    "id": "h2o-ai",
+    "name": "H2O.ai",
+    "url": "https://h2o.ai",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Machine learning",
+    "description_ar": "منصة تعلم آلي ونماذج ذكاء اصطناعي، منها مكتبات مفتوحة المصدر.",
+    "pricing": "unknown"
+  }
+]
