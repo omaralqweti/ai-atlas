@@ -6,7 +6,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "General assistance",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد محادثة من OpenAI للكتابة والتلخيص والبرمجة والإجابة عن الأسئلة، ويتعامل مع الملفات والصور حسب الخطة.",
     "pricing": "unknown"
   },
   {
@@ -16,7 +16,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Long documents",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد ذكاء اصطناعي من Anthropic معروف بتعامله مع المستندات الطويلة، ويساعد في الكتابة والتحليل والبرمجة.",
     "pricing": "unknown"
   },
   {
@@ -26,7 +26,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Multimodal assistance",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد ذكاء اصطناعي من Google يتعامل مع النصوص والصور والملفات، ويرتبط بخدمات Google المختلفة.",
     "pricing": "unknown"
   },
   {
@@ -36,7 +36,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Everyday assistance",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد من Microsoft للمحادثة والبحث والكتابة، ويرتبط بويندوز وتطبيقات Microsoft.",
     "pricing": "unknown"
   },
   {
@@ -46,7 +46,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "General assistance",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد محادثة من شركة Mistral AI الفرنسية للأسئلة والكتابة والبرمجة.",
     "pricing": "unknown"
   },
   {
@@ -56,7 +56,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Multiple models",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة من Quora تجمع عدة نماذج وروبوتات ذكاء اصطناعي في مكان واحد لتجربتها ومقارنتها.",
     "pricing": "unknown"
   },
   {
@@ -66,7 +66,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Reasoning",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد من شركة DeepSeek الصينية، معروف بقدراته في الاستدلال وحل المسائل والبرمجة.",
     "pricing": "unknown"
   },
   {
@@ -76,7 +76,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Multilingual assistance",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد ذكاء اصطناعي من Alibaba يدعم عدة لغات، وتتوفر عدة نماذج من عائلته بأوزان مفتوحة.",
     "pricing": "unknown"
   },
   {
@@ -86,7 +86,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Open models",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "واجهة محادثة من Hugging Face تتيح تجربة نماذج مفتوحة المصدر دون إعداد تقني.",
     "pricing": "unknown"
   },
   {
@@ -96,7 +96,7 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "Research assistance",
-    "description_ar": "أداة ضمن مجال المحادثة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرك بحث ومساعد ذكي يجمع نتائج الويب مع إجابات محادثية.",
     "pricing": "unknown"
   },
   {
@@ -106,7 +106,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Source discovery",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرك إجابات يبحث في الويب ويقدم ردوداً مختصرة مع عرض المصادر التي اعتمد عليها.",
     "pricing": "unknown"
   },
   {
@@ -116,7 +116,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Literature review",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد بحثي يساعد في العثور على الأوراق العلمية وتلخيصها واستخراج المعلومات منها للمراجعات الأدبية.",
     "pricing": "unknown"
   },
   {
@@ -126,7 +126,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Scientific questions",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرك بحث أكاديمي يجيب عن الأسئلة العلمية اعتماداً على نتائج الأبحاث المنشورة.",
     "pricing": "unknown"
   },
   {
@@ -136,7 +136,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Citation context",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يبيّن كيف استشهدت الأبحاث الأخرى بالورقة العلمية: بالتأييد أو التعارض أو مجرد الذكر.",
     "pricing": "unknown"
   },
   {
@@ -146,7 +146,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Paper discovery",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لاكتشاف الأوراق العلمية المرتبطة وبناء مجموعات قراءة وخرائط تربط الأبحاث والمؤلفين.",
     "pricing": "unknown"
   },
   {
@@ -156,7 +156,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Paper relationships",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يرسم خريطة بصرية للأوراق العلمية المرتبطة بورقة معينة لمساعدتك على اكتشاف الأبحاث القريبة منها.",
     "pricing": "unknown"
   },
   {
@@ -166,7 +166,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Academic search",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرك بحث أكاديمي من معهد Allen للذكاء الاصطناعي يعرض ملخصات قصيرة للأوراق العلمية.",
     "pricing": "unknown"
   },
   {
@@ -176,7 +176,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Paper explanation",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يساعد على قراءة الأوراق العلمية وشرح مقاطعها والبحث في الأدبيات العلمية.",
     "pricing": "unknown"
   },
   {
@@ -186,7 +186,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Source-based notes",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة من Google تبني ملخصات وملاحظات وأسئلة وأجوبة من المصادر التي ترفعها أنت.",
     "pricing": "unknown"
   },
   {
@@ -196,7 +196,7 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Computational answers",
-    "description_ar": "أداة ضمن مجال البحث؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرك معرفة حسابي يحل المسائل الرياضية والعلمية ويعرض حسابات وبيانات منظمة.",
     "pricing": "unknown"
   },
   {
@@ -206,7 +206,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Artistic imagery",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مولّد صور بالذكاء الاصطناعي معروف بأسلوبه الفني، ينشئ الصور من وصف نصي.",
     "pricing": "unknown"
   },
   {
@@ -216,7 +216,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Creative imagery",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أدوات توليد الصور وتعديلها من Adobe، وتتكامل مع تطبيقات Adobe الإبداعية.",
     "pricing": "unknown"
   },
   {
@@ -226,7 +226,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Text in images",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مولّد صور يتميز بقدرته على كتابة نصوص واضحة داخل الصور مثل الملصقات والشعارات.",
     "pricing": "unknown"
   },
   {
@@ -236,7 +236,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Visual assets",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة لتوليد الصور والأصول البصرية، تُستخدم كثيراً في التصميم وتطوير الألعاب.",
     "pricing": "unknown"
   },
   {
@@ -246,7 +246,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Vector design",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مولّد صور وتصاميم يدعم إنشاء رسوم متجهة وتصاميم بأسلوب موحّد.",
     "pricing": "unknown"
   },
   {
@@ -256,7 +256,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Visual exploration",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لتوليد الصور وتحسينها ورفع دقتها، مع إمكانية التوليد الفوري أثناء الرسم.",
     "pricing": "unknown"
   },
   {
@@ -266,7 +266,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Design assets",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة لتوليد الصور وتعديلها وتصميم الأفكار البصرية بواجهة شبيهة بلوحة التصميم.",
     "pricing": "unknown"
   },
   {
@@ -276,7 +276,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Creative assets",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة أصول بصرية من صور وأيقونات وقوالب، مع أدوات توليد صور وفيديو بالذكاء الاصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -286,17 +286,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Digital art",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
-    "pricing": "unknown"
-  },
-  {
-    "id": "dreamstudio",
-    "name": "DreamStudio",
-    "url": "https://dreamstudio.ai",
-    "category": "Images",
-    "category_ar": "الصور",
-    "focus": "Image generation",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة لتوليد الفن الرقمي بعدة نماذج، مع مجتمع لمشاركة الأعمال.",
     "pricing": "unknown"
   },
   {
@@ -306,7 +296,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Image editing",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أدوات سريعة لتعديل الصور بالذكاء الاصطناعي مثل إزالة الخلفية والعناصر ورفع الدقة.",
     "pricing": "unknown"
   },
   {
@@ -316,7 +306,7 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Product photos",
-    "description_ar": "أداة ضمن مجال الصور؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "تطبيق لتحرير صور المنتجات: إزالة الخلفية وإنشاء خلفيات ومشاهد مناسبة للمتاجر.",
     "pricing": "unknown"
   },
   {
@@ -326,7 +316,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Video generation",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة لتوليد الفيديو وتحريره بالذكاء الاصطناعي، تُستخدم في المحتوى الإبداعي والأفلام القصيرة.",
     "pricing": "unknown"
   },
   {
@@ -336,7 +326,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Short clips",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لتوليد مقاطع فيديو قصيرة من النص أو الصور مع مؤثرات إبداعية.",
     "pricing": "unknown"
   },
   {
@@ -346,7 +336,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Motion generation",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أدوات من Luma لتوليد الفيديو والصور من النصوص والصور المرجعية.",
     "pricing": "unknown"
   },
   {
@@ -356,7 +346,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Video generation",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مولّد فيديو من شركة Kuaishou يحوّل النصوص أو الصور إلى مقاطع.",
     "pricing": "unknown"
   },
   {
@@ -366,7 +356,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Presenter videos",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "ينتج فيديوهات بمقدّمين افتراضيين (أفاتار) يقرؤون نصاً تكتبه، مناسب للتدريب والعروض داخل الشركات.",
     "pricing": "unknown"
   },
   {
@@ -376,7 +366,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Avatar videos",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "ينشئ فيديوهات بأفاتار ناطق، ويدعم ترجمة الفيديو ودبلجته إلى عدة لغات.",
     "pricing": "unknown"
   },
   {
@@ -386,7 +376,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Video editing",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرر فيديو عبر المتصفح مع ترجمات تلقائية وأدوات ذكاء اصطناعي للتحسين.",
     "pricing": "unknown"
   },
   {
@@ -396,7 +386,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Social videos",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرر فيديو عبر الويب لمحتوى التواصل الاجتماعي مع ترجمات وأدوات ذكية.",
     "pricing": "unknown"
   },
   {
@@ -406,7 +396,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Transcript editing",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحرر الفيديو والصوت عن طريق تعديل النص المفرَّغ منهما كأنه مستند.",
     "pricing": "unknown"
   },
   {
@@ -416,7 +406,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Short clips",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحوّل الفيديوهات الطويلة إلى مقاطع قصيرة جاهزة للنشر على منصات التواصل.",
     "pricing": "unknown"
   },
   {
@@ -426,7 +416,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Script to video",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "ينتج فيديو من نص أو فكرة تلقائياً مع مشاهد وتعليق صوتي.",
     "pricing": "unknown"
   },
   {
@@ -436,7 +426,7 @@
     "category": "Video",
     "category_ar": "الفيديو",
     "focus": "Narrated videos",
-    "description_ar": "أداة ضمن مجال الفيديو؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحوّل النصوص والمقالات إلى فيديوهات بتعليق صوتي واقعي.",
     "pricing": "unknown"
   },
   {
@@ -446,7 +436,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Code editing",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرر أكواد مبني حول الذكاء الاصطناعي، يتيح الدردشة مع مشروعك وتعديل الملفات.",
     "pricing": "unknown"
   },
   {
@@ -456,7 +446,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Code suggestions",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد برمجة من GitHub يقترح الأكواد داخل المحرر ويجيب عن أسئلة البرمجة.",
     "pricing": "unknown"
   },
   {
@@ -466,7 +456,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "IDE assistance",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "بيئة تطوير مدعومة بالذكاء الاصطناعي مع وكيل برمجي يساعد في تعديل المشاريع.",
     "pricing": "unknown"
   },
   {
@@ -476,7 +466,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Browser development",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "بيئة برمجة داخل المتصفح مع مساعد ذكي لبناء التطبيقات ونشرها بسرعة.",
     "pricing": "unknown"
   },
   {
@@ -486,7 +476,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Code completion",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد لإكمال الأكواد داخل المحرر، يركّز على الخصوصية ويوفر خيارات للمؤسسات.",
     "pricing": "unknown"
   },
   {
@@ -496,7 +486,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "IDE integration",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "إضافة مفتوحة المصدر للمحررات تربط نماذج الذكاء الاصطناعي بمشروعك البرمجي.",
     "pricing": "unknown"
   },
   {
@@ -506,7 +496,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Terminal coding",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة مفتوحة المصدر تعمل من الطرفية لتعديل الكود بالتعاون مع نموذج ذكاء اصطناعي، وتحفظ التعديلات في git.",
     "pricing": "unknown"
   },
   {
@@ -516,7 +506,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Code search",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة للبحث في قواعد الأكواد الكبيرة وفهمها وتتبع التغييرات فيها، مع مساعدات ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -526,7 +516,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "UI prototypes",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة من Vercel تولّد واجهات مواقع (React) من وصف نصي.",
     "pricing": "unknown"
   },
   {
@@ -536,7 +526,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Web prototypes",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يبني تطبيقات ويب من وصف نصي داخل المتصفح ويشغّلها فوراً.",
     "pricing": "unknown"
   },
   {
@@ -546,7 +536,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "App prototypes",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحوّل فكرتك إلى تطبيق ويب عبر المحادثة، دون الحاجة إلى خبرة برمجية كبيرة.",
     "pricing": "unknown"
   },
   {
@@ -556,7 +546,7 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Code review",
-    "description_ar": "أداة ضمن مجال البرمجة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مراجع أكواد آلي يعلّق على طلبات الدمج (Pull Requests) ويقترح تحسينات.",
     "pricing": "unknown"
   },
   {
@@ -566,7 +556,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Grammar",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مدقق للكتابة يصحح القواعد والإملاء ويحسّن الأسلوب، ويعمل بشكل أساسي مع الإنجليزية.",
     "pricing": "unknown"
   },
   {
@@ -576,7 +566,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Paraphrasing",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لإعادة صياغة النصوص وتلخيصها وتدقيقها لغوياً.",
     "pricing": "unknown"
   },
   {
@@ -586,7 +576,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Rewriting",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يعيد صياغة الجمل ويقترح بدائل لتحسين الأسلوب والوضوح.",
     "pricing": "unknown"
   },
   {
@@ -596,7 +586,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Marketing copy",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة كتابة تسويقية للشركات مع قوالب ودعم لنبرة العلامة التجارية.",
     "pricing": "unknown"
   },
   {
@@ -606,7 +596,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Business copy",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يولّد نصوصاً تسويقية ويساعد في أتمتة مهام المحتوى والمبيعات للفرق.",
     "pricing": "unknown"
   },
   {
@@ -616,7 +606,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Content drafts",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة لكتابة المقالات والإعلانات والمحتوى التسويقي، مع أدوات لتحسين الظهور في محركات البحث.",
     "pricing": "unknown"
   },
   {
@@ -626,7 +616,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Creative writing",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة كتابة إبداعية للروائيين تساعد في تطوير القصص والمشاهد والأفكار.",
     "pricing": "unknown"
   },
   {
@@ -636,7 +626,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Proofreading",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مدقق إملائي ونحوي يدعم عشرات اللغات، ومنها العربية.",
     "pricing": "unknown"
   },
   {
@@ -646,7 +636,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Editing",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "محرر ومدقق للكتابة يقدم تقارير مفصلة عن الأسلوب والبنية، مفيد للكتّاب.",
     "pricing": "unknown"
   },
   {
@@ -656,7 +646,7 @@
     "category": "Writing",
     "category_ar": "الكتابة",
     "focus": "Short drafts",
-    "description_ar": "أداة ضمن مجال الكتابة؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لكتابة مسودات قصيرة مثل المنشورات والإعلانات والرسائل بسرعة.",
     "pricing": "unknown"
   },
   {
@@ -666,7 +656,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Voice synthesis",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "تحويل النص إلى كلام بأصوات واقعية، مع استنساخ الأصوات والدبلجة.",
     "pricing": "unknown"
   },
   {
@@ -676,17 +666,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Narration",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
-    "pricing": "unknown"
-  },
-  {
-    "id": "playht",
-    "name": "PlayHT",
-    "url": "https://play.ht",
-    "category": "Audio",
-    "category_ar": "الصوت",
-    "focus": "Voice synthesis",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "استوديو تعليق صوتي يحوّل النص إلى كلام بأصوات متعددة للعروض والفيديوهات.",
     "pricing": "unknown"
   },
   {
@@ -696,7 +676,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Reading aloud",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "تطبيق يقرأ لك النصوص والمستندات بصوت عالٍ، مفيد للدراسة وتوفير وقت القراءة.",
     "pricing": "unknown"
   },
   {
@@ -706,7 +686,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Audio cleanup",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحسّن جودة التسجيلات الصوتية تلقائياً: ضبط مستوى الصوت وتقليل الضجيج، مفيد للبودكاست.",
     "pricing": "unknown"
   },
   {
@@ -716,7 +696,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Noise reduction",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يزيل ضجيج الخلفية والصدى من المكالمات والاجتماعات، ويفرّغ الاجتماعات نصياً.",
     "pricing": "unknown"
   },
   {
@@ -726,7 +706,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Speech enhancement",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أدوات من Adobe لتحسين الصوت البشري وإزالة الضجيج وجعل التسجيلات أوضح.",
     "pricing": "unknown"
   },
   {
@@ -736,7 +716,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Music generation",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يولّد أغاني كاملة بكلمات وموسيقى من وصف نصي.",
     "pricing": "unknown"
   },
   {
@@ -746,7 +726,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Music generation",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يولّد موسيقى وأغاني من وصف نصي مع خيارات للأنماط والتعديل.",
     "pricing": "unknown"
   },
   {
@@ -756,7 +736,7 @@
     "category": "Audio",
     "category_ar": "الصوت",
     "focus": "Background music",
-    "description_ar": "أداة ضمن مجال الصوت؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يولّد موسيقى خلفية قابلة للتخصيص في المدة والمزاج، مناسبة للفيديوهات والمشاريع.",
     "pricing": "unknown"
   },
   {
@@ -766,7 +746,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Graphic design",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة تصميم سهلة بالسحب والإفلات للعروض والمنشورات والشعارات، مع أدوات ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -776,7 +756,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Presentations",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "ينشئ عروضاً تقديمية ومستندات وصفحات ويب من وصف نصي بسرعة.",
     "pricing": "unknown"
   },
   {
@@ -786,7 +766,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Slide layouts",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة عروض تقديمية تنسّق الشرائح تلقائياً بحسب قوالب ذكية.",
     "pricing": "unknown"
   },
   {
@@ -796,7 +776,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Presentations",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة عروض تقديمية تعاونية للفرق، مع قوالب ومزايا ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -806,7 +786,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Slide drafts",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحوّل النصوص إلى مسودات شرائح عروض تقديمية جاهزة للتحرير.",
     "pricing": "unknown"
   },
   {
@@ -816,7 +796,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Interface design",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لتصميم الواجهات والتعاون على التصاميم عبر المتصفح، مع مزايا ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -826,7 +806,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "UI mockups",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "ينتج نماذج أولية لواجهات التطبيقات والمواقع من وصف نصي أو رسم يدوي.",
     "pricing": "unknown"
   },
   {
@@ -836,7 +816,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Web design",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لتصميم المواقع ونشرها بصرياً، مع مزايا ذكاء اصطناعي لإنشاء الصفحات.",
     "pricing": "unknown"
   },
   {
@@ -846,7 +826,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Site planning",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يخطط هيكل المواقع (خريطة الموقع والمخططات الأولية) بالذكاء الاصطناعي، ويصدّرها لأدوات مثل Figma وWebflow.",
     "pricing": "unknown"
   },
   {
@@ -856,7 +836,7 @@
     "category": "Design",
     "category_ar": "التصميم",
     "focus": "Logo concepts",
-    "description_ar": "أداة ضمن مجال التصميم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يولّد أفكاراً لشعارات وهوية بصرية بحسب اسم نشاطك واختياراتك.",
     "pricing": "unknown"
   },
   {
@@ -866,7 +846,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Workspace writing",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد ذكاء اصطناعي داخل Notion للكتابة والتلخيص والبحث في مساحة عملك.",
     "pricing": "unknown"
   },
   {
@@ -876,7 +856,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Task management",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة شاملة لإدارة المهام والمشاريع، مع مساعد ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -886,7 +866,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Project workflows",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لإدارة المشاريع وسير العمل في الفرق، مع مزايا ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -896,7 +876,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Work management",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة بصرية لإدارة العمل والمشاريع، مع مزايا ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -906,7 +886,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Automation",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يربط بين آلاف التطبيقات لأتمتة المهام المتكررة دون برمجة.",
     "pricing": "unknown"
   },
   {
@@ -916,7 +896,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Workflow automation",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة أتمتة مرئية تربط التطبيقات وتبني سيناريوهات عمل متقدمة.",
     "pricing": "unknown"
   },
   {
@@ -926,7 +906,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Meeting notes",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يسجّل الاجتماعات ويفرّغها نصياً ويلخصها.",
     "pricing": "unknown"
   },
   {
@@ -936,7 +916,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Meeting summaries",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يسجّل اجتماعات الفيديو ويفرّغها ويلخصها ويتيح البحث فيها.",
     "pricing": "unknown"
   },
   {
@@ -946,7 +926,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Meeting notes",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساعد لتسجيل اجتماعات الفيديو وتلخيصها واستخراج النقاط المهمة منها.",
     "pricing": "unknown"
   },
   {
@@ -956,7 +936,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Transcripts",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "إضافة للمتصفح تفرّغ اجتماعات Google Meet وZoom وTeams نصياً وتلخصها.",
     "pricing": "unknown"
   },
   {
@@ -966,7 +946,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Knowledge notes",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "تطبيق ملاحظات يرتّب أفكارك ويساعدك على استرجاعها بالذكاء الاصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -976,7 +956,7 @@
     "category": "Productivity",
     "category_ar": "الإنتاجية",
     "focus": "Task planning",
-    "description_ar": "أداة ضمن مجال الإنتاجية؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساحة عمل للمهام والملاحظات والخرائط الذهنية، مع وكلاء ذكاء اصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -986,7 +966,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Guided learning",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة تعليمية مجانية بدروس وتمارين في مواد كثيرة، مع مساعد تعليمي بالذكاء الاصطناعي اسمه Khanmigo.",
     "pricing": "unknown"
   },
   {
@@ -996,7 +976,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Flashcards",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "بطاقات تعليمية واختبارات للمراجعة والحفظ، مع أدوات مذاكرة ذكية.",
     "pricing": "unknown"
   },
   {
@@ -1006,7 +986,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Math explanations",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحل مسائل الرياضيات عبر تصويرها ويشرح خطوات الحل.",
     "pricing": "unknown"
   },
   {
@@ -1016,7 +996,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Study support",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "تطبيق من Google يساعد طلاب المدارس على فهم الواجبات بشروحات ومصادر.",
     "pricing": "unknown"
   },
   {
@@ -1026,7 +1006,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Language practice",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "تطبيق لتعلم اللغات بتمارين قصيرة وتحديات يومية.",
     "pricing": "unknown"
   },
   {
@@ -1036,7 +1016,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Translation",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مترجم يشتهر بجودة صياغة الترجمة، ويدعم عدداً كبيراً من اللغات.",
     "pricing": "unknown"
   },
   {
@@ -1046,7 +1026,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Translation",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مترجم من Google للنصوص والمواقع والمحادثات والصور بعدد كبير من اللغات.",
     "pricing": "unknown"
   },
   {
@@ -1056,7 +1036,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Math practice",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحل مسائل الرياضيات ويعرض خطوات الحل.",
     "pricing": "unknown"
   },
   {
@@ -1066,7 +1046,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Teaching support",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "إضافة للمعلمين تساعد في إعداد الدروس والتقييم والتغذية الراجعة داخل أدوات مثل Google Docs.",
     "pricing": "unknown"
   },
   {
@@ -1076,7 +1056,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Lesson planning",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة تساعد المعلمين في تخطيط الدروس وإعداد الاختبارات والأنشطة.",
     "pricing": "unknown"
   },
   {
@@ -1086,7 +1066,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Learning materials",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "ينشئ مواد تعليمية مكيّفة لمستويات القراءة المختلفة من نص أو موضوع.",
     "pricing": "unknown"
   },
   {
@@ -1096,7 +1076,7 @@
     "category": "Learning",
     "category_ar": "التعليم",
     "focus": "Paper explanations",
-    "description_ar": "أداة ضمن مجال التعليم؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يشرح مقاطع الأوراق العلمية المعقدة بلغة أبسط.",
     "pricing": "unknown"
   },
   {
@@ -1106,7 +1086,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Data exploration",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يحلل البيانات ويرسم المخططات عبر الدردشة بعد رفع ملفات Excel أو CSV.",
     "pricing": "unknown"
   },
   {
@@ -1116,7 +1096,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Spreadsheets",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "جدول بيانات حديث يتكامل مع مصادر البيانات ويضيف تحليلاً بالذكاء الاصطناعي.",
     "pricing": "unknown"
   },
   {
@@ -1126,7 +1106,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Analytics",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة تحليلات وتنبؤات للأعمال دون الحاجة إلى برمجة.",
     "pricing": "unknown"
   },
   {
@@ -1136,7 +1116,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Predictive analytics",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة مؤسسية لبناء نماذج التعلم الآلي ونشرها وإدارتها.",
     "pricing": "unknown"
   },
   {
@@ -1146,7 +1126,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Predictive modeling",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "يبني نماذج تنبؤية من بياناتك دون كتابة كود.",
     "pricing": "unknown"
   },
   {
@@ -1156,7 +1136,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Visual analytics",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة لعرض البيانات ولوحات المتابعة التفاعلية، تُستخدم كثيراً في المؤسسات.",
     "pricing": "unknown"
   },
   {
@@ -1166,7 +1146,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Business analytics",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "أداة من Microsoft لتحليل البيانات وبناء التقارير ولوحات المتابعة.",
     "pricing": "unknown"
   },
   {
@@ -1176,7 +1156,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Data notebooks",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "مساحة عمل تعاونية لدفاتر البيانات (SQL وPython) مع لوحات ومساعد ذكي.",
     "pricing": "unknown"
   },
   {
@@ -1186,7 +1166,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Data workflows",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة مؤسسية لبناء مشاريع البيانات والتعلم الآلي بتعاون الفرق.",
     "pricing": "unknown"
   },
   {
@@ -1196,7 +1176,7 @@
     "category": "Data",
     "category_ar": "البيانات",
     "focus": "Machine learning",
-    "description_ar": "أداة ضمن مجال البيانات؛ تحقق من الميزات المتاحة في الموقع الرسمي.",
+    "description_ar": "منصة تعلم آلي ونماذج ذكاء اصطناعي، منها مكتبات مفتوحة المصدر.",
     "pricing": "unknown"
   }
 ]
