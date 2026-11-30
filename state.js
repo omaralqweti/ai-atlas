@@ -137,6 +137,11 @@ window.AtlasState = (() => {
   window.addEventListener('online',schedule);
   window.addEventListener('focus',()=>{if(owner) schedule();});
   window.addEventListener('storage',e=>{if(owner && e.key?.startsWith('atlas:account:'+owner+':')) signal(true);});
-  return {get,put,account,synchronize,resolve,guestFavorites,exported,
+  function eraseLocal(uid) {
+    if(!uid || uid!==owner)return;
+    clearTimeout(timer);
+    try {for(const slot of Object.keys(slots))localStorage.removeItem(recordKey(uid,slot));}catch{}
+  }
+  return {get,put,account,synchronize,resolve,guestFavorites,exported,eraseLocal,
     status:()=>last, conflicts:()=>[...conflicts]};
 })();
