@@ -82,7 +82,10 @@
     return result;
   }
 
-  async function semanticSearch(query, id) {
+  async function semanticSearch(query, id) {async function semanticSearch(query, id) {
+  window.atlasLoading?.(true);
+
+  try {
     try {
       await loadModel();
 
