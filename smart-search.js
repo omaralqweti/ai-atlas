@@ -126,11 +126,14 @@
     } catch (error) {
       console.warn(
         'Semantic search unavailable. V4 remains active.',
-        error
+               error
       );
+    } finally {
+      if (id === requestId) {
+        window.atlasLoading?.(false);
+      }
     }
   }
-
   atlasScoreV3 = function(tool, query) {
     const basic = previousScore(tool, query);
 
