@@ -213,3 +213,68 @@ header a[href*="community.html"]:hover {
     gap: 8px;
     flex-wrap: nowrap;
 }
+
+/* Atlas Premium Navigation V4 */
+
+header .header-actions,
+header nav:has(a[href*="studio"]),
+header nav:has(a[href*="community"]) {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    padding: 4px !important;
+}
+
+header a[href*="studio"],
+header a[href*="community"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+}
+
+header a[href*="studio"] {
+    background: #153b38 !important;
+    color: #5eead4 !important;
+    border: 1px solid #28645c !important;
+}
+
+header a[href*="community"] {
+    background: #25233e !important;
+    color: #c4b5fd !important;
+    border: 1px solid #514578 !important;
+}
+
+header a[href*="studio"]:hover {
+    background: #20534d !important;
+    color: #ffffff !important;
+}
+
+header a[href*="community"]:hover {
+    background: #453568 !important;
+    color: #ffffff !important;
+}
+
+.header-actions button {
+    border-radius: 10px !important;
+    transition: 0.2s ease !important;
+}
+
+@media (max-width: 768px) {
+    header nav:has(a[href*="studio"]),
+    header nav:has(a[href*="community"]),
+    header .header-actions {
+        flex-wrap: wrap !important;
+    }
+}
