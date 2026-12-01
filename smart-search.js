@@ -82,14 +82,11 @@
     return result;
   }
 
-  async function semanticSearch(query, id) {async function semanticSearch(query, id) {
-  window.atlasLoading?.(true);
+  async function semanticSearch(query, id) {
+    window.atlasLoading?.(true);
 
-  try {
     try {
       await loadModel();
-
-      if (id !== requestId) return;
 
       const vector = await embed('query: ' + query);
       const scores = new Map();
