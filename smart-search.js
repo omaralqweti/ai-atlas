@@ -157,6 +157,7 @@
     clearTimeout(timer);
 
     const id = ++requestId;
+    window.atlasLoading?.(false);
     const query = search.value.trim();
 
     semanticScores = new Map();
