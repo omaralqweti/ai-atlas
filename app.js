@@ -726,3 +726,172 @@ async function session(s){user=s?.user||null;isAdmin=false;if(user&&db){try{cons
 function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option(t('أداة جديدة','New tool'),''));tools.forEach(x=>select.add(new Option(x.name,x.id)));let fields={};const fieldLabels={id:t('المعرّف','ID'),name:t('الاسم','Name'),url:'URL',category:t('المجال (إنجليزي)','Category (EN)'),category_ar:t('المجال (عربي)','Category (AR)'),focus:t('التخصص','Focus'),description_ar:t('الوصف (عربي)','Description (AR)'),pricing:t('التسعير','Pricing')};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=fieldLabels[k];fields[k].setAttribute('aria-label',fieldLabels[k])}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');msg.setAttribute('role','status');function validate(x){if(!x.id||!x.name)return t('المعرّف والاسم مطلوبان.','ID and name are required.');if(!/^https:\/\//.test(x.url))return t('الرابط يجب أن يبدأ بـ https://','URL must start with https://');if(!workflows[x.category])return t('المجال غير معروف.','Unknown category.');return null}a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const err=validate(x);if(err){msg.dataset.state='error';msg.textContent=err;return}delete msg.dataset.state;msg.textContent=t('جارٍ الحفظ…','Saving…');try{const r=await db.from('tools').upsert(x);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحفظ.','Saved.');await load()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm(t('حذف هذه الأداة؟','Delete this tool?')))return;msg.textContent=t('جارٍ الحذف…','Deleting…');try{const r=await db.from('tools').delete().eq('id',select.value);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحذف.','Deleted.');await load();admin()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),msg)}
 function initSupabase(){return new Promise(resolve=>{const c=window.ATLAS_CONFIG;if(!c?.url||!c.anonKey||!window.supabase){resolve();return}db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((event,s)=>{if(event==='PASSWORD_RECOVERY'){recoveryPending=true;preferences.set('atlasRecovery','1');accountForm('recovery')}if(event==='SIGNED_OUT'){recoveryPending=false;preferences.set('atlasRecovery','0')}setTimeout(()=>session(s),0)});db.auth.getSession().then(({data})=>{session(data.session)}).catch(()=>{});resolve()})}
 (async()=>{try{await initSupabase();if(preferences.get('atlasRecovery')==='1'&&!recoveryPending&&db){const{data}=await db.auth.getSession();if(data.session){recoveryPending=true;accountForm('recovery')}}await load();const requested=new URLSearchParams(location.search).get('tool');if(requested&&!recoveryPending){const selected=tools.find(tool=>tool.id===requested);if(selected)details(selected)}}catch(e){$('status').textContent=t('تعذر تحميل الدليل.','Unable to load the directory.')}})();
+
+// AI ATLAS — SMART SEARCH V3
+
+const atlasSynonymsV3 = [
+  ['برمجة','اكواد','كود','تطوير','coding','code','programming'],
+  ['صور','صورة','رسم','image','images','drawing'],
+  ['فيديو','فديو','مقاطع','video','videos'],
+  ['دراسة','مذاكرة','تعليم','تعلم','study','learning'],
+  ['بحث','مصادر','ابحاث','research','sources'],
+  ['تصميم','جرافيك','design','graphic'],
+  ['عروض','بوربوينت','شرائح','presentation','slides','powerpoint'],
+  ['صوت','اصوات','تعليق صوتي','audio','voice'],
+  ['كتابة','مقالات','نصوص','writing','text'],
+  ['تلخيص','ملخص','اختصار','summary','summarize'],
+  ['ترجمة','لغات','translation','translate'],
+  ['بيانات','جداول','اكسل','data','excel','spreadsheet'],
+  ['محادثة','دردشة','شات','chat','chatbot'],
+  ['انتاجية','تنظيم','مهام','productivity','tasks']
+].map(group => group.map(normalizeSearch));
+
+function atlasNormalizeV3(value) {
+  return normalizeSearch(String(value || ''))
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function atlasDistanceV3(a, b) {
+  const row = Array.from(
+    {length: b.length + 1}, (_, i) => i
+  );
+
+  for (let i = 1; i <= a.length; i++) {
+    let previous = row[0];
+    row[0] = i;
+
+    for (let j = 1; j <= b.length; j++) {
+      const old = row[j];
+
+      row[j] = Math.min(
+        row[j] + 1,
+        row[j - 1] + 1,
+        previous + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+
+      previous = old;
+    }
+  }
+
+  return row[b.length];
+}
+
+function atlasScoreV3(tool, query) {
+  const name = atlasNormalizeV3(tool.name);
+
+  const text = atlasNormalizeV3([
+    tool.name,
+    tool.focus,
+    focus(tool),
+    tool.category,
+    tool.category_ar,
+    tool.description_ar,
+    ...taskTags(tool).flatMap(row => row.slice(0, 2))
+  ].join(' '));
+
+  const ignored = new Set([
+    'اريد','ابي','ابغى','ارغب','اداه',
+    'افضل','عن','في','من','لي','على',
+    'the','a','an','for','to','i','want'
+  ]);
+
+  const words = atlasNormalizeV3(query)
+    .split(' ')
+    .filter(w => w && !ignored.has(w));
+
+  if (!words.length) return 1;
+
+  const tokens = text.split(' ');
+  let score = 0;
+
+  for (const word of words) {
+    let best = 0;
+
+    if (name === word) best = 30;
+    else if (name.includes(word)) best = 15;
+    else if (text.includes(word)) best = 10;
+
+    for (const group of atlasSynonymsV3) {
+      const variants = group.map(atlasNormalizeV3);
+
+      if (
+        variants.includes(word) &&
+        variants.some(v => text.includes(v))
+      ) {
+        best = Math.max(best, 7);
+      }
+    }
+
+    if (!best && word.length >= 4) {
+      const limit = word.length >= 7 ? 2 : 1;
+
+      if (tokens.some(token =>
+        Math.abs(token.length - word.length) <= limit &&
+        atlasDistanceV3(token, word) <= limit
+      )) {
+        best = 3;
+      }
+    }
+
+    if (!best) return 0;
+    score += best;
+  }
+
+  return score;
+}
+
+// Upgrade directory search without removing its filters.
+const atlasOriginalRenderV3 = render;
+
+render = function () {
+  const query = $('search').value.trim();
+
+  if (!query) {
+    return atlasOriginalRenderV3();
+  }
+
+  const originalTools = tools;
+  const originalQuery = $('search').value;
+
+  try {
+    tools = originalTools
+      .map(tool => ({
+        tool,
+        score: atlasScoreV3(tool, query)
+      }))
+      .filter(item => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(item => item.tool);
+
+    $('search').value = '';
+    atlasOriginalRenderV3();
+
+  } finally {
+    tools = originalTools;
+    $('search').value = originalQuery;
+  }
+};
+
+$('search').oninput = render;
+$('category').onchange = render;
+
+// Upgrade the existing Atlas Advisor.
+rankAdvisor = function (query, category, freeOnly) {
+  return tools
+    .filter(tool =>
+      (!category || tool.category === category) &&
+      (!freeOnly || verifiedPrice(tool)?.[3])
+    )
+    .map(tool => ({
+      tool,
+      score: atlasScoreV3(tool, query),
+      matches: []
+    }))
+    .filter(row => row.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+};
