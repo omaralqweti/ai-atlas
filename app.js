@@ -895,3 +895,141 @@ rankAdvisor = function (query, category, freeOnly) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
 };
+
+// AI ATLAS — SMART SEARCH V4
+
+(() => {
+  const normalize = atlasNormalizeV3;
+
+  const intents = {
+    Video: 'فيديو|فديو|مونتاج|مقاطع|ريلز|تحريك|video|editing video|reels',
+    Images: 'صور|صوره|رسم|خلفيات|تصوير|image|photo|picture',
+    Code: 'برمجه|اكواد|كود|موقع|تطبيق|تطوير|website|coding|programming|html|javascript',
+    Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|شرائح|design|logo|presentation|slides',
+    Audio: 'صوت|اصوات|تعليق صوتي|بودكاست|موسيقى|audio|voice|music|podcast',
+    Writing: 'كتابه|مقال|رساله|اعاده صياغه|تدقيق|writing|essay|grammar',
+    Learning: 'دراسه|مذاكره|اختبار|واجب|شرح درس|رياضيات|study|learning|homework|exam',
+    Research: 'بحث علمي|ابحاث|مصادر|دراسات|مراجع|research|papers|sources',
+    Data: 'بيانات|جداول|اكسل|احصاء|excel|spreadsheet|analytics',
+    Productivity: 'تنظيم|مهام|اداره مشاريع|اتمته|productivity|automation|tasks',
+    Chat: 'محادثه|دردشه|اسئله|مساعد شخصي|chat|assistant|chatbot'
+  };
+
+  const groups = Object.entries(intents).map(
+    ([category, terms]) => [
+      category,
+      terms.split('|').map(normalize)
+    ]
+  );
+
+  const ignored = new Set(normalize(
+    'اريد ابي ابغى باغي بغيت اريدك اسوي اعمل ' +
+    'ارغب ممكن كيف افضل احسن شي شيء اداه برنامج ' +
+    'موقع يساعدني احترافي احترافيه قوي جدا ' +
+    'في من على عن الى لي ما بدون مجانا مجاني ' +
+    'ادفع فلوس دفع يكون تكون انا عندي ' +
+    'i want need a an the for to me my best ' +
+    'free without paying make create tool'
+  ).split(' '));
+
+  function analyze(query) {
+    const text = normalize(query);
+
+    const words = text.split(' ').filter(
+      word => word && !ignored.has(word)
+    );
+
+    const categories = groups.filter(
+      ([category, terms]) =>
+        terms.some(term => text.includes(term))
+    ).map(([category]) => category);
+
+    const free = /مجاني|مجانا|بدون دفع|بدون فلوس|بدون ما ادفع|ما اريد ادفع|\bfree\b|without paying/.test(text);
+
+    return { text, words, categories, free };
+  }
+
+  function score(tool, query) {
+    const intent = analyze(query);
+    const name = normalize(tool.name);
+
+    const info = normalize([
+      tool.name,
+      tool.focus,
+      toolFocus.get(tool.focus),
+      tool.category,
+      tool.category_ar,
+      tool.description_ar,
+      ...(featuredTools[tool.id] || []),
+      ...taskTags(tool).flatMap(
+        row => row.slice(0, 2)
+      )
+    ].join(' '));
+
+    const tokens = info.split(' ');
+    const matches = [];
+
+    let points = 0;
+
+    if (intent.text === name) points += 100;
+
+    if (intent.categories.includes(tool.category)) {
+      points += 35;
+    }
+
+    for (const word of intent.words) {
+      if (name.includes(word)) {
+        points += 25;
+        matches.push(word);
+      } else if (info.includes(word)) {
+        points += 12;
+        matches.push(word);
+      } else if (
+        word.length >= 4 &&
+        tokens.some(token =>
+          Math.abs(token.length - word.length) <= 1 &&
+          atlasDistanceV3(token, word) <= 1
+        )
+      ) {
+        points += 5;
+        matches.push(word);
+      }
+    }
+
+    const price = verifiedPrice(tool);
+
+    if (intent.free && points > 0) {
+      if (price?.[3] === true) points += 20;
+      if (price?.[3] === false) points *= 0.3;
+    }
+
+    if (!intent.words.length &&
+        !intent.categories.length) {
+      points = intent.free
+        ? (price?.[3] === true ? 20 : 0)
+        : 1;
+    }
+
+    return { tool, score: points, matches };
+  }
+
+  atlasScoreV3 = function(tool, query) {
+    return score(tool, query).score;
+  };
+
+  rankAdvisor = function(query, category, freeOnly) {
+    return tools
+      .filter(tool =>
+        (!category || tool.category === category) &&
+        (!freeOnly || verifiedPrice(tool)?.[3])
+      )
+      .map(tool => score(tool, query))
+      .filter(row => row.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
+  };
+
+  $('search').oninput = render;
+
+  console.log('Atlas Smart Search V4 loaded');
+})();
