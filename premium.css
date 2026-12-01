@@ -277,6 +277,32 @@ body.light .site-nav a[href*="community"] {
     flex-shrink: 0;
   }
 }
+@media (min-width: 1200px) {
+  .site-header {
+    padding-inline: 20px;
+    gap: 10px;
+  }
 
+  .site-nav {
+    gap: 4px;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .site-nav a,
+  .site-nav button {
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 7px 8px;
+    white-space: nowrap;
+  }
+
+  .atlas-brand,
+  .header-actions {
+    flex-shrink: 0;
+  }
+}
 
 
