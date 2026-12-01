@@ -187,3 +187,67 @@
 
 })();
 
+// AI ATLAS — Smart Search Loading Indicator
+
+(() => {
+  const style = document.createElement('style');
+
+  style.textContent = `
+    #atlas-ai-loading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #87e6d144;
+      border-radius: 12px;
+      background: #87e6d10c;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    #atlas-ai-loading[hidden] {
+      display: none;
+    }
+
+    .atlas-ai-spinner {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border: 3px solid #87e6d133;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: atlasSpin .8s linear infinite;
+    }
+
+    @keyframes atlasSpin {
+      to { transform: rotate(360deg); }
+    }
+  `;
+
+  document.head.append(style);
+
+  const loader = document.createElement('div');
+  loader.id = 'atlas-ai-loading';
+  loader.hidden = true;
+  loader.setAttribute('role', 'status');
+
+  const spinner = document.createElement('span');
+  spinner.className = 'atlas-ai-spinner';
+  spinner.setAttribute('aria-hidden', 'true');
+
+  const message = document.createElement('span');
+
+  loader.append(spinner, message);
+
+  $('search').closest('.atlas-search').after(loader);
+
+  window.atlasLoading = function(active) {
+    message.textContent = ar
+      ? 'جاري تحليل طلبك بالذكاء الاصطناعي...'
+      : 'AI is analyzing your request...';
+
+    loader.hidden = !active;
+  };
+})();
+
