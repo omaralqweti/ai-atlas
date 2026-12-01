@@ -1,6 +1,5 @@
 'use strict';
 window.AtlasCommunity = (() => {
-  const local = (ar,en)=>t(ar,en);
   const read = (key,fallback) => {try {return JSON.parse(preferences.get(key)) ?? fallback;} catch {return fallback;}};
   const write = (key,value) => preferences.set(key,JSON.stringify(value));
   const status = () => {const p=el('p');p.setAttribute('role','status');return p;};
@@ -108,7 +107,7 @@ window.AtlasCommunity = (() => {
     if(params.has('collection')){
       const ids=[...new Set(params.get('collection').split(',').slice(0,50))],name=params.get('name')?.slice(0,60)||t('مجموعة مشتركة','Shared collection');
       const members=ids.map(id=>tools.find(x=>x.id===id)).filter(Boolean);
-      const save=button(t('حفظ نسخة خاصة','Save a private copy'),()=>{const groups=personalList('atlas-collections');let title=name, i=2;while(groups.some(v=>v.name===title))title=name+' ('+i+++')';groups.push({name:title,tools:members.map(x=>x.id)});write('atlas-collections',groups);openCollections();});
+      const save=button(t('حفظ نسخة خاصة','Save a private copy'),()=>{const groups=personalList('atlas-collections');let title=name, i=2;while(groups.some(v=>v.name===title)){title=name+' ('+i+')';i+=1;}groups.push({name:title,tools:members.map(x=>x.id)});write('atlas-collections',groups);openCollections();});
       show(el('h2',name),...members.map(x=>button(x.name,()=>details(x))),save);return true;
     }
     if(params.has('prompt')){const text=params.get('prompt').slice(0,2500);show(heading('أمر مشترك','Shared prompt'),el('p',text),button(t('حفظ الأمر','Save prompt'),()=>{savePrompt(t('أمر مشترك','Shared prompt'),text);dashboard();}));return true;}
@@ -135,10 +134,12 @@ window.AtlasCommunity = (() => {
     try {
       const data=await fetchRadar(),readIds=new Set(read('atlasRead',[]));
       const rows=Array.isArray(data.items)?data.items:[];
-      for(const row of rows.slice(0,32)){
+      const updates=Array.isArray(data.updates)?data.updates:[];
+      const all=[...rows,...updates].sort((a,b)=>String(b.published).localeCompare(String(a.published)));
+      for(const row of all.slice(0,48)){
         if(inbox&&readIds.has(row.id))continue;
-        const meta=el('small',String(row.published||'').slice(0,10)+' · '+(data.feeds?.find(x=>x.id===row.source)?.name||row.source));
-        const s=block(meta,el('h3'));s.lastChild.append(external(row.url,row.title));
+        const meta=el('small',String(row.published||'').slice(0,10)+' · '+(row.kind?t('رصد أطلس','Atlas observation'):(data.feeds?.find(x=>x.id===row.source)?.name||row.source)));
+        const s=block(meta,el('h3'));s.lastChild.append(external(row.url,Array.isArray(row.title)?t(...row.title):row.title));
         if(inbox)s.append(button(t('تحديد كمقروء','Mark as read'),()=>{readIds.add(row.id);write('atlasRead',[...readIds].slice(-150));radar(true);}));
         listing.append(s);
       }
@@ -210,6 +211,15 @@ window.AtlasCommunity = (() => {
         for(const [value,a,b] of [['approved','قبول','Approve'],['rejected','رفض','Decline']])item.append(button(t(a,b),async()=>{try{await rpc('atlas_moderate',{p_kind:kind,p_id:row.id,p_status:value});item.remove();}catch(e){msg.textContent=errorText(e);}}));
         list.append(item);
       }
+      try{
+        const {checks}=await fetchRadar();
+        if(checks?.checkedAt){
+          const audit=block(el('h3',t('مراقبة المصادر','Source monitoring')),el('small',checks.checkedAt.slice(0,10)));
+          for(const row of (checks.links||[]).filter(x=>!['reachable','ok'].includes(x.status)).slice(0,30))audit.append(el('p',row.tool+' · '+row.status));
+          for(const row of (checks.prices||[]).filter(x=>x.status==='source-changed'))audit.append(el('p',row.tool+' · '+t('تغيّرت صفحة المزوّد وتحتاج إلى مراجعة السعر.','Provider page changed; check the actual price.')));
+          list.append(audit);
+        }
+      }catch{}
       if(!data.reviews.length&&!data.requests.length)msg.textContent=t('لا توجد مساهمات في انتظار المراجعة.','The moderation queue is empty.');
     }catch(e){msg.textContent=errorText(e);}
   }
