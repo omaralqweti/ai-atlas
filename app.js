@@ -258,7 +258,74 @@ function render() {
     actions.append(open, favoriteButton, compareButton);
     const specialty = el('p', focus(tool));
     specialty.className = 'tool-focus';
-    card.append(toolHeader('h3', tool), specialty, actions, link(tool));
+    
+    // AI ATLAS — DIRECTORY 2.0
+
+    card.classList.add('atlas-tool-v2');
+    card.dataset.category = tool.category;
+
+    const cover = el('div');
+    cover.className = 'atlas-tool-cover';
+    cover.append(toolHeader('h3', tool));
+
+    const profile = featuredTools[tool.id];
+    const price = verifiedPrice(tool);
+
+    const pricing = el('div');
+    pricing.className = 'atlas-tool-price';
+
+    if (price?.[3] === true) {
+      pricing.textContent = t(
+        '● تتوفر خطة مجانية',
+        '● Free plan available'
+      );
+      pricing.dataset.plan = 'free';
+    } else if (price?.[3] === false) {
+      pricing.textContent = t(
+        '● اشتراك مدفوع',
+        '● Paid subscription'
+      );
+      pricing.dataset.plan = 'paid';
+    } else {
+      pricing.textContent = t(
+        '● تحقق من الخطط',
+        '● Check pricing'
+      );
+      pricing.dataset.plan = 'unknown';
+    }
+
+    const description = el('p',
+      profile
+        ? t(profile[0], profile[3])
+        : focus(tool)
+    );
+
+    description.className = 'atlas-tool-description';
+
+    const tags = el('div');
+    tags.className = 'atlas-tool-tags';
+
+    const labels = [
+      cat(tool),
+      ...taskTags(tool).map(row => t(row[0], row[1]))
+    ];
+
+    [...new Set(labels)].slice(0, 3).forEach(label => {
+      tags.append(el('span', label));
+    });
+
+    const website = link(tool);
+    website.classList.add('atlas-tool-website');
+
+    card.append(
+      cover,
+      pricing,
+      description,
+      tags,
+      actions,
+      website
+    );
+
     grid.append(card);
   }
 }
