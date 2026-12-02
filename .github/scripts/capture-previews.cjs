@@ -9,7 +9,8 @@ const ROOT = path.resolve(__dirname, '../..');
 const OUTPUT = path.join(ROOT, 'assets/previews');
 const CONCURRENCY = 4;
 const NAVIGATION_TIMEOUT = 20_000;
-const AUTH_SEGMENTS = new Set(['login', 'log-in', 'signin', 'sign-in', 'auth', 'verify', 'account']);
+const AUTH_SEGMENTS = new Set(['login', 'log-in', 'signin', 'sign-in', 'auth', 'verify', 'verification', 'account', 'challenge', 'security']);
+const AUTH_TITLE = /sign[ -]?in|log[ -]?in|login|create account|verify your account|two[ -]?factor|one[ -]?time code/i;
 const BLOCKED_PAGE = /verify you are human|access denied|just a moment|captcha|security check|unusual traffic|request blocked|enable javascript and cookies to continue/i;
 const ERROR_TITLE = /^(?:404|403|500|error|page not found|access denied|service unavailable)/i;
 
@@ -19,7 +20,7 @@ async function looksLikeAuthOrBlock(page, response) {
   if (current.pathname.split('/').some(segment => AUTH_SEGMENTS.has(segment.toLowerCase()))) return true;
 
   const title = await page.title().catch(() => '');
-  if (ERROR_TITLE.test(title.trim())) return true;
+  if (ERROR_TITLE.test(title.trim()) || AUTH_TITLE.test(title.trim())) return true;
 
   const body = await page.locator('body').innerText({ timeout: 3_000 }).catch(() => '');
   if (!body.trim() || BLOCKED_PAGE.test(body.slice(0, 20_000))) return true;
