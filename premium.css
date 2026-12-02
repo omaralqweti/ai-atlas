@@ -377,7 +377,9 @@ body.light .site-nav a[href*="community"] {
 /* Tool cover */
 
 .atlas-tool-cover {
-  min-height: 145px;
+  height: 214px;
+  min-height: 214px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -552,6 +554,8 @@ body.light .site-nav a[href*="community"] {
   align-items: stretch;
   justify-content: flex-start;
   gap: 15px;
+  height: 214px;
+  min-height: 214px;
   padding: 0;
   background: transparent;
   border: none;
@@ -560,11 +564,40 @@ body.light .site-nav a[href*="community"] {
 .atlas-tool-preview {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 145px;
+  min-height: 145px;
+  aspect-ratio: auto;
   object-fit: cover;
   border-radius: 14px;
   border: 1px solid rgba(128,128,128,.15);
   transition: filter .3s ease;
+}
+
+.atlas-tool-preview-fallback {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tool-color) 28%, var(--line));
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 76% 20%, color-mix(in srgb, var(--tool-color) 40%, transparent), transparent 45%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel) 74%, var(--tool-color)), var(--bg));
+}
+
+.atlas-tool-preview-fallback::before {
+  content: "";
+  position: absolute;
+  inset: 15px 18px;
+  border: 1px solid color-mix(in srgb, var(--tool-color) 30%, transparent);
+  border-radius: 9px;
+  background:
+    linear-gradient(90deg, transparent 23%, color-mix(in srgb, var(--tool-color) 17%, transparent) 23.3%, transparent 23.6%),
+    linear-gradient(transparent 27%, color-mix(in srgb, var(--tool-color) 15%, transparent) 27.3%, transparent 27.7%),
+    linear-gradient(90deg, color-mix(in srgb, var(--tool-color) 13%, transparent) 0 18%, transparent 18% 100%);
+  box-shadow: 0 8px 24px #0002;
 }
 
 .atlas-tool-preview[hidden] {
@@ -602,7 +635,8 @@ body.light .site-nav a[href*="community"] {
 }
 
 @media (max-width: 600px) {
-  .atlas-tool-preview {
+  .atlas-tool-preview,
+  .atlas-tool-preview-fallback {
     border-radius: 10px;
   }
 }
@@ -618,24 +652,7 @@ body.light .site-nav a[href*="community"] {
 
 /* Directory 2.0: graceful visual fallback while a screenshot is unavailable. */
 #grid .atlas-tool-cover.preview-unavailable {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--tool-color) 30%, transparent), transparent 48%),
-    linear-gradient(145deg, color-mix(in srgb, var(--panel) 92%, var(--tool-color)), var(--panel));
-}
-#grid .atlas-tool-cover.preview-unavailable::before {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  z-index: -1;
-  border: 1px solid color-mix(in srgb, var(--tool-color) 32%, transparent);
-  border-radius: 12px;
-  background:
-    linear-gradient(90deg, transparent 49.7%, color-mix(in srgb, var(--tool-color) 18%, transparent) 50%, transparent 50.3%),
-    linear-gradient(transparent 49.7%, color-mix(in srgb, var(--tool-color) 18%, transparent) 50%, transparent 50.3%);
-  opacity: .4;
+  background: transparent;
 }
 
 
