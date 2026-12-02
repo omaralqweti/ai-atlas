@@ -8,6 +8,18 @@ const sharp = require('sharp');
 const ROOT = path.resolve(__dirname, '../..');
 const OUTPUT = path.join(ROOT, 'assets/previews');
 const CONCURRENCY = 3;
+// Public product-page candidates; review screenshots and reuse permissions before publication.
+const ALTERNATIVE_SOURCES = {
+  'chatgpt': ['https://openai.com/chatgpt/overview/'],
+  'claude': ['https://www.anthropic.com/claude'],
+  'deepseek': ['https://www.deepseek.com/'],
+  'canva': ['https://www.canva.com/ai-image-generator/'],
+  'midjourney': ['https://www.midjourney.com/'],
+  'microsoft-copilot': ['https://www.microsoft.com/en-us/microsoft-copilot/']
+};
+// Alternative captures are staged outside the live manifest for manual review.
+const REVIEW = path.join(ROOT, 'assets/previews/review');
+
 // One-time repair list. Names are normalized to match catalogue names or IDs.
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const REPAIR = new Set(['Pitch','ProWritingAid','Make','MagicSchool','Krisp','Semantic Scholar','Khan Academy','Fireflies'].map(normalize));
@@ -127,13 +139,13 @@ async function dismissConsent(page) {
   }
 }
 
-async function capture(browser, tool) {
+async function capture(browser, tool, sourceUrl = tool.url, destination = OUTPUT) {
   let page;
-  const target = path.join(OUTPUT, tool.id + '.webp');
+  const target = path.join(destination, tool.id + '.webp');
   const temporary = path.join(OUTPUT, '.' + tool.id + '.check.png');
   const candidate = path.join(OUTPUT, '.' + tool.id + '.candidate.webp');
   try {
-    const source = new URL(tool.url);
+    const source = new URL(sourceUrl);
     if (source.protocol !== 'https:') return { id: tool.id, status: 'skipped', reason: 'non-https URL' };
     page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: 'en-US', colorScheme: 'light' });
     page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
@@ -161,6 +173,24 @@ async function capture(browser, tool) {
     await fs.rm(candidate, { force: true }).catch(() => {});
     if (page) await page.close().catch(() => {});
   }
+}
+
+async function captureWithAlternatives(browser, tool) {
+  const primary = await capture(browser, tool);
+  if (primary.status === 'saved') return primary;
+  for (const url of ALTERNATIVE_SOURCES[tool.id] || []) {
+    if (url.replace(/\/$/, '') === tool.url.replace(/\/$/, '')) continue;
+    await fs.mkdir(REVIEW, { recursive: true });
+    const staged = path.join(REVIEW, tool.id + '.webp');
+    if ((await inspectImage(staged)).valid) return { id: tool.id, status: 'review', reason: 'existing candidate awaiting review' };
+    const result = await capture(browser, tool, url, REVIEW);
+    if (result.status === 'saved') {
+      await fs.writeFile(path.join(REVIEW, tool.id + '.json'), JSON.stringify({ source: url, status: 'pending-review' }, null, 2) + '\n');
+      return { id: tool.id, status: 'review', reason: url };
+    }
+    console.log('Alternative unavailable:', tool.id, url, result.reason);
+  }
+  return primary;
 }
 
 async function main() {
@@ -193,14 +223,18 @@ async function main() {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
   let saved = 0;
   let skipped = 0;
+  let pendingReview = 0;
   try {
     for (let offset = 0; offset < targets.length; offset += CONCURRENCY) {
-      const results = await Promise.all(targets.slice(offset, offset + CONCURRENCY).map(tool => capture(browser, tool)));
+      const results = await Promise.all(targets.slice(offset, offset + CONCURRENCY).map(tool => captureWithAlternatives(browser, tool)));
       for (const result of results) {
         if (forcedIds.has(result.id)) repairDone.add(result.id);
         if (result.status === 'saved') {
           saved++;
           console.log('Saved valid preview:', result.id);
+        } else if (result.status === 'review') {
+          pendingReview++;
+          console.log('Candidate awaiting review:', result.id, result.reason);
         } else {
           skipped++;
           console.log('Skipped preview:', result.id, '-', result.reason);
@@ -226,7 +260,7 @@ async function main() {
     if (/^[a-z0-9-]+\.webp$/i.test(name) && !toolIds.has(name.slice(0, -5))) await fs.rm(path.join(OUTPUT, name), { force: true });
   }
   await fs.writeFile(path.join(OUTPUT, 'manifest.json'), JSON.stringify({ version: 2, tools: validIds.sort() }) + '\n', 'utf8');
-  console.log(`Preview quality complete: ${validIds.length} valid previews, ${saved} captured, ${invalid.size} invalid replaced, ${skipped} unavailable, ${tools.length - validIds.length} tools using branded fallback.`);
+  console.log(`Preview quality complete: ${validIds.length} valid previews, ${saved} captured, ${invalid.size} invalid replaced, ${skipped} unavailable, ${pendingReview} pending review, ${tools.length - validIds.length} tools using branded fallback.`);
 }
 
 main().catch(error => {
