@@ -1,6 +1,12 @@
 name: AI Atlas - Capture Tool Previews
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools.json'
+      - '.github/scripts/capture-previews.cjs'
+      - '.github/workflows/capture-previews.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 2 * * 6'
