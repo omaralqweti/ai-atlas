@@ -614,3 +614,26 @@ body.light .site-nav a[href*="community"] {
 }
 
 
+
+
+/* Directory 2.0: graceful visual fallback while a screenshot is unavailable. */
+#grid .atlas-tool-cover.preview-unavailable {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--tool-color) 30%, transparent), transparent 48%),
+    linear-gradient(145deg, color-mix(in srgb, var(--panel) 92%, var(--tool-color)), var(--panel));
+}
+#grid .atlas-tool-cover.preview-unavailable::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--tool-color) 32%, transparent);
+  border-radius: 12px;
+  background:
+    linear-gradient(90deg, transparent 49.7%, color-mix(in srgb, var(--tool-color) 18%, transparent) 50%, transparent 50.3%),
+    linear-gradient(transparent 49.7%, color-mix(in srgb, var(--tool-color) 18%, transparent) 50%, transparent 50.3%);
+  opacity: .4;
+}
