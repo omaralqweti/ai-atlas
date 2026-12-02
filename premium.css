@@ -305,4 +305,243 @@ body.light .site-nav a[href*="community"] {
   }
 }
 
+// AI ATLAS — DIRECTORY 2.0
+
+/* AI ATLAS — DIRECTORY 2.0 */
+
+#grid .atlas-tool-v2 {
+  --tool-color: #87e6d1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid rgba(135,230,209,.15);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s,
+              border-color .25s;
+}
+
+#grid .atlas-tool-v2:hover {
+  transform: translateY(-5px);
+  border-color: var(--tool-color);
+  box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+/* Category colors */
+
+.atlas-tool-v2[data-category="Chat"] {
+  --tool-color: #34d399 !important;
+}
+
+.atlas-tool-v2[data-category="Design"] {
+  --tool-color: #a78bfa !important;
+}
+
+.atlas-tool-v2[data-category="Code"] {
+  --tool-color: #60a5fa !important;
+}
+
+.atlas-tool-v2[data-category="Images"] {
+  --tool-color: #f472b6 !important;
+}
+
+.atlas-tool-v2[data-category="Video"] {
+  --tool-color: #fb923c !important;
+}
+
+.atlas-tool-v2[data-category="Audio"] {
+  --tool-color: #22d3ee !important;
+}
+
+.atlas-tool-v2[data-category="Research"] {
+  --tool-color: #38bdf8 !important;
+}
+
+.atlas-tool-v2[data-category="Learning"] {
+  --tool-color: #fbbf24 !important;
+}
+
+.atlas-tool-v2[data-category="Writing"] {
+  --tool-color: #c084fc !important;
+}
+
+.atlas-tool-v2[data-category="Data"] {
+  --tool-color: #2dd4bf !important;
+}
+
+.atlas-tool-v2[data-category="Productivity"] {
+  --tool-color: #818cf8 !important;
+}
+
+/* Tool cover */
+
+.atlas-tool-cover {
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--tool-color) 24%, transparent),
+      transparent 85%
+    );
+  border: 1px solid
+    color-mix(in srgb, var(--tool-color) 20%, transparent);
+}
+
+.atlas-tool-cover .tool-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.atlas-tool-cover .logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  background: rgba(128,128,128,.12);
+}
+
+.atlas-tool-cover .logo img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.atlas-tool-cover h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 6px 0 0;
+}
+
+.atlas-tool-cover .category-tag {
+  color: var(--tool-color);
+  font-size: 11px;
+}
+
+/* Pricing */
+
+.atlas-tool-price {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.atlas-tool-price[data-plan="free"] {
+  color: #22c55e;
+}
+
+.atlas-tool-price[data-plan="paid"] {
+  color: #f59e0b;
+}
+
+.atlas-tool-price[data-plan="unknown"] {
+  color: var(--muted);
+}
+
+/* Description */
+
+.atlas-tool-description {
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 52px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Task tags */
+
+.atlas-tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: auto;
+}
+
+.atlas-tool-tags span {
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(128,128,128,.09);
+  border: 1px solid rgba(128,128,128,.15);
+}
+
+/* Buttons */
+
+.atlas-tool-v2 .tool-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.atlas-tool-v2 .tool-open {
+  flex: 1;
+  border-radius: 11px;
+  background: var(--tool-color);
+  color: #071310;
+  font-weight: 800;
+  border: none;
+}
+
+.atlas-tool-v2 .tool-actions button {
+  min-height: 42px;
+  border-radius: 11px;
+}
+
+.atlas-tool-v2 button[aria-pressed="true"] {
+  color: var(--tool-color);
+  border-color: var(--tool-color);
+}
+
+.atlas-tool-website {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(128,128,128,.18);
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--tool-color);
+  transition: background .2s;
+}
+
+.atlas-tool-website:hover {
+  background: rgba(128,128,128,.1);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #grid .atlas-tool-v2 {
+    padding: 12px;
+    border-radius: 17px;
+  }
+
+  .atlas-tool-cover {
+    min-height: 130px;
+    padding: 12px;
+  }
+
+  .atlas-tool-cover h3 {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #grid .atlas-tool-v2 {
+    transition: none;
+  }
+
+  #grid .atlas-tool-v2:hover {
+    transform: none;
+  }
+}
+
 
