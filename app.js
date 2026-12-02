@@ -17,6 +17,21 @@ function storedFavorites() {
   }
 }
 let ar=preferences.get('lang')!=='en', tools=[], chosen=new Set(), favorites=storedFavorites(), onlyFav=false, db=null,user=null,isAdmin=false;
+let previewIds = new Set(['gemini', 'perplexity']);
+async function loadPreviewManifest() {
+  try {
+    const manifestUrl = new URL('./assets/previews/manifest.json', document.baseURI);
+    const response = await fetch(manifestUrl.href, { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Preview manifest unavailable');
+    const manifest = await response.json();
+    if (Array.isArray(manifest.tools)) {
+      previewIds = new Set(manifest.tools.filter(id => typeof id === 'string'));
+    }
+  } catch {
+    // The two checked-in previews remain available if the small manifest cannot load.
+  }
+}
+
 const t=(a,b)=>ar?a:b, cat=x=>ar?x.category_ar:x.category;
 const workflows={Chat:['حدد السؤال والسياق','اطلب إجابة أو مثالاً','راجع الحقائق والمصادر'],Research:['حدد سؤال البحث','ابحث عن الدراسات والكلمات المفتاحية','راجع المصادر الأصلية'],Images:['صف الصورة المطلوبة','اختر الإعدادات المتاحة وجرب','راجع النتيجة وحقوق الاستخدام'],Video:['جهز وصف المشهد أو ملفاً تملك حقوقه','جرب إعدادات الفيديو المتاحة','راجع المقطع قبل التصدير'],Code:['حدد المشكلة وبيئة العمل','اطلب اقتراحاً للكود','اختبر الكود وراجع الأمان'],Writing:['أدخل مسودة غير حساسة','حدد الجمهور والنبرة','راجع الصياغة بنفسك'],Audio:['جهز نصاً أو تسجيلاً مصرحاً به','اختر ميزة الصوت المناسبة','راجع الجودة والحقوق'],Design:['حدد الهدف والمقاس','أنشئ مسودة تصميم','راجع النصوص والتنسيق'],Productivity:['حدد المهمة','جرب الميزة على بيانات غير حساسة','راجع النتائج قبل اعتمادها'],Learning:['حدد المفهوم الذي تريد تعلمه','اطلب شرحاً وتمريناً','تحقق من فهمك بحل مستقل'],Data:['جهز بيانات غير حساسة','حدد سؤال التحليل','تحقق من الحسابات والنتائج']};
 const enSteps={Chat:['Define your question and context','Request an answer or example','Verify facts and sources'],Research:['Define a research question','Search for papers and keywords','Check original sources'],Images:['Describe the desired image','Try available settings','Review output and usage rights'],Video:['Prepare a scene description or authorized asset','Try available video settings','Review before exporting'],Code:['Define the problem and environment','Request a code suggestion','Test and review security'],Writing:['Enter a non-sensitive draft','Specify audience and tone','Review the wording'],Audio:['Prepare authorized text or audio','Choose the relevant audio feature','Check quality and rights'],Design:['Define goal and dimensions','Create a design draft','Review layout and text'],Productivity:['Define the task','Try with non-sensitive data','Review before adopting'],Learning:['Choose a concept','Request an explanation and practice','Solve independently to check understanding'],Data:['Prepare non-sensitive data','Define an analysis question','Verify calculations and results']};
@@ -145,6 +160,35 @@ function details(tool) {
   const detail = el('div');
   detail.className = 'tool-detail';
   detail.append(toolHeader('h2', tool));
+
+  if (previewIds.has(tool.id)) {
+    const frame = el('div');
+    frame.className = 'tool-detail-preview-frame';
+    const image = el('img');
+    image.className = 'tool-detail-preview';
+    image.alt = t('واجهة أداة ', 'Interface preview for ') + tool.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.src = new URL(
+      `assets/previews/${encodeURIComponent(tool.id)}.webp`,
+      document.baseURI
+    ).href;
+    const zoom = button(t('تكبير الواجهة ⤢', 'Enlarge preview ⤢'), () => {
+      const enlarged = frame.classList.toggle('is-zoomed');
+      zoom.setAttribute('aria-pressed', String(enlarged));
+      zoom.textContent = enlarged
+        ? t('إغلاق التكبير ✕', 'Close enlarged preview ✕')
+        : t('تكبير الواجهة ⤢', 'Enlarge preview ⤢');
+    });
+    zoom.className = 'tool-detail-preview-zoom';
+    zoom.setAttribute('aria-pressed', 'false');
+    image.onerror = () => {
+      previewIds.delete(tool.id);
+      frame.remove();
+    };
+    frame.append(image, zoom);
+    detail.append(frame);
+  }
   const profile = featuredTools[tool.id];
   const price = verifiedPrice(tool);
   const tags = taskTags(tool);
@@ -274,21 +318,25 @@ function render() {
     preview.setAttribute('aria-hidden', 'true');
     preview.loading = 'lazy';
     preview.decoding = 'async';
-    preview.hidden = true;
+    preview.style.opacity = '0';
 
     preview.onload = () => {
-      preview.hidden = false;
+      preview.style.opacity = '1';
       cover.classList.add('has-preview');
     };
 
     preview.onerror = () => {
       cover.classList.add('preview-unavailable');
+      previewIds.delete(tool.id);
       preview.remove();
     };
 
-    const previewPath = tool.preview_image ||
-      `assets/previews/${encodeURIComponent(tool.id)}.webp`;
-    preview.src = new URL(previewPath, document.baseURI).href;
+    if (previewIds.has(tool.id)) {
+      const previewPath = `assets/previews/${encodeURIComponent(tool.id)}.webp`;
+      preview.src = new URL(previewPath, document.baseURI).href;
+    } else {
+      cover.classList.add('preview-unavailable');
+    }
 
     cover.append(preview, toolHeader('h3', tool));
 
@@ -813,7 +861,7 @@ $('account').onclick = () => {
   show(el('h2', t('الحساب', 'Account')), el('p', user.email || t('تم تسجيل الدخول', 'Signed in')), signOut, message);
 };
 function showLoading(){const grid=$('grid');grid.replaceChildren();const skeleton=el('p',t('جارٍ تحميل الدليل…','Loading directory…'));skeleton.setAttribute('role','status');skeleton.style.color='var(--muted)';grid.append(skeleton)}
-async function load(){showLoading();let localTools=[];try{const r=await fetch('tools.json');if(!r.ok)throw new Error('HTTP '+r.status);localTools=await r.json()}catch(e){$('status').textContent=t('تعذر تحميل الدليل المحلي.','Failed to load the local directory.');labels();return}if(db){try{const d=await db.from('tools').select('*').order('name');if(d.error)throw d.error;if(d.data&&d.data.length){tools=d.data;$('status').textContent=''}else{tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات فارغة.','Showing local directory; database is empty.')}}catch(e){tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات غير متاحة.','Showing local directory; database unavailable.')}}else{tools=localTools;$('status').textContent=''}labels()}
+async function load(){showLoading();await loadPreviewManifest();let localTools=[];try{const r=await fetch('tools.json');if(!r.ok)throw new Error('HTTP '+r.status);localTools=await r.json()}catch(e){$('status').textContent=t('تعذر تحميل الدليل المحلي.','Failed to load the local directory.');labels();return}if(db){try{const d=await db.from('tools').select('*').order('name');if(d.error)throw d.error;if(d.data&&d.data.length){tools=d.data;$('status').textContent=''}else{tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات فارغة.','Showing local directory; database is empty.')}}catch(e){tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات غير متاحة.','Showing local directory; database unavailable.')}}else{tools=localTools;$('status').textContent=''}labels()}
 async function session(s){user=s?.user||null;isAdmin=false;if(user&&db){try{const r=await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();isAdmin=!!r.data}catch(e){isAdmin=false}}labels();admin()}
 function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option(t('أداة جديدة','New tool'),''));tools.forEach(x=>select.add(new Option(x.name,x.id)));let fields={};const fieldLabels={id:t('المعرّف','ID'),name:t('الاسم','Name'),url:'URL',category:t('المجال (إنجليزي)','Category (EN)'),category_ar:t('المجال (عربي)','Category (AR)'),focus:t('التخصص','Focus'),description_ar:t('الوصف (عربي)','Description (AR)'),pricing:t('التسعير','Pricing')};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=fieldLabels[k];fields[k].setAttribute('aria-label',fieldLabels[k])}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');msg.setAttribute('role','status');function validate(x){if(!x.id||!x.name)return t('المعرّف والاسم مطلوبان.','ID and name are required.');if(!/^https:\/\//.test(x.url))return t('الرابط يجب أن يبدأ بـ https://','URL must start with https://');if(!workflows[x.category])return t('المجال غير معروف.','Unknown category.');return null}a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const err=validate(x);if(err){msg.dataset.state='error';msg.textContent=err;return}delete msg.dataset.state;msg.textContent=t('جارٍ الحفظ…','Saving…');try{const r=await db.from('tools').upsert(x);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحفظ.','Saved.');await load()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm(t('حذف هذه الأداة؟','Delete this tool?')))return;msg.textContent=t('جارٍ الحذف…','Deleting…');try{const r=await db.from('tools').delete().eq('id',select.value);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحذف.','Deleted.');await load();admin()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),msg)}
 function initSupabase(){return new Promise(resolve=>{const c=window.ATLAS_CONFIG;if(!c?.url||!c.anonKey||!window.supabase){resolve();return}db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((event,s)=>{if(event==='PASSWORD_RECOVERY'){recoveryPending=true;preferences.set('atlasRecovery','1');accountForm('recovery')}if(event==='SIGNED_OUT'){recoveryPending=false;preferences.set('atlasRecovery','0')}setTimeout(()=>session(s),0)});db.auth.getSession().then(({data})=>{session(data.session)}).catch(()=>{});resolve()})}
