@@ -9,14 +9,14 @@ const ROOT = path.resolve(__dirname, '../..');
 const OUTPUT = path.join(ROOT, 'assets/previews');
 const CONCURRENCY = 4;
 const NAVIGATION_TIMEOUT = 20_000;
-const AUTH_PATH = /(?:^|\\/)(?:login|log-in|signin|sign-in|auth|verify|account)(?:[/?#.-]|$)/i;
+const AUTH_SEGMENTS = new Set(['login', 'log-in', 'signin', 'sign-in', 'auth', 'verify', 'account']);
 const BLOCKED_PAGE = /verify you are human|access denied|just a moment|captcha|security check|unusual traffic|request blocked|enable javascript and cookies to continue/i;
 const ERROR_TITLE = /^(?:404|403|500|error|page not found|access denied|service unavailable)/i;
 
 async function looksLikeAuthOrBlock(page, response) {
   if (!response || response.status() >= 400) return true;
   const current = new URL(page.url());
-  if (AUTH_PATH.test(current.pathname)) return true;
+  if (current.pathname.split('/').some(segment => AUTH_SEGMENTS.has(segment.toLowerCase()))) return true;
 
   const title = await page.title().catch(() => '');
   if (ERROR_TITLE.test(title.trim())) return true;
