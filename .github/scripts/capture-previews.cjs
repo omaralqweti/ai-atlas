@@ -90,6 +90,15 @@ async function main() {
   } finally {
     await browser.close();
   }
+  const imageIds = (await fs.readdir(OUTPUT))
+    .filter(file => /^[a-z0-9-]+\.webp$/i.test(file))
+    .map(file => file.slice(0, -5))
+    .sort();
+  await fs.writeFile(
+    path.join(OUTPUT, 'manifest.json'),
+    JSON.stringify({ version: 1, tools: imageIds }) + '\n',
+    'utf8'
+  );
   console.log(`Preview capture complete: ${saved} saved, ${skipped} skipped, ${tools.length} tools in catalog.`);
 }
 
