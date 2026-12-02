@@ -270,7 +270,8 @@ function render() {
     const preview = el('img');
 
     preview.className = 'atlas-tool-preview';
-    preview.alt = tool.name;
+    preview.alt = '';
+    preview.setAttribute('aria-hidden', 'true');
     preview.loading = 'lazy';
     preview.decoding = 'async';
     preview.hidden = true;
@@ -281,11 +282,13 @@ function render() {
     };
 
     preview.onerror = () => {
+      cover.classList.add('preview-unavailable');
       preview.remove();
     };
 
-    preview.src = './assets/previews/' +
-      encodeURIComponent(tool.id) + '.webp';
+    const previewPath = tool.preview_image ||
+      `assets/previews/${encodeURIComponent(tool.id)}.webp`;
+    preview.src = new URL(previewPath, document.baseURI).href;
 
     cover.append(preview, toolHeader('h3', tool));
 
