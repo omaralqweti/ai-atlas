@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: atlas-previews
+  group: atlas-previews-v2
   cancel-in-progress: false
 
 jobs:
@@ -52,5 +52,6 @@ jobs:
             echo "No new previews"
           else
             git commit -m "Update AI tool previews"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
