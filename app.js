@@ -236,7 +236,7 @@ function details(tool) {
     }
     section(t('بدائل من المجال نفسه','Alternatives in this category'),related);
   }
-  if(price){const official=el('a',t('الأسعار الرسمية ↗','Official pricing ↗')); official.href=price[1]; official.target='_blank';official.rel='noopener noreferrer'; links.append(official); section(t('السعر المعلن','Published pricing'),el('p',priceSummary(tool)),el('small',t('تحققنا في 28 نوفمبر 2026. قد يختلف المبلغ حسب البلد والضرائب.','Checked November 28, 2026. Amount may vary by country and taxes.'))); }
+  if(price){const official=el('a',t('الأسعار الرسمية ↗','Official pricing ↗')); official.href=price[1]; official.target='_blank';official.rel='noopener noreferrer'; links.append(official); section(t('السعر المعلن','Published pricing'),el('p',priceSummary(tool)),el('small',t('تحققنا في 2 ديسمبر 2026. قد يختلف المبلغ حسب البلد والضرائب.','Checked December 2, 2026. Amount may vary by country and taxes.'))); }
   if (profile) {
     const help = el('a', t('الدعم والتوثيق ↗', 'Help and documentation ↗'));
     help.href = profile[2];
@@ -319,26 +319,32 @@ function render() {
     preview.loading = 'lazy';
     preview.decoding = 'async';
     preview.style.opacity = '0';
+    cover.classList.add('has-preview');
+
+    const fallbackPreview = () => {
+      cover.classList.add('has-preview', 'preview-unavailable');
+      const fallback = el('div');
+      fallback.className = 'atlas-tool-preview-fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      preview.replaceWith(fallback);
+    };
 
     preview.onload = () => {
       preview.style.opacity = '1';
-      cover.classList.add('has-preview');
     };
 
     preview.onerror = () => {
-      cover.classList.add('preview-unavailable');
       previewIds.delete(tool.id);
-      preview.remove();
+      fallbackPreview();
     };
 
     if (previewIds.has(tool.id)) {
       const previewPath = `assets/previews/${encodeURIComponent(tool.id)}.webp`;
       preview.src = new URL(previewPath, document.baseURI).href;
-    } else {
-      cover.classList.add('preview-unavailable');
     }
 
     cover.append(preview, toolHeader('h3', tool));
+    if (!previewIds.has(tool.id)) fallbackPreview();
 
 
     const profile = featuredTools[tool.id];
