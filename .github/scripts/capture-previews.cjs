@@ -8,6 +8,11 @@ const sharp = require('sharp');
 const ROOT = path.resolve(__dirname, '../..');
 const OUTPUT = path.join(ROOT, 'assets/previews');
 const CONCURRENCY = 3;
+// One-time repair list. Names are normalized to match catalogue names or IDs.
+const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const REPAIR = new Set(['Pitch','ProWritingAid','Make','MagicSchool','Krisp','Semantic Scholar','Khan Academy','Fireflies'].map(normalize));
+const REVISION = 'directory-2.2';
+const STATE = path.join(OUTPUT, 'repair-state.json');
 const NAVIGATION_TIMEOUT = 25_000;
 const AUTH_SEGMENTS = new Set(['login', 'log-in', 'signin', 'sign-in', 'auth', 'verify', 'verification', 'account', 'challenge', 'security']);
 const AUTH_TITLE = /sign[ -]?in|log[ -]?in|login|create account|verify your account|two[ -]?factor|one[ -]?time code/i;
@@ -91,10 +96,10 @@ async function waitForRenderedContent(page) {
       const style = getComputedStyle(node);
       return rect.width > 120 && rect.height > 40 && style.visibility !== 'hidden' && style.display !== 'none';
     }) || body.scrollHeight > innerHeight * 1.15;
-  }, { timeout: 15_000 }).catch(() => {});
+  }, undefined, { timeout: 15_000 }).catch(() => {});
   await page.evaluate(async () => {
     if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 2_000))]);
-    await Promise.all([...document.images].filter(image => image.loading !== 'lazy').map(image => image.decode?.().catch(() => {})));
+    await Promise.race([Promise.all([...document.images].filter(image => image.loading !== 'lazy').map(image => image.decode?.().catch(() => {}))), new Promise(resolve => setTimeout(resolve, 5000))]);
   }).catch(() => {});
 
   // Wait until the visible layout is steady across consecutive samples. This
@@ -110,10 +115,23 @@ async function waitForRenderedContent(page) {
   }
 }
 
+async function dismissConsent(page) {
+  // Only click explicit rejection / essential-only choices; never bypass access controls.
+  const labels = /^(reject all|reject all cookies|decline all|decline optional cookies|only necessary cookies|necessary only|essential cookies only|use necessary cookies only|reject non-essential|deny all)$/i;
+  for (const frame of page.frames()) {
+    const button = frame.getByRole('button', { name: labels }).first();
+    if (await button.isVisible().catch(() => false)) {
+      await button.click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(700);
+    }
+  }
+}
+
 async function capture(browser, tool) {
   let page;
   const target = path.join(OUTPUT, tool.id + '.webp');
   const temporary = path.join(OUTPUT, '.' + tool.id + '.check.png');
+  const candidate = path.join(OUTPUT, '.' + tool.id + '.candidate.webp');
   try {
     const source = new URL(tool.url);
     if (source.protocol !== 'https:') return { id: tool.id, status: 'skipped', reason: 'non-https URL' };
@@ -121,23 +139,26 @@ async function capture(browser, tool) {
     page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
     const response = await page.goto(source.href, { waitUntil: 'domcontentloaded' });
     await waitForRenderedContent(page);
+    await dismissConsent(page);
+    await waitForRenderedContent(page);
     if (!(await pageIsAllowed(page, response))) return { id: tool.id, status: 'skipped', reason: 'login, challenge, error, or incomplete page' };
 
     await page.screenshot({ path: temporary, type: 'png', animations: 'disabled', timeout: 15_000 });
     const imageCheck = await inspectImage(temporary);
     if (!imageCheck.valid) return { id: tool.id, status: 'skipped', reason: 'captured page failed quality check: ' + imageCheck.reasons.join(', ') };
 
-    await sharp(temporary).resize(1280, 720, { fit: 'cover', position: 'top' }).webp({ quality: 80, effort: 4 }).toFile(target);
-    const outputCheck = await inspectImage(target);
+    await sharp(temporary).resize(1280, 720, { fit: 'cover', position: 'top' }).webp({ quality: 80, effort: 4 }).toFile(candidate);
+    const outputCheck = await inspectImage(candidate);
     if (!outputCheck.valid) {
-      await fs.rm(target, { force: true });
       return { id: tool.id, status: 'skipped', reason: 'compressed image failed quality check' };
     }
+    await fs.rename(candidate, target);
     return { id: tool.id, status: 'saved' };
   } catch (error) {
     return { id: tool.id, status: 'skipped', reason: String(error.message || error).slice(0, 120) };
   } finally {
     await fs.rm(temporary, { force: true }).catch(() => {});
+    await fs.rm(candidate, { force: true }).catch(() => {});
     if (page) await page.close().catch(() => {});
   }
 }
@@ -161,8 +182,13 @@ async function main() {
 
   const toolIds = new Set(tools.map(tool => tool.id));
   for (const id of invalid) await fs.rm(path.join(OUTPUT, id + '.webp'), { force: true });
-  const targets = tools.filter(tool => invalid.has(tool.id) || !quality.get(tool.id)?.valid);
-  console.log(`Quality audit: ${quality.size - invalid.size} valid existing, ${invalid.size} invalid removed, ${targets.length - invalid.size} missing; capturing ${targets.length} only.`);
+  let state = {};
+  try { state = JSON.parse(await fs.readFile(STATE, 'utf8')); } catch {}
+  const repairDone = new Set(state.revision === REVISION ? state.attempted || [] : []);
+  const forced = tools.filter(tool => !repairDone.has(tool.id) && (REPAIR.has(normalize(tool.name)) || REPAIR.has(normalize(tool.id))));
+  const forcedIds = new Set(forced.map(tool => tool.id));
+  const targets = tools.filter(tool => /^[a-z0-9-]+$/i.test(tool.id) && (forcedIds.has(tool.id) || invalid.has(tool.id) || !quality.get(tool.id)?.valid));
+  console.log(`Quality audit: ${quality.size - invalid.size} valid existing, ${invalid.size} invalid removed, ${targets.length - invalid.size} missing; capturing ${targets.length} including ${forced.length} targeted repairs.`);
 
   const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
   let saved = 0;
@@ -171,6 +197,7 @@ async function main() {
     for (let offset = 0; offset < targets.length; offset += CONCURRENCY) {
       const results = await Promise.all(targets.slice(offset, offset + CONCURRENCY).map(tool => capture(browser, tool)));
       for (const result of results) {
+        if (forcedIds.has(result.id)) repairDone.add(result.id);
         if (result.status === 'saved') {
           saved++;
           console.log('Saved valid preview:', result.id);
@@ -184,6 +211,7 @@ async function main() {
     await browser.close();
   }
 
+  await fs.writeFile(STATE, JSON.stringify({ revision: REVISION, attempted: [...repairDone].sort() }) + '\n');
   const validIds = [];
   for (const tool of tools) {
     const file = path.join(OUTPUT, tool.id + '.webp');
