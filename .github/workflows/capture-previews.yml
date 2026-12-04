@@ -1,57 +1,23 @@
-name: AI Atlas - Capture Tool Previews
+name: AI Atlas - Visual Asset Audit
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'tools.json'
-      - '.github/scripts/capture-previews.cjs'
-      - '.github/workflows/capture-previews.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 2 * * 6'
 
 permissions:
-  contents: write
-
-concurrency:
-  group: atlas-previews-v2
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  capture:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-
+    timeout-minutes: 5
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-
-      - name: Install browser and image tools
+      - name: Verify approved visual assets
         run: |
-          npm install --no-save --package-lock=false playwright sharp
-          npx playwright install --with-deps chromium
-
-      - name: Capture public product pages
-        run: node .github/scripts/capture-previews.cjs
-
-      - name: Save previews to GitHub
-        run: |
-          git config user.name "AI Atlas Bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- assets/previews/ ':(exclude)assets/previews/review/**'
-
-          if git diff --cached --quiet; then
-            echo "No new previews"
-          else
-            git commit -m "Update AI tool previews"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          npm install --no-save --package-lock=false sharp@0.34.5
+          node .github/scripts/capture-previews.cjs --audit

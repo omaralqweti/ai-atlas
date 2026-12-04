@@ -3,9 +3,13 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
+const { createHash } = require('node:crypto');
+const { mkdtempSync } = require('node:fs');
+const { tmpdir } = require('node:os');
 
 const ROOT = path.resolve(__dirname, '../..');
-const OUTPUT = path.join(ROOT, 'assets/previews');
+const AUDIT = process.argv.includes('--audit');
+const OUTPUT = AUDIT ? path.join(ROOT, 'assets/previews') : mkdtempSync(path.join(tmpdir(), 'atlas-preview-candidates-'));
 const CONCURRENCY = 3;
 // Public product-page candidates; review screenshots and reuse permissions before publication.
 const ALTERNATIVE_SOURCES = {
@@ -196,18 +200,37 @@ async function captureWithAlternatives(browser, tool) {
 
 async function main() {
   const tools = JSON.parse(await fs.readFile(path.join(ROOT, 'tools.json'), 'utf8'));
-  if (process.argv.includes('--audit')) {
+  if (AUDIT) {
     const manifest = JSON.parse(await fs.readFile(path.join(OUTPUT, 'manifest.json'), 'utf8'));
-    const rejected = [];
-    for (const id of manifest.tools) {
-      if (!/^[a-z0-9-]+$/.test(id) || VISUAL_HOLD.has(id)) throw new Error('Invalid or held preview ID: ' + id);
-      const { valid, reasons } = await inspectImage(path.join(OUTPUT, id + '.webp'));
-      if (!valid) rejected.push(id + ': ' + reasons.join(', '));
+    const known = new Set(tools.map(tool => tool.id));
+    const ids = new Set(manifest.tools);
+    const isHttps = value => typeof value === 'string' && /^https:\/\/[^/]+/.test(value);
+    if (manifest.version !== 3 || ids.size !== manifest.tools.length || !manifest.credits || !manifest.logos ||
+        Object.keys(manifest.credits).length !== ids.size) throw new Error('Invalid visual manifest');
+    for (const [id, url] of Object.entries(manifest.logos)) {
+      if (!known.has(id) || !isHttps(url)) throw new Error('Invalid official icon: ' + id);
     }
-    console.log(`Preview audit: ${manifest.tools.length - rejected.length}/${manifest.tools.length} passed. ${tools.length - manifest.tools.length} tools use fallback covers.`);
+    for (const filename of await fs.readdir(OUTPUT)) {
+      if (filename.endsWith('.webp') && !ids.has(filename.slice(0, -5))) throw new Error('Unlisted public image: ' + filename);
+    }
+    const rejected = [];
+    for (const id of ids) {
+      if (!known.has(id) || !/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid preview ID: ' + id);
+      const credit = manifest.credits[id];
+      if (!credit?.author || !credit.license || !isHttps(credit.source) || !isHttps(credit.licenseUrl) ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(credit.date)) throw new Error('Missing source or license: ' + id);
+      const file = path.join(OUTPUT, id + '.webp');
+      const bytes = await fs.readFile(file);
+      const checksum = createHash('sha256').update(bytes).digest('hex');
+      if (checksum !== credit.sha256) throw new Error('Preview differs from reviewed asset: ' + id);
+      const { valid, reasons, metrics } = await inspectImage(file);
+      if (!valid || metrics.width !== 1024 || metrics.height !== 576) rejected.push(id + ': ' + reasons.join(', '));
+    }
+    console.log(`Preview audit: ${ids.size - rejected.length}/${ids.size} passed. ${tools.length - ids.size} covers; ${Object.keys(manifest.logos).length} official icons.`);
     if (rejected.length) throw new Error(rejected.join('\n'));
     return;
   }
+  console.log('Capturing review candidates in ' + OUTPUT);
   const { chromium } = require('playwright');
   await fs.mkdir(OUTPUT, { recursive: true });
 

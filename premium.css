@@ -581,7 +581,7 @@ body.light .site-nav a[href*="community"] {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--art-color) 55%, #172636);
   border-radius: 14px;
-  background: radial-gradient(ellipse at 64% 8%, color-mix(in srgb, var(--art-color) 37%, #0d1728), #0d1728 72%);
+  background: radial-gradient(ellipse at var(--art-position, 64%) 8%, color-mix(in srgb, var(--art-color) 37%, #0d1728), #0d1728 72%);
 }
 .atlas-art-symbol {
   position: relative;
@@ -866,4 +866,13 @@ body.light #grid .atlas-tool-price[data-plan=free] { color: #146146; }
 body.light #grid .logo { color: #54697b; }
 @media (min-width: 1200px) and (max-width: 1310px) {
   .site-nav a, .site-nav button { padding-inline: 5px; }
+}
+
+.atlas-tool-preview, .tool-detail-preview { object-fit: contain; background: var(--bg); }
+.atlas-preview-credit { display: block; overflow-wrap: anywhere; color: var(--muted); }
+#modal:has(.tool-detail-preview-frame.is-zoomed) > #close {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 10001;
 }
