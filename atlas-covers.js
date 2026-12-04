@@ -39,11 +39,14 @@ const atlasCoverArt = (() => {
   };
 
   return tool => {
+    const hash = [...tool.id].reduce((value, character) => (Math.imul(value, 31) + character.charCodeAt(0)) >>> 0, 0);
+    const hue = [165, 190, 210, 237, 261, 289, 33][hash % 7];
     const [light, color, kind] = Object.hasOwn(pieces, tool.id) ? pieces[tool.id] :
-      ['#9de8d8', '#388592', Object.hasOwn(defaults, tool.category) ? defaults[tool.category] : 'orbit'];
+      [`hsl(${hue} 75% 78%)`, `hsl(${hue} 52% 43%)`, Object.hasOwn(defaults, tool.category) ? defaults[tool.category] : 'orbit'];
     const art = el('div');
     art.className = 'atlas-art';
     art.dataset.art = kind;
+    art.style.setProperty('--art-position', [45, 54, 63, 72][hash % 4] + '%');
     art.style.setProperty('--art-light', light);
     art.style.setProperty('--art-color', color);
     const symbol = el('span');

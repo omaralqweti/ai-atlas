@@ -1,1 +1,82 @@
-{"version":2,"tools":["adobe-firefly","adobe-podcast","aider","akkio","asana","auphonic","beautiful-ai","bolt","brisk-teaching","clickup","clipdrop","coderabbit","connected-papers","consensus","continue","copy-ai","cursor","datarobot","deepl","descript","diffit","duolingo","elevenlabs","elicit","explainpaper","fathom","figma","fireflies","fliki","framer","gemini","github-copilot","google-translate","grammarly","h2o-ai","hex","heygen","ideogram","invideo","jasper","kapwing","khan-academy","kling","krisp","languagetool","luma","magicschool","mem","monday","murf","notebooklm","notion-ai","obviously-ai","opusclip","otter","perplexity","photomath","photoroom","pika","pitch","playground","prowritingaid","qwen","recraft","relume","researchrabbit","rows","runway","rytr","slidesai","socratic","soundraw","sourcegraph","speechify","sudowrite","suno","synthesia","tabnine","tactiq","taskade","udio","uizard","v0","veed","windsurf","wolfram-alpha","wordtune","writesonic","you-com","zapier"]}
+{
+  "version": 3,
+  "tools": [
+    "chatgpt",
+    "deepseek",
+    "gemini",
+    "google-translate",
+    "languagetool",
+    "perplexity"
+  ],
+  "credits": {
+    "chatgpt": {
+      "source": "https://commons.wikimedia.org/wiki/File:GPT-5_Reasoning_UI.png",
+      "author": "StereoFolic",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2025-08-19",
+      "sha256": "ab5c01bd38dfb0f481f0412dd0f6e213246724d87aacd5565c9ceac7928a804c"
+    },
+    "deepseek": {
+      "source": "https://commons.wikimedia.org/wiki/File:DeepSeek_chatbot_example_screenshot.png",
+      "author": "Phudeptrai47540370870",
+      "license": "Public domain (Commons)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:DeepSeek_chatbot_example_screenshot.png",
+      "date": "2025-12-16",
+      "sha256": "0c0af53c017eae249062a20b71c06d9e84365bbb6926e4dbdc3956626be14dd0"
+    },
+    "gemini": {
+      "source": "https://commons.wikimedia.org/wiki/File:Google_Gemini_screenshot.png",
+      "author": "Google / Sebbog13",
+      "license": "Public domain (Commons)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Google_Gemini_screenshot.png",
+      "date": "2024-12-03",
+      "sha256": "ac27f69245b434b2d980b2eba07690d021b1dd0539d6c1afc32d80ce2e99e744"
+    },
+    "google-translate": {
+      "source": "https://commons.wikimedia.org/wiki/File:Google_Translate_screenshot.png",
+      "author": "Google Translate / İbrahim Arslan12",
+      "license": "Public domain (Commons)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Google_Translate_screenshot.png",
+      "date": "2023-11-22",
+      "sha256": "15875b3941d7d0830fda73385eecb0d4a2d2d02be9ecdb383a029926b87c5811"
+    },
+    "languagetool": {
+      "source": "https://commons.wikimedia.org/wiki/File:LanguageTool.png",
+      "author": "Frédéric Bolduc, Ankita Kumari, Sumit Asthana, Tina Johnson, Jiarong Wei, Dibya Singh, Alexander Jones, Vivek Ghaisas, Jan Lebert",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "date": "2015-08-21",
+      "sha256": "ce0770a440084cfc830a9916b6e3dbe14fc84d010f70f4b900e94f072ef4bb47"
+    },
+    "perplexity": {
+      "source": "https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_-_Perplexity.png",
+      "author": "Småland, Sweden",
+      "license": "Public domain (Commons)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_-_Perplexity.png",
+      "date": "2024-07-26",
+      "sha256": "09fee35fb6752f350aae58abef772aa3f74c56ae2a7ff39d93fc3838d5d81f76"
+    }
+  },
+  "logos": {
+    "chatgpt": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-48x48.7d42b2e65f.png",
+    "adobe-firefly": "https://firefly.adobe.com/releases/f580f5f3c642d66aa8b332805384dcf384ba7227/assets/fi_touch_icon_80-CYMZMllL.png",
+    "fliki": "https://cdn.fliki.ai/public/favicon/favicon-32x32.png?v=0.1",
+    "cursor": "https://cursor.com/marketing-static/favicon-light.ico",
+    "continue": "https://continue.dev/favicon.png",
+    "bolt": "https://bolt.new/static/favicon.svg",
+    "writesonic": "https://writesonic.com/icon.svg?icon.0hdydehcy1ouj.svg",
+    "sudowrite": "https://framerusercontent.com/images/5P8G75bSTVJjQUUwQiqbW3rrU74.png",
+    "rytr": "https://rytr.me/favicon.ico?favicon.1rqy3u3pdrfn3.ico",
+    "speechify": "https://speechify.com/favicon.ico?favicon.3a2yv0cbavf6m.ico",
+    "krisp": "https://krisp.ai/wp-content/uploads/2023/12/cropped-favicon-1-32x32.png",
+    "adobe-podcast": "https://podcast.adobe.com/adobe-podcast-favicon.svg",
+    "suno": "https://cdn-o.suno.com/favicon.ico",
+    "monday": "https://cdn.prod.website-files.com/656da6fea306219773d04208/65af6bd29fc8bb3d3d4ea39a_6464d702c3ac5c56000c2438_favicon-monday5-32.png",
+    "otter": "https://cdn.prod.website-files.com/618e9316785b3582a5178502/618e94bcbca88b51e2ad81f7_favicon.png",
+    "tactiq": "https://tactiq.io/tactiq-icon.svg",
+    "quizlet": "https://quizlet.com/_next/static/media/q-twilight.498404fc.png",
+    "photomath": "https://photomath.com/favicon-32x32.png",
+    "obviously-ai": "https://cdn.prod.website-files.com/5fbb75c0795486e7856db4c8/611526cd885f408afe5b9185_favicon.png"
+  }
+}

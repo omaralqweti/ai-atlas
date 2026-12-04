@@ -18,19 +18,27 @@ function storedFavorites() {
 }
 let ar=preferences.get('lang')!=='en', tools=[], chosen=new Set(), favorites=storedFavorites(), onlyFav=false, db=null,user=null,isAdmin=false;
 let snapshotIds = new Set();
-let previewIds = new Set(['gemini', 'perplexity']);
+let previewIds = new Set();
+let previewCredits = {};
+let officialIcons = {};
 async function loadPreviewManifest() {
   try {
-    const manifestUrl = new URL('./assets/previews/manifest.json', document.baseURI);
-    const response = await fetch(manifestUrl.href, { cache: 'no-cache' });
-    if (!response.ok) throw new Error('Preview manifest unavailable');
+    const response = await fetch('./assets/previews/manifest.json?v=visual-1', { cache: 'no-cache' });
+    if (!response.ok) return;
     const manifest = await response.json();
-    if (Array.isArray(manifest.tools)) {
-      previewIds = new Set(manifest.tools.filter(id => typeof id === 'string'));
-    }
-  } catch {
-    // The two checked-in previews remain available if the small manifest cannot load.
-  }
+    if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
+    previewCredits = manifest.credits || {};
+    officialIcons = manifest.logos || {};
+    previewIds = new Set(manifest.tools.filter(id => typeof id === 'string' && Object.hasOwn(previewCredits, id)));
+  } catch { /* Covers and neutral marks remain available offline. */ }
+}
+
+function visualHttps(value) {
+  if (typeof value !== 'string') return '';
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch { return ''; }
 }
 
 const t=(a,b)=>ar?a:b, cat=x=>ar?x.category_ar:x.category;
@@ -59,30 +67,19 @@ function brandImage(tool) {
   badge.className = 'logo';
   badge.translate = false;
   badge.setAttribute('aria-hidden', 'true');
-  try {
-    const url = new URL(tool.url);
-    if (url.protocol !== 'https:') return badge;
-    const image = el('img');
-    image.alt = '';
-    image.width = 48;
-    image.height = 48;
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    image.referrerPolicy = 'no-referrer';
-    badge.append(image);
-    image.onload = () => badge.classList.add('has-image');
-    image.onerror = () => {
-      if (image.dataset.fallback) {
-        image.remove();
-        return;
-      }
-      image.dataset.fallback = 'true';
-      image.src = url.origin + '/favicon.ico';
-    };
-    image.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(url.hostname) + '&sz=128';
-  } catch {
-    // Keep the initials when the official website is missing or invalid.
-  }
+  const source = Object.hasOwn(officialIcons, tool.id) && visualHttps(officialIcons[tool.id]);
+  if (!source) return badge;
+  const image = el('img');
+  image.alt = '';
+  image.width = 48;
+  image.height = 48;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.referrerPolicy = 'no-referrer';
+  image.onload = () => badge.classList.add('has-image');
+  image.onerror = () => image.remove();
+  image.src = source;
+  badge.append(image);
   return badge;
 }
 
@@ -171,7 +168,7 @@ function details(tool) {
     image.loading = 'lazy';
     image.decoding = 'async';
     image.src = new URL(
-      `assets/previews/${encodeURIComponent(tool.id)}.webp`,
+      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-1`,
       document.baseURI
     ).href;
     const zoom = button(t('تكبير الواجهة ⤢', 'Enlarge preview ⤢'), () => {
@@ -188,7 +185,17 @@ function details(tool) {
       frame.remove();
     };
     frame.append(image, zoom);
-    detail.append(frame);
+    const credit = previewCredits[tool.id];
+    const attribution = el('small');
+    attribution.className = 'atlas-preview-credit';
+    const source = el('a', t('مصدر المعاينة', 'Preview source'));
+    source.href = visualHttps(credit.source);
+    const license = el('a', credit.license);
+    license.href = visualHttps(credit.licenseUrl);
+    attribution.append(source, document.createTextNode(' · ' + credit.author + ' · ' + credit.date + ' · '),
+      license, document.createTextNode(t(' · تغيير الحجم والتحويل إلى WebP', ' · Resized and converted to WebP')));
+    image.addEventListener('error', () => attribution.remove(), { once: true });
+    detail.append(frame, attribution);
   }
   const profile = featuredTools[tool.id];
   const price = verifiedPrice(tool);
@@ -393,13 +400,13 @@ function createToolCard(tool) {
     preview.alt = '';
     preview.loading = 'lazy';
     preview.decoding = 'async';
-    preview.width = 1280;
-    preview.height = 720;
+    preview.width = 1024;
+    preview.height = 576;
     preview.onerror = () => {
       previewIds.delete(tool.id);
       preview.replaceWith(atlasCoverArt(tool));
     };
-    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp`;
+    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-1`;
     cover.append(preview);
   } else {
     cover.append(atlasCoverArt(tool));
