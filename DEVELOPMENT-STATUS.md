@@ -49,3 +49,4 @@ Branch `development/v3-platform` continues the search foundation from `5a6b3fd` 
 - Chromium workflow builder at 390px. Verified template, ordered steps, tool selection, save and reload, share in a fresh navigation, JSON download and page width.
 
 - Preview and pricing checkpoint: the read-only Sharp audit reported 95 of 95 passing with 23 fallback covers. Chrome verified worker ranking and an IndexedDB write with a deterministic fixture. The real-model attempt was blocked by the browser CDN request failure and a stalled 118 MB model download. Real inference remains unverified.
+- Semantic cache checkpoint: fixed a race where the worker could announce ranking before IndexedDB finished committing the catalog. A Chromium fixture terminated the first worker immediately after ranking and verified a fresh worker reused the persisted catalog. The fixture explicitly rejected any passage recomputation on the second run.

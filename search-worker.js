@@ -59,12 +59,14 @@ async function rank({ id, query, catalog }) {
     }
   }
   if (missing.length && db) {
-    try {
-      db.transaction('catalog', 'readwrite').objectStore('catalog').put({
+    await new Promise(resolve => {
+      const transaction = db.transaction('catalog', 'readwrite');
+      transaction.oncomplete = transaction.onabort = transaction.onerror = () => resolve();
+      transaction.objectStore('catalog').put({
         key: catalogKey,
         entries: catalog.map(([, description]) => [description, embeddings.get(description)])
       }, 'vectors');
-    } catch { /* The memory cache still serves this session. */ }
+    }).catch(() => { /* The memory cache still serves this session. */ });
   }
   if (id !== latest) return;
   const [vector] = await embed(['query: ' + query]);
