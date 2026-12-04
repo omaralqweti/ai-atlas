@@ -12,13 +12,10 @@ body {
   background-image:
     radial-gradient(ellipse at 10% 0%, #14665a22, transparent 40%),
     radial-gradient(ellipse at 90% 30%, #254f8a18, transparent 45%);
-  background-attachment: fixed;
 }
 
 .site-header {
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
   box-shadow: 0 4px 24px #00000012;
 }
 
@@ -573,81 +570,126 @@ body.light .site-nav a[href*="community"] {
   transition: filter .3s ease;
 }
 
-/* Directory 2.4 — original, clearly labeled artwork (not a product UI screenshot). */
-.atlas-tool-preview-fallback {
+/* Atlas cover art shares the screenshot frame and uses a tool-specific motif. */
+.atlas-art {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  height: 145px;
-  min-height: 145px;
-  flex: none;
-  overflow: hidden;
-  padding: 11px 14px 8px;
-  border: 1px solid color-mix(in srgb, var(--tool-color) 32%, var(--line));
-  border-radius: 14px;
-  background:
-    radial-gradient(ellipse at 84% 8%, color-mix(in srgb, var(--tool-color) 30%, transparent), transparent 60%),
-    linear-gradient(145deg, #162a3c, #0c1422);
-}
-.atlas-tool-preview-fallback::before {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  z-index: -1;
-  transform: rotate(-16deg);
-  background: repeating-linear-gradient(90deg, transparent 0 18px, color-mix(in srgb, var(--tool-color) 6%, transparent) 18px 19px);
-  pointer-events: none;
-}
-.atlas-fallback-window {
-  position: relative;
-  width: min(100%, 205px);
-  height: 100px;
-  padding: 9px 12px;
-  border: 1px solid color-mix(in srgb, var(--tool-color) 38%, #ffffff20);
-  border-radius: 10px;
-  background: #0d1b2bed;
-  box-shadow: 0 12px 26px #0005, inset 0 1px #ffffff14;
-  overflow: hidden;
-}
-.atlas-fallback-chrome { display: flex; gap: 4px; padding-bottom: 7px; border-bottom: 1px solid #ffffff12; }
-.atlas-fallback-dot { width: 4px; height: 4px; border-radius: 50%; background: #bcd3df68; }
-.atlas-fallback-dot:first-child { background: var(--tool-color); }
-.atlas-fallback-identity { display: flex; align-items: center; gap: 9px; margin-top: 9px; min-width: 0; }
-.atlas-fallback-monogram {
-  flex: none;
   display: grid;
   place-items: center;
-  width: 29px;
-  height: 29px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--tool-color) 24%, #0e2630);
-  border: 1px solid color-mix(in srgb, var(--tool-color) 48%, transparent);
-  color: #e9fffa;
-  font: 800 13px/1 system-ui, sans-serif;
+  width: 100%;
+  height: 145px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--art-color) 55%, #172636);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 64% 8%, color-mix(in srgb, var(--art-color) 37%, #0d1728), #0d1728 72%);
 }
-.atlas-fallback-identity-text { display: grid; min-width: 0; gap: 2px; direction: auto; text-align: start; }
-.atlas-fallback-identity-text strong {
-  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  max-width: 135px; color: #f3fbff; font-size: 11px; line-height: 1.3;
-}
-.atlas-fallback-identity-text span { color: #a5b8c8; font-size: 9px; }
-.atlas-fallback-bars { display: flex; gap: 5px; margin-top: 9px; }
-.atlas-fallback-bar { height: 5px; flex: 1; border-radius: 9px; background: #ffffff20; }
-.atlas-fallback-bar:first-child { flex: 1.7; background: color-mix(in srgb, var(--tool-color) 65%, #ffffff20); }
-.atlas-fallback-bar:last-child { flex: .7; }
-.atlas-fallback-label {
+.atlas-art-symbol {
   position: relative;
-  color: #e0ecf4;
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: .01em;
-  line-height: 1;
+  display: block;
+  width: 108px;
+  height: 84px;
+  margin-block-end: 15px;
+  color: var(--art-light);
 }
+.atlas-art-label {
+  position: absolute;
+  inset-inline-start: 9px;
+  inset-block-end: 8px;
+  padding: 3px 8px;
+  border: 1px solid #afc7e660;
+  border-radius: 1rem;
+  background: #08101c;
+  color: #e9f3fd;
+  font-size: .69rem;
+  line-height: 1.3;
+}
+.atlas-art-symbol::before, .atlas-art-symbol::after { position: absolute; content: ''; }
+[data-art=orbit] .atlas-art-symbol::before, [data-art=orbit] .atlas-art-symbol::after {
+  inset: 11px 13px; border: 2px solid currentColor; border-radius: 50%;
+  transform: rotate(-37deg); box-shadow: 0 0 16px #70ffe333;
+}
+[data-art=orbit] .atlas-art-symbol::after { transform: rotate(37deg); background: radial-gradient(circle, currentColor 0 5px, transparent 6px); }
+[data-art=pages] .atlas-art-symbol, [data-art=paper] .atlas-art-symbol {
+  width: 59px; height: 73px; border-radius: 7px; transform: rotate(-13deg);
+  border: 2px solid currentColor; box-shadow: 9px 8px var(--art-color), 16px 16px #162437;
+  background: repeating-linear-gradient(0deg, transparent 0 7px, #e8cbac91 8px 9px, transparent 10px 14px) center / 66% 66% no-repeat;
+}
+[data-art=paper] .atlas-art-symbol { transform: rotate(12deg); box-shadow: -10px 8px var(--art-color); }
+[data-art=paper] .atlas-art-symbol::after { inset: auto -12px -8px auto; width: 25px; height: 25px; background: #132237; border: 3px solid currentColor; border-radius: 50%; }
+[data-art=collage] .atlas-art-symbol {
+  transform: rotate(-9deg); border-radius: 13px; background:
+    radial-gradient(circle at 75% 27%, #eaf6ff 0 11px, transparent 12px),
+    linear-gradient(139deg, transparent 48%, #a98cff 49% 66%, transparent 67%),
+    linear-gradient(34deg, #64d7e1 38%, #4d54af 39%); border: 2px solid #b7d9ff;
+}
+[data-art=ribbon] .atlas-art-symbol {
+  background: conic-gradient(from 15deg, #87eeff, #8a8eff, #ffb9df, #ffb481, #87eeff);
+  clip-path: polygon(0 52%, 24% 12%, 62% 0, 100% 23%, 88% 61%, 65% 55%, 47% 96%, 14% 88%, 38% 47%, 61% 36%, 58% 21%, 34% 31%, 24% 61%);
+}
+[data-art=bubble] .atlas-art-symbol::before {
+  inset: 14px 10px; border-radius: 18px; background: repeating-linear-gradient(90deg, transparent 0 12px, #422849 12px 19px) center / 60% 8px no-repeat, currentColor;
+}
+[data-art=bubble] .atlas-art-symbol::after { inset: auto 22px 4px auto; border: 8px solid transparent; border-top: 12px solid currentColor; }
+[data-art=prism] .atlas-art-symbol, [data-art=flare] .atlas-art-symbol {
+  background: conic-gradient(from 15deg, currentColor, var(--art-color), currentColor, #42417a, currentColor);
+  clip-path: polygon(50% 1%, 97% 29%, 86% 72%, 51% 99%, 4% 74%, 15% 27%);
+}
+[data-art=flare] .atlas-art-symbol { clip-path: polygon(50% 0, 64% 33%, 99% 49%, 64% 62%, 51% 100%, 37% 64%, 0 50%, 36% 35%); }
+[data-art=wave] .atlas-art-symbol {
+  inset-block-start: 8px; background: linear-gradient(140deg, currentColor, var(--art-color));
+  border-radius: 50% 14% 66% 31%; height: 56px; transform: rotate(-12deg);
+}
+[data-art=wave] .atlas-art-symbol::after { width: 40px; height: 36px; inset: -9px -4px auto auto; border-radius: 90% 3%; background: currentColor; }
+[data-art=quote] .atlas-art-symbol::before, [data-art=quote] .atlas-art-symbol::after {
+  width: 33px; height: 38px; inset: 17px auto auto 12px; background: currentColor;
+  border-radius: 10px; clip-path: polygon(0 0, 100% 0, 100% 56%, 48% 100%, 48% 70%, 0 70%);
+}
+[data-art=quote] .atlas-art-symbol::after { inset-inline-start: 56px; background: var(--art-color); }
+[data-art=dunes] .atlas-art-symbol {
+  width: 118px; border-radius: 42px 12px 39px 9px; background:
+    radial-gradient(circle at 68% 29%, #fff0c5 0 12px, transparent 13px),
+    linear-gradient(156deg, transparent 54%, #bd82a7 55% 70%, #5b4f90 71%),
+    linear-gradient(28deg, #68588d 45%, #ef9c9a 46%);
+}
+[data-art=tiles] .atlas-art-symbol { width: 81px; height: 72px; background: currentColor; clip-path: polygon(0 0, 43% 0, 43% 44%, 0 44%, 0 0, 57% 0, 100% 0, 100% 100%, 57% 100%, 57% 0, 0 56%, 43% 56%, 43% 100%, 0 100%); }
+[data-art=moon] .atlas-art-symbol { width: 70px; height: 70px; border-radius: 50%; box-shadow: inset 18px -9px currentColor; transform: rotate(-17deg); }
+[data-art=moon] .atlas-art-symbol::after { width: 27px; height: 27px; inset: 2px 0 auto auto; background: #c5aeff; clip-path: polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%); }
+[data-art=terminal] .atlas-art-symbol {
+  height: 64px; border: 2px solid currentColor; background: #1e293d; border-radius: 11px;
+}
+[data-art=terminal] .atlas-art-symbol::before { inset: 18px auto auto 22px; width: 18px; height: 18px; transform: rotate(45deg); border-top: 4px solid currentColor; border-right: 4px solid currentColor; }
+[data-art=terminal] .atlas-art-symbol::after { inset: auto 24px 16px auto; height: 3px; width: 27px; background: currentColor; }
+[data-art=heart] .atlas-art-symbol {
+  background: linear-gradient(120deg, currentColor, var(--art-color));
+  clip-path: polygon(50% 95%, 8% 51%, 2% 37%, 3% 24%, 12% 11%, 25% 6%, 37% 8%, 50% 20%, 63% 8%, 76% 6%, 88% 11%, 97% 24%, 98% 37%, 92% 51%);
+}
+[data-art=quill] .atlas-art-symbol {
+  width: 80px; height: 50px; border-radius: 77% 6% 73% 8%; transform: rotate(-26deg);
+  background: linear-gradient(4deg, transparent 32%, #245c50 33% 36%, transparent 37%), repeating-linear-gradient(31deg, currentColor 0 6px, var(--art-color) 7px 10px);
+}
+[data-art=slides] .atlas-art-symbol, [data-art=cards] .atlas-art-symbol {
+  width: 83px; height: 58px; transform: rotate(-10deg); border-radius: 8px; border: 2px solid currentColor;
+  background: radial-gradient(circle at 73% 33%, currentColor 0 6px, transparent 7px), linear-gradient(138deg, #27345b 60%, var(--art-color) 61%);
+  box-shadow: 10px 9px #6d599c, 17px 16px #26364d;
+}
+[data-art=cards] .atlas-art-symbol { transform: rotate(11deg); background: repeating-linear-gradient(0deg, #25335f 0 8px, var(--art-color) 9px 11px); }
+[data-art=mark] .atlas-art-symbol { width: 75px; height: 72px; border: 2px dashed currentColor; border-radius: 50%; }
+[data-art=mark] .atlas-art-symbol::before { inset: 14px; background: currentColor; transform: rotate(45deg); border-radius: 5px; }
+[data-art=grid] .atlas-art-symbol {
+  width: 96px; height: 73px; border: 1px solid currentColor; border-radius: 8px;
+  background: repeating-linear-gradient(90deg, #89b7ea40 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, #89b7ea40 0 1px, transparent 1px 12px);
+}
+[data-art=grid] .atlas-art-symbol::after { inset: 4px; background: currentColor; clip-path: polygon(0 72%, 16% 61%, 28% 65%, 48% 36%, 65% 49%, 100% 5%, 100% 10%, 65% 55%, 47% 42%, 29% 71%, 16% 67%, 0 78%); }
+[data-art=dots] .atlas-art-symbol { background: radial-gradient(circle, currentColor 0 4px, transparent 5px) 0 0 / 24px 23px; clip-path: polygon(0 76%, 85% 0, 100% 22%, 45% 74%, 25% 100%); }
+[data-art=crosses] .atlas-art-symbol { background: repeating-linear-gradient(0deg, transparent 0 16px, currentColor 17px 20px, transparent 21px 24px), repeating-linear-gradient(90deg, transparent 0 18px, var(--art-color) 19px 22px, transparent 23px 25px); clip-path: polygon(42% 0, 63% 0, 63% 23%, 85% 23%, 85% 40%, 100% 40%, 100% 63%, 81% 63%, 81% 77%, 64% 77%, 64% 100%, 40% 100%, 40% 78%, 19% 78%, 19% 63%, 0 63%, 0 37%, 20% 37%, 20% 22%, 42% 22%); }
+[data-art=bars] .atlas-art-symbol { height: 75px; background: linear-gradient(99deg, currentColor, var(--art-color)); clip-path: polygon(7% 64%, 27% 64%, 27% 93%, 35% 93%, 35% 36%, 55% 36%, 55% 93%, 64% 93%, 64% 8%, 88% 8%, 88% 93%, 94% 93%, 94% 98%, 7% 98%); }
+
+#directory-more { display: block; min-height: 44px; margin: 1rem auto; }
+#directory-more[hidden] { display: none; }
+#grid .tool-actions button { min-height: 44px; }
+#grid .logo img { object-fit: contain; }
+
 /* The same height and positions are maintained for image and illustration cards. */
 #grid .atlas-tool-v2 .atlas-tool-description { min-height: 76px; }
 #grid .atlas-tool-v2 .tool-actions { margin-top: auto; }
@@ -688,7 +730,7 @@ body.light .site-nav a[href*="community"] {
 
 @media (max-width: 600px) {
   .atlas-tool-preview,
-  .atlas-tool-preview-fallback {
+  .atlas-art {
     border-radius: 10px;
   }
 }
@@ -700,12 +742,6 @@ body.light .site-nav a[href*="community"] {
 }
 
 
-
-
-/* Directory 2.0: graceful visual fallback while a screenshot is unavailable. */
-#grid .atlas-tool-cover.preview-unavailable {
-  background: transparent;
-}
 
 
 /* Large preview in the tool details panel */
@@ -813,4 +849,21 @@ body.light .site-nav a[href*="community"] {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .atlas-path { transition: transform .16s ease, border-color .16s ease; }
   .atlas-path:hover { transform: translateY(-2px); border-color: var(--accent); }
+}
+
+/* Keep the header and hero dimensions stable before the catalogue arrives. */
+.hero-graphic img { aspect-ratio: 16 / 9; }
+@media (max-width: 760px) {
+  .atlas-hero .hero-graphic { width: min(100%, 330px); margin-inline: auto; }
+}
+.hero-graphic picture { display: block; width: 100%; }
+body.light #grid .category-tag,
+body.light #grid .atlas-tool-website,
+body.light #grid .tool-actions [aria-pressed=true] {
+  color: color-mix(in srgb, var(--tool-color) 30%, #102839);
+}
+body.light #grid .atlas-tool-price[data-plan=free] { color: #146146; }
+body.light #grid .logo { color: #54697b; }
+@media (min-width: 1200px) and (max-width: 1310px) {
+  .site-nav a, .site-nav button { padding-inline: 5px; }
 }

@@ -55,7 +55,7 @@ const examples = {
 const focus = tool => ar ? toolFocus.get(tool.focus) || tool.focus : tool.focus;
 
 function brandImage(tool) {
-  const badge = el('span', tool.name.slice(0, 2).toUpperCase());
+  const badge = el('span', '◈');
   badge.className = 'logo';
   badge.translate = false;
   badge.setAttribute('aria-hidden', 'true');
@@ -271,204 +271,200 @@ const normalizeSearch = value => value.normalize('NFKC').toLowerCase()
   .replace(/[\u064b-\u065f\u0670\u0640]/g, '')
   .replace(/[أإآٱ]/g, 'ا').trim();
 
+const CARD_BATCH = 12;
+let directoryFilter = null;
+let directoryLimit = CARD_BATCH;
+let mountedCards = new Map();
+let mountedLanguage;
+let lastRanker;
+let lastRankedTools;
+let lastRankedQuery;
+let lastRanking = new Map();
+
+function rankDirectory(query) {
+  if (lastRanker !== atlasScoreV3 || lastRankedTools !== tools || lastRankedQuery !== query) {
+    lastRanker = atlasScoreV3;
+    lastRankedTools = tools;
+    lastRankedQuery = query;
+    lastRanking = new Map(tools.map(tool => [tool, atlasScoreV3(tool, query)]));
+  }
+  return lastRanking;
+}
+
+function refreshDirectoryRanking() {
+  lastRanker = null;
+  render();
+}
+
 function render() {
-  const words = normalizeSearch($('search').value).split(/\s+/);
+  const query = $('search').value.trim();
   const category = $('category').value;
   const task = $('atlas-task')?.value;
   const taskRow = task ? atlasTasks[Number(task)] : null;
-  const list = tools.filter(tool => {
-    if(taskRow && !taskTags(tool).includes(taskRow))return false;
-    if (category && tool.category !== category || onlyFav && !favorites.has(tool.id)) return false;
-    const text = normalizeSearch([tool.name, tool.focus, focus(tool), tool.category, tool.category_ar, tool.description_ar, ...taskTags(tool).flatMap(row=>row.slice(0,2))].join(' '));
-    return words.every(word => text.includes(word));
-  });
+  const filters = JSON.stringify([query, category, task, onlyFav]);
+  if (filters !== directoryFilter) {
+    directoryFilter = filters;
+    directoryLimit = CARD_BATCH;
+  }
+  const scored = query ? rankDirectory(query) : null;
+  const list = tools.filter(tool =>
+    (!taskRow || taskTags(tool).includes(taskRow)) &&
+    (!category || tool.category === category) &&
+    (!onlyFav || favorites.has(tool.id)) &&
+    (!scored || scored.get(tool) > 0)
+  );
+  if (scored) list.sort((a, b) => scored.get(b) - scored.get(a));
   $('count').textContent = list.length + t(' أداة', ' tools');
   $('compare').textContent = t('مقارنة', 'Compare') + ' (' + chosen.size + ')';
   const grid = $('grid');
-  grid.replaceChildren();
+  const more = $('directory-more');
+  more.hidden = directoryLimit >= list.length;
+  more.textContent = t('عرض أدوات أخرى', 'Show more tools') + ` · ${Math.min(directoryLimit, list.length)} / ${list.length}`;
+  more.onclick = () => {
+    const firstNew = directoryLimit;
+    directoryLimit += CARD_BATCH;
+    render();
+    grid.children[firstNew]?.querySelector('.tool-open')?.focus();
+  };
   if (!list.length) {
-    grid.append(el('p', onlyFav
+    mountedCards.clear();
+    grid.replaceChildren(el('p', onlyFav
       ? t('لا توجد أدوات مفضلة تطابق البحث.', 'No favorites match your search.')
       : t('لم نجد أدوات مطابقة. جرّب كلمات أخرى أو غيّر المجال.', 'No matching tools. Try different words or change the category.')));
     return;
   }
-  for (const tool of list) {
-    const card = el('article');
-    card.className = 'card';
-    const actions = el('div');
-    actions.className = 'tool-actions';
-    const open = button(t('التفاصيل', 'Details'), () => details(tool));
-    open.className = 'tool-open';
-    const favorite = favorites.has(tool.id);
-    const favoriteButton = button(favorite ? '★' : '☆', () => {
-      if (favorites.has(tool.id)) favorites.delete(tool.id);
-      else favorites.add(tool.id);
-      preferences.set('atlasFavorites', JSON.stringify([...favorites]));
-      render();
-    });
-    favoriteButton.setAttribute('aria-label', t('المفضلة', 'Favorite') + ' · ' + tool.name);
-    favoriteButton.setAttribute('aria-pressed', favorite);
-    const compared = chosen.has(tool.id);
-    const compareButton = button(compared ? '✓' : '+', () => {
-      if (chosen.has(tool.id)) chosen.delete(tool.id);
-      else if (chosen.size < 4) chosen.add(tool.id);
-      render();
-    });
-    compareButton.setAttribute('aria-label', t('المقارنة', 'Compare') + ' · ' + tool.name);
-    compareButton.setAttribute('aria-pressed', compared);
-    compareButton.disabled = !compared && chosen.size >= 4;
-    actions.append(open, favoriteButton, compareButton);
-    const specialty = el('p', focus(tool));
-    specialty.className = 'tool-focus';
-    
-    // AI ATLAS — DIRECTORY 2.0
+  const next = new Map();
+  const keep = new Set();
+  for (const [index, tool] of list.slice(0, directoryLimit).entries()) {
+    const node = mountedLanguage === ar && mountedCards.get(tool);
+    const card = node || createToolCard(tool);
+    refreshCardActions(card, tool);
+    next.set(tool, card);
+    keep.add(card);
+    if (grid.children[index] !== card) grid.insertBefore(card, grid.children[index] || null);
+  }
+  for (const child of [...grid.children]) if (!keep.has(child)) child.remove();
+  mountedCards = next;
+  mountedLanguage = ar;
+}
 
-    card.classList.add('atlas-tool-v2');
-    card.dataset.category = tool.category;
+function refreshCardActions(card, tool) {
+  const favorite = favorites.has(tool.id);
+  const saved = card.querySelector('[data-action=favorite]');
+  saved.textContent = favorite ? '★' : '☆';
+  saved.setAttribute('aria-pressed', favorite);
+  const compared = chosen.has(tool.id);
+  const compare = card.querySelector('[data-action=compare]');
+  compare.textContent = compared ? '✓' : '+';
+  compare.setAttribute('aria-pressed', compared);
+  compare.disabled = !compared && chosen.size >= 4;
+}
 
-    const cover = el('div');
-    cover.className = 'atlas-tool-cover';
-    
+function createToolCard(tool) {
+  const card = el('article');
+  card.className = 'card';
+  const actions = el('div');
+  actions.className = 'tool-actions';
+  const open = button(t('التفاصيل', 'Details'), () => details(tool));
+  open.className = 'tool-open';
+  const favoriteButton = button('☆', () => {
+    if (favorites.has(tool.id)) favorites.delete(tool.id);
+    else favorites.add(tool.id);
+    preferences.set('atlasFavorites', JSON.stringify([...favorites]));
+    render();
+  });
+  favoriteButton.dataset.action = 'favorite';
+  favoriteButton.setAttribute('aria-label', t('المفضلة', 'Favorite') + ' · ' + tool.name);
+  const compareButton = button('+', () => {
+    if (chosen.has(tool.id)) chosen.delete(tool.id);
+    else if (chosen.size < 4) chosen.add(tool.id);
+    render();
+  });
+  compareButton.dataset.action = 'compare';
+  compareButton.setAttribute('aria-label', t('المقارنة', 'Compare') + ' · ' + tool.name);
+  actions.append(open, favoriteButton, compareButton);
+  card.classList.add('atlas-tool-v2');
+  card.dataset.category = tool.category;
+  const cover = el('div');
+  cover.className = 'atlas-tool-cover has-preview';
+  if (previewIds.has(tool.id)) {
     const preview = el('img');
-
     preview.className = 'atlas-tool-preview';
     preview.alt = '';
-    preview.setAttribute('aria-hidden', 'true');
     preview.loading = 'lazy';
     preview.decoding = 'async';
-    preview.style.opacity = '0';
-    cover.classList.add('has-preview');
-
-    // Original artwork for tools without a verified interface screenshot.
-    // Never label this design as a screenshot of the product.
-    const fallbackPreview = () => {
-      if (cover.classList.contains('preview-unavailable')) return;
-      cover.classList.add('has-preview', 'preview-unavailable');
-      const fallback = el('div');
-      fallback.className = 'atlas-tool-preview-fallback';
-      fallback.setAttribute('role', 'img');
-      fallback.setAttribute('aria-label',
-        t('غلاف توضيحي وليس صورة حقيقية لواجهة ', 'Illustrative cover, not a real interface screenshot of ') + tool.name
-      );
-
-      const windowPanel = el('div');
-      windowPanel.className = 'atlas-fallback-window';
-      windowPanel.setAttribute('aria-hidden', 'true');
-
-      const windowTop = el('div');
-      windowTop.className = 'atlas-fallback-chrome';
-      for (let i = 0; i < 3; i++) {
-        const dot = el('span');
-        dot.className = 'atlas-fallback-dot';
-        windowTop.append(dot);
-      }
-
-      const identity = el('div');
-      identity.className = 'atlas-fallback-identity';
-      const monogram = el('span', tool.name.slice(0, 1).toUpperCase());
-      monogram.className = 'atlas-fallback-monogram';
-      monogram.translate = false;
-      const identityText = el('div');
-      identityText.className = 'atlas-fallback-identity-text';
-      const brandName = el('strong', tool.name);
-      brandName.translate = false;
-      const categoryName = el('span', cat(tool));
-      identityText.append(brandName, categoryName);
-      identity.append(monogram, identityText);
-
-      const contentBars = el('div');
-      contentBars.className = 'atlas-fallback-bars';
-      for (let i = 0; i < 3; i++) {
-        const bar = el('span');
-        bar.className = 'atlas-fallback-bar';
-        contentBars.append(bar);
-      }
-
-      windowPanel.append(windowTop, identity, contentBars);
-      const notice = el('span', t('تصميم توضيحي', 'Illustrative cover'));
-      notice.className = 'atlas-fallback-label';
-      fallback.append(windowPanel, notice);
-      preview.replaceWith(fallback);
-    };
-
-    preview.onload = () => {
-      preview.style.opacity = '1';
-    };
-
+    preview.width = 1280;
+    preview.height = 720;
     preview.onerror = () => {
       previewIds.delete(tool.id);
-      fallbackPreview();
+      preview.replaceWith(atlasCoverArt(tool));
     };
-
-    if (previewIds.has(tool.id)) {
-      const previewPath = `assets/previews/${encodeURIComponent(tool.id)}.webp`;
-      preview.src = new URL(previewPath, document.baseURI).href;
-    }
-
-    cover.append(preview, toolHeader('h3', tool));
-    if (!previewIds.has(tool.id)) fallbackPreview();
-
-
-    const profile = featuredTools[tool.id];
-    const price = verifiedPrice(tool);
-
-    const pricing = el('div');
-    pricing.className = 'atlas-tool-price';
-
-    if (price?.[3] === true) {
-      pricing.textContent = t(
-        '● تتوفر خطة مجانية',
-        '● Free plan available'
-      );
-      pricing.dataset.plan = 'free';
-    } else if (price?.[3] === false) {
-      pricing.textContent = t(
-        '● اشتراك مدفوع',
-        '● Paid subscription'
-      );
-      pricing.dataset.plan = 'paid';
-    } else {
-      pricing.textContent = t(
-        '● تحقق من الخطط',
-        '● Check pricing'
-      );
-      pricing.dataset.plan = 'unknown';
-    }
-
-    const description = el('p',
-      profile
-        ? t(profile[0], profile[3])
-        : focus(tool)
-    );
-
-    description.className = 'atlas-tool-description';
-
-    const tags = el('div');
-    tags.className = 'atlas-tool-tags';
-
-    const labels = [
-      cat(tool),
-      ...taskTags(tool).map(row => t(row[0], row[1]))
-    ];
-
-    [...new Set(labels)].slice(0, 3).forEach(label => {
-      tags.append(el('span', label));
-    });
-
-    const website = link(tool);
-    website.classList.add('atlas-tool-website');
-
-    card.append(
-      cover,
-      pricing,
-      description,
-      tags,
-      actions,
-      website
-    );
-
-    grid.append(card);
+    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp`;
+    cover.append(preview);
+  } else {
+    cover.append(atlasCoverArt(tool));
   }
+  cover.append(toolHeader('h3', tool));
+
+  const profile = featuredTools[tool.id];
+  const price = verifiedPrice(tool);
+
+  const pricing = el('div');
+  pricing.className = 'atlas-tool-price';
+
+  if (price?.[3] === true) {
+    pricing.textContent = t(
+      '● تتوفر خطة مجانية',
+      '● Free plan available'
+    );
+    pricing.dataset.plan = 'free';
+  } else if (price?.[3] === false) {
+    pricing.textContent = t(
+      '● اشتراك مدفوع',
+      '● Paid subscription'
+    );
+    pricing.dataset.plan = 'paid';
+  } else {
+    pricing.textContent = t(
+      '● تحقق من الخطط',
+      '● Check pricing'
+    );
+    pricing.dataset.plan = 'unknown';
+  }
+
+  const description = el('p',
+    profile
+      ? t(profile[0], profile[3])
+      : focus(tool)
+  );
+
+  description.className = 'atlas-tool-description';
+
+  const tags = el('div');
+  tags.className = 'atlas-tool-tags';
+
+  const labels = [
+    cat(tool),
+    ...taskTags(tool).map(row => t(row[0], row[1]))
+  ];
+
+  [...new Set(labels)].slice(0, 3).forEach(label => {
+    tags.append(el('span', label));
+  });
+
+  const website = link(tool);
+  website.classList.add('atlas-tool-website');
+
+  card.append(
+    cover,
+    pricing,
+    description,
+    tags,
+    actions,
+    website
+  );
+
+  return card;
 }
 const promptLibrary = [
   ['الدراسة','Study','مراجعة درس','Review a lesson','اشرح [الموضوع] لطالب في [الصف]. أعطني مثالًا ثم ثلاثة أسئلة قصيرة، واعرض الإجابات في النهاية.','Explain [topic] for a student in [grade]. Give one example, then three questions with answers at the end.'],
@@ -1005,7 +1001,8 @@ function accountForm(mode, addressHint = '') {
   return email;
 }
 
-$('account').onclick = () => {
+$('account').onclick = async () => {
+  await cloudDirectoryReady;
   if (!db) return show(el('p', t('خدمة الحسابات غير متاحة حاليًا.', 'Accounts are temporarily unavailable.')));
   if (recoveryPending) return accountForm('recovery');
   if (!user) return accountForm('login');
@@ -1026,13 +1023,89 @@ $('account').onclick = () => {
   show(el('h2', t('الحساب', 'Account')), el('p', user.email || t('تم تسجيل الدخول', 'Signed in')), signOut, message);
 };
 function showLoading(){const grid=$('grid');grid.replaceChildren();const skeleton=el('p',t('جارٍ تحميل الدليل…','Loading directory…'));skeleton.setAttribute('role','status');skeleton.style.color='var(--muted)';grid.append(skeleton)}
-async function load(){showLoading();await loadPreviewManifest();let localTools=[];try{const r=await fetch('tools.json');if(!r.ok)throw new Error('HTTP '+r.status);localTools=await r.json();snapshotIds=new Set(localTools.map(tool=>tool.id))}catch(e){$('status').textContent=t('تعذر تحميل الدليل المحلي.','Failed to load the local directory.');labels();return}if(db){try{const d=await db.from('tools').select('*').order('name');if(d.error)throw d.error;if(d.data&&d.data.length){tools=d.data;$('status').textContent=''}else{tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات فارغة.','Showing local directory; database is empty.')}}catch(e){tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات غير متاحة.','Showing local directory; database unavailable.')}}else{tools=localTools;$('status').textContent=''}labels()}
+let localTools = [];
+let catalogRequest = 0;
+
+async function load() {
+  const request = ++catalogRequest;
+  if (!tools.length) showLoading();
+  if (!localTools.length) {
+    try {
+      [localTools] = await Promise.all([
+        fetch('tools.json').then(response => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        }),
+        loadPreviewManifest()
+      ]);
+      snapshotIds = new Set(localTools.map(tool => tool.id));
+      tools = localTools;
+      labels();
+    } catch {
+      $('status').textContent = t('تعذر تحميل الدليل المحلي.', 'Failed to load the local directory.');
+    }
+  }
+  await cloudDirectoryReady;
+  if (!db || request !== catalogRequest) return;
+  try {
+    const { data, error } = await db.from('tools').select('*').order('name').abortSignal(AbortSignal.timeout(5000));
+    if (request !== catalogRequest) return;
+    if (error) throw error;
+    const previous = new Map(tools.map(tool => [tool.id, tool]));
+    tools = data?.length ? data.map(tool => {
+      const existing = previous.get(tool.id);
+      return existing && ['name', 'url', 'category', 'category_ar', 'focus', 'description_ar', 'pricing']
+        .every(key => existing[key] === tool[key]) ? existing : tool;
+    }) : localTools;
+    $('status').textContent = data?.length ? '' :
+      t('عرض الدليل المحلي؛ قاعدة البيانات فارغة.', 'Showing local directory; database is empty.');
+  } catch {
+    if (request !== catalogRequest) return;
+    tools = localTools;
+    $('status').textContent = t('عرض الدليل المحلي؛ قاعدة البيانات غير متاحة.', 'Showing local directory; database unavailable.');
+  }
+  labels();
+}
 async function session(s){user=s?.user||null;isAdmin=false;if(user&&db){try{const r=await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();isAdmin=!!r.data}catch(e){isAdmin=false}}labels();admin()}
 function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option(t('أداة جديدة','New tool'),''));tools.forEach(x=>select.add(new Option(x.name,x.id)));let fields={};const fieldLabels={id:t('المعرّف','ID'),name:t('الاسم','Name'),url:'URL',category:t('المجال (إنجليزي)','Category (EN)'),category_ar:t('المجال (عربي)','Category (AR)'),focus:t('التخصص','Focus'),description_ar:t('الوصف (عربي)','Description (AR)'),pricing:t('التسعير','Pricing')};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=fieldLabels[k];fields[k].setAttribute('aria-label',fieldLabels[k])}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');msg.setAttribute('role','status');function validate(x){if(!x.id||!x.name)return t('المعرّف والاسم مطلوبان.','ID and name are required.');if(!/^https:\/\//.test(x.url))return t('الرابط يجب أن يبدأ بـ https://','URL must start with https://');if(!workflows[x.category])return t('المجال غير معروف.','Unknown category.');return null}a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const err=validate(x);if(err){msg.dataset.state='error';msg.textContent=err;return}delete msg.dataset.state;msg.textContent=t('جارٍ الحفظ…','Saving…');try{const r=await db.from('tools').upsert(x);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحفظ.','Saved.');await load()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm(t('حذف هذه الأداة؟','Delete this tool?')))return;msg.textContent=t('جارٍ الحذف…','Deleting…');try{const r=await db.from('tools').delete().eq('id',select.value);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحذف.','Deleted.');await load();admin()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),msg)}
-function initSupabase(){return new Promise(resolve=>{const c=window.ATLAS_CONFIG;if(!c?.url||!c.anonKey||!window.supabase){resolve();return}db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((event,s)=>{if(event==='PASSWORD_RECOVERY'){recoveryPending=true;preferences.set('atlasRecovery','1');accountForm('recovery')}if(event==='SIGNED_OUT'){recoveryPending=false;preferences.set('atlasRecovery','0')}setTimeout(()=>session(s),0)});db.auth.getSession().then(({data})=>{session(data.session)}).catch(()=>{});resolve()})}
+function initSupabase() {
+  const config = window.ATLAS_CONFIG;
+  if (!config?.url || !config.anonKey) return Promise.resolve();
+  return new Promise(resolve => {
+    const script = el('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    const timer = setTimeout(() => {
+      script.remove();
+      resolve();
+    }, 8000);
+    script.onerror = () => { clearTimeout(timer); resolve(); };
+    script.onload = () => {
+      clearTimeout(timer);
+      try {
+        db = window.supabase.createClient(config.url, config.anonKey);
+        db.auth.onAuthStateChange((event, current) => {
+          if (event === 'PASSWORD_RECOVERY') {
+            recoveryPending = true;
+            preferences.set('atlasRecovery', '1');
+            accountForm('recovery');
+          }
+          if (event === 'SIGNED_OUT') {
+            recoveryPending = false;
+            preferences.set('atlasRecovery', '0');
+          }
+          setTimeout(() => session(current), 0);
+        });
+        db.auth.getSession().then(({ data }) => session(data.session)).catch(() => {});
+      } catch { db = null; } finally { resolve(); }
+    };
+    document.head.append(script);
+  });
+}
+const cloudDirectoryReady = initSupabase();
 (async () => {
   try {
-    await initSupabase();
+    const loadingCatalog = load();
+    await cloudDirectoryReady;
     if (preferences.get('atlasRecovery') === '1' && !recoveryPending && db) {
       const { data } = await db.auth.getSession();
       if (data.session) {
@@ -1040,7 +1113,7 @@ function initSupabase(){return new Promise(resolve=>{const c=window.ATLAS_CONFIG
         accountForm('recovery');
       }
     }
-    await load();
+    await loadingCatalog;
     if (recoveryPending) return;
     const sharedWorkflow = typeof flowBuilder === 'undefined' ? null : flowBuilder.fromLink();
     if (sharedWorkflow) {
@@ -1068,23 +1141,6 @@ function initSupabase(){return new Promise(resolve=>{const c=window.ATLAS_CONFIG
 })();
 
 // AI ATLAS — SMART SEARCH V3
-
-const atlasSynonymsV3 = [
-  ['برمجة','اكواد','كود','تطوير','coding','code','programming'],
-  ['صور','صورة','رسم','image','images','drawing'],
-  ['فيديو','فديو','مقاطع','video','videos'],
-  ['دراسة','مذاكرة','تعليم','تعلم','study','learning'],
-  ['بحث','مصادر','ابحاث','research','sources'],
-  ['تصميم','جرافيك','design','graphic'],
-  ['عروض','بوربوينت','شرائح','presentation','slides','powerpoint'],
-  ['صوت','اصوات','تعليق صوتي','audio','voice'],
-  ['كتابة','مقالات','نصوص','writing','text'],
-  ['تلخيص','ملخص','اختصار','summary','summarize'],
-  ['ترجمة','لغات','translation','translate'],
-  ['بيانات','جداول','اكسل','data','excel','spreadsheet'],
-  ['محادثة','دردشة','شات','chat','chatbot'],
-  ['انتاجية','تنظيم','مهام','productivity','tasks']
-].map(group => group.map(normalizeSearch));
 
 function atlasFreeIntent(query) {
   return /مجاني|مجانا|بدون دفع|بدون فلوس|بدون ما ادفع|ما اريد ادفع|\bfree\b|without paying|no cost/.test(atlasNormalizeV3(query));
@@ -1124,121 +1180,7 @@ function atlasDistanceV3(a, b) {
   return row[b.length];
 }
 
-function atlasScoreV3(tool, query) {
-  const name = atlasNormalizeV3(tool.name);
-
-  const text = atlasNormalizeV3([
-    tool.name,
-    tool.focus,
-    focus(tool),
-    tool.category,
-    tool.category_ar,
-    tool.description_ar,
-    ...taskTags(tool).flatMap(row => row.slice(0, 2))
-  ].join(' '));
-
-  const ignored = new Set([
-    'اريد','ابي','ابغى','ارغب','اداه',
-    'افضل','عن','في','من','لي','على',
-    'the','a','an','for','to','i','want'
-  ]);
-
-  const words = atlasNormalizeV3(query)
-    .split(' ')
-    .filter(w => w && !ignored.has(w));
-
-  if (!words.length) return 1;
-
-  const tokens = text.split(' ');
-  let score = 0;
-
-  for (const word of words) {
-    let best = 0;
-
-    if (name === word) best = 30;
-    else if (name.includes(word)) best = 15;
-    else if (text.includes(word)) best = 10;
-
-    for (const group of atlasSynonymsV3) {
-      const variants = group.map(atlasNormalizeV3);
-
-      if (
-        variants.includes(word) &&
-        variants.some(v => text.includes(v))
-      ) {
-        best = Math.max(best, 7);
-      }
-    }
-
-    if (!best && word.length >= 4) {
-      const limit = word.length >= 7 ? 2 : 1;
-
-      if (tokens.some(token =>
-        Math.abs(token.length - word.length) <= limit &&
-        atlasDistanceV3(token, word) <= limit
-      )) {
-        best = 3;
-      }
-    }
-
-    if (!best) return 0;
-    score += best;
-  }
-
-  return score;
-}
-
-// Upgrade directory search without removing its filters.
-const atlasOriginalRenderV3 = render;
-
-render = function () {
-  const query = $('search').value.trim();
-
-  if (!query) {
-    return atlasOriginalRenderV3();
-  }
-
-  const originalTools = tools;
-  const originalQuery = $('search').value;
-
-  try {
-    tools = originalTools
-      .map(tool => ({
-        tool,
-        score: atlasScoreV3(tool, query)
-      }))
-      .filter(item => item.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .map(item => item.tool);
-
-    $('search').value = '';
-    atlasOriginalRenderV3();
-
-  } finally {
-    tools = originalTools;
-    $('search').value = originalQuery;
-  }
-};
-
-$('search').oninput = render;
-$('category').onchange = render;
-
-// Upgrade the existing Atlas Advisor.
-rankAdvisor = function (query, category, freeOnly) {
-  return tools
-    .filter(tool =>
-      (!category || tool.category === category) &&
-      (!freeOnly || verifiedPrice(tool)?.[3])
-    )
-    .map(tool => ({
-      tool,
-      score: atlasScoreV3(tool, query),
-      matches: []
-    }))
-    .filter(row => row.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
-};
+let atlasScoreV3;
 
 // AI ATLAS — SMART SEARCH V4
 
@@ -1276,7 +1218,12 @@ rankAdvisor = function (query, category, freeOnly) {
     'free without paying make create tool'
   ).split(' '));
 
+  let previousQuery;
+  let previousIntent;
+  const searchDocuments = new WeakMap();
+
   function analyze(query) {
+    if (query === previousQuery) return previousIntent;
     const text = normalize(query);
 
     const words = text.split(' ').filter(
@@ -1290,13 +1237,14 @@ rankAdvisor = function (query, category, freeOnly) {
 
     const free = atlasFreeIntent(query);
 
-    return { text, words, categories, free };
+    previousQuery = query;
+    previousIntent = { text, words, categories, free };
+    return previousIntent;
   }
 
-  function score(tool, query) {
-    const intent = analyze(query);
-    const name = normalize(tool.name);
-
+  function searchDocument(tool) {
+    const saved = searchDocuments.get(tool);
+    if (saved) return saved;
     const info = normalize([
       tool.name,
       tool.focus,
@@ -1310,7 +1258,14 @@ rankAdvisor = function (query, category, freeOnly) {
       )
     ].join(' '));
 
-    const tokens = info.split(' ');
+    const document = { name: normalize(tool.name), info, tokens: [...new Set(info.split(' '))] };
+    searchDocuments.set(tool, document);
+    return document;
+  }
+
+  function score(tool, query) {
+    const intent = analyze(query);
+    const { name, info, tokens } = searchDocument(tool);
     const matches = [];
 
     let points = 0;

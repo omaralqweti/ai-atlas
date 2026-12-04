@@ -13,6 +13,9 @@
   let worker;
   let timer;
   let timeout;
+  let idle;
+  let retryAt = 0;
+  let requireFree = false;
   let requestId = 0;
   let scoreQuery = '';
   let scores = new Map();
@@ -36,20 +39,30 @@
     if (id !== requestId) return;
     clearTimeout(timeout);
     window.atlasLoading?.(false);
-    if (!ranked || scoreQuery !== search.value.trim()) return;
+    if (!ranked) {
+      retryAt = Date.now() + 120000;
+      releaseWorker();
+      return;
+    }
+    if (scoreQuery !== search.value.trim()) return;
+    idle = setTimeout(releaseWorker, 45000);
     scores = new Map(ranked);
-    render();
+    refreshDirectoryRanking();
+  }
+
+  function releaseWorker() {
+    worker?.terminate();
+    worker = null;
   }
 
   function stopWorker() {
-    worker?.terminate();
-    worker = null;
+    releaseWorker();
     finish({ id: requestId });
   }
 
   atlasScoreV3 = (tool, query) => {
     const basic = basicScore(tool, query);
-    if (atlasFreeIntent(query) && verifiedPrice(tool)?.[3] !== true) return 0;
+    if (query === scoreQuery && requireFree && verifiedPrice(tool)?.[3] !== true) return 0;
     const semantic = query === scoreQuery ? scores.get(tool.id) : undefined;
     return basic + Math.max(0, ((semantic ?? 0) - 0.82) * 125);
   };
@@ -57,19 +70,25 @@
   function updateSearch() {
     clearTimeout(timer);
     clearTimeout(timeout);
+    clearTimeout(idle);
     const id = ++requestId;
     const query = search.value.trim();
     scores = new Map();
     scoreQuery = query;
+    requireFree = atlasFreeIntent(query);
     worker?.postMessage({ id });
     window.atlasLoading?.(false);
-    render();
+    refreshDirectoryRanking();
 
     const prefix = atlasNormalizeV3(query);
     const matches = prefix ? tools.filter(tool => atlasNormalizeV3(tool.name).startsWith(prefix)) : [];
     suggestions.replaceChildren(...matches.slice(0, 6).map(tool => new Option(tool.name)));
-    if (query.length < 3 || !tools.length || navigator.connection?.saveData ||
-        navigator.onLine === false || typeof Worker !== 'function') return;
+    if (query.length < 3 || !tools.length || Date.now() < retryAt || navigator.connection?.saveData ||
+        /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '') ||
+        navigator.onLine === false || typeof Worker !== 'function') {
+      idle = setTimeout(releaseWorker, 45000);
+      return;
+    }
 
     timer = setTimeout(() => {
       try {
@@ -87,7 +106,7 @@
     }, 450);
   }
 
-  search.addEventListener('input', updateSearch);
+  search.oninput = updateSearch;
 
   const originalLabels = labels;
   function updatePlaceholder() {
