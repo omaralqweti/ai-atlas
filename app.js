@@ -565,7 +565,8 @@ function openAtlasWorkflows() {
     update();
   };
   picker.onchange();
-  show(el('h2',t('مسارات عمل أطلس','Atlas Workflows')),picker,body);
+  show(el('h2',t('مسارات عمل أطلس','Atlas Workflows')),
+    button(t('افتح محرر سير العمل', 'Open workflow builder'), () => flowBuilder.open()), picker, body);
 }
 const workflowNav=$('atlas-workflows');
 if(workflowNav)workflowNav.onclick=openAtlasWorkflows;
@@ -1036,6 +1037,11 @@ function initSupabase(){return new Promise(resolve=>{const c=window.ATLAS_CONFIG
     }
     await load();
     if (recoveryPending) return;
+    const sharedWorkflow = typeof flowBuilder === 'undefined' ? null : flowBuilder.fromLink();
+    if (sharedWorkflow) {
+      flowBuilder.open(sharedWorkflow);
+      return;
+    }
     const params = new URLSearchParams(location.search);
     const requested = params.get('tool');
     const comparison = params.get('compare')?.slice(0, 400);

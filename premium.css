@@ -774,3 +774,10 @@ body.light .site-nav a[href*="community"] {
 .comparison-scroll table { min-width: 34rem; }
 .comparison-scroll th { text-align: start; }
 .comparison-scroll:focus-visible { outline: 2px solid var(--accent); }
+
+.flow-builder, .flow-steps { display: grid; gap: .65rem; }
+.flow-steps { padding-inline-start: 1.5rem; }
+.flow-steps li { display: grid; gap: .6rem; }
+.flow-steps li > div { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.flow-builder input:not([type=checkbox]), .flow-builder select { min-width: 0; width: 100%; }
+.flow-builder input[hidden] { display: none; }

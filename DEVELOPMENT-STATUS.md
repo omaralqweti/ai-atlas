@@ -10,7 +10,7 @@ Branch `development/v3-platform` continues the search foundation from `5a6b3fd` 
 | 4. Advisor | Existing task, category and budget workflow displays keyword evidence and verified pricing limits. Device, language, experience and project type filters, comparisons and step-by-step recommendations remain pending. |
 | 5. Directory | Confirmed 118 unique local tools and 95 manifest previews, leaving 23 tool IDs without manifest previews. Existing original fallbacks preserved. Verified five pricing records in the shared data set, four carried forward and Runway checked in this phase. Rights for existing screenshots, visual inspection of all assets, verified device and language attributes, logos and expansion remain pending. |
 | 6. Tool profiles | 236 static bilingual profiles with canonical links, alternate languages, published links, verified pricing when available, starter steps and alternatives. Tool-specific examples, feature audits, FAQs and actual reviews remain pending. Profiles currently reflect the repository snapshot. |
-| 7. Workflow Builder | Existing workflow entry retained. Editable visual projects, sharing, templates and export remain pending. |
+| 7. Workflow Builder | Added an ordered step editor with tool selection, verified free alternatives where available, local projects, completion tracking, an educational-video template, share links and JSON export. More templates and integration with community publishing remain pending. |
 | 8. Studio | Existing local projects, progress and Supabase integration retained. Notes, deadlines, prompts, cloud schema verification and authenticated sync regression checks remain pending. |
 | 9. Prompt Studio | Existing prompt library retained. Editable variables, private library sync and category-based recommendations remain pending. |
 | 10. Comparison | Four tools, use cases, verified price, verified limits, source links, shareable URL and JSON export. Verified platform, language and ease-of-use criteria remain pending. |
@@ -23,9 +23,16 @@ Branch `development/v3-platform` continues the search foundation from `5a6b3fd` 
 | 17. Security | Browser profile output uses DOM text or escaped HTML. Directory URLs require HTTPS. Reproduced the admin-write failure caused by revoked EXECUTE and added an isolated, non-destructive migration. The new helper is inaccessible by direct invocation to the API roles while the bound policies can use it. Live RLS, community and studio tables remain unverified. |
 | 18. Verification | Local Chromium tests and code checks passed. Production release requires review of the development branch and a Pages deployment for the released SHA. |
 
+## Priorities
+
+1. Directory, search, comparison and releases. Verify real model inference, price and preview evidence, and production deployment.
+2. Security and accounts. Test the migration against a reachable Supabase staging instance and review sync, ownership and moderation.
+3. Workflow, Studio and Prompt Studio. Continue from the local workflow editor with project fields and prompt variables and sync.
+4. Complete Advisor inputs, verified catalog expansion, owner workflows, community features and remaining maintenance checks.
+
 ## Changed files
 
-- `app.js`, `smart-search.js`, `search-worker.js`, `catalog-facts.js`, `index.html`, `premium.css`
+- `workflow-builder.js`, `app.js`, `smart-search.js`, `search-worker.js`, `catalog-facts.js`, `index.html`, `premium.css`
 - `supabase/migrations/20261204174500_restore_admin_write_policies.sql`
 - `directory.css`, `ar/`, `en/`, `sitemap.xml`, `robots.txt`
 - `.github/scripts/build-directory.cjs`, `.github/scripts/check-local-links.cjs`, `.github/workflows/directory-checks.yml`
@@ -38,3 +45,5 @@ Branch `development/v3-platform` continues the search foundation from `5a6b3fd` 
 - Lighthouse 12.8.2 in mobile mode on a local HTTP server with external requests blocked. Baseline versus V3 performance was 77 versus 90, LCP was 4.20s versus 2.11s, and TBT was 23ms versus 18.5ms. Accessibility, best practices and SEO each scored 100 in both runs. These single local runs do not measure live infrastructure, authenticated paths, or first semantic search.
 
 - PostgreSQL 17-compatible PGlite reproduced the original admin-insert failure using the checked-in migrations. After applying the new migration locally, verified admin insert, update and delete, ordinary member write rejection, anonymous read and rejection of direct helper access. The migration was not applied to production Supabase.
+
+- Chromium workflow builder at 390px. Verified template, ordered steps, tool selection, save and reload, share in a fresh navigation, JSON download and page width.
