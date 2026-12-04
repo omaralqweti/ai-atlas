@@ -17,6 +17,8 @@ const ALTERNATIVE_SOURCES = {
   'microsoft-copilot': ['https://www.microsoft.com/en-us/microsoft-copilot/']
 };
 // Alternative captures are staged outside the live manifest for manual review.
+// Visually rejected published captures; require a successful manual review before re-enabling.
+const VISUAL_HOLD = new Set(["dataiku", "huggingchat", "krea", "make", "semantic-scholar"]);
 const REVIEW = path.join(ROOT, 'assets/previews/review');
 
 // One-time repair list. Names are normalized to match catalogue names or IDs.
@@ -198,7 +200,7 @@ async function main() {
     const manifest = JSON.parse(await fs.readFile(path.join(OUTPUT, 'manifest.json'), 'utf8'));
     const rejected = [];
     for (const id of manifest.tools) {
-      if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid preview ID: ' + id);
+      if (!/^[a-z0-9-]+$/.test(id) || VISUAL_HOLD.has(id)) throw new Error('Invalid or held preview ID: ' + id);
       const { valid, reasons } = await inspectImage(path.join(OUTPUT, id + '.webp'));
       if (!valid) rejected.push(id + ': ' + reasons.join(', '));
     }
@@ -229,7 +231,7 @@ async function main() {
   const repairDone = new Set(state.revision === REVISION ? state.attempted || [] : []);
   const forced = tools.filter(tool => !repairDone.has(tool.id) && (REPAIR.has(normalize(tool.name)) || REPAIR.has(normalize(tool.id))));
   const forcedIds = new Set(forced.map(tool => tool.id));
-  const targets = tools.filter(tool => /^[a-z0-9-]+$/i.test(tool.id) && (forcedIds.has(tool.id) || invalid.has(tool.id) || !quality.get(tool.id)?.valid));
+  const targets = tools.filter(tool => /^[a-z0-9-]+$/i.test(tool.id) && !VISUAL_HOLD.has(tool.id) && (forcedIds.has(tool.id) || invalid.has(tool.id) || !quality.get(tool.id)?.valid));
   console.log(`Quality audit: ${quality.size - invalid.size} valid existing, ${invalid.size} invalid removed, ${targets.length - invalid.size} missing; capturing ${targets.length} including ${forced.length} targeted repairs.`);
 
   const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
@@ -260,6 +262,7 @@ async function main() {
   await fs.writeFile(STATE, JSON.stringify({ revision: REVISION, attempted: [...repairDone].sort() }) + '\n');
   const validIds = [];
   for (const tool of tools) {
+    if (VISUAL_HOLD.has(tool.id)) continue;
     const file = path.join(OUTPUT, tool.id + '.webp');
     try {
       if ((await inspectImage(file)).valid) validIds.push(tool.id);

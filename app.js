@@ -167,7 +167,7 @@ function details(tool) {
     frame.className = 'tool-detail-preview-frame';
     const image = el('img');
     image.className = 'tool-detail-preview';
-    image.alt = t('واجهة أداة ', 'Interface preview for ') + tool.name;
+    image.alt = t('معاينة المنتج ', 'Product preview for ') + tool.name;
     image.loading = 'lazy';
     image.decoding = 'async';
     image.src = new URL(
@@ -983,6 +983,7 @@ function accountForm(mode, addressHint = '') {
         message.textContent = t('تحقق من بريدك لتأكيد الحساب قبل تسجيل الدخول.', 'Check your email to confirm your account before signing in.');
       } else if (recovery) {
         recoveryPending = false;
+        preferences.set('atlasRecovery', '0');
         show(el('h2', t('تم تحديث كلمة المرور', 'Password updated')));
       } else {
         $('modal').close();
@@ -1066,7 +1067,28 @@ async function load() {
   }
   labels();
 }
-async function session(s){user=s?.user||null;isAdmin=false;if(user&&db){try{const r=await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();isAdmin=!!r.data}catch(e){isAdmin=false}}labels();admin()}
+let sessionVersion = 0;
+async function session(current) {
+  const version = ++sessionVersion;
+  const account = current?.user || null;
+  const previous = user?.id;
+  user = account;
+  if (previous !== user?.id) {
+    isAdmin = false;
+    admin();
+  }
+  let granted = false;
+  if (account && db) {
+    try {
+      const { data, error } = await db.from('admins').select('user_id').eq('user_id', account.id).maybeSingle();
+      granted = !error && data?.user_id === account.id;
+    } catch { /* Keep admin controls hidden if verification fails. */ }
+  }
+  if (version !== sessionVersion) return;
+  isAdmin = granted;
+  labels();
+  admin();
+}
 function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option(t('أداة جديدة','New tool'),''));tools.forEach(x=>select.add(new Option(x.name,x.id)));let fields={};const fieldLabels={id:t('المعرّف','ID'),name:t('الاسم','Name'),url:'URL',category:t('المجال (إنجليزي)','Category (EN)'),category_ar:t('المجال (عربي)','Category (AR)'),focus:t('التخصص','Focus'),description_ar:t('الوصف (عربي)','Description (AR)'),pricing:t('التسعير','Pricing')};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=fieldLabels[k];fields[k].setAttribute('aria-label',fieldLabels[k])}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');msg.setAttribute('role','status');function validate(x){if(!x.id||!x.name)return t('المعرّف والاسم مطلوبان.','ID and name are required.');if(!/^https:\/\//.test(x.url))return t('الرابط يجب أن يبدأ بـ https://','URL must start with https://');if(!workflows[x.category])return t('المجال غير معروف.','Unknown category.');return null}a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const err=validate(x);if(err){msg.dataset.state='error';msg.textContent=err;return}delete msg.dataset.state;msg.textContent=t('جارٍ الحفظ…','Saving…');try{const r=await db.from('tools').upsert(x);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحفظ.','Saved.');await load()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm(t('حذف هذه الأداة؟','Delete this tool?')))return;msg.textContent=t('جارٍ الحذف…','Deleting…');try{const r=await db.from('tools').delete().eq('id',select.value);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحذف.','Deleted.');await load();admin()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),msg)}
 function initSupabase() {
   const config = window.ATLAS_CONFIG;

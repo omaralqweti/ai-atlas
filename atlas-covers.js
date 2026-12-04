@@ -25,6 +25,11 @@ const atlasCoverArt = (() => {
     mathway: ['#a6dfff', '#439ec7', 'grid'],
     'julius-ai': ['#b0eed9', '#399e8e', 'dots'],
     tableau: ['#ffd7a2', '#647ed1', 'crosses'],
+    dataiku: ['#94e8d1', '#367b8a', 'dots'],
+    huggingchat: ['#ffd16f', '#c88443', 'bubble'],
+    krea: ['#e3c6ff', '#8360b8', 'flare'],
+    make: ['#e3b5ff', '#9958ca', 'orbit'],
+    'semantic-scholar': ['#fee488', '#9f7e39', 'paper'],
     'power-bi': ['#ffe197', '#cf891f', 'bars']
   };
   const defaults = {

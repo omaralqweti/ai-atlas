@@ -1,0 +1,57 @@
+name: Publish AI Atlas V3.0 release
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v3.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-v3-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATLAS_PAGES_URL: https://omaralqweti.github.io/ai-atlas
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Pages deployment and publish release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v3.0.0 --json url --jq '.url'; then
+            exit 0
+          fi
+
+          published="$(mktemp)"
+          trap 'rm -f "$published"' EXIT
+          assets=(index.html app.js premium.css community.html studio-v3.html sitemap.xml ar/tools/chatgpt/index.html en/categories/video/index.html)
+          matches_pages() {
+            local asset url
+            for asset in "${assets[@]}"; do
+              url="$ATLAS_PAGES_URL/$asset?atlas_release=$GITHUB_SHA"
+              if ! curl --fail --silent --show-error --location --max-time 8 -o "$published" "$url"; then
+                return 1
+              fi
+              cmp --silent "$asset" "$published" || return 1
+            done
+          }
+
+          for attempt in {1..30}; do
+            if matches_pages; then
+              gh release create v3.0.0 --target "$GITHUB_SHA" --title "AI Atlas V3.0" --notes-file CHANGELOG.md
+              exit 0
+            fi
+            echo "Waiting for Pages to serve matching release assets ($attempt/30)."
+            sleep 8
+          done
+          echo "::error::Pages did not serve the expected files. The GitHub release was withheld."
+          exit 1
