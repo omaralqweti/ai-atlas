@@ -157,6 +157,7 @@ function renderTaskPicker() {
 }
 
 function details(tool) {
+  atlasExperience.remember(tool);
   const detail = el('div');
   detail.className = 'tool-detail';
   detail.append(toolHeader('h2', tool));
@@ -262,6 +263,7 @@ function details(tool) {
   }
   section(t('الروابط والخطط', 'Links and plans'), links, el('p', t('تحقق من الخطط والأسعار والميزات المتاحة في الموقع الرسمي.', 'Check the official site for plans, pricing and available features.')));
   detail.append(grid);
+  if (enSteps[tool.category]?.length) detail.append(atlasExperience.trial(tool));
   show(detail);
 }
 
@@ -658,7 +660,7 @@ const academyNav=$('atlas-academy');
 if(collectionsNav)collectionsNav.onclick=openCollections;
 if(academyNav)academyNav.onclick=openAcademy;
 
-function labels(){if(collectionsNav)collectionsNav.textContent=t('مجموعاتي','Collections');if(academyNav)academyNav.textContent=t('الأكاديمية','Academy');if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
+function labels(){if(collectionsNav)collectionsNav.textContent=t('مجموعاتي','Collections');if(academyNav)academyNav.textContent=t('الأكاديمية','Academy');if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render();atlasExperience.home()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
 function comparisonTools() {
   return [...chosen].map(id => tools.find(tool => tool.id === id)).filter(Boolean);
@@ -679,6 +681,7 @@ function openComparison() {
       const price = verifiedPrice(tool);
       return price?.[5] ? t(price[5], price[6]) : unknown;
     })],
+    [t('خطوة أولى للتجربة', 'First trial step'), ...selected.map(tool => (ar ? workflows : enSteps)[tool.category]?.[0] || unknown)],
     [t('آخر تحقق من السعر', 'Pricing last checked'), ...selected.map(tool => verifiedPrice(tool)?.[4] || unknown)]
   ];
   const table = el('table');
@@ -788,8 +791,10 @@ $('recommend').onclick = () => {
   form.append(query,category,budget,submit);
   form.onsubmit = event => {
     event.preventDefault();
-    const results = rankAdvisor(query.value,category.value,free.checked);
+    const results = rankAdvisor(query.value,category.value,free.checked || atlasFreeIntent(query.value));
     result.replaceChildren();
+    const plan = atlasExperience.plan(query.value, category.value, free.checked || atlasFreeIntent(query.value), results);
+    if (plan) result.append(atlasExperience.renderPlan(plan));
     if(!results.length){
       result.append(el('p',t('لم نجد مطابقة. جرّب وصفًا أقصر أو اختر مجالًا أوسع.','No matches. Try a shorter task or a broader category.')));
       return;

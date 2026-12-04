@@ -12,6 +12,30 @@ const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const encode = value => String(value ?? '').replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const languages = ['ar', 'en'];
+const trialExamples = {
+  Chat: ['اطلب تحويل فقرة قصيرة إلى ثلاثة أسئلة للمراجعة. قارن الإجابات بالنص الأصلي.',
+    'Ask for three review questions from a short passage. Check the answers against the original passage.'],
+  Research: ['ابحث عن مصدرين لسؤال محدد. افتح المصدرين وتأكد من تطابق العنوان والسنة مع النتائج.',
+    'Search for two sources on a narrow question. Open both and verify the titles and dates.'],
+  Images: ['اكتب وصفًا لمشهد واحد. غيّر تفصيلًا واحدًا في الوصف وقارن النتيجتين.',
+    'Describe one scene. Change one detail in the description and compare the outputs.'],
+  Video: ['ابدأ بمقطع قصير أو صورة تملك حق استخدامها. اختبر ثبات الحركة وجودة التصدير على هاتفك.',
+    'Start with a short clip or an image you have permission to use. Check motion consistency and playback on your phone.'],
+  Code: ['جرّب مهمة معزولة مثل تنسيق تاريخ. اختبر النتيجة مع قيمة صحيحة ومدخل فارغ.',
+    'Try an isolated task such as formatting a date. Test a valid value and an empty input.'],
+  Writing: ['اكتب فقرة قصيرة وحدد الجمهور والنبرة. راجع ما إذا حافظت الصياغة على المعنى والمعلومات.',
+    'Provide a short paragraph with an audience and tone. Check the revision for changes to meaning and facts.'],
+  Audio: ['جرّب عينة صوتية قصيرة تملك حق استخدامها. استمع للأصل وللنتيجة بسماعتين أو جهازين.',
+    'Try a short audio sample you have permission to use. Compare the source and output across two listening devices.'],
+  Design: ['صمّم صفحة أو شريحة واحدة. افحص قراءة العناوين والنصوص عند عرضها على شاشة صغيرة.',
+    'Design a single page or slide. Check title and body legibility on a small screen.'],
+  Productivity: ['جرّب مهمة تجريبية بتاريخ تسليم وملاحظتين. تأكد من سهولة العثور عليها وتحديثها.',
+    'Create a test task with a due date and two notes. See how easily you can find and update it.'],
+  Learning: ['اختر مفهومًا واحدًا. نفّذ تمرينًا قصيرًا ثم راجع تفسير الخطأ في إجابتك.',
+    'Choose one concept. Complete a short exercise and review the explanation for any errors.'],
+  Data: ['استخدم جدولًا تجريبيًا من خمسة صفوف. قارن مجموع الأداة بمجموع تحسبه بنفسك.',
+    'Use a five-row sample table. Compare the tool’s total with a total you calculate yourself.']
+};
 const generated = new Map();
 const categories = new Map();
 const ids = new Set();
@@ -112,6 +136,8 @@ for (const lang of languages) {
 <li>${ar ? 'ابدأ بمهمة قصيرة مرتبطة باستخدام الأداة الأساسي.' : 'Start with a short task that fits the primary use.'}</li>
 <li>${ar ? 'راجع النتيجة وحدود الخطة قبل متابعة مشروعك.' : 'Review the result and plan limits before continuing your project.'}</li>
 </ol></section>
+${trialExamples[tool.category] ? '<section><h2>' + (ar ? 'اختبار عملي سريع' : 'Quick practical trial') + '</h2><p>' +
+  encode(trialExamples[tool.category][ar ? 0 : 1]) + '</p></section>' : ''}
 ${related.length ? '<section><h2>' + (ar ? 'أدوات مشابهة' : 'Similar tools') + '</h2>' +
   list(related.map(candidate => anchor('../' + candidate.id + '/', candidate.name))) + '</section>' : ''}
 <p>${anchor('../../../?tool=' + tool.id, ar ? 'التفاصيل في دليل أطلس' : 'Details in the Atlas directory')}</p>`;
