@@ -23,7 +23,7 @@ let previewCredits = {};
 let officialIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-1', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-2', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
@@ -67,8 +67,13 @@ function brandImage(tool) {
   badge.className = 'logo';
   badge.translate = false;
   badge.setAttribute('aria-hidden', 'true');
-  const source = Object.hasOwn(officialIcons, tool.id) && visualHttps(officialIcons[tool.id]);
-  if (!source) return badge;
+  const known = Object.hasOwn(officialIcons, tool.id) && visualHttps(officialIcons[tool.id]);
+  const site = visualHttps(tool.url);
+  const url = site ? new URL(site) : null;
+  // Keep the pre-audit favicon lookup for products without a reviewed icon.
+  const directoryIcon = url && 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(url.hostname);
+  const candidates = [...new Set([known, directoryIcon, url?.origin && url.origin + '/favicon.ico'].filter(Boolean))];
+  if (!candidates.length) return badge;
   const image = el('img');
   image.alt = '';
   image.width = 48;
@@ -76,9 +81,18 @@ function brandImage(tool) {
   image.loading = 'lazy';
   image.decoding = 'async';
   image.referrerPolicy = 'no-referrer';
-  image.onload = () => badge.classList.add('has-image');
-  image.onerror = () => image.remove();
-  image.src = source;
+  let index = 0;
+  const next = () => {
+    index += 1;
+    if (index < candidates.length) image.src = candidates[index];
+    else image.remove();
+  };
+  image.onload = () => {
+    if (candidates[index] === directoryIcon && image.naturalWidth <= 16) next();
+    else badge.classList.add('has-image');
+  };
+  image.onerror = next;
+  image.src = candidates[index];
   badge.append(image);
   return badge;
 }
@@ -168,7 +182,7 @@ function details(tool) {
     image.loading = 'lazy';
     image.decoding = 'async';
     image.src = new URL(
-      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-1`,
+      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-2`,
       document.baseURI
     ).href;
     const zoom = button(t('تكبير الواجهة ⤢', 'Enlarge preview ⤢'), () => {
@@ -406,7 +420,7 @@ function createToolCard(tool) {
       previewIds.delete(tool.id);
       preview.replaceWith(atlasCoverArt(tool));
     };
-    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-1`;
+    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-2`;
     cover.append(preview);
   } else {
     cover.append(atlasCoverArt(tool));

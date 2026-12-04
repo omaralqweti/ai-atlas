@@ -1,10 +1,12 @@
 {
   "version": 3,
   "tools": [
+    "aider",
     "chatgpt",
     "deepseek",
     "gemini",
     "google-translate",
+    "h2o-ai",
     "languagetool",
     "perplexity"
   ],
@@ -56,6 +58,22 @@
       "licenseUrl": "https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_-_Perplexity.png",
       "date": "2024-07-26",
       "sha256": "09fee35fb6752f350aae58abef772aa3f74c56ae2a7ff39d93fc3838d5d81f76"
+    },
+    "aider": {
+      "source": "https://github.com/Aider-AI/aider/blob/main/aider/website/assets/screenshot.png",
+      "author": "Aider project contributors",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "date": "2026-12-04",
+      "sha256": "e7aba8770dca6bb0638e27a0cd89a251373c1186b3b9cee396e124088ba82608"
+    },
+    "h2o-ai": {
+      "source": "https://github.com/h2oai/h2o-3/blob/master/h2o-docs/src/product/images/Flow_ModelBuilder.png",
+      "author": "Copyright 2014–2021 H2O.ai, Inc.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "date": "2026-12-04",
+      "sha256": "da3e46471c3ed01b35d8db08efbdfaa008493e9da2849d0d6e618cb9de604006"
     }
   },
   "logos": {
