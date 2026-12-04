@@ -16,16 +16,17 @@ Branch `development/v3-platform` continues the search foundation from `5a6b3fd` 
 | 10. Comparison | Four tools, use cases, verified price, verified limits, source links, shareable URL and JSON export. Verified platform, language and ease-of-use criteria remain pending. |
 | 11. UX | Added Ctrl/Cmd+K search and responsive comparison. Confirmed existing RTL/LTR and theme controls. Full command palette, updated skeletons and broader visual polish remain pending. |
 | 12. Community | Existing review and prompt entry points retained. Live moderation, votes, bookmarks, workflow posts, suggestions, abuse controls and authenticated checks remain pending. |
-| 13. Owner | Existing tools editor retained. Live RLS and write permissions, review queues, maintenance reporting and Actions display remain pending. |
+| 13. Owner | Existing tools editor retained. Admin tool-write policies repaired in a migration and tested in PostgreSQL. Live deployment, review queues, maintenance reporting and Actions display remain pending. |
 | 14. Automation | Deterministic build, duplicate validation, WebP header checks, JavaScript syntax and internal links. Existing capture workflow retained. External link checks, deeper image validation, update reconciliation and scheduled quality reporting remain pending. |
 | 15. Performance | Moved embedding work and persistent writes off the page thread. Preserved lazy-loaded previews. Full model cold-load benchmark, font optimization and offline caching remain pending. No active service worker found. |
 | 16. SEO | 258 bilingual static pages, canonical links, reciprocal alternate languages, Open Graph metadata, structured data, sitemap and robots file. Indexing and crawl discovery after production release remain pending. |
-| 17. Security | Browser profile output uses DOM text or escaped HTML. Directory URLs require HTTPS. The existing SQL migration revokes authenticated execution of the helper referenced by tool-write policies, which warrants a policy integration test. Live RLS, community and studio tables remain unverified. No database migration was applied. |
+| 17. Security | Browser profile output uses DOM text or escaped HTML. Directory URLs require HTTPS. Reproduced the admin-write failure caused by revoked EXECUTE and added an isolated, non-destructive migration. The new helper is inaccessible by direct invocation to the API roles while the bound policies can use it. Live RLS, community and studio tables remain unverified. |
 | 18. Verification | Local Chromium tests and code checks passed. Production release requires review of the development branch and a Pages deployment for the released SHA. |
 
 ## Changed files
 
 - `app.js`, `smart-search.js`, `search-worker.js`, `catalog-facts.js`, `index.html`, `premium.css`
+- `supabase/migrations/20261204174500_restore_admin_write_policies.sql`
 - `directory.css`, `ar/`, `en/`, `sitemap.xml`, `robots.txt`
 - `.github/scripts/build-directory.cjs`, `.github/scripts/check-local-links.cjs`, `.github/workflows/directory-checks.yml`
 
@@ -35,3 +36,5 @@ Branch `development/v3-platform` continues the search foundation from `5a6b3fd` 
 - Chromium at 390px and 768px. Confirmed 118 local cards, Arabic free-video intent, typo search, model-unavailable fallback, Ctrl+K, favorites, theme, LTR, four-tool cap, comparison export and deep links, bilingual profile links. External requests were blocked for this run. No uncaught page exceptions.
 - The Supabase domain timed out from the execution environment. Authenticated actions and production data were not exercised.
 - Lighthouse 12.8.2 in mobile mode on a local HTTP server with external requests blocked. Baseline versus V3 performance was 77 versus 90, LCP was 4.20s versus 2.11s, and TBT was 23ms versus 18.5ms. Accessibility, best practices and SEO each scored 100 in both runs. These single local runs do not measure live infrastructure, authenticated paths, or first semantic search.
+
+- PostgreSQL 17-compatible PGlite reproduced the original admin-insert failure using the checked-in migrations. After applying the new migration locally, verified admin insert, update and delete, ordinary member write rejection, anonymous read and rejection of direct helper access. The migration was not applied to production Supabase.
