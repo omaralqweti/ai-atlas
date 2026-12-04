@@ -2,7 +2,6 @@
 
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { chromium } = require('playwright');
 const sharp = require('sharp');
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -195,6 +194,19 @@ async function captureWithAlternatives(browser, tool) {
 
 async function main() {
   const tools = JSON.parse(await fs.readFile(path.join(ROOT, 'tools.json'), 'utf8'));
+  if (process.argv.includes('--audit')) {
+    const manifest = JSON.parse(await fs.readFile(path.join(OUTPUT, 'manifest.json'), 'utf8'));
+    const rejected = [];
+    for (const id of manifest.tools) {
+      if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid preview ID: ' + id);
+      const { valid, reasons } = await inspectImage(path.join(OUTPUT, id + '.webp'));
+      if (!valid) rejected.push(id + ': ' + reasons.join(', '));
+    }
+    console.log(`Preview audit: ${manifest.tools.length - rejected.length}/${manifest.tools.length} passed. ${tools.length - manifest.tools.length} tools use fallback covers.`);
+    if (rejected.length) throw new Error(rejected.join('\n'));
+    return;
+  }
+  const { chromium } = require('playwright');
   await fs.mkdir(OUTPUT, { recursive: true });
 
   const existing = await fs.readdir(OUTPUT);

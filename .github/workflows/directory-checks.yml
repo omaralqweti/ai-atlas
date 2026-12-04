@@ -28,3 +28,7 @@ jobs:
           git ls-files -z '*.js' '*.cjs' ':!.backup-phase1/**' | xargs -0 -n1 node --check
           node .github/scripts/build-directory.cjs --check
           node .github/scripts/check-local-links.cjs
+      - name: Audit checked-in previews
+        run: |
+          npm install --no-save --package-lock=false sharp@0.34.5
+          node .github/scripts/capture-previews.cjs --audit
