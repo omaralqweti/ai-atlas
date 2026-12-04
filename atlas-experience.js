@@ -1,0 +1,243 @@
+'use strict';
+
+const atlasExperience = (() => {
+  const interestsKey = 'atlas-interests-v1';
+  const activityKey = 'atlas-recent-tools-v1';
+  const draftKey = 'atlas-studio-inbox-v1';
+
+  const recipes = [
+    {
+      id: 'video', category: 'Video', label: ['فيديو تعليمي', 'Educational video'],
+      query: 'اصنع فيديو تعليمي', match: /فيديو|فديو|مونتاج|\bvideo|reels/,
+      steps: [
+        ['Research', 'تحقق من المصادر', 'Verify sources'],
+        ['Writing', 'اكتب النص وحدد المشاهد', 'Write the script and outline scenes'],
+        ['Images', 'جهّز الصور والأصول', 'Prepare visuals and assets'],
+        ['Audio', 'سجّل التعليق الصوتي', 'Record narration'],
+        ['Video', 'حرّر مقطعًا قصيرًا وراجعه', 'Edit and review a short clip']
+      ]
+    }, {
+      id: 'site', category: 'Code', label: ['موقع أو تطبيق', 'Website or app'],
+      query: 'ابني موقع متجاوب', match: /برمجه|برنامج|تطبيق|موقع|كود|\b(site|website|app|code|coding)\b/,
+      steps: [
+        ['Design', 'ارسم مسار المستخدم', 'Sketch the user journey'],
+        ['Code', 'ابنِ أبسط نموذج قابل للتجربة', 'Build the smallest testable prototype'],
+        ['Code', 'اختبر على الهاتف وراجع المدخلات', 'Test on mobile and review input handling']
+      ]
+    }, {
+      id: 'study', category: 'Learning', label: ['مراجعة موضوع', 'Study a topic'],
+      query: 'اريد اذاكر درس', match: /اذاكر|مذاكره|اختبار|امتحان|دراسه|درس|\b(study|learn|exam)\b/,
+      steps: [
+        ['Research', 'اجمع المصادر الأصلية', 'Gather original sources'],
+        ['Learning', 'حوّل المفاهيم إلى أسئلة', 'Turn concepts into practice questions'],
+        ['Chat', 'راجع أخطاءك باستخدام مثال جديد', 'Review mistakes with a new example']
+      ]
+    }, {
+      id: 'slides', category: 'Design', label: ['عرض تقديمي', 'Presentation'],
+      query: 'سوي عرض تقديمي', match: /عرض تقديمي|بوربوينت|شرائح|presentation|slides|powerpoint/,
+      steps: [
+        ['Research', 'اجمع الأدلة والأمثلة', 'Gather evidence and examples'],
+        ['Writing', 'اكتب فكرة واحدة لكل شريحة', 'Write one idea per slide'],
+        ['Design', 'صمّم الشرائح وراجع التباين', 'Design slides and check contrast']
+      ]
+    }
+  ];
+
+  function readList(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(value) ? value.filter(item => typeof item === 'string').slice(0, 24) : [];
+    } catch { return []; }
+  }
+
+  function write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch { return false; }
+  }
+
+  function remember(tool) {
+    if (readList(interestsKey).length) {
+      write(activityKey, [tool.id, ...readList(activityKey).filter(id => id !== tool.id)].slice(0, 12));
+      home();
+    }
+  }
+
+  function sectionHeading(container, title, description) {
+    container.append(el('h2', title));
+    if (description) container.append(el('p', description));
+  }
+
+  function chooseInterests() {
+    const box = el('div');
+    box.className = 'atlas-interest-grid';
+    const selected = new Set(readList(interestsKey));
+    for (const [category, tool] of new Map(tools.map(tool => [tool.category, tool]))) {
+      const label = el('label');
+      const check = el('input');
+      check.type = 'checkbox';
+      check.checked = selected.has(category);
+      check.onchange = () => check.checked ? selected.add(category) : selected.delete(category);
+      label.append(check, document.createTextNode(' ' + cat(tool)));
+      box.append(label);
+    }
+    const status = el('p');
+    status.setAttribute('role', 'status');
+    const reset = button(t('إيقاف التخصيص ومسح السجل', 'Turn off personalization and clear history'), () => {
+      if (write(interestsKey, []) && write(activityKey, [])) {
+        home();
+        $('modal').close();
+      } else status.textContent = t('تعذّر مسح التفضيلات.', 'Could not clear preferences.');
+    });
+    show(el('h2', t('اهتماماتك', 'Your interests')),
+      el('p', t('إذا اخترت مجالاتك، يحفظ أطلس صفحات الأدوات التي تفتحها في هذا المتصفح لتحسين الاقتراحات.',
+        'If you choose interests, Atlas keeps recently opened tools in this browser to improve suggestions.')),
+      box, button(t('حفظ الاهتمامات', 'Save interests'), () => {
+        if (write(interestsKey, [...selected]) && (selected.size || write(activityKey, []))) {
+          home();
+          $('modal').close();
+        } else status.textContent = t('تعذّر حفظ التفضيلات.', 'Could not save preferences.');
+      }), reset, status);
+  }
+
+  function home() {
+    const root = $('atlas-discover');
+    if (!root) return;
+    root.replaceChildren();
+    sectionHeading(root, t('ابدأ بما تريد إنجازه', 'Start with what you want to make'));
+    const paths = el('div');
+    paths.className = 'atlas-path-grid';
+    for (const recipe of recipes) {
+      const card = button(t(...recipe.label), () => {
+        $('recommend').click();
+        const form = $('content').querySelector('form');
+        form.querySelector('input[type=search]').value = ar ? recipe.query : recipe.label[1];
+        form.requestSubmit();
+      });
+      card.dataset.path = recipe.id;
+      card.className = 'atlas-path';
+      card.append(el('small', t(recipe.steps.length + ' مراحل', recipe.steps.length + ' stages')));
+      paths.append(card);
+    }
+    root.append(paths);
+    const personalized = el('section');
+    personalized.className = 'atlas-personal';
+    const title = el('h2', t('اختيارات لك', 'Picked for you'));
+    personalized.append(title);
+    const interests = readList(interestsKey);
+    const recent = readList(activityKey);
+    if (interests.length) {
+      const viewed = recent.map(id => tools.find(tool => tool.id === id)).filter(Boolean);
+      const frequency = new Map();
+      for (const tool of viewed) frequency.set(tool.category, (frequency.get(tool.category) || 0) + 1);
+      const picks = tools.filter(tool => !recent.includes(tool.id) && interests.includes(tool.category))
+        .sort((a, b) => (frequency.get(b.category) || 0) - (frequency.get(a.category) || 0) ||
+          Number(favorites.has(b.id)) - Number(favorites.has(a.id)) || a.name.localeCompare(b.name))
+        .slice(0, 6);
+      const list = el('div');
+      list.className = 'atlas-picks';
+      for (const tool of picks) {
+        const pick = button(tool.name, () => details(tool));
+        pick.append(el('small', cat(tool)));
+        list.append(pick);
+      }
+      if (picks.length) personalized.append(list);
+      if (viewed.length) {
+        const resume = viewed[0];
+        personalized.append(button(t('تابع مع ', 'Continue with ') + resume.name, () => details(resume)));
+      }
+    } else {
+      personalized.append(el('p', t('اختر المجالات التي تهمك لتظهر اقتراحات مناسبة هنا.',
+        'Choose your interests to get suggestions here.')));
+    }
+    const edit = button(t('تعديل الاهتمامات', 'Edit interests'), chooseInterests);
+    edit.disabled = !tools.length;
+    personalized.append(edit);
+    root.append(personalized);
+  }
+
+  function resolveRecipe(query, category, results) {
+    const normalized = atlasNormalizeV3(query);
+    return recipes.find(recipe => (!category || category === recipe.category) && recipe.match.test(normalized))
+      || recipes.find(recipe => recipe.category === (category || results[0]?.tool.category));
+  }
+
+  function plan(query, category, freeOnly, results) {
+    const recipe = resolveRecipe(query, category, results);
+    const base = category || results[0]?.tool.category;
+    const tasks = recipe?.steps || (ar ? workflows : enSteps)[base]?.map(step => [base, step, step]);
+    if (!tasks?.length) return null;
+    return {
+      title: query.trim().slice(0, 200) || (recipe ? t(...recipe.label) : cat(results[0]?.tool || tools.find(tool => tool.category === base))),
+      category: recipe?.category || base,
+      freeOnly,
+      steps: tasks.map(([category, arLabel, enLabel]) => {
+        const ranked = rankAdvisor(query, category, freeOnly);
+        const tool = ranked[0]?.tool || tools.find(candidate => candidate.category === category &&
+          (!freeOnly || verifiedPrice(candidate)?.[3] === true));
+        return { title: t(arLabel, enLabel), category, tool };
+      })
+    };
+  }
+
+  function renderPlan(value) {
+    const section = el('section');
+    section.className = 'profile-section atlas-plan';
+    const gaps = value.steps.filter(step => !step.tool).length;
+    sectionHeading(section, t('مسار التنفيذ', 'Workflow plan'));
+    if (value.freeOnly && gaps) section.append(el('p', t(
+      `لا توجد خطة مجانية موثقة لـ ${gaps} من ${value.steps.length} مراحل. يمكنك تنفيذها يدويًا.`,
+      `${gaps} of ${value.steps.length} stages lack a verified free plan. You can complete those stages manually.`
+    )));
+    const list = el('ol');
+    for (const step of value.steps) {
+      const item = el('li');
+      item.append(el('strong', step.title));
+      if (step.tool) {
+        const action = button(step.tool.name, () => details(step.tool));
+        const price = verifiedPrice(step.tool);
+        item.append(action);
+        if (price?.[5]) item.append(el('small', t(price[5], price[6])));
+      } else item.append(el('small', t('تنفيذ يدوي', 'Manual step')));
+      list.append(item);
+    }
+    const storageStatus = el('p');
+    storageStatus.setAttribute('role', 'status');
+    const handoff = button(t('افتح المسار في الاستوديو', 'Open plan in Studio'), () => {
+      const draft = { ...value, steps: value.steps.map(({ title, category, tool }) =>
+        ({ title, category, tool: tool?.id || '' })) };
+      if (write(draftKey, draft)) location.assign('./studio-v3.html#advisor');
+      else storageStatus.textContent = t('تعذّر نقل الخطة عبر تخزين المتصفح.', 'Browser storage could not transfer the plan.');
+    });
+    section.append(list, handoff, storageStatus);
+    return section;
+  }
+
+  function trial(tool) {
+    const section = el('details');
+    section.className = 'profile-section';
+    const title = t('تجربة موجهة للأداة', 'Guided tool trial');
+    section.append(el('summary', title));
+    const steps = (ar ? workflows : enSteps)[tool.category] || [];
+    const checks = [];
+    const progress = el('output');
+    const update = () => { progress.textContent = t('خطوات مكتملة: ', 'Steps completed: ') +
+      checks.filter(check => check.checked).length + ' / ' + checks.length; };
+    for (const step of steps) {
+      const label = el('label');
+      const check = el('input');
+      check.type = 'checkbox';
+      check.onchange = update;
+      checks.push(check);
+      label.append(check, document.createTextNode(' ' + step));
+      section.append(label);
+    }
+    update();
+    section.append(el('p', t('ابدأ بعينة صغيرة، ثم دع النتيجة تحدد إن كانت الأداة تناسب مشروعك.',
+      'Start with a small sample and use the result to decide whether the tool fits your project.')), progress, link(tool));
+    return section;
+  }
+
+  return { home, remember, plan, renderPlan, trial };
+})();

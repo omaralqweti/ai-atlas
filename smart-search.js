@@ -1,50 +1,24 @@
-
-// AI ATLAS — SMART SEARCH V5
-// Hybrid multilingual semantic search
-
+// Hybrid search augments instant keyword results when local inference is available.
 (() => {
   'use strict';
 
-  const MODEL = 'Xenova/multilingual-e5-small';
-
-  let extractor = null;
-  let loading = null;
-  let timer = null;
+  const search = $('search');
+  const basicScore = atlasScoreV3;
+  const workerUrl = new URL('./search-worker.js?v=3.1', document.currentScript.src);
+  const suggestions = document.createElement('datalist');
+  suggestions.id = 'atlas-search-suggestions';
+  search.after(suggestions);
+  search.setAttribute('list', suggestions.id);
+  search.maxLength = 200;
+  let worker;
+  let timer;
+  let timeout;
+  let idle;
+  let retryAt = 0;
+  let requireFree = false;
   let requestId = 0;
-  let semanticScores = new Map();
-
-  const embeddings = new Map();
-  const previousScore = atlasScoreV3;
-
-  async function loadModel() {
-    if (extractor) return extractor;
-    if (loading) return loading;
-
-    loading = (async () => {
-      const { pipeline, env } = await import(
-        'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2'
-      );
-
-      env.allowLocalModels = false;
-      env.useBrowserCache = true;
-
-      extractor = await pipeline(
-        'feature-extraction',
-        MODEL,
-        {
-          dtype: 'q8',
-          device: 'wasm'
-        }
-      );
-
-      return extractor;
-    })().catch(error => {
-      loading = null;
-      throw error;
-    });
-
-    return loading;
-  }
+  let scoreQuery = '';
+  let scores = new Map();
 
   function describeTool(tool) {
     return [
@@ -61,134 +35,96 @@
     ].filter(Boolean).join(' | ');
   }
 
-  async function embed(text) {
-    const model = await loadModel();
-
-    const result = await model(text, {
-      pooling: 'mean',
-      normalize: true
-    });
-
-    return Float32Array.from(result.data);
+  function finish({ id, scores: ranked }) {
+    if (id !== requestId) return;
+    clearTimeout(timeout);
+    window.atlasLoading?.(false);
+    if (!ranked) {
+      retryAt = Date.now() + 120000;
+      releaseWorker();
+      return;
+    }
+    if (scoreQuery !== search.value.trim()) return;
+    idle = setTimeout(releaseWorker, 45000);
+    scores = new Map(ranked);
+    refreshDirectoryRanking();
   }
 
-  function similarity(a, b) {
-    let result = 0;
-
-    for (let i = 0; i < a.length; i++) {
-      result += a[i] * b[i];
-    }
-
-    return result;
+  function releaseWorker() {
+    worker?.terminate();
+    worker = null;
   }
 
-  async function semanticSearch(query, id) {
-    window.atlasLoading?.(true);
-
-    try {
-      await loadModel();
-
-      const vector = await embed('query: ' + query);
-      const scores = new Map();
-
-      for (const tool of [...tools]) {
-        if (id !== requestId) return;
-
-        const description = describeTool(tool);
-        const key = tool.id + ':' + description;
-
-        if (!embeddings.has(key)) {
-          embeddings.set(
-            key,
-            await embed('passage: ' + description)
-          );
-        }
-
-        scores.set(
-          tool.id,
-          similarity(vector, embeddings.get(key))
-        );
-      }
-
-      if (
-        id !== requestId ||
-        $('search').value.trim() !== query
-      ) return;
-
-      semanticScores = scores;
-      render();
-
-      console.log('Atlas semantic search ready');
-
-    } catch (error) {
-      console.warn(
-        'Semantic search unavailable. V4 remains active.',
-               error
-      );
-    } finally {
-      if (id === requestId) {
-        window.atlasLoading?.(false);
-      }
-    }
+  function stopWorker() {
+    releaseWorker();
+    finish({ id: requestId });
   }
-  atlasScoreV3 = function(tool, query) {
-    const basic = previousScore(tool, query);
 
-    if (!semanticScores.has(tool.id)) {
-      return basic;
-    }
-
-    const semantic = semanticScores.get(tool.id);
-
-    const bonus = Math.max(
-      0,
-      (semantic - 0.78) * 180
-    );
-
-    return basic + bonus;
+  atlasScoreV3 = (tool, query) => {
+    const basic = basicScore(tool, query);
+    if (query === scoreQuery && requireFree && verifiedPrice(tool)?.[3] !== true) return 0;
+    const semantic = query === scoreQuery ? scores.get(tool.id) : undefined;
+    return basic + Math.max(0, ((semantic ?? 0) - 0.82) * 125);
   };
-
-  const search = $('search');
 
   function updateSearch() {
     clearTimeout(timer);
-
+    clearTimeout(timeout);
+    clearTimeout(idle);
     const id = ++requestId;
-    window.atlasLoading?.(false);
     const query = search.value.trim();
+    scores = new Map();
+    scoreQuery = query;
+    requireFree = atlasFreeIntent(query);
+    worker?.postMessage({ id });
+    window.atlasLoading?.(false);
+    refreshDirectoryRanking();
 
-    semanticScores = new Map();
+    const prefix = atlasNormalizeV3(query);
+    const matches = prefix ? tools.filter(tool => atlasNormalizeV3(tool.name).startsWith(prefix)) : [];
+    suggestions.replaceChildren(...matches.slice(0, 6).map(tool => new Option(tool.name)));
+    if (query.length < 3 || !tools.length || Date.now() < retryAt || navigator.connection?.saveData ||
+        /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '') ||
+        navigator.onLine === false || typeof Worker !== 'function') {
+      idle = setTimeout(releaseWorker, 45000);
+      return;
+    }
 
-    // Instant results using V4
-    render();
-
-    if (query.length < 3) return;
-
-    // Semantic enhancement after typing stops
     timer = setTimeout(() => {
-      semanticSearch(query, id);
-    }, 650);
+      try {
+        if (!worker) {
+          worker = new Worker(workerUrl, { type: 'module' });
+          worker.onmessage = ({ data }) => finish(data);
+          worker.onerror = stopWorker;
+        }
+        window.atlasLoading?.(true);
+        timeout = setTimeout(stopWorker, 45000);
+        worker.postMessage({ id, query, catalog: tools.map(tool => [tool.id, describeTool(tool)]) });
+      } catch {
+        stopWorker();
+      }
+    }, 450);
   }
 
   search.oninput = updateSearch;
 
-  function updatePlaceholder() {
-    search.placeholder = ar
-      ? 'وش تريد تنجز؟ صف احتياجك...'
-      : 'What do you want to achieve?';
-  }
-
   const originalLabels = labels;
-
-  labels = function() {
+  function updatePlaceholder() {
+    search.placeholder = ar ? 'وش تريد تنجز؟ صف احتياجك…' : 'What do you want to achieve?';
+    search.setAttribute('aria-label', search.placeholder);
+  }
+  labels = function () {
     originalLabels();
     updatePlaceholder();
   };
-
   updatePlaceholder();
 
-  console.log('Atlas Smart Search V5 activated');
-
+  document.addEventListener('keydown', event => {
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k' || $('modal').open) return;
+    event.preventDefault();
+    search.focus();
+    search.select();
+  });
 })();
 
 // AI ATLAS — Smart Search Loading Indicator
@@ -222,6 +158,10 @@
       border-top-color: var(--accent);
       border-radius: 50%;
       animation: atlasSpin .8s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .atlas-ai-spinner { animation: none; }
     }
 
     @keyframes atlasSpin {

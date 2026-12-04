@@ -1,0 +1,76 @@
+# AI Atlas V3 development status
+
+Branch `development/v3-platform` continues the search foundation from `5a6b3fd` on top of production baseline `6264dd1`. GitHub Pages last reported a successful deployment for the baseline in run [47370592538](https://github.com/omaralqweti/ai-atlas/actions/runs/47370592538). The V3 branch is staged for review. GitHub Pages production remains on its configured production branch.
+
+| Requirement | Status and remaining work |
+| --- | --- |
+| 1. Free stack | Preserved repository, Pages, existing Supabase integration and open-source browser model. Added no paid service. |
+| 2. Audit | Reviewed tracked structure, directory data, preview inventory, search, comparison, auth entry points, migrations and workflows. Audited local links and mobile rendering. Live Supabase schema and authenticated flows require a reachable project and test accounts. |
+| 3. Intelligence | Instant keyword ranking followed by local worker inference, versioned IndexedDB catalog caching, stale results discarded, model failure fallback, device data-saver handling, suggestions and strict verified-free filtering. Worker success and cache behavior need an end-to-end test against the real model. Experience-level filtering remains pending. |
+| 4. Advisor | Existing task, category and budget workflow displays keyword evidence and verified pricing limits. Added goal-to-workflow recommendations for video, sites, study and slides, plus category-based fallback plans, explicit gaps in verified free coverage and a Studio handoff. Verified device, language and experience filters remain pending. |
+| 5. Directory | Confirmed 118 unique local tools and 95 manifest previews, leaving 23 tool IDs without manifest previews. Added 23 tool-specific, labeled Atlas cover motifs, including ChatGPT, Claude and Canva. The 95 manifest previews retain the existing quality gate. Pending review screenshots remain staged. Six sourced pricing records. Verified Pika Starter monthly pricing and refreshed the GitHub Copilot Free limit. Pika has a no-subscription plan, with no verified included generation quota, so it stays out of verified zero-cost recommendations. Rights for existing screenshots, visual inspection of all assets, verified device and language attributes, logos and expansion remain pending. |
+| 6. Tool profiles | 236 static bilingual profiles with canonical links, alternate languages, published links, verified pricing when available, starter steps and alternatives. Added bilingual category-specific practical trials to every static tool profile and an interactive trial checklist in directory details. Tool-specific audited examples, FAQs and actual reviews remain pending. Profiles currently reflect the repository snapshot. |
+| 7. Workflow Builder | Added an ordered step editor with tool selection, verified free alternatives where available, local projects, completion tracking, an educational-video template, share links and JSON export. More templates and integration with community publishing remain pending. |
+| 8. Studio | Existing local projects, progress and Supabase integration retained. Added project and task search, completion filters, tool links, local notes and Advisor intake. Kept existing deadlines and tasks. Notes and prompts are scoped by guest or account in browser storage. Cloud notes and prompt sync, schema verification and authenticated regression checks remain pending. |
+| 9. Prompt Studio | Existing prompt library retained. Added five editable-goal templates and searchable local prompt save, recall and removal. Account sync and category-based tool recommendations remain pending. |
+| 10. Comparison | Four tools, use cases, verified price, verified limits, source links, a first trial step per tool, shareable URL and JSON export. Verified platform, language and ease-of-use criteria remain pending. |
+| 11. UX | Added Ctrl/Cmd+K search and responsive comparison. Confirmed existing RTL/LTR and theme controls. Added responsive goal shortcuts and opt-in interest/usage recommendations to the homepage. Full command palette and updated skeletons remain pending. |
+| 12. Community | Existing review and prompt entry points retained. Live moderation, votes, bookmarks, workflow posts, suggestions, abuse controls and authenticated checks remain pending. |
+| 13. Owner | Existing tools editor retained. Admin tool-write policies repaired in a migration and tested in PostgreSQL. Live deployment, review queues, maintenance reporting and Actions display remain pending. |
+| 14. Automation | Deterministic build, duplicate validation, WebP header checks, JavaScript syntax, internal links and a Sharp read-only audit in CI. All 95 listed previews passed the technical quality checks; rights and subject review are pending. Existing capture workflow retained. External link checks, deeper image validation, update reconciliation and scheduled quality reporting remain pending. |
+| 15. Performance | Moved embedding work and persistent writes off the page thread. Preserved lazy-loaded previews, added 12-card batches with card reuse, deferred non-critical initialization and added a preloaded 7,954-byte phone hero. Indexed keyword fields are reused and an idle semantic worker is released. Full model cold-load benchmark, font optimization and offline caching remain pending. No active service worker found. |
+| 16. SEO | 258 bilingual static pages, canonical links, reciprocal alternate languages, Open Graph metadata, structured data, sitemap and robots file. Indexing and crawl discovery after production release remain pending. |
+| 17. Security | Browser profile output uses DOM text or escaped HTML. Directory URLs require HTTPS. Reproduced the admin-write failure caused by revoked EXECUTE and added an isolated, non-destructive migration. The new helper is inaccessible by direct invocation to the API roles while the bound policies can use it. Live RLS, community and studio tables remain unverified. |
+| 18. Verification | Local Chromium tests and code checks passed. Production release requires review of the development branch and a Pages deployment for the released SHA. |
+
+## Priorities
+
+1. Directory, search, comparison and releases. Verify real model inference, price and preview evidence, and production deployment.
+2. Security and accounts. Test the migration against a reachable Supabase staging instance and review sync, ownership and moderation.
+3. Workflow, Studio and Prompt Studio. Continue from the local workflow editor with project fields and prompt variables and sync.
+4. Complete Advisor inputs, verified catalog expansion, owner workflows, community features and remaining maintenance checks.
+
+## Changed files
+
+- `workflow-builder.js`, `app.js`, `smart-search.js`, `search-worker.js`, `catalog-facts.js`, `index.html`, `premium.css`
+- `supabase/migrations/20261204174500_restore_admin_write_policies.sql`
+- `directory.css`, `ar/`, `en/`, `sitemap.xml`, `robots.txt`
+- `.github/scripts/build-directory.cjs`, `.github/scripts/check-local-links.cjs`, `.github/workflows/directory-checks.yml`
+
+## Verification
+
+- JavaScript syntax, deterministic generation and 3,221 local link references across 263 HTML files.
+- Chromium at 390px and 768px. Confirmed 118 local cards, Arabic free-video intent, typo search, model-unavailable fallback, Ctrl+K, favorites, theme, LTR, four-tool cap, comparison export and deep links, bilingual profile links. External requests were blocked for this run. No uncaught page exceptions.
+- The Supabase domain timed out from the execution environment. Authenticated actions and production data were not exercised.
+- Lighthouse 12.8.2 in mobile mode on a local HTTP server with external requests blocked. Baseline versus V3 performance was 77 versus 90, LCP was 4.20s versus 2.11s, and TBT was 23ms versus 18.5ms. Accessibility, best practices and SEO each scored 100 in both runs. These single local runs do not measure live infrastructure, authenticated paths, or first semantic search.
+
+- PostgreSQL 17-compatible PGlite reproduced the original admin-insert failure using the checked-in migrations. After applying the new migration locally, verified admin insert, update and delete, ordinary member write rejection, anonymous read and rejection of direct helper access. The migration was not applied to production Supabase.
+
+- Chromium workflow builder at 390px. Verified template, ordered steps, tool selection, save and reload, share in a fresh navigation, JSON download and page width.
+
+- Preview and pricing checkpoint: the read-only Sharp audit reported 95 of 95 passing with 23 fallback covers. Chrome verified worker ranking and an IndexedDB write with a deterministic fixture. The real-model attempt was blocked by the browser CDN request failure and a stalled 118 MB model download. Real inference remains unverified.
+- Semantic cache checkpoint: fixed a race where the worker could announce ranking before IndexedDB finished committing the catalog. A Chromium fixture terminated the first worker immediately after ranking and verified a fresh worker reused the persisted catalog. The fixture explicitly rejected any passage recomputation on the second run.
+
+## Advisor and Studio upgrade
+
+- Three new workflows for visitors: send a stage-by-stage plan into Studio, see where verified free options run out, and evaluate a tool with a guided trial before committing to it.
+- Added `atlas-experience.js`, `studio-workspace.js` and `assets/atlas-hero.webp`. Updated the home, main app, Studio, CSS, the directory generator and its 236 bilingual tool pages.
+- Chromium verified the five-stage video plan, cost gaps, opt-in personalization and reset, trial checkboxes, Studio intake, local notes, tasks, prompt template and saved prompt reload, project filtering and 320/390/768/1280px layout. External requests were blocked. No uncaught exceptions.
+- Regenerated all pages, validated 3,225 local links, and re-ran the read-only audit of 95 previews. Homepage HTML shrank from 43,526 to roughly 17,300 raw bytes by extracting the existing 19,642-byte illustration. JavaScript and image are separate resources.
+- The new features use the existing free stack. The handoff imports as a local project on explicit action. No database schema or production data changes.
+- Mobile Lighthouse on local HTTP with external requests blocked, comparing the immediately preceding branch head and final upgrade. Performance was 76 → 78, LCP 4.36s → 2.26s, and TBT 20ms → 16.5ms. Accessibility, best practices and SEO scored 100 on both runs. These are single local runs and do not represent production traffic.
+
+## Atlas Turbo & Visual Upgrade
+
+- `app.js`, `smart-search.js`, `index.html`, `premium.css`, new `atlas-covers.js` and `assets/atlas-hero-mobile.webp`. Directory interactions render 12 cards at a time while searching all 118 tools. The remote catalogue still replaces the local snapshot after it loads.
+- One 390px Chromium run with external requests blocked and forced garbage collection measured 2,661 → 373 rendered document elements and 1,637 → 1,556 KiB of used JavaScript heap on initial directory load. The heap metric excludes browser-native, image and GPU memory.
+- Lighthouse 12.8.2 local HTTP runs with external requests blocked, comparing the previous PR head with the final build. Mobile Performance **64 → 91**, LCP **4.44 → 3.56 s**, TBT **29 → 0 ms**. Desktop Performance **97 → 99**, LCP **0.91 → 0.67 s**. Mobile LCP remains above the two-second target under Lighthouse simulation. Individual local runs vary and production is not measured here.
+- Chromium covered early local render with the CDN held, access to every listing, retained card and focus, all 23 cover motifs, keyword typo and free-plan search, theme, locale, favorites, comparison and deep links, Advisor, Studio and Workflow Builder. A stub verified remote catalogue replacement, a cloud-only deep link and the login form. No live accounts or database writes were involved.
+
+## V3.0 release gate
+
+- The directory contains 118 entries, 90 previews and 28 illustrative covers after visual review. Five captures with blocking dialogs, consent overlays or temporary promotions were removed from Pages and held out of the capture job. Three unpublished review candidates were removed from the public branch path. Their source notes and Git history remain. The retained screenshots were reviewed visually and technically. Publisher reuse rights have not been independently established for all existing assets.
+- Release checks cover generated pages, internal links, every directory entry and preview, the Chromium regression suite and a local PostgreSQL policy test. Authentication, recovery, administration and community write paths were exercised against browser fixtures. Production sign-up, email delivery, password changes and user/admin writes require dedicated test accounts. Full real-model inference remains unverified.
+- Live public Supabase read-only checks used the browser publishable key. The tools endpoint reported 118 entries. Anonymous requests to projects, admins and reports returned 401. Unapproved public review and prompt counts were zero. These probes do not establish authenticated RLS or moderation behavior.
+- Production Supabase was not changed. Before applying the pending migration, obtain a protected backup through the owner's authorized database connection, confirm restore in an isolated project, export the current `tools` policy definitions, and run member/admin/anonymous checks. If policy regression occurs, restore the captured policy definitions in a transaction before removing the newly added private helper. The pending change alters policies and creates a helper without modifying any rows.
+- Pages rollback baseline is `6264dd1028e623924e5797c26506c7121aedf52f`. If a critical web regression is confirmed, revert the release merge via a reviewed PR, wait for Pages to finish and verify the previous homepage and directory. Keep repository history and Supabase data intact. The release workflow publishes the v3.0.0 tag only after Pages serves the expected files.
