@@ -573,32 +573,84 @@ body.light .site-nav a[href*="community"] {
   transition: filter .3s ease;
 }
 
+/* Directory 2.4 — original, clearly labeled artwork (not a product UI screenshot). */
 .atlas-tool-preview-fallback {
   position: relative;
-  display: block;
-  flex: none;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
   height: 145px;
+  min-height: 145px;
+  flex: none;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--tool-color) 28%, var(--line));
+  padding: 11px 14px 8px;
+  border: 1px solid color-mix(in srgb, var(--tool-color) 32%, var(--line));
   border-radius: 14px;
   background:
-    radial-gradient(ellipse at 76% 20%, color-mix(in srgb, var(--tool-color) 40%, transparent), transparent 45%),
-    linear-gradient(135deg, color-mix(in srgb, var(--panel) 74%, var(--tool-color)), var(--bg));
+    radial-gradient(ellipse at 84% 8%, color-mix(in srgb, var(--tool-color) 30%, transparent), transparent 60%),
+    linear-gradient(145deg, #162a3c, #0c1422);
 }
-
 .atlas-tool-preview-fallback::before {
   content: "";
   position: absolute;
-  inset: 15px 18px;
-  border: 1px solid color-mix(in srgb, var(--tool-color) 30%, transparent);
-  border-radius: 9px;
-  background:
-    linear-gradient(90deg, transparent 23%, color-mix(in srgb, var(--tool-color) 17%, transparent) 23.3%, transparent 23.6%),
-    linear-gradient(transparent 27%, color-mix(in srgb, var(--tool-color) 15%, transparent) 27.3%, transparent 27.7%),
-    linear-gradient(90deg, color-mix(in srgb, var(--tool-color) 13%, transparent) 0 18%, transparent 18% 100%);
-  box-shadow: 0 8px 24px #0002;
+  inset: -40%;
+  z-index: -1;
+  transform: rotate(-16deg);
+  background: repeating-linear-gradient(90deg, transparent 0 18px, color-mix(in srgb, var(--tool-color) 6%, transparent) 18px 19px);
+  pointer-events: none;
 }
+.atlas-fallback-window {
+  position: relative;
+  width: min(100%, 205px);
+  height: 100px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--tool-color) 38%, #ffffff20);
+  border-radius: 10px;
+  background: #0d1b2bed;
+  box-shadow: 0 12px 26px #0005, inset 0 1px #ffffff14;
+  overflow: hidden;
+}
+.atlas-fallback-chrome { display: flex; gap: 4px; padding-bottom: 7px; border-bottom: 1px solid #ffffff12; }
+.atlas-fallback-dot { width: 4px; height: 4px; border-radius: 50%; background: #bcd3df68; }
+.atlas-fallback-dot:first-child { background: var(--tool-color); }
+.atlas-fallback-identity { display: flex; align-items: center; gap: 9px; margin-top: 9px; min-width: 0; }
+.atlas-fallback-monogram {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tool-color) 24%, #0e2630);
+  border: 1px solid color-mix(in srgb, var(--tool-color) 48%, transparent);
+  color: #e9fffa;
+  font: 800 13px/1 system-ui, sans-serif;
+}
+.atlas-fallback-identity-text { display: grid; min-width: 0; gap: 2px; direction: auto; text-align: start; }
+.atlas-fallback-identity-text strong {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  max-width: 135px; color: #f3fbff; font-size: 11px; line-height: 1.3;
+}
+.atlas-fallback-identity-text span { color: #a5b8c8; font-size: 9px; }
+.atlas-fallback-bars { display: flex; gap: 5px; margin-top: 9px; }
+.atlas-fallback-bar { height: 5px; flex: 1; border-radius: 9px; background: #ffffff20; }
+.atlas-fallback-bar:first-child { flex: 1.7; background: color-mix(in srgb, var(--tool-color) 65%, #ffffff20); }
+.atlas-fallback-bar:last-child { flex: .7; }
+.atlas-fallback-label {
+  position: relative;
+  color: #e0ecf4;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .01em;
+  line-height: 1;
+}
+/* The same height and positions are maintained for image and illustration cards. */
+#grid .atlas-tool-v2 .atlas-tool-description { min-height: 76px; }
+#grid .atlas-tool-v2 .tool-actions { margin-top: auto; }
 
 .atlas-tool-preview[hidden] {
   display: none !important;

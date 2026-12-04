@@ -321,11 +321,55 @@ function render() {
     preview.style.opacity = '0';
     cover.classList.add('has-preview');
 
+    // Original artwork for tools without a verified interface screenshot.
+    // Never label this design as a screenshot of the product.
     const fallbackPreview = () => {
+      if (cover.classList.contains('preview-unavailable')) return;
       cover.classList.add('has-preview', 'preview-unavailable');
       const fallback = el('div');
       fallback.className = 'atlas-tool-preview-fallback';
-      fallback.setAttribute('aria-hidden', 'true');
+      fallback.setAttribute('role', 'img');
+      fallback.setAttribute('aria-label',
+        t('غلاف توضيحي وليس صورة حقيقية لواجهة ', 'Illustrative cover, not a real interface screenshot of ') + tool.name
+      );
+
+      const windowPanel = el('div');
+      windowPanel.className = 'atlas-fallback-window';
+      windowPanel.setAttribute('aria-hidden', 'true');
+
+      const windowTop = el('div');
+      windowTop.className = 'atlas-fallback-chrome';
+      for (let i = 0; i < 3; i++) {
+        const dot = el('span');
+        dot.className = 'atlas-fallback-dot';
+        windowTop.append(dot);
+      }
+
+      const identity = el('div');
+      identity.className = 'atlas-fallback-identity';
+      const monogram = el('span', tool.name.slice(0, 1).toUpperCase());
+      monogram.className = 'atlas-fallback-monogram';
+      monogram.translate = false;
+      const identityText = el('div');
+      identityText.className = 'atlas-fallback-identity-text';
+      const brandName = el('strong', tool.name);
+      brandName.translate = false;
+      const categoryName = el('span', cat(tool));
+      identityText.append(brandName, categoryName);
+      identity.append(monogram, identityText);
+
+      const contentBars = el('div');
+      contentBars.className = 'atlas-fallback-bars';
+      for (let i = 0; i < 3; i++) {
+        const bar = el('span');
+        bar.className = 'atlas-fallback-bar';
+        contentBars.append(bar);
+      }
+
+      windowPanel.append(windowTop, identity, contentBars);
+      const notice = el('span', t('تصميم توضيحي', 'Illustrative cover'));
+      notice.className = 'atlas-fallback-label';
+      fallback.append(windowPanel, notice);
       preview.replaceWith(fallback);
     };
 
