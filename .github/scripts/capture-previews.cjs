@@ -129,7 +129,7 @@ async function waitForRenderedContent(page) {
 
 async function dismissConsent(page) {
   // Only click explicit rejection / essential-only choices; never bypass access controls.
-  const labels = /^(reject all|reject all cookies|decline all|decline optional cookies|only necessary cookies|necessary only|essential cookies only|use necessary cookies only|reject non-essential|deny all)$/i;
+  const labels = /^(reject all|reject all cookies|decline all|decline optional cookies|only necessary cookies|necessary cookies only|necessary only|essential cookies only|use necessary cookies only|reject non-essential|deny all)$/i;
   for (const frame of page.frames()) {
     const button = frame.getByRole('button', { name: labels }).first();
     if (await button.isVisible().catch(() => false)) {
