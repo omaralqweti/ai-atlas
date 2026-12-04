@@ -1,0 +1,30 @@
+name: AI Atlas directory checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'development/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-directory-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  directory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript and generated directory
+        run: |
+          git ls-files -z '*.js' '*.cjs' ':!.backup-phase1/**' | xargs -0 -n1 node --check
+          node .github/scripts/build-directory.cjs --check
+          node .github/scripts/check-local-links.cjs

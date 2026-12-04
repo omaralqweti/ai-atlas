@@ -769,3 +769,8 @@ body.light .site-nav a[href*="community"] {
     height: 82dvh;
   }
 }
+
+.comparison-scroll { overflow-x: auto; max-width: 100%; margin-block-end: 1rem; }
+.comparison-scroll table { min-width: 34rem; }
+.comparison-scroll th { text-align: start; }
+.comparison-scroll:focus-visible { outline: 2px solid var(--accent); }

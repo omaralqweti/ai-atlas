@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omaralqweti.github.io/ai-atlas/sitemap.xml

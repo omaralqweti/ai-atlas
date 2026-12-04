@@ -17,6 +17,7 @@ function storedFavorites() {
   }
 }
 let ar=preferences.get('lang')!=='en', tools=[], chosen=new Set(), favorites=storedFavorites(), onlyFav=false, db=null,user=null,isAdmin=false;
+let snapshotIds = new Set();
 let previewIds = new Set(['gemini', 'perplexity']);
 async function loadPreviewManifest() {
   try {
@@ -131,9 +132,8 @@ const toolInputs = {
 };
 
 const atlasTasks = [["تلخيص مستند","Summarize a document","chatgpt claude gemini notebooklm"],["البحث عن مصادر","Find sources","perplexity elicit consensus semantic-scholar scite"],["تصميم عرض","Design a presentation","canva gamma beautiful-ai pitch slidesai"],["إنشاء صور","Generate images","midjourney adobe-firefly ideogram leonardo-ai recraft"],["صناعة فيديو","Create video","runway pika luma kling synthesia heygen"],["تعليق صوتي","Create narration","elevenlabs murf fliki"],["مساعدة برمجية","Get coding help","cursor github-copilot windsurf replit continue"],["تحليل جدول","Analyze a spreadsheet","julius-ai rows tableau power-bi hex"],["تصحيح الكتابة","Proofread writing","grammarly languagetool prowritingaid quillbot"],["تعلّم ومراجعة","Study and review","notebooklm quizlet khan-academy photomath duolingo"],["تنظيم العمل","Organize work","notion-ai clickup asana taskade monday"],["إزالة ضوضاء الصوت","Clean audio","auphonic krisp adobe-podcast"]];
-const atlasPricing = {"chatgpt":["20","https://chatgpt.com/pricing/","Plus",true],"claude":["20","https://claude.com/pricing","Pro",true],"github-copilot":["10","https://github.com/features/copilot/plans","Pro",true],"midjourney":["10","https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans","Basic",false]};
 const taskTags = tool => atlasTasks.filter(row => row[2].split(' ').includes(tool.id));
-const verifiedPrice = tool => atlasPricing[tool.id];
+const verifiedPrice = tool => Object.hasOwn(atlasPricing, tool.id) ? atlasPricing[tool.id] : undefined;
 const priceSummary = tool => {
   const price = verifiedPrice(tool);
   return price ? t((price[3]?'مجاني · ':'')+price[2]+' بـ '+price[0]+' دولار/شهر',(price[3]?'Free · ':'')+price[2]+' at USD '+price[0]+'/month') : t('راجع الموقع الرسمي','Check official site');
@@ -225,6 +225,11 @@ function details(tool) {
   direct.target = '_blank';
   direct.rel = 'noopener noreferrer';
   links.append(direct);
+  if (snapshotIds.has(tool.id) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id)) {
+    const profileLink = el('a', t('صفحة الأداة', 'Tool profile'));
+    profileLink.href = `./${ar ? 'ar' : 'en'}/tools/${tool.id}/`;
+    links.append(profileLink);
+  }
   const alternatives = tools.filter(candidate => candidate.id !== tool.id && candidate.category === tool.category);
   alternatives.sort((a,b)=>taskTags(b).filter(tag=>tags.includes(tag)).length-taskTags(a).filter(tag=>tags.includes(tag)).length);
   if(alternatives.length){
@@ -236,7 +241,18 @@ function details(tool) {
     }
     section(t('بدائل من المجال نفسه','Alternatives in this category'),related);
   }
-  if(price){const official=el('a',t('الأسعار الرسمية ↗','Official pricing ↗')); official.href=price[1]; official.target='_blank';official.rel='noopener noreferrer'; links.append(official); section(t('السعر المعلن','Published pricing'),el('p',priceSummary(tool)),el('small',t('تحققنا في 2 ديسمبر 2026. قد يختلف المبلغ حسب البلد والضرائب.','Checked December 2, 2026. Amount may vary by country and taxes.'))); }
+  if (price) {
+    const official = el('a', t('الأسعار الرسمية ↗', 'Official pricing ↗'));
+    official.href = price[1];
+    official.target = '_blank';
+    official.rel = 'noopener noreferrer';
+    links.append(official);
+    const date = el('time', price[4]);
+    date.dateTime = price[4];
+    section(t('السعر المعلن','Published pricing'), el('p', priceSummary(tool)),
+      ...(price[5] ? [el('p', t(price[5], price[6]))] : []),
+      el('small', t('آخر تحقق من السعر ', 'Pricing last checked ') ), date);
+  }
   if (profile) {
     const help = el('a', t('الدعم والتوثيق ↗', 'Help and documentation ↗'));
     help.href = profile[2];
@@ -643,7 +659,97 @@ if(academyNav)academyNav.onclick=openAcademy;
 
 function labels(){if(collectionsNav)collectionsNav.textContent=t('مجموعاتي','Collections');if(academyNav)academyNav.textContent=t('الأكاديمية','Academy');if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
-$('compare').onclick=()=>{let xs=tools.filter(x=>chosen.has(x.id));if(xs.length<2)return show(el('p',t('اختر أداتين على الأقل باستخدام +','Select at least two tools using +')));let table=el('table');for(let row of [[t('الأداة','Tool'),...xs.map(x=>x.name)],[t('المجال','Category'),...xs.map(cat)],[t('التخصص','Focus'),...xs.map(focus)],[t('السعر','Pricing'),...xs.map(priceSummary)]]){let tr=el('tr');row.forEach(v=>tr.append(el('td',v)));table.append(tr)}show(el('h2',t('المقارنة','Comparison')),table)};
+function comparisonTools() {
+  return [...chosen].map(id => tools.find(tool => tool.id === id)).filter(Boolean);
+}
+
+function openComparison() {
+  const selected = comparisonTools();
+  if (selected.length < 2) {
+    show(el('p', t('اختر أداتين على الأقل باستخدام +', 'Select at least two tools using +')));
+    return;
+  }
+  const unknown = t('بانتظار التحقق', 'Awaiting verification');
+  const rows = [
+    [t('المجال', 'Category'), ...selected.map(cat)],
+    [t('الاستخدام الأساسي', 'Primary use'), ...selected.map(focus)],
+    [t('الخطط والأسعار', 'Plans and pricing'), ...selected.map(priceSummary)],
+    [t('القيود الموثقة', 'Verified limits'), ...selected.map(tool => {
+      const price = verifiedPrice(tool);
+      return price?.[5] ? t(price[5], price[6]) : unknown;
+    })],
+    [t('آخر تحقق من السعر', 'Pricing last checked'), ...selected.map(tool => verifiedPrice(tool)?.[4] || unknown)]
+  ];
+  const table = el('table');
+  const head = table.createTHead().insertRow();
+  for (const title of [t('الأداة', 'Tool'), ...selected.map(tool => tool.name)]) {
+    const cell = el('th', title);
+    cell.scope = 'col';
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [label, ...values] of rows) {
+    const row = body.insertRow();
+    const cell = el('th', label);
+    cell.scope = 'row';
+    row.append(cell, ...values.map(value => el('td', value)));
+  }
+  const sources = body.insertRow();
+  const label = el('th', t('المصادر', 'Sources'));
+  label.scope = 'row';
+  sources.append(label);
+  for (const tool of selected) {
+    const cell = sources.insertCell();
+    const price = verifiedPrice(tool);
+    const official = link(tool);
+    if (price) {
+      official.href = price[1];
+      official.textContent = t('السعر الرسمي', 'Official pricing');
+    }
+    cell.append(official);
+  }
+
+  const frame = el('div');
+  frame.className = 'comparison-scroll';
+  frame.tabIndex = 0;
+  frame.setAttribute('role', 'region');
+  frame.setAttribute('aria-label', t('جدول المقارنة', 'Comparison table'));
+  frame.append(table);
+  const address = new URL(location.pathname, location.origin);
+  address.searchParams.set('compare', selected.map(tool => tool.id).join(','));
+  address.searchParams.set('lang', ar ? 'ar' : 'en');
+  const share = el('input');
+  share.type = 'url';
+  share.readOnly = true;
+  share.value = address.href;
+  share.setAttribute('aria-label', t('رابط المقارنة', 'Comparison link'));
+  const status = el('p');
+  status.setAttribute('role', 'status');
+  const copy = button(t('نسخ رابط المقارنة', 'Copy comparison link'), async () => {
+    try {
+      await navigator.clipboard.writeText(share.value);
+      status.textContent = t('تم النسخ.', 'Link copied.');
+    } catch {
+      share.focus();
+      share.select();
+    }
+  });
+  const exportButton = button(t('تصدير المقارنة', 'Export comparison'), () => {
+    const artifact = new Blob([JSON.stringify({
+      tools: selected.map(({ id, name, url }) => ({ id, name, url })),
+      rows
+    }, null, 2)], { type: 'application/json' });
+    const objectUrl = URL.createObjectURL(artifact);
+    const download = el('a');
+    download.href = objectUrl;
+    download.download = 'atlas-comparison.json';
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  });
+  show(el('h2', t('المقارنة', 'Comparison')), frame, share, copy, exportButton, status);
+}
+
+$('compare').onclick = openComparison;
 function rankAdvisor(query, category, freeOnly) {
   const words = normalizeSearch(query).split(/\s+/).filter(word => word.length >= 3);
   return tools.filter(tool => (!category || tool.category === category) && (!freeOnly || verifiedPrice(tool)?.[3]))
@@ -691,6 +797,9 @@ $('recommend').onclick = () => {
       const group = el('section');
       group.className = 'profile-section';
       group.append(toolTitle('h3',row.tool),el('p',focus(row.tool)),el('p',priceSummary(row.tool)));
+      const price = verifiedPrice(row.tool);
+      if (price?.[5]) group.append(el('p', t(price[5], price[6])));
+      group.append(el('p', t('المجال المطابق', 'Matched category') + ' · ' + cat(row.tool)));
       if(row.matches.length)group.append(el('p',t('كلمات مطابقة','Matched keywords')+' · '+row.matches.join('، ')));
       group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
       result.append(group);
@@ -911,11 +1020,41 @@ $('account').onclick = () => {
   show(el('h2', t('الحساب', 'Account')), el('p', user.email || t('تم تسجيل الدخول', 'Signed in')), signOut, message);
 };
 function showLoading(){const grid=$('grid');grid.replaceChildren();const skeleton=el('p',t('جارٍ تحميل الدليل…','Loading directory…'));skeleton.setAttribute('role','status');skeleton.style.color='var(--muted)';grid.append(skeleton)}
-async function load(){showLoading();await loadPreviewManifest();let localTools=[];try{const r=await fetch('tools.json');if(!r.ok)throw new Error('HTTP '+r.status);localTools=await r.json()}catch(e){$('status').textContent=t('تعذر تحميل الدليل المحلي.','Failed to load the local directory.');labels();return}if(db){try{const d=await db.from('tools').select('*').order('name');if(d.error)throw d.error;if(d.data&&d.data.length){tools=d.data;$('status').textContent=''}else{tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات فارغة.','Showing local directory; database is empty.')}}catch(e){tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات غير متاحة.','Showing local directory; database unavailable.')}}else{tools=localTools;$('status').textContent=''}labels()}
+async function load(){showLoading();await loadPreviewManifest();let localTools=[];try{const r=await fetch('tools.json');if(!r.ok)throw new Error('HTTP '+r.status);localTools=await r.json();snapshotIds=new Set(localTools.map(tool=>tool.id))}catch(e){$('status').textContent=t('تعذر تحميل الدليل المحلي.','Failed to load the local directory.');labels();return}if(db){try{const d=await db.from('tools').select('*').order('name');if(d.error)throw d.error;if(d.data&&d.data.length){tools=d.data;$('status').textContent=''}else{tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات فارغة.','Showing local directory; database is empty.')}}catch(e){tools=localTools;$('status').textContent=t('عرض الدليل المحلي؛ قاعدة البيانات غير متاحة.','Showing local directory; database unavailable.')}}else{tools=localTools;$('status').textContent=''}labels()}
 async function session(s){user=s?.user||null;isAdmin=false;if(user&&db){try{const r=await db.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();isAdmin=!!r.data}catch(e){isAdmin=false}}labels();admin()}
 function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option(t('أداة جديدة','New tool'),''));tools.forEach(x=>select.add(new Option(x.name,x.id)));let fields={};const fieldLabels={id:t('المعرّف','ID'),name:t('الاسم','Name'),url:'URL',category:t('المجال (إنجليزي)','Category (EN)'),category_ar:t('المجال (عربي)','Category (AR)'),focus:t('التخصص','Focus'),description_ar:t('الوصف (عربي)','Description (AR)'),pricing:t('التسعير','Pricing')};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=fieldLabels[k];fields[k].setAttribute('aria-label',fieldLabels[k])}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');msg.setAttribute('role','status');function validate(x){if(!x.id||!x.name)return t('المعرّف والاسم مطلوبان.','ID and name are required.');if(!/^https:\/\//.test(x.url))return t('الرابط يجب أن يبدأ بـ https://','URL must start with https://');if(!workflows[x.category])return t('المجال غير معروف.','Unknown category.');return null}a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const err=validate(x);if(err){msg.dataset.state='error';msg.textContent=err;return}delete msg.dataset.state;msg.textContent=t('جارٍ الحفظ…','Saving…');try{const r=await db.from('tools').upsert(x);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحفظ.','Saved.');await load()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm(t('حذف هذه الأداة؟','Delete this tool?')))return;msg.textContent=t('جارٍ الحذف…','Deleting…');try{const r=await db.from('tools').delete().eq('id',select.value);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحذف.','Deleted.');await load();admin()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),msg)}
 function initSupabase(){return new Promise(resolve=>{const c=window.ATLAS_CONFIG;if(!c?.url||!c.anonKey||!window.supabase){resolve();return}db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((event,s)=>{if(event==='PASSWORD_RECOVERY'){recoveryPending=true;preferences.set('atlasRecovery','1');accountForm('recovery')}if(event==='SIGNED_OUT'){recoveryPending=false;preferences.set('atlasRecovery','0')}setTimeout(()=>session(s),0)});db.auth.getSession().then(({data})=>{session(data.session)}).catch(()=>{});resolve()})}
-(async()=>{try{await initSupabase();if(preferences.get('atlasRecovery')==='1'&&!recoveryPending&&db){const{data}=await db.auth.getSession();if(data.session){recoveryPending=true;accountForm('recovery')}}await load();const requested=new URLSearchParams(location.search).get('tool');if(requested&&!recoveryPending){const selected=tools.find(tool=>tool.id===requested);if(selected)details(selected)}}catch(e){$('status').textContent=t('تعذر تحميل الدليل.','Unable to load the directory.')}})();
+(async () => {
+  try {
+    await initSupabase();
+    if (preferences.get('atlasRecovery') === '1' && !recoveryPending && db) {
+      const { data } = await db.auth.getSession();
+      if (data.session) {
+        recoveryPending = true;
+        accountForm('recovery');
+      }
+    }
+    await load();
+    if (recoveryPending) return;
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('tool');
+    const comparison = params.get('compare')?.slice(0, 400);
+    if (comparison) {
+      const existing = new Set(tools.map(tool => tool.id));
+      for (const id of comparison.split(',').slice(0, 4)) {
+        if (existing.has(id)) chosen.add(id);
+      }
+      if (params.get('lang') === 'en' || params.get('lang') === 'ar') ar = params.get('lang') === 'ar';
+      labels();
+      if (chosen.size >= 2) openComparison();
+    } else if (requested) {
+      const selected = tools.find(tool => tool.id === requested);
+      if (selected) details(selected);
+    }
+  } catch {
+    $('status').textContent = t('تعذر تحميل الدليل.', 'Unable to load the directory.');
+  }
+})();
 
 // AI ATLAS — SMART SEARCH V3
 
@@ -935,6 +1074,10 @@ const atlasSynonymsV3 = [
   ['محادثة','دردشة','شات','chat','chatbot'],
   ['انتاجية','تنظيم','مهام','productivity','tasks']
 ].map(group => group.map(normalizeSearch));
+
+function atlasFreeIntent(query) {
+  return /مجاني|مجانا|بدون دفع|بدون فلوس|بدون ما ادفع|ما اريد ادفع|\bfree\b|without paying|no cost/.test(atlasNormalizeV3(query));
+}
 
 function atlasNormalizeV3(value) {
   return normalizeSearch(String(value || ''))
@@ -1134,7 +1277,7 @@ rankAdvisor = function (query, category, freeOnly) {
         terms.some(term => text.includes(term))
     ).map(([category]) => category);
 
-    const free = /مجاني|مجانا|بدون دفع|بدون فلوس|بدون ما ادفع|ما اريد ادفع|\bfree\b|without paying/.test(text);
+    const free = atlasFreeIntent(query);
 
     return { text, words, categories, free };
   }
@@ -1160,8 +1303,14 @@ rankAdvisor = function (query, category, freeOnly) {
     const matches = [];
 
     let points = 0;
+    const price = verifiedPrice(tool);
 
+    if (intent.free && price?.[3] !== true) return { tool, score: 0, matches };
     if (intent.text === name) points += 100;
+    if (intent.categories.includes('Video') && intent.categories.includes('Images')) {
+      if (tool.category === 'Video') points += 40;
+      if (/image.to.video|تحريك الصور/.test(info)) points += 25;
+    }
 
     if (intent.categories.includes(tool.category)) {
       points += 35;
@@ -1186,12 +1335,7 @@ rankAdvisor = function (query, category, freeOnly) {
       }
     }
 
-    const price = verifiedPrice(tool);
-
-    if (intent.free && points > 0) {
-      if (price?.[3] === true) points += 20;
-      if (price?.[3] === false) points *= 0.3;
-    }
+    if (intent.free && points > 0) points += 20;
 
     if (!intent.words.length &&
         !intent.categories.length) {

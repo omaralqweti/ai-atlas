@@ -1,0 +1,37 @@
+# AI Atlas V3 development status
+
+Branch `development/v3-platform` continues the search foundation from `5a6b3fd` on top of production baseline `6264dd1`. GitHub Pages last reported a successful deployment for the baseline in run [47370592538](https://github.com/omaralqweti/ai-atlas/actions/runs/47370592538). The V3 branch is staged for review. GitHub Pages production remains on its configured production branch.
+
+| Requirement | Status and remaining work |
+| --- | --- |
+| 1. Free stack | Preserved repository, Pages, existing Supabase integration and open-source browser model. Added no paid service. |
+| 2. Audit | Reviewed tracked structure, directory data, preview inventory, search, comparison, auth entry points, migrations and workflows. Audited local links and mobile rendering. Live Supabase schema and authenticated flows require a reachable project and test accounts. |
+| 3. Intelligence | Instant keyword ranking followed by local worker inference, versioned IndexedDB catalog caching, stale results discarded, model failure fallback, device data-saver handling, suggestions and strict verified-free filtering. Worker success and cache behavior need an end-to-end test against the real model. Experience-level filtering remains pending. |
+| 4. Advisor | Existing task, category and budget workflow displays keyword evidence and verified pricing limits. Device, language, experience and project type filters, comparisons and step-by-step recommendations remain pending. |
+| 5. Directory | Confirmed 118 unique local tools and 95 manifest previews, leaving 23 tool IDs without manifest previews. Existing original fallbacks preserved. Verified five pricing records in the shared data set, four carried forward and Runway checked in this phase. Rights for existing screenshots, visual inspection of all assets, verified device and language attributes, logos and expansion remain pending. |
+| 6. Tool profiles | 236 static bilingual profiles with canonical links, alternate languages, published links, verified pricing when available, starter steps and alternatives. Tool-specific examples, feature audits, FAQs and actual reviews remain pending. Profiles currently reflect the repository snapshot. |
+| 7. Workflow Builder | Existing workflow entry retained. Editable visual projects, sharing, templates and export remain pending. |
+| 8. Studio | Existing local projects, progress and Supabase integration retained. Notes, deadlines, prompts, cloud schema verification and authenticated sync regression checks remain pending. |
+| 9. Prompt Studio | Existing prompt library retained. Editable variables, private library sync and category-based recommendations remain pending. |
+| 10. Comparison | Four tools, use cases, verified price, verified limits, source links, shareable URL and JSON export. Verified platform, language and ease-of-use criteria remain pending. |
+| 11. UX | Added Ctrl/Cmd+K search and responsive comparison. Confirmed existing RTL/LTR and theme controls. Full command palette, updated skeletons and broader visual polish remain pending. |
+| 12. Community | Existing review and prompt entry points retained. Live moderation, votes, bookmarks, workflow posts, suggestions, abuse controls and authenticated checks remain pending. |
+| 13. Owner | Existing tools editor retained. Live RLS and write permissions, review queues, maintenance reporting and Actions display remain pending. |
+| 14. Automation | Deterministic build, duplicate validation, WebP header checks, JavaScript syntax and internal links. Existing capture workflow retained. External link checks, deeper image validation, update reconciliation and scheduled quality reporting remain pending. |
+| 15. Performance | Moved embedding work and persistent writes off the page thread. Preserved lazy-loaded previews. Full model cold-load benchmark, font optimization and offline caching remain pending. No active service worker found. |
+| 16. SEO | 258 bilingual static pages, canonical links, reciprocal alternate languages, Open Graph metadata, structured data, sitemap and robots file. Indexing and crawl discovery after production release remain pending. |
+| 17. Security | Browser profile output uses DOM text or escaped HTML. Directory URLs require HTTPS. The existing SQL migration revokes authenticated execution of the helper referenced by tool-write policies, which warrants a policy integration test. Live RLS, community and studio tables remain unverified. No database migration was applied. |
+| 18. Verification | Local Chromium tests and code checks passed. Production release requires review of the development branch and a Pages deployment for the released SHA. |
+
+## Changed files
+
+- `app.js`, `smart-search.js`, `search-worker.js`, `catalog-facts.js`, `index.html`, `premium.css`
+- `directory.css`, `ar/`, `en/`, `sitemap.xml`, `robots.txt`
+- `.github/scripts/build-directory.cjs`, `.github/scripts/check-local-links.cjs`, `.github/workflows/directory-checks.yml`
+
+## Verification
+
+- JavaScript syntax, deterministic generation and 3,221 local link references across 263 HTML files.
+- Chromium at 390px and 768px. Confirmed 118 local cards, Arabic free-video intent, typo search, model-unavailable fallback, Ctrl+K, favorites, theme, LTR, four-tool cap, comparison export and deep links, bilingual profile links. External requests were blocked for this run. No uncaught page exceptions.
+- The Supabase domain timed out from the execution environment. Authenticated actions and production data were not exercised.
+- Lighthouse 12.8.2 in mobile mode on a local HTTP server with external requests blocked. Baseline versus V3 performance was 77 versus 90, LCP was 4.20s versus 2.11s, and TBT was 23ms versus 18.5ms. Accessibility, best practices and SEO each scored 100 in both runs. These single local runs do not measure live infrastructure, authenticated paths, or first semantic search.
