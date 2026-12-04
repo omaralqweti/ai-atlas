@@ -14,6 +14,30 @@
   let semanticScores = new Map();
 
   const embeddings = new Map();
+  // Versioned, bounded persistent cache; storage failure is non-fatal.
+  const CACHE_KEY = 'atlas-e5-q8-v1';
+  const MAX_CACHE = 250;
+  let cacheDirty = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]');
+    if (Array.isArray(saved)) for (const entry of saved.slice(-MAX_CACHE)) {
+      if (Array.isArray(entry) && typeof entry[0] === 'string' &&
+          Array.isArray(entry[1]) && entry[1].length === 384 &&
+          entry[1].every(Number.isFinite)) {
+        embeddings.set(entry[0], Float32Array.from(entry[1]));
+      }
+    }
+  } catch { /* private browsing or invalid cache */ }
+  function persistEmbeddings() {
+    if (!cacheDirty) return;
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(
+        [...embeddings].slice(-MAX_CACHE).map(([key, vector]) => [key, Array.from(vector)])
+      ));
+      cacheDirty = false;
+    } catch { /* quota exceeded: keep memory fallback */ }
+  }
+  let semanticQueue = Promise.resolve();
   const previousScore = atlasScoreV3;
 
   async function loadModel() {
@@ -102,6 +126,8 @@
             key,
             await embed('passage: ' + description)
           );
+          cacheDirty = true;
+          if (embeddings.size > MAX_CACHE) embeddings.delete(embeddings.keys().next().value);
         }
 
         scores.set(
@@ -126,6 +152,7 @@
                error
       );
     } finally {
+      persistEmbeddings();
       if (id === requestId) {
         window.atlasLoading?.(false);
       }
@@ -166,7 +193,9 @@
 
     // Semantic enhancement after typing stops
     timer = setTimeout(() => {
-      semanticSearch(query, id);
+      semanticQueue = semanticQueue.catch(() => {}).then(() => {
+        if (id === requestId) return semanticSearch(query, id);
+      });
     }, 650);
   }
 
@@ -222,6 +251,10 @@
       border-top-color: var(--accent);
       border-radius: 50%;
       animation: atlasSpin .8s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .atlas-ai-spinner { animation: none; }
     }
 
     @keyframes atlasSpin {
