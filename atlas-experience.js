@@ -201,6 +201,18 @@ const atlasExperience = (() => {
       || recipes.find(recipe => recipe.category === (category || results[0]?.tool.category));
   }
 
+  const deliverables = {
+    Research: ['قائمة روابط وملاحظات التحقق', 'Source links and verification notes'],
+    Writing: ['مسودة نص قابلة للتحرير', 'Editable draft'],
+    Images: ['صور مع توثيق حق استخدامها', 'Visuals with reuse records'],
+    Audio: ['ملف صوت راجعته قبل التصدير', 'Reviewed audio track'],
+    Video: ['فيديو مراجع ونسخة مشروع قابلة للتعديل', 'Reviewed video and editable project'],
+    Code: ['نسخة تجريبية ونتائج الاختبار', 'Prototype and test results'],
+    Design: ['تصميم قابل للمراجعة على الهاتف والكمبيوتر', 'Design checked on mobile and desktop'],
+    Learning: ['أسئلة تدريب وإجابات راجعتها', 'Practice questions and checked answers'],
+    Data: ['جدول أدلة أو نتائج منظمة', 'Evidence table or structured findings']
+  };
+
   function plan(query, category, freeOnly, results, accepts = () => true) {
     const recipe = resolveRecipe(query, category, results);
     const base = category || results[0]?.tool.category;
@@ -210,11 +222,15 @@ const atlasExperience = (() => {
       title: query.trim().slice(0, 200) || (recipe ? t(...recipe.label) : cat(results[0]?.tool || tools.find(tool => tool.category === base))),
       category: recipe?.category || base,
       freeOnly,
-      steps: tasks.map(([category, arLabel, enLabel]) => {
-        const ranked = rankAdvisor(query, category, freeOnly, accepts);
+      steps: tasks.map(([category, arLabel, enLabel], index) => {
+        const title = t(arLabel, enLabel);
+        const ranked = rankAdvisor(title, category, freeOnly, accepts);
         const tool = ranked[0]?.tool || tools.find(candidate => candidate.category === category &&
           (!freeOnly || verifiedPrice(candidate)?.[3] === true) && accepts(candidate));
-        return { title: t(arLabel, enLabel), category, tool };
+        const output = deliverables[category] ? t(...deliverables[category]) : title;
+        const input = index === 0 ? t('وصف الهدف أو عينة قصيرة', 'Project brief or a short sample') :
+          t('مخرجات المرحلة السابقة', 'Output of the preceding stage');
+        return { title, category, tool, output, input, keywords: ranked[0]?.matches || [] };
       })
     };
   }
@@ -231,11 +247,15 @@ const atlasExperience = (() => {
     const list = el('ol');
     for (const step of value.steps) {
       const item = el('li');
-      item.append(el('strong', step.title));
+      item.append(el('strong', step.title),
+        el('small', t('المدخل: ', 'Input: ') + step.input),
+        el('small', t('المخرج: ', 'Output: ') + step.output));
       if (step.tool) {
         const action = button(step.tool.name, () => details(step.tool));
         const price = verifiedPrice(step.tool);
-        item.append(action);
+        const reason = step.keywords.length ? t('مطابقة مع المهمة: ', 'Matches this stage: ') + step.keywords.join('، ') :
+          t('اختيرت من مجال المرحلة: ', 'Selected from this stage category: ') + cat(step.tool);
+        item.append(action, el('small', reason));
         if (price?.[5]) item.append(el('small', t(price[5], price[6])));
       } else item.append(el('small', t('تنفيذ يدوي', 'Manual step')));
       list.append(item);
@@ -243,8 +263,8 @@ const atlasExperience = (() => {
     const storageStatus = el('p');
     storageStatus.setAttribute('role', 'status');
     const handoff = button(t('افتح المسار في الاستوديو', 'Open plan in Studio'), () => {
-      const draft = { ...value, steps: value.steps.map(({ title, category, tool }) =>
-        ({ title, category, tool: tool?.id || '' })) };
+      const draft = { ...value, steps: value.steps.map(({ title, category, tool, output }) =>
+        ({ title: title + ' · ' + output, category, tool: tool?.id || '' })) };
       if (write(draftKey, draft)) location.assign('./studio-v3.html#advisor');
       else storageStatus.textContent = t('تعذّر نقل الخطة عبر تخزين المتصفح.', 'Browser storage could not transfer the plan.');
     });

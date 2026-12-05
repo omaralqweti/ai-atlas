@@ -283,6 +283,8 @@ function details(tool) {
     links.append(help);
   }
   section(t('الروابط والخطط', 'Links and plans'), links, el('p', t('تحقق من الخطط والأسعار والميزات المتاحة في الموقع الرسمي.', 'Check the official site for plans, pricing and available features.')));
+  const evidence = atlasFilters.describe(tool);
+  if (evidence) section(t('اللغة والمنصات', 'Language and platforms'), evidence);
   detail.append(grid, button(t('اعثر على بديل مجاني', 'Find a free alternative'), () => atlasDiscovery.discoverAlternatives(tool)));
   if (enSteps[tool.category]?.length) detail.append(atlasExperience.trial(tool));
   show(detail);
@@ -322,7 +324,8 @@ function render() {
   const category = $('category').value;
   const task = $('atlas-task')?.value;
   const taskRow = task ? atlasTasks[Number(task)] : null;
-  const filters = JSON.stringify([query, category, task, onlyFav]);
+  const advanced = atlasFilters.state();
+  const filters = JSON.stringify([query, category, task, onlyFav, ...advanced]);
   if (filters !== directoryFilter) {
     directoryFilter = filters;
     directoryLimit = CARD_BATCH;
@@ -331,7 +334,7 @@ function render() {
   const list = tools.filter(tool =>
     (!taskRow || taskTags(tool).includes(taskRow)) &&
     (!category || tool.category === category) &&
-    (!onlyFav || favorites.has(tool.id)) &&
+    (!onlyFav || favorites.has(tool.id)) && atlasFilters.accepts(tool, advanced) &&
     (!scored || scored.get(tool) > 0)
   );
   if (scored) list.sort((a, b) => scored.get(b) - scored.get(a));
@@ -715,7 +718,7 @@ const academyNav=$('atlas-academy');
 if(collectionsNav)collectionsNav.onclick=openCollections;
 if(academyNav)academyNav.onclick=openAcademy;
 
-function labels(){if(collectionsNav)collectionsNav.textContent=t('مجموعاتي','Collections');if(academyNav)academyNav.textContent=t('الأكاديمية','Academy');if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;render();atlasExperience.home()}
+function labels(){if(collectionsNav)collectionsNav.textContent=t('مجموعاتي','Collections');if(academyNav)academyNav.textContent=t('الأكاديمية','Academy');if(workflowNav)workflowNav.textContent=t('مسارات العمل','Workflows');if(promptNav)promptNav.textContent=t('مكتبة الأوامر','Prompt library');renderTaskPicker();document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('lang').textContent=ar?'EN':'عربي';$('headline').textContent=t('اكتشف عالم الذكاء الاصطناعي','Explore the world of AI');$('intro').textContent=t('ابحث وقارن واختر الأداة المناسبة لمهمتك','Discover, compare and choose tools for your task');$('search').placeholder=t('ابحث عن أداة أو مجال','Search tools or categories');$('fav').textContent=t('المفضلة','Favorites')+(onlyFav?' ✓':'');$('account').textContent=user?t('الحساب','Account'):t('تسجيل الدخول','Sign in');$('recommend').textContent=t('رشح لي أداة','Find a tool');$('disclaimer').textContent=t('دليل مستقل. المعلومات والأسعار تحتاج مراجعة دورية.','Independent directory. Features and pricing require periodic verification.');let old=$('category').value;$('category').replaceChildren(new Option(t('جميع المجالات','All categories'),''));for(let x of new Map(tools.map(x=>[x.category,x])).values())$('category').add(new Option(cat(x),x.category));$('category').value=old;atlasFilters.labelFields();render();atlasExperience.home()}
 $('search').oninput=render;$('category').onchange=render;$('lang').onclick=()=>{ar=!ar;preferences.set('lang', ar ? 'ar' : 'en');labels()};$('theme').onclick=()=>{document.body.classList.toggle('light');preferences.set('atlasTheme', document.body.classList.contains('light') ? 'light' : 'dark')};if(preferences.get('atlasTheme')==='light')document.body.classList.add('light');$('fav').onclick=()=>{onlyFav=!onlyFav;labels()};
 function comparisonTools() {
   return [...chosen].map(id => tools.find(tool => tool.id === id)).filter(Boolean);
@@ -731,8 +734,10 @@ function openComparison() {
   const rows = [
     [t('المجال', 'Category'), ...selected.map(cat)],
     [t('الاستخدام الأساسي', 'Primary use'), ...selected.map(focus)],
-    [t('واجهة عربية', 'Arabic interface'), ...selected.map(tool => tool.id === 'chatgpt'
-      ? t('متاحة حسب مركز مساعدة OpenAI', 'Supported per the OpenAI Help Center') : unknown)],
+    [t('دعم العربية', 'Arabic support'), ...selected.map(tool => {
+      const language = atlasFilters.get(tool)?.language;
+      return language ? t(...language) : unknown;
+    })],
     [t('الخطط والأسعار', 'Plans and pricing'), ...selected.map(priceSummary)],
     [t('القيود الموثقة', 'Verified limits'), ...selected.map(tool => {
       const price = verifiedPrice(tool);
@@ -768,9 +773,10 @@ function openComparison() {
       official.textContent = t('السعر الرسمي', 'Official pricing');
     }
     cell.append(official);
-    if (tool.id === 'chatgpt') {
+    const facts = atlasFilters.get(tool);
+    if (facts?.language) {
       const language = el('a', t('توثيق اللغات', 'Language support source'));
-      language.href = 'https://help.openai.com/en/articles/8357869-changing-the-language-of-chatgpts-menus-and-controls';
+      language.href = facts.source;
       language.target = '_blank';
       language.rel = 'noopener noreferrer';
       cell.append(document.createTextNode(' · '), language);
@@ -1258,7 +1264,7 @@ const cloudDirectoryReady = initSupabase();
 // AI ATLAS — SMART SEARCH V3
 
 function atlasFreeIntent(query) {
-  return /مجاني|مجانا|بدون دفع|بدون فلوس|بدون ما ادفع|ما اريد ادفع|\bfree\b|without paying|no cost/.test(atlasNormalizeV3(query));
+  return /مجاني|مجانا|بدون دفع|بدون فلوس|ببلاش|بلاش|بدون اشتراك|بدون ما ادفع|ما اريد ادفع|\bfree\b|without paying|no cost/.test(atlasNormalizeV3(query));
 }
 
 function atlasNormalizeV3(value) {
@@ -1303,10 +1309,10 @@ let atlasScoreV3;
   const normalize = atlasNormalizeV3;
 
   const intents = {
-    Video: 'فيديو|فديو|مونتاج|منتاج|مقاطع|ريلز|تحريك|video|editing video|reels',
-    Images: 'صور|صوره|رسم|خلفيات|تصوير|image|photo|picture',
+    Video: 'فيديو|فديو|مونتاج|منتاج|مقاطع|مقطع|فلم|ريلز|تحريك|video|editing video|reels',
+    Images: 'صور|صوره|رسم|خلفيات|بوست|تصوير|image|photo|picture',
     Code: 'برمجه|اكواد|كود|موقع|تطبيق|تطوير|website|coding|programming|html|javascript',
-    Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|شرائح|design|logo|presentation|slides',
+    Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|سلايدات|شرائح|design|logo|presentation|slides',
     Audio: 'صوت|اصوات|تعليق صوتي|بودكاست|موسيقى|audio|voice|music|podcast',
     Writing: 'كتابه|مقال|رساله|اعاده صياغه|تدقيق|writing|essay|grammar',
     Learning: 'دراسه|مذاكره|اختبار|واجب|شرح درس|رياضيات|study|learning|homework|exam',
