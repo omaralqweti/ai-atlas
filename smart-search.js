@@ -100,7 +100,10 @@
         }
         window.atlasLoading?.(true);
         timeout = setTimeout(stopWorker, 45000);
-        worker.postMessage({ id, query, catalog: tools.map(tool => [tool.id, describeTool(tool)]) });
+        worker.postMessage({
+          id, query: atlasSemanticLanguage.query(query),
+          catalog: tools.map(tool => [tool.id, atlasSemanticLanguage.passage(describeTool(tool), tool.category)])
+        });
       } catch {
         stopWorker();
       }

@@ -50,19 +50,25 @@ const atlasDiscovery = (() => {
       const sourceTasks = taskTags(source);
       const matches = tools
         .filter(entry => entry.id !== source.id && entry.category === source.category && verifiedPrice(entry)?.[3] === true)
-        .map(entry => [entry, taskTags(entry).filter(tag => sourceTasks.includes(tag)).length])
-        .sort((a, b) => b[1] - a[1]);
+        .map(entry => {
+          const overlap = taskTags(entry).filter(tag => sourceTasks.includes(tag));
+          const specialty = entry.focus === source.focus;
+          return [entry, overlap, specialty];
+        })
+        .sort((a, b) => b[1].length - a[1].length || Number(b[2]) - Number(a[2]) ||
+          Number(verifiedPrice(a[0])[0]) - Number(verifiedPrice(b[0])[0]));
       result.replaceChildren();
       if (!matches.length) {
         result.append(el('p', t('لا توجد خطة مجانية مؤكدة لأداة أخرى في هذا المجال.',
           'There is no verified free plan for another tool in this category.')));
         return;
       }
-      result.append(toolList(matches.map(([entry, overlap]) => {
+      result.append(toolList(matches.map(([entry, overlap, specialty]) => {
         const price = verifiedPrice(entry);
-        const reason = overlap ? t('مهام مشتركة', 'Shared tasks') : t('المجال نفسه', 'Same category');
+        const reason = overlap.length ? t('مهام مشتركة: ', 'Shared tasks: ') + overlap.map(task => t(task[0], task[1])).join('، ') :
+          specialty ? t('التخصص نفسه', 'Same specialty') : t('المجال نفسه', 'Same category');
         const limit = price[5] ? t(price[5], price[6]) : t('راجع حدود الخطة في المصدر.', 'Check the source for plan limits.');
-        return [entry, reason + ' · ' + limit];
+        return [entry, reason + ' · ' + limit + ' · ' + priceSummary(entry)];
       })));
       for (const [entry] of matches) {
         const source = el('a', t('أسعار ', 'Pricing for ') + entry.name);

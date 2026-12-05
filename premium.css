@@ -903,3 +903,11 @@ body.light #grid .logo { color: #54697b; }
   .atlas-hero .atlas-hero-studio { margin-block-start: .45rem; }
   #grid .atlas-tool-cover.has-preview { gap: 10px; }
 }
+
+.atlas-lab-shortcuts { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 1rem; }
+.atlas-lab-shortcuts .atlas-picks { align-items: center; margin-block-end: 0; }
+.atlas-lab-shortcuts .atlas-hero-studio { margin: 0; }
+.atlas-lab-shortcuts button, .atlas-lab-form button { min-height: 44px; }
+.atlas-lab-form, .atlas-prompt-variables { display: grid; gap: .55rem; }
+.atlas-lab-form label, .atlas-prompt-variables label, .atlas-learning label { display: block; margin-block: .4rem; }
+.atlas-lab-form select, .atlas-lab-form input, .atlas-lab-form textarea, .atlas-prompt-variables input { width: 100%; }

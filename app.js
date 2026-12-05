@@ -491,6 +491,9 @@ function createToolCard(tool) {
   return card;
 }
 const promptLibrary = [
+  ['المشاريع','Projects','خطط لمشروع','Plan a project','حوّل [الهدف] إلى ثلاث مراحل. لكل مرحلة اذكر المدخل والمخرج واختبار قبول. افترض ميزانية [الميزانية].','Break [goal] into three stages. Give each one an input, output and acceptance test. Assume a budget of [budget].'],
+  ['البحث','Research','افحص الأدلة','Review evidence','قارن [المصدر الأول] و[المصدر الثاني]. اربط كل استنتاج بفقرة أو رقم في المصدر وسجّل أي اختلاف بلا تخمين.','Compare [first source] and [second source]. Link every conclusion to a passage or figure and identify discrepancies without guessing.'],
+  ['الفيديو','Video','خطة مشاهد','Storyboard a video','حوّل [النص] إلى مشاهد مدتها [المدة]. اقترح لقطة وتعليقًا وملفات مطلوبة لكل مشهد.','Turn [script] into shots for [duration]. Suggest one shot, narration and required assets for each scene.'],
   ['الدراسة','Study','مراجعة درس','Review a lesson','اشرح [الموضوع] لطالب في [الصف]. أعطني مثالًا ثم ثلاثة أسئلة قصيرة، واعرض الإجابات في النهاية.','Explain [topic] for a student in [grade]. Give one example, then three questions with answers at the end.'],
   ['الكتابة','Writing','مراجعة مسودة','Review a draft','راجع [المسودة] للجمهور [الجمهور]. حافظ على المعنى، واقترح ثلاثة تعديلات مع سبب كل تعديل.','Review [draft] for [audience]. Preserve the meaning and suggest three edits with reasons.'],
   ['التصميم','Design','تخطيط عرض','Plan a presentation','خطط لعرض من [عدد] شرائح عن [الموضوع]. اقترح عنوانًا ونقطة رئيسية ورسمًا توضيحيًا لكل شريحة.','Plan [number] slides about [topic]. Suggest a title, one key point, and a visual for each slide.'],
@@ -515,7 +518,23 @@ function openPromptLibrary() {
       item.className = 'profile-section';
       const name = t(row[2],row[3]);
       const editor = el('textarea');
-      editor.value = t(row[4],row[5]);
+      const template = t(row[4],row[5]);
+      editor.value = template;
+      const variables = el('div');
+      variables.className = 'atlas-prompt-variables';
+      const tokens = [...new Set(template.match(/\[[^\]]+\]/g) || [])];
+      const values = new Map();
+      for (const token of tokens) {
+        const field = el('input');
+        field.maxLength = 600;
+        const label = el('label', token.slice(1, -1));
+        field.oninput = () => {
+          values.set(token, field.value);
+          editor.value = template.replace(/\[[^\]]+\]/g, match => values.get(match) || match);
+        };
+        label.append(field);
+        variables.append(label);
+      }
       editor.rows = 5;
       editor.style.cssText = 'width:100%;margin-block:8px;resize:vertical';
       editor.setAttribute('aria-label',name);
@@ -531,7 +550,7 @@ function openPromptLibrary() {
           status.textContent = t('النص محدد. انسخه من قائمة النسخ.','Text selected. Use your device’s copy command.');
         }
       });
-      item.append(el('h3',name),el('small',t(row[0],row[1])),editor,copy,status);
+      item.append(el('h3',name),el('small',t(row[0],row[1])),variables,editor,copy,status);
       results.append(item);
     }
     if (!results.children.length) results.append(el('p',t('لم نجد أوامر مطابقة.','No matching prompts.')));
@@ -711,7 +730,7 @@ function openAcademy(){
     card.append(el('h3',t(lesson[0],lesson[1])),el('p',t(lesson[2],lesson[3])));
     grid.append(card);
   }
-  show(el('h2',t('أكاديمية أطلس','Atlas Academy')),grid,button(t('تدرّب بقالب جاهز','Practice with a prompt'),openPromptLibrary));
+  show(el('h2',t('أكاديمية أطلس','Atlas Academy')),atlasLab.lessons(),grid,button(t('تدرّب بقالب جاهز','Practice with a prompt'),openPromptLibrary));
 }
 const collectionsNav=$('atlas-collections');
 const academyNav=$('atlas-academy');

@@ -158,7 +158,7 @@ const atlasExperience = (() => {
       action.disabled = !tools.length;
       discover.append(action);
     }
-    root.append(discover);
+    root.append(discover, atlasLab.shortcuts());
     const personalized = el('section');
     personalized.className = 'atlas-personal';
     const title = el('h2', t('اختيارات لك', 'Picked for you'));
@@ -268,7 +268,13 @@ const atlasExperience = (() => {
       if (write(draftKey, draft)) location.assign('./studio-v3.html#advisor');
       else storageStatus.textContent = t('تعذّر نقل الخطة عبر تخزين المتصفح.', 'Browser storage could not transfer the plan.');
     });
-    section.append(list, handoff, storageStatus);
+    const stack = button(t('عدّل حزمة الأدوات', 'Edit tool stack'), () => flowBuilder.open({
+      title: value.title,
+      steps: value.steps.map(step => ({
+        title: step.title, category: step.category, tool: step.tool?.id || '', done: false
+      }))
+    }));
+    section.append(list, stack, handoff, storageStatus);
     return section;
   }
 

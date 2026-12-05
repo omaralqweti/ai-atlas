@@ -18,8 +18,43 @@ function exportProjects(list){const blob=new Blob([JSON.stringify(list,null,2)],
 function recommendations(field,goal){const words=goal.toLowerCase().split(/\s+/).filter(w=>w.length>2);return tools.filter(x=>x.category===field).map(x=>({x,score:words.filter(w=>[x.name,x.focus,x.description_ar].join(' ').toLowerCase().includes(w)).length})).sort((a,b)=>b.score-a.score).slice(0,5).map(r=>r.x)}
 $('planner').onsubmit=e=>{e.preventDefault();const goal=$('goal').value.trim(),field=$('field').value;if(!goal)return;const steps=fields[field].slice(1);const result=$('result');result.replaceChildren(el('h2','خطة مشروعك'),el('p',goal));const list=el('ol');steps.forEach(s=>list.append(el('li',s)));result.append(list,el('h3','أدوات مقترحة من دليل أطلس'));const picks=recommendations(field,goal);if(!picks.length)result.append(el('p','لا توجد أدوات متاحة لهذا المجال في الدليل المحلي حاليًا.'));for(const tool of picks){const a=el('a',tool.name);const url=new URL('./',location.href);url.searchParams.set('tool',tool.id);a.href=url.href;a.target='_blank';a.rel='noopener';const p=el('p');p.append(a,document.createTextNode(' — '+(tool.focus||'')));result.append(p)}const store=btn('حفظ المشروع',()=>{const p={id:crypto.randomUUID(),goal,field,steps,done:steps.map(()=>false),tools:picks.map(x=>x.id)};projects.unshift(p);save(p);store.disabled=true});result.append(store,btn('إنشاء برومبت للمشروع',()=>{$('task').value=goal;$('generate').click();$('task').scrollIntoView({block:'center'})}))};
 $('generate').onclick=()=>{const task=$('task').value.trim();$('prompt').value=task?`أنت مساعد متخصص في المهمة التالية.\nالهدف: ${task}\nأسلوب الإجابة: ${$('tone').value}.\nحدد المتطلبات والافتراضات أولًا، ثم اقترح خطوات تنفيذ مرتبة وأمثلة عملية. وضح الأدوات اللازمة والبدائل المجانية إن وجدت. لا تخترع معلومات أو مصادر، واذكر ما يحتاج إلى تحقق. اختم بقائمة لفحص جودة النتيجة.`:''};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('copyStatus').textContent='تم النسخ'}catch{$('prompt').select();$('copyStatus').textContent='انسخ النص المحدد يدويًا'}};
-function total(){const sum=[...$('costs').querySelectorAll('input[type=number]')].reduce((s,n)=>s+Math.max(0,Number(n.value)||0),0);$('total').textContent=`شهريًا: $${sum.toFixed(2)} — سنويًا: $${(sum*12).toFixed(2)}`}
-function addCost(){const row=el('div');const name=el('input');name.placeholder='اسم الأداة';name.setAttribute('aria-label','اسم الأداة');const cost=el('input');cost.type='number';cost.min='0';cost.step='0.01';cost.value='0';cost.setAttribute('aria-label','السعر الشهري بالدولار');cost.oninput=total;row.append(name,cost,btn('إزالة',()=>{row.remove();total()}));$('costs').append(row);total()};$('addCost').onclick=addCost;addCost();renderProjects();fetch('./tools.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(Array.isArray(data)){tools=data;renderProjects()}}).catch(()=>{$('status').textContent='تعذر تحميل دليل الأدوات؛ باقي الميزات متاحة.'});
+function total(){
+  let annualCents=0;
+  for(const row of $('costs').children){
+    const value=Number(row.querySelector('input[type=number]').value);
+    if(!Number.isFinite(value)||value<0)continue;
+    const cents=Math.round(Math.min(value,1000000)*100);
+    annualCents+=row.querySelector('select').value==='annual'?cents:cents*12;
+  }
+  const amount=new Intl.NumberFormat(english?'en':'ar',{style:'currency',currency:'USD'});
+  $('total').textContent=tr('متوسط شهري: ','Monthly equivalent: ')+amount.format(annualCents/1200)+
+    tr(' · الإجمالي السنوي: ',' · Annual total: ')+amount.format(annualCents/100);
+}
+function addCost(){
+  const row=el('div');
+  row.className='bar cost-row';
+  const name=el('input');
+  name.placeholder=tr('اسم الأداة','Tool name');
+  name.setAttribute('aria-label',name.placeholder);
+  const cost=el('input');
+  cost.type='number';
+  cost.min='0';
+  cost.max='1000000';
+  cost.step='0.01';
+  cost.value='0';
+  cost.setAttribute('aria-label',tr('السعر بالدولار','Price in USD'));
+  const cycle=el('select');
+  cycle.setAttribute('aria-label',tr('دورة الفوترة','Billing interval'));
+  cycle.add(new Option(tr('شهري','Monthly'),'monthly'));
+  cycle.add(new Option(tr('سنوي','Annual'),'annual'));
+  cost.oninput=cycle.onchange=total;
+  row.append(name,cost,cycle,btn(tr('إزالة','Remove'),()=>{row.remove();total()}));
+  $('costs').append(row);
+  total();
+}
+$('addCost').onclick=addCost;
+addCost();
+renderProjects();fetch('./tools.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(Array.isArray(data)){tools=data;renderProjects()}}).catch(()=>{$('status').textContent='تعذر تحميل دليل الأدوات؛ باقي الميزات متاحة.'});
 
 $('exportAll').onclick=()=>exportProjects(projects);
 $('importLocal').onclick=async()=>{if(!cloudUser){cloudStatus(tr('سجل الدخول أولًا.','Sign in first.'));return}const uid=cloudUser.id;let local;try{local=JSON.parse(localStorage.getItem('atlas-studio-v1')||'[]')}catch{local=[]}if(!Array.isArray(local))return;const valid=local.filter(p=>p&&typeof p.goal==='string'&&fields[p.field]&&Array.isArray(p.steps)&&p.steps.length&&p.steps.every(s=>typeof s==='string')&&Array.isArray(p.done)&&typeof p.id==='string'&&/^[0-9a-f-]{36}$/i.test(p.id));if(!valid.length){cloudStatus(tr('لا توجد مشاريع محلية للنقل.','No local projects to import.'));return}if(!confirm(tr('نسخ المشاريع المحلية إلى حسابك؟','Copy local projects into your account?')))return;await pending;if(cloudUser?.id!==uid)return;const rows=valid.map(p=>({id:p.id,user_id:uid,title:p.goal,goal:p.goal,category:p.field,steps:p.steps.map((text,i)=>({text,done:!!p.done[i]})),tools:p.tools||[],progress:percent(p),deadline:p.deadline||null}));const {error}=await cloud.from('atlas_projects').upsert(rows,{onConflict:'id',ignoreDuplicates:true});if(error){cloudStatus(tr('تعذر النقل. لم تُحذف النسخ المحلية.','Import failed. Local copies retained.'));return}await refreshCloud();};
@@ -32,6 +67,17 @@ $('syncCloud').onclick=()=>refreshCloud().catch(()=>cloudStatus('تعذر الا
 (async()=>{try{const c=window.ATLAS_CONFIG;if(!c?.url||!c.anonKey||!window.supabase){cloudStatus('الاتصال السحابي غير متاح؛ الحفظ محلي.');return}cloud=window.supabase.createClient(c.url,c.anonKey);await refreshCloud();cloud.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN')setTimeout(()=>refreshCloud().catch(()=>cloudStatus('تعذر الاتصال.')),0)});}catch{cloudStatus('تعذر الاتصال السحابي.')}})();
 
 const translations=new Map(Object.entries({'العودة إلى دليل الأدوات':'Back to directory','لوحة التحكم':'Dashboard','نقل المشاريع المحلية إلى الحساب':'Import local projects','تصدير المشاريع':'Export projects','مساحة عملك الشخصية':'Your personal workspace','حوّل فكرتك إلى مشروع':'Turn your idea into a project','حدد هدفك واحصل على خطة عملية وأدوات مقترحة وأوامر جاهزة.':'Set a goal and get a plan, suggested tools and prompts.','ماذا تريد أن تنجز؟':'What do you want to accomplish?','مجال المشروع':'Project category','إنشاء خطة المشروع ✦':'Create project plan ✦','مشاريعي':'My projects','تسجيل الدخول من الموقع الرئيسي':'Sign in on main site','تحديث المشاريع':'Refresh projects','مولد البرومبتات':'Prompt generator','المهمة':'Task','أسلوب الإجابة':'Response style','توليد البرومبت':'Generate prompt','نسخ البرومبت':'Copy prompt','حاسبة الاشتراكات':'Subscription calculator','أدخل أسعار اشتراكاتك بالدولار يدويًا؛ لا يتم جلب الأسعار مباشرة.':'Enter subscription prices manually in USD.','+ إضافة اشتراك':'+ Add subscription','شرح مبسط':'Simple explanation','احترافي مفصل':'Professional and detailed','مختصر وعملي':'Concise and practical'}));
-function applyLanguage(){document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';$('language').textContent=english?'عربي':'EN';for(const node of document.querySelectorAll('header a, main h1, main h2, main small, main label, main button, main p, #tone option')){if(node.closest('#projects,#stats,#result,#costs')||node.children.length)continue;const text=node.textContent.trim();if(english&&translations.has(text))node.textContent=translations.get(text);else if(!english){for(const [a,b] of translations)if(text===b){node.textContent=a;break}}}studioWorkspace.filters();renderProjects();studioWorkspace.renderPrompts()}
+function applyLanguage(){document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';$('language').textContent=english?'عربي':'EN';for(const node of document.querySelectorAll('header a, main h1, main h2, main small, main label, main button, main p, #tone option')){if(node.closest('#projects,#stats,#result,#costs')||node.children.length)continue;const text=node.textContent.trim();if(english&&translations.has(text))node.textContent=translations.get(text);else if(!english){for(const [a,b] of translations)if(text===b){node.textContent=a;break}}}studioWorkspace.filters();renderProjects();studioWorkspace.renderPrompts();total();
+  for(const row of $('costs').children){
+    const cycle=row.querySelector('select');
+    cycle.options[0].textContent=tr('شهري','Monthly');
+    cycle.options[1].textContent=tr('سنوي','Annual');
+    cycle.setAttribute('aria-label',tr('دورة الفوترة','Billing interval'));
+    const fields=row.querySelectorAll('input');
+    fields[0].placeholder=tr('اسم الأداة','Tool name');
+    fields[0].setAttribute('aria-label',fields[0].placeholder);
+    fields[1].setAttribute('aria-label',tr('السعر بالدولار','Price in USD'));
+    row.querySelector('button').textContent=tr('إزالة','Remove');
+  }}
 $('language').onclick=()=>{english=!english;try{localStorage.setItem('atlas-studio-language',english?'en':'ar')}catch{}applyLanguage()};applyLanguage();
 </script></body></html>
