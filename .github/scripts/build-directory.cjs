@@ -73,26 +73,61 @@ const categoryPage = (lang, category) => lang + '/categories/' + category + '/';
 const anchor = (href, title) => '<a href="' + encode(href) + '">' + encode(title) + '</a>';
 const list = entries => '<ul>' + entries.map(entry => '<li>' + entry + '</li>').join('') + '</ul>';
 
+const brandImage = origin + 'assets/atlas-social.jpg';
+function metadata(title, description, address, lang) {
+  const url = origin + address;
+  const tags = (prefix, values, attribute) => Object.entries(values).map(([name, value]) =>
+    `<meta ${attribute}="${prefix}:${name}" content="${encode(value)}">`).join('\n');
+  return `<title>${encode(title)}</title>
+<meta name="description" content="${encode(description)}">
+<meta name="application-name" content="AI Atlas">
+<link rel="icon" href="${origin}assets/atlas-icon.png" type="image/png">
+<link rel="canonical" href="${url}">
+${tags('og', { site_name: 'AI Atlas', title, description, type: 'website', url, locale: lang === 'ar' ? 'ar_OM' : 'en_US',
+    image: brandImage, 'image:type': 'image/jpeg', 'image:width': 1200, 'image:height': 630,
+    'image:alt': lang === 'ar' ? 'شعار AI ATLAS فوق سماء نجمية' : 'AI ATLAS logo against a starry sky' }, 'property')}
+${tags('twitter', { card: 'summary_large_image', title, description, image: brandImage,
+    'image:alt': lang === 'ar' ? 'شعار AI ATLAS فوق سماء نجمية' : 'AI ATLAS logo against a starry sky' }, 'name')}`;
+}
+const jsonLd = data => '<script type="application/ld+json">' +
+  JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+
+const homeDescription = 'دليل عربي وإنجليزي لاكتشاف أدوات الذكاء الاصطناعي ومقارنة الخطط وبناء مسارات العمل.';
+const publicPages = [
+  ['index.html', '', 'دليل أدوات الذكاء الاصطناعي', homeDescription],
+  ['community.html', 'community.html', 'مجتمع أطلس', 'شارك الاقتراحات والبلاغات وتصفّح مجتمع AI Atlas.'],
+  ['studio-v3.html', 'studio-v3.html', 'استوديو أطلس', 'نظّم مشاريعك ومهامك ومسارات عمل أدوات الذكاء الاصطناعي في استوديو AI Atlas.'],
+  ['studio-v2.html', 'studio-v2.html', 'استوديو أطلس 2', 'افتح مساحة عمل AI Atlas Studio 2 لمشاريعك وملاحظاتك.'],
+  ['studio.html', 'studio.html', 'استوديو أطلس', 'افتح مساحة عمل AI Atlas Studio لمشاريعك وملاحظاتك.']
+];
+for (const [file, address, title, description] of publicPages) {
+  const original = fs.readFileSync(path.join(root, file), 'utf8');
+  const canonical = ['studio.html', 'studio-v2.html'].includes(file) ? 'studio-v3.html' : address;
+  const schema = file === 'index.html' ? jsonLd({
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'AI Atlas', url: origin,
+    description, inLanguage: languages
+  }) : '';
+  const block = '<!-- atlas-metadata:start -->\n' +
+    metadata('AI Atlas | ' + title, description, canonical, 'ar') + '\n' +
+    (schema ? schema + '\n' : '') + '<!-- atlas-metadata:end -->';
+  const marker = /<!-- atlas-metadata:start -->[\s\S]*?<!-- atlas-metadata:end -->/;
+  if (!marker.test(original)) throw new Error('Missing metadata markers in ' + file);
+  generated.set(file, original.replace(marker, () => block));
+}
+
 function page(lang, address, alternate, title, description, content, structuredData) {
   const ar = lang === 'ar';
   const other = ar ? 'en' : 'ar';
-  const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="${lang}" dir="${ar ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${encode(title)} | AI Atlas</title>
-<meta name="description" content="${encode(description)}">
-<link rel="canonical" href="${origin + address}">
+${metadata(title + ' | AI Atlas', description, address, lang)}
 <link rel="alternate" hreflang="${lang}" href="${origin + address}">
 <link rel="alternate" hreflang="${other}" href="${origin + alternate}">
-<meta property="og:title" content="${encode(title)} | AI Atlas">
-<meta property="og:description" content="${encode(description)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${origin + address}">
 <link rel="stylesheet" href="../../../directory.css?v=3">
-<script type="application/ld+json">${json}</script>
+${jsonLd(structuredData)}
 </head>
 <body><header><nav>${anchor('../../../', 'AI Atlas')} ${anchor('../../../' + alternate, ar ? 'English' : 'العربية')}</nav></header>
 <main>${content}</main>
@@ -143,15 +178,15 @@ ${related.length ? '<section><h2>' + (ar ? 'أدوات مشابهة' : 'Similar 
 <p>${anchor('../../../?tool=' + tool.id, ar ? 'التفاصيل في دليل أطلس' : 'Details in the Atlas directory')}</p>`;
       generated.set(address + 'index.html', page(lang, address, profile(other, tool.id), tool.name,
         description, content, { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.name,
-          url: tool.url, description, applicationCategory: tool.category, inLanguage: lang }));
+          url: origin + address, sameAs: tool.url, description, applicationCategory: tool.category, inLanguage: lang }));
     }
   }
 }
 
-const pages = [...generated.keys()].sort().map(file => origin + file.replace(/index\.html$/, ''));
+const pages = [...generated.keys()].filter(file => file.includes('/')).sort().map(file => origin + file.replace(/index\.html$/, ''));
 generated.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [origin, ...pages].map(url => '<url><loc>' + encode(url) + '</loc></url>').join('\n') + '\n</urlset>\n');
+  [origin, origin + 'community.html', origin + 'studio-v3.html', ...pages].map(url => '<url><loc>' + encode(url) + '</loc></url>').join('\n') + '\n</urlset>\n');
 generated.set('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + 'sitemap.xml\n');
 
 const check = process.argv.includes('--check');

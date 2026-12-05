@@ -240,18 +240,17 @@ function details(tool) {
   const links = el('div');
   links.className = 'profile-links';
   links.append(link(tool));
-  const address = new URL(location.pathname, location.origin);
-  address.searchParams.set('tool', tool.id);
-  const direct = el('a', t('رابط مباشر للأداة ↗', 'Direct tool link ↗'));
-  direct.href = address.href;
+  const direct = el('a', t('صفحة الأداة ↗', 'Tool page ↗'));
+  if (snapshotIds.has(tool.id) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id)) {
+    direct.href = `./${ar ? 'ar' : 'en'}/tools/${tool.id}/`;
+  } else {
+    const address = new URL('./', location.href);
+    address.searchParams.set('tool', tool.id);
+    direct.href = address.href;
+  }
   direct.target = '_blank';
   direct.rel = 'noopener noreferrer';
   links.append(direct);
-  if (snapshotIds.has(tool.id) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id)) {
-    const profileLink = el('a', t('صفحة الأداة', 'Tool profile'));
-    profileLink.href = `./${ar ? 'ar' : 'en'}/tools/${tool.id}/`;
-    links.append(profileLink);
-  }
   const alternatives = tools.filter(candidate => candidate.id !== tool.id && candidate.category === tool.category);
   alternatives.sort((a,b)=>taskTags(b).filter(tag=>tags.includes(tag)).length-taskTags(a).filter(tag=>tags.includes(tag)).length);
   if(alternatives.length){
@@ -620,10 +619,19 @@ function personalList(key) {
 }
 function openSharedCollection() {
   if (location.hash.length > 4096) return false;
-  const encoded = new URLSearchParams(location.hash.slice(1)).get('collection');
-  if (!encoded) return false;
+  const hash = location.hash.slice(1);
   let data;
-  try { data = JSON.parse(encoded); } catch { return false; }
+  try {
+    if (hash.startsWith('list=')) {
+      const match = /^list=([^/]*)\/([^/]*)$/.exec(hash);
+      if (!match) return false;
+      data = { name: decodeURIComponent(match[1]), tools: match[2] ? match[2].split(',') : [] };
+    } else {
+      const encoded = new URLSearchParams(hash).get('collection');
+      if (!encoded) return false;
+      data = JSON.parse(encoded);
+    }
+  } catch { return false; }
   if (typeof data?.name !== 'string' || !data.name.trim() || data.name.length > 60 ||
       !Array.isArray(data.tools) || data.tools.length > 120) return false;
   const ids = new Set(data.tools.filter(id => typeof id === 'string' && id.length <= 80));
@@ -679,8 +687,9 @@ function openCollections(){
         }
       });
       const share = button(t('إنشاء رابط مشاركة', 'Create share link'), () => {
-        const address = new URL(location.pathname, location.origin);
-        address.hash = new URLSearchParams({ collection: JSON.stringify({ name: group.name, tools: group.tools }) });
+        const address = new URL('./', location.href);
+        const ids = group.tools.filter(id => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id));
+        address.hash = 'list=' + encodeURIComponent(group.name) + '/' + ids.join(',');
         if (address.hash.length > 4096) {
           status.textContent = t('المجموعة كبيرة جدًا للمشاركة برابط.', 'This collection is too large to share by URL.');
           return;
@@ -808,9 +817,8 @@ function openComparison() {
   frame.setAttribute('role', 'region');
   frame.setAttribute('aria-label', t('جدول المقارنة', 'Comparison table'));
   frame.append(table);
-  const address = new URL(location.pathname, location.origin);
-  address.searchParams.set('compare', selected.map(tool => tool.id).join(','));
-  address.searchParams.set('lang', ar ? 'ar' : 'en');
+  const address = new URL('./', location.href);
+  address.search = 'c=' + selected.map(tool => encodeURIComponent(tool.id)).join(',') + '&lang=' + (ar ? 'ar' : 'en');
   const share = el('input');
   share.type = 'url';
   share.readOnly = true;
@@ -1262,7 +1270,7 @@ const cloudDirectoryReady = initSupabase();
     if (openSharedCollection()) return;
     const params = new URLSearchParams(location.search);
     const requested = params.get('tool');
-    const comparison = params.get('compare')?.slice(0, 400);
+    const comparison = (params.get('c') ?? params.get('compare'))?.slice(0, 400);
     if (comparison) {
       const existing = new Set(tools.map(tool => tool.id));
       for (const id of comparison.split(',').slice(0, 4)) {

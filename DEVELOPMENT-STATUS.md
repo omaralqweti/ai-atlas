@@ -109,3 +109,9 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Studio's existing calculator accepts monthly and annual billing in USD and shows monthly equivalent and annual total.
 - The 50-query diagnostic set and benchmark are checked in. Real multilingual-e5-small q8 weights ran locally through Transformers.js on CPU. Relative to raw queries and base catalog descriptions, bilingual category enrichment and Gulf normalization changed top-1 category hits from 34/50 to 41/50 and top-5 hits from 45/50 to 46/50. Top-1 by group: Arabic 10→13/17, English 13→15/17, Gulf 11→13/16. This diagnostic compares the two prepared corpus variants; it measures neither production traffic nor cold browser loading.
 - Chromium verified persisted lesson progress, prompt variables, Match and Stack handoff, Radar links, issue-draft construction, mixed billing totals and mobile layout. All 12 initial cards stayed in place. Google verification and sitemap were preserved. Live signup, recovery and moderation still require authorized accounts. No live Supabase change.
+
+## Branding & URL Optimization
+
+- Kept the homepage and all existing Arabic and English directory canonicals. Tool sharing now uses those static profiles. New comparison and collection URLs are shorter, with both previous formats still supported.
+- Generated a 1200×630 branded JPEG, unified social metadata and the existing Atlas icon across public pages, and updated the sitemap with Community and the current Studio. Legacy Studio files stay available. Comparison and collection links share the homepage preview because their contents are read locally.
+- Verified the generated directory, internal links, social metadata, image dimensions, and unchanged Google verification markup. The public Pages deployment is verified separately.
