@@ -115,3 +115,8 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Kept the homepage and all existing Arabic and English directory canonicals. Tool sharing now uses those static profiles. New comparison and collection URLs are shorter, with both previous formats still supported.
 - Generated a 1200×630 branded JPEG, unified social metadata and the existing Atlas icon across public pages, and updated the sitemap with Community and the current Studio. Legacy Studio files stay available. Comparison and collection links share the homepage preview because their contents are read locally.
 - Verified the generated directory, internal links, social metadata, image dimensions, and unchanged Google verification markup. The public Pages deployment is verified separately.
+
+## Growth Lite
+
+- Added five editorial guides in Arabic and English, with practical trials, official source links, existing tool profiles, comparisons and Advisor.
+- Updated the homepage description, added crawlable guide links, and included all ten canonical guide URLs in the sitemap. Google ownership verification and existing visual assets are preserved.
