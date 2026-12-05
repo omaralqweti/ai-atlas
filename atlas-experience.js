@@ -3,6 +3,7 @@
 const atlasExperience = (() => {
   const interestsKey = 'atlas-interests-v1';
   const activityKey = 'atlas-recent-tools-v1';
+  const viewsKey = 'atlas-tool-views-v1';
   const draftKey = 'atlas-studio-inbox-v1';
 
   const recipes = [
@@ -40,6 +41,22 @@ const atlasExperience = (() => {
         ['Writing', 'اكتب فكرة واحدة لكل شريحة', 'Write one idea per slide'],
         ['Design', 'صمّم الشرائح وراجع التباين', 'Design slides and check contrast']
       ]
+    }, {
+      id: 'research', category: 'Research', label: ['إعداد بحث', 'Research project'],
+      query: 'أجهز بحث علمي', match: /بحث|مصادر|research|literature review/,
+      steps: [
+        ['Research', 'اعثر على المصادر الأصلية وتحقق منها', 'Find and verify primary sources'],
+        ['Data', 'نظّم النتائج في جدول أدلة', 'Organize results in an evidence table'],
+        ['Writing', 'اكتب المسودة وأدرج المراجع', 'Draft the report and cite sources']
+      ]
+    }, {
+      id: 'marketing', category: 'Writing', label: ['حملة تسويقية', 'Marketing campaign'],
+      query: 'أخطط حملة تسويق', match: /تسويق|حمله|اعلان|marketing|campaign/,
+      steps: [
+        ['Research', 'حدّد الجمهور واحتياجه', 'Identify the audience and their need'],
+        ['Writing', 'اكتب رسالة وفكرتين للمنشور', 'Draft a message and two post ideas'],
+        ['Design', 'صمّم نموذجًا بصريًا وجربه', 'Design and test one visual']
+      ]
     }
   ];
 
@@ -60,6 +77,7 @@ const atlasExperience = (() => {
   function remember(tool) {
     if (readList(interestsKey).length) {
       write(activityKey, [tool.id, ...readList(activityKey).filter(id => id !== tool.id)].slice(0, 12));
+      write(viewsKey, [tool.id, ...readList(viewsKey)].slice(0, 24));
       home();
     }
   }
@@ -85,7 +103,7 @@ const atlasExperience = (() => {
     const status = el('p');
     status.setAttribute('role', 'status');
     const reset = button(t('إيقاف التخصيص ومسح السجل', 'Turn off personalization and clear history'), () => {
-      if (write(interestsKey, []) && write(activityKey, [])) {
+      if (write(interestsKey, []) && write(activityKey, []) && write(viewsKey, [])) {
         home();
         $('modal').close();
       } else status.textContent = t('تعذّر مسح التفضيلات.', 'Could not clear preferences.');
@@ -94,7 +112,7 @@ const atlasExperience = (() => {
       el('p', t('إذا اخترت مجالاتك، يحفظ أطلس صفحات الأدوات التي تفتحها في هذا المتصفح لتحسين الاقتراحات.',
         'If you choose interests, Atlas keeps recently opened tools in this browser to improve suggestions.')),
       box, button(t('حفظ الاهتمامات', 'Save interests'), () => {
-        if (write(interestsKey, [...selected]) && (selected.size || write(activityKey, []))) {
+        if (write(interestsKey, [...selected]) && (selected.size || write(activityKey, []) && write(viewsKey, []))) {
           home();
           $('modal').close();
         } else status.textContent = t('تعذّر حفظ التفضيلات.', 'Could not save preferences.');
@@ -121,6 +139,26 @@ const atlasExperience = (() => {
       paths.append(card);
     }
     root.append(paths);
+    const discover = el('div');
+    discover.className = 'atlas-picks atlas-discovery-actions';
+    const clear = () => {
+      const cleared = write(activityKey, []) && write(viewsKey, []);
+      if (cleared) home();
+      return cleared;
+    };
+    const actions = [
+      [t('حسب المهنة', 'By role'), atlasDiscovery.browseRoles],
+      [t('بدائل مجانية', 'Free alternatives'), () => atlasDiscovery.discoverAlternatives()],
+      [t('أحدث الإضافات', 'Latest additions'), atlasDiscovery.latest],
+      [t('شاهدتها مؤخرًا', 'Recently viewed'),
+        () => atlasDiscovery.recent(readList(viewsKey).length ? readList(viewsKey) : readList(activityKey), clear)]
+    ];
+    for (const [label, open] of actions) {
+      const action = button(label, open);
+      action.disabled = !tools.length;
+      discover.append(action);
+    }
+    root.append(discover);
     const personalized = el('section');
     personalized.className = 'atlas-personal';
     const title = el('h2', t('اختيارات لك', 'Picked for you'));
@@ -163,7 +201,7 @@ const atlasExperience = (() => {
       || recipes.find(recipe => recipe.category === (category || results[0]?.tool.category));
   }
 
-  function plan(query, category, freeOnly, results) {
+  function plan(query, category, freeOnly, results, accepts = () => true) {
     const recipe = resolveRecipe(query, category, results);
     const base = category || results[0]?.tool.category;
     const tasks = recipe?.steps || (ar ? workflows : enSteps)[base]?.map(step => [base, step, step]);
@@ -173,9 +211,9 @@ const atlasExperience = (() => {
       category: recipe?.category || base,
       freeOnly,
       steps: tasks.map(([category, arLabel, enLabel]) => {
-        const ranked = rankAdvisor(query, category, freeOnly);
+        const ranked = rankAdvisor(query, category, freeOnly, accepts);
         const tool = ranked[0]?.tool || tools.find(candidate => candidate.category === category &&
-          (!freeOnly || verifiedPrice(candidate)?.[3] === true));
+          (!freeOnly || verifiedPrice(candidate)?.[3] === true) && accepts(candidate));
         return { title: t(arLabel, enLabel), category, tool };
       })
     };

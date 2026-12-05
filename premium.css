@@ -876,3 +876,6 @@ body.light #grid .logo { color: #54697b; }
   inset-inline-start: 12px;
   z-index: 10001;
 }
+
+.atlas-discovery-actions { margin-block: 1rem; }
+.atlas-discovery-actions button { min-height: 44px; }

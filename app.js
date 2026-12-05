@@ -283,7 +283,7 @@ function details(tool) {
     links.append(help);
   }
   section(t('الروابط والخطط', 'Links and plans'), links, el('p', t('تحقق من الخطط والأسعار والميزات المتاحة في الموقع الرسمي.', 'Check the official site for plans, pricing and available features.')));
-  detail.append(grid);
+  detail.append(grid, button(t('اعثر على بديل مجاني', 'Find a free alternative'), () => atlasDiscovery.discoverAlternatives(tool)));
   if (enSteps[tool.category]?.length) detail.append(atlasExperience.trial(tool));
   show(detail);
 }
@@ -596,6 +596,28 @@ function personalList(key) {
     return Array.isArray(list)?list:[];
   } catch { return []; }
 }
+function openSharedCollection() {
+  if (location.hash.length > 4096) return false;
+  const encoded = new URLSearchParams(location.hash.slice(1)).get('collection');
+  if (!encoded) return false;
+  let data;
+  try { data = JSON.parse(encoded); } catch { return false; }
+  if (typeof data?.name !== 'string' || !data.name.trim() || data.name.length > 60 ||
+      !Array.isArray(data.tools) || data.tools.length > 120) return false;
+  const ids = new Set(data.tools.filter(id => typeof id === 'string' && id.length <= 80));
+  const shared = tools.filter(tool => ids.has(tool.id));
+  const list = el('ul');
+  for (const tool of shared) {
+    const item = el('li');
+    item.append(button(tool.name, () => details(tool)));
+    list.append(item);
+  }
+  show(el('h2', data.name), el('p', shared.length
+    ? t('مجموعة أدوات مشتركة', 'Shared tool collection')
+    : t('الأدوات في هذه المجموعة غير متاحة في الدليل الحالي.', 'These tools are unavailable in the current directory.')), list);
+  return true;
+}
+
 function openCollections(){
   const name=el('input');
   name.placeholder=t('اسم المجموعة','Collection name');
@@ -605,7 +627,7 @@ function openCollections(){
   status.setAttribute('role','status');
   const panel=el('div');
   panel.className='profile-grid';
-  let groups=personalList('atlas-collections');
+  let groups=personalList('atlas-collections').filter(group => typeof group?.name === 'string' && Array.isArray(group.tools));
   function update(){
     panel.replaceChildren();
     for(const group of groups){
@@ -634,7 +656,23 @@ function openCollections(){
           save();
         }
       });
-      card.append(picker,add,list);
+      const share = button(t('إنشاء رابط مشاركة', 'Create share link'), () => {
+        const address = new URL(location.pathname, location.origin);
+        address.hash = new URLSearchParams({ collection: JSON.stringify({ name: group.name, tools: group.tools }) });
+        if (address.hash.length > 4096) {
+          status.textContent = t('المجموعة كبيرة جدًا للمشاركة برابط.', 'This collection is too large to share by URL.');
+          return;
+        }
+        const field = el('input');
+        field.readOnly = true;
+        field.value = address.href;
+        field.setAttribute('aria-label', t('رابط المجموعة', 'Collection link'));
+        share.replaceWith(field);
+        field.focus();
+        field.select();
+      });
+      share.disabled = !group.tools.length;
+      card.append(picker,add,list,share);
       panel.append(card);
     }
   }
@@ -693,6 +731,8 @@ function openComparison() {
   const rows = [
     [t('المجال', 'Category'), ...selected.map(cat)],
     [t('الاستخدام الأساسي', 'Primary use'), ...selected.map(focus)],
+    [t('واجهة عربية', 'Arabic interface'), ...selected.map(tool => tool.id === 'chatgpt'
+      ? t('متاحة حسب مركز مساعدة OpenAI', 'Supported per the OpenAI Help Center') : unknown)],
     [t('الخطط والأسعار', 'Plans and pricing'), ...selected.map(priceSummary)],
     [t('القيود الموثقة', 'Verified limits'), ...selected.map(tool => {
       const price = verifiedPrice(tool);
@@ -728,6 +768,13 @@ function openComparison() {
       official.textContent = t('السعر الرسمي', 'Official pricing');
     }
     cell.append(official);
+    if (tool.id === 'chatgpt') {
+      const language = el('a', t('توثيق اللغات', 'Language support source'));
+      language.href = 'https://help.openai.com/en/articles/8357869-changing-the-language-of-chatgpts-menus-and-controls';
+      language.target = '_blank';
+      language.rel = 'noopener noreferrer';
+      cell.append(document.createTextNode(' · '), language);
+    }
   }
 
   const frame = el('div');
@@ -771,17 +818,7 @@ function openComparison() {
 }
 
 $('compare').onclick = openComparison;
-function rankAdvisor(query, category, freeOnly) {
-  const words = normalizeSearch(query).split(/\s+/).filter(word => word.length >= 3);
-  return tools.filter(tool => (!category || tool.category === category) && (!freeOnly || verifiedPrice(tool)?.[3]))
-    .map(tool => {
-      const info = normalizeSearch([tool.name, focus(tool), tool.focus, cat(tool), ...taskTags(tool).flatMap(task => task.slice(0,2))].join(' '));
-      return {tool, matches: words.filter(word => info.includes(word))};
-    })
-    .filter(row => !words.length || row.matches.length)
-    .sort((a,b) => b.matches.length - a.matches.length)
-    .slice(0,5);
-}
+let rankAdvisor;
 
 $('recommend').onclick = () => {
   const panel = el('div');
@@ -805,12 +842,30 @@ $('recommend').onclick = () => {
   submit.className = 'primary';
   const result = el('div');
   result.setAttribute('aria-live','polite');
-  form.append(query,category,budget,submit);
+  const cap = el('input');
+  cap.type = 'number';
+  cap.min = '0';
+  cap.max = '100000';
+  cap.step = '0.01';
+  const capLabel = el('label', t('الحد الشهري لكل أداة بالدولار (اختياري)', 'Monthly USD limit per tool (optional)'));
+  capLabel.append(cap);
+  const level = el('select');
+  level.setAttribute('aria-label', t('مستوى الخبرة', 'Experience level'));
+  level.add(new Option(t('مبتدئ', 'Beginner'), 'beginner'));
+  level.add(new Option(t('لدي خبرة', 'Experienced'), 'experienced'));
+  form.append(query,category,budget,capLabel,level,submit);
   form.onsubmit = event => {
     event.preventDefault();
-    const results = rankAdvisor(query.value,category.value,free.checked || atlasFreeIntent(query.value));
+    const freeOnly = free.checked || (cap.value !== '' && Number(cap.value) === 0) || atlasFreeIntent(query.value);
+    const maximum = cap.value === '' ? Infinity : Number(cap.value);
+    const accepts = tool => {
+      if (maximum === Infinity) return true;
+      const price = verifiedPrice(tool);
+      return price?.[3] === true || (price && Number(price[0]) <= maximum);
+    };
+    const results = rankAdvisor(query.value, category.value, freeOnly, accepts);
     result.replaceChildren();
-    const plan = atlasExperience.plan(query.value, category.value, free.checked || atlasFreeIntent(query.value), results);
+    const plan = atlasExperience.plan(query.value, category.value, freeOnly, results, accepts);
     if (plan) result.append(atlasExperience.renderPlan(plan));
     if(!results.length){
       result.append(el('p',t('لم نجد مطابقة. جرّب وصفًا أقصر أو اختر مجالًا أوسع.','No matches. Try a shorter task or a broader category.')));
@@ -823,6 +878,14 @@ $('recommend').onclick = () => {
       const price = verifiedPrice(row.tool);
       if (price?.[5]) group.append(el('p', t(price[5], price[6])));
       group.append(el('p', t('المجال المطابق', 'Matched category') + ' · ' + cat(row.tool)));
+      const trial = (ar ? workflows : enSteps)[row.tool.category]?.[0];
+      const trialLabel = level.value === 'beginner'
+        ? t('خطوة أولى', 'First step')
+        : t('اختبار ملاءمة الأداة لعملك', 'Validate fit for your workflow');
+      if (level.value === 'beginner' && trial) group.append(el('p', trialLabel + ' · ' + trial));
+      if (level.value === 'experienced') group.append(el('p', trialLabel + ' · ' + t(
+        'جرّب الملف نفسه في أداتين وقارن الإخراج والقيود قبل الاشتراك.',
+        'Use the same sample in two tools and compare exports and limits before subscribing.')));
       if(row.matches.length)group.append(el('p',t('كلمات مطابقة','Matched keywords')+' · '+row.matches.join('، ')));
       group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
       result.append(group);
@@ -1042,7 +1105,15 @@ $('account').onclick = async () => {
       signOut.disabled = false;
     }
   });
-  show(el('h2', t('الحساب', 'Account')), el('p', user.email || t('تم تسجيل الدخول', 'Signed in')), signOut, message);
+  const studio = el('a', 'Atlas Studio');
+  studio.href = './studio-v3.html';
+  const saved = button(t('المفضلة', 'Favorites'), () => {
+    if (!onlyFav) $('fav').click();
+    $('modal').close();
+    $('directory').scrollIntoView();
+  });
+  show(el('h2', t('الحساب', 'Account')), el('p', user.email || t('تم تسجيل الدخول', 'Signed in')),
+    button(t('مجموعاتي', 'My collections'), openCollections), saved, studio, signOut, message);
 };
 function showLoading(){const grid=$('grid');grid.replaceChildren();const skeleton=el('p',t('جارٍ تحميل الدليل…','Loading directory…'));skeleton.setAttribute('role','status');skeleton.style.color='var(--muted)';grid.append(skeleton)}
 let localTools = [];
@@ -1076,7 +1147,7 @@ async function load() {
     const previous = new Map(tools.map(tool => [tool.id, tool]));
     tools = data?.length ? data.map(tool => {
       const existing = previous.get(tool.id);
-      return existing && ['name', 'url', 'category', 'category_ar', 'focus', 'description_ar', 'pricing']
+      return existing && ['name', 'url', 'category', 'category_ar', 'focus', 'description_ar', 'pricing', 'created_at']
         .every(key => existing[key] === tool[key]) ? existing : tool;
     }) : localTools;
     $('status').textContent = data?.length ? '' :
@@ -1163,6 +1234,7 @@ const cloudDirectoryReady = initSupabase();
       flowBuilder.open(sharedWorkflow);
       return;
     }
+    if (openSharedCollection()) return;
     const params = new URLSearchParams(location.search);
     const requested = params.get('tool');
     const comparison = params.get('compare')?.slice(0, 400);
@@ -1231,7 +1303,7 @@ let atlasScoreV3;
   const normalize = atlasNormalizeV3;
 
   const intents = {
-    Video: 'فيديو|فديو|مونتاج|مقاطع|ريلز|تحريك|video|editing video|reels',
+    Video: 'فيديو|فديو|مونتاج|منتاج|مقاطع|ريلز|تحريك|video|editing video|reels',
     Images: 'صور|صوره|رسم|خلفيات|تصوير|image|photo|picture',
     Code: 'برمجه|اكواد|كود|موقع|تطبيق|تطوير|website|coding|programming|html|javascript',
     Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|شرائح|design|logo|presentation|slides',
@@ -1241,7 +1313,7 @@ let atlasScoreV3;
     Research: 'بحث علمي|ابحاث|مصادر|دراسات|مراجع|research|papers|sources',
     Data: 'بيانات|جداول|اكسل|احصاء|excel|spreadsheet|analytics',
     Productivity: 'تنظيم|مهام|اداره مشاريع|اتمته|productivity|automation|tasks',
-    Chat: 'محادثه|دردشه|اسئله|مساعد شخصي|chat|assistant|chatbot'
+    Chat: 'محادثه|دردشه|اسئله|مساعد شخصي|سوالف|شات|chat|assistant|chatbot'
   };
 
   const groups = Object.entries(intents).map(
@@ -1252,7 +1324,7 @@ let atlasScoreV3;
   );
 
   const ignored = new Set(normalize(
-    'اريد ابي ابغى باغي بغيت اريدك اسوي اعمل ' +
+    'اريد ابي ابغى باغي بغيت اريدك اسوي اعمل ودي ابغي ابا موه ابيك ' +
     'ارغب ممكن كيف افضل احسن شي شيء اداه برنامج ' +
     'موقع يساعدني احترافي احترافيه قوي جدا ' +
     'في من على عن الى لي ما بدون مجانا مجاني ' +
@@ -1360,11 +1432,11 @@ let atlasScoreV3;
     return score(tool, query).score;
   };
 
-  rankAdvisor = function(query, category, freeOnly) {
+  rankAdvisor = function(query, category, freeOnly, accepts = () => true) {
     return tools
       .filter(tool =>
         (!category || tool.category === category) &&
-        (!freeOnly || verifiedPrice(tool)?.[3])
+        (!freeOnly || verifiedPrice(tool)?.[3]) && accepts(tool)
       )
       .map(tool => score(tool, query))
       .filter(row => row.score > 0)
