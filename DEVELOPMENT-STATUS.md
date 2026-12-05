@@ -78,3 +78,12 @@ Branch `development/v3-platform` continues the search foundation from `5a6b3fd` 
 ## Complete Visual Audit
 
 Reviewed all 118 entries, the 90 published candidates and the five previously held captures. Replaced unlicensed, unsuitable or undocumented display candidates with original covers. Current manifest lists six 1,024 × 576 WebP interface captures with source, date, credit, license and SHA-256. The directory uses 112 Atlas covers and 19 verified official-site icons. See [VISUAL-AUDIT.md](VISUAL-AUDIT.md) for the tool-by-tool list. The image workflow now validates the reviewed assets without automatically publishing new captures. No database, account or search feature was changed.
+
+## V4 phase 1
+
+- Existing Workflow Builder and comparison links remain in place. The Advisor adds research and marketing workflows, a documented monthly spending limit per tool and trial guidance for different experience levels. Unknown prices are excluded when a limit is set.
+- Role discovery and free alternatives use catalog categories and verified plan data. The addition dates come from Supabase catalog timestamps. Most-viewed tools are measured per browser from opt-in viewing history and are labeled accordingly.
+- Existing local collections can produce read-only links with a bounded payload. Account shortcuts provide access to collections, favorites and Studio. ChatGPT Arabic interface support and Firefly pricing include primary sources.
+- Chromium checked role discovery, addition dates with a Supabase fixture, workflows, budget gaps, alternatives, personalized history and reset, collection sharing, sign-in UI, comparison, tool page and responsive layout. Exact-name search does not request the model worker. The bilingual generator, link and preview audits passed.
+- Reviewed the checked-in admin policy migration and private helper. Live RLS, sign-in transactions and real semantic inference were not exercised. No live data or policies changed.
+- Remaining V4 work includes review moderation and Studio extensions, global trending with an audited data source, login and recovery end-to-end testing, additional Arabic coverage, and real-model quality and performance benchmarks.

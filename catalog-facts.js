@@ -1,6 +1,9 @@
 'use strict';
 
 const atlasPricing = {
+  'adobe-firefly': ['9.99', 'https://www.adobe.com/products/firefly/plans.html?akamaiLocale=us', 'Standard', true, '2026-12-05',
+    'الخطة المجانية تتيح عددًا محدودًا من عمليات توليد الصور والفيديو يوميًا.',
+    'The free plan offers limited daily image and video generations.'],
   chatgpt: ['20', 'https://chatgpt.com/pricing/', 'Plus', true, '2026-12-02'],
   claude: ['20', 'https://claude.com/pricing', 'Pro', true, '2026-12-02'],
   'github-copilot': ['10', 'https://github.com/features/copilot/plans', 'Pro', true, '2026-12-04',

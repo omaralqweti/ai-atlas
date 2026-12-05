@@ -83,7 +83,8 @@
     const prefix = atlasNormalizeV3(query);
     const matches = prefix ? tools.filter(tool => atlasNormalizeV3(tool.name).startsWith(prefix)) : [];
     suggestions.replaceChildren(...matches.slice(0, 6).map(tool => new Option(tool.name)));
-    if (query.length < 3 || !tools.length || Date.now() < retryAt || navigator.connection?.saveData ||
+    const exactName = matches.some(tool => atlasNormalizeV3(tool.name) === prefix);
+    if (exactName || query.length < 3 || !tools.length || Date.now() < retryAt || navigator.connection?.saveData ||
         /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '') ||
         navigator.onLine === false || typeof Worker !== 'function') {
       idle = setTimeout(releaseWorker, 45000);
