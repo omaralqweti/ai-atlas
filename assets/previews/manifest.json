@@ -3,10 +3,13 @@
   "tools": [
     "aider",
     "chatgpt",
+    "continue",
     "deepseek",
     "gemini",
+    "github-copilot",
     "google-translate",
     "h2o-ai",
+    "huggingchat",
     "languagetool",
     "perplexity"
   ],
@@ -74,6 +77,30 @@
       "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
       "date": "2026-12-04",
       "sha256": "da3e46471c3ed01b35d8db08efbdfaa008493e9da2849d0d6e618cb9de604006"
+    },
+    "continue": {
+      "source": "https://github.com/continuedev/continue/blob/main/docs/images/chat-quick-start.gif",
+      "author": "Continue Dev, Inc.",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/continuedev/continue/blob/main/LICENSE",
+      "date": "2026-12-05",
+      "sha256": "db5ab135fc088e6f6870409bee15117b8e9e18cf694a0d9a691d5610e595058b"
+    },
+    "github-copilot": {
+      "source": "https://github.com/github/docs/blob/main/assets/images/help/copilot/ask-mode-selection.png",
+      "author": "GitHub Docs contributors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "date": "2026-12-05",
+      "sha256": "64c24bd5f5821b50d7e415db63a34e7c2cc3eca86271c1498d20c6978727fa92"
+    },
+    "huggingchat": {
+      "source": "https://huggingface.co/datasets/huggingface/documentation-images/blob/main/chat-ui/websearch-light.png",
+      "author": "Hugging Face",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "date": "2026-12-05",
+      "sha256": "dcd719508f4d404ef0eef384d60d683ad7121b6bad7b4738757fef76cfb0f28b"
     }
   },
   "logos": {
@@ -81,7 +108,7 @@
     "adobe-firefly": "https://firefly.adobe.com/releases/f580f5f3c642d66aa8b332805384dcf384ba7227/assets/fi_touch_icon_80-CYMZMllL.png",
     "fliki": "https://cdn.fliki.ai/public/favicon/favicon-32x32.png?v=0.1",
     "cursor": "https://cursor.com/marketing-static/favicon-light.ico",
-    "continue": "https://continue.dev/favicon.png",
+    "continue": "https://raw.githubusercontent.com/continuedev/continue/main/extensions/vscode/media/icon.png",
     "bolt": "https://bolt.new/static/favicon.svg",
     "writesonic": "https://writesonic.com/icon.svg?icon.0hdydehcy1ouj.svg",
     "sudowrite": "https://framerusercontent.com/images/5P8G75bSTVJjQUUwQiqbW3rrU74.png",
