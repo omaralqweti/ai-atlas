@@ -1,5 +1,27 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Atlas Studio</title><style>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!-- atlas-metadata:start -->
+<title>AI Atlas | استوديو أطلس 2</title>
+<meta name="description" content="افتح مساحة عمل AI Atlas Studio 2 لمشاريعك وملاحظاتك.">
+<meta name="application-name" content="AI Atlas">
+<link rel="icon" href="https://omaralqweti.github.io/ai-atlas/assets/atlas-icon.png" type="image/png">
+<link rel="canonical" href="https://omaralqweti.github.io/ai-atlas/studio-v3.html">
+<meta property="og:site_name" content="AI Atlas">
+<meta property="og:title" content="AI Atlas | استوديو أطلس 2">
+<meta property="og:description" content="افتح مساحة عمل AI Atlas Studio 2 لمشاريعك وملاحظاتك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omaralqweti.github.io/ai-atlas/studio-v3.html">
+<meta property="og:locale" content="ar_OM">
+<meta property="og:image" content="https://omaralqweti.github.io/ai-atlas/assets/atlas-social.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار AI ATLAS فوق سماء نجمية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Atlas | استوديو أطلس 2">
+<meta name="twitter:description" content="افتح مساحة عمل AI Atlas Studio 2 لمشاريعك وملاحظاتك.">
+<meta name="twitter:image" content="https://omaralqweti.github.io/ai-atlas/assets/atlas-social.jpg">
+<meta name="twitter:image:alt" content="شعار AI ATLAS فوق سماء نجمية">
+<!-- atlas-metadata:end --><style>
 :root{color-scheme:dark;--bg:#09131f;--panel:#142637;--accent:#64e6ce;--text:#edf5ff;--muted:#aabbd0;--line:#30465a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#16443e,var(--bg) 55%);color:var(--text);font:16px system-ui,sans-serif}header,main{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:var(--accent)}h1{font-size:clamp(28px,5vw,48px);margin:8px 0}h2{font-size:22px}p,small{color:var(--muted);line-height:1.7}section,article{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}label{display:block;margin:12px 0 5px}input,textarea,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}input:not([type=checkbox]),textarea,select{width:100%}button{cursor:pointer}button.primary{background:var(--accent);color:#092820;font-weight:700;border:0}button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}progress{width:100%;accent-color:var(--accent)}li{margin:10px 0}textarea{resize:vertical}#status{min-height:1.5em}button{margin-block:6px}footer{text-align:center;padding:24px;color:var(--muted)}
 </style></head><body><header><strong>✦ AI ATLAS STUDIO</strong><a href="./">العودة إلى دليل الأدوات</a></header><main><section><small>مساحة عملك الشخصية</small><h1>حوّل فكرتك إلى مشروع</h1><p>حدد هدفك واحصل على خطة عملية وأدوات مقترحة وأوامر جاهزة.</p><form id="planner"><label for="goal">ماذا تريد أن تنجز؟</label><textarea id="goal" required maxlength="500" rows="3" placeholder="مثال: إنشاء موقع إلكتروني للتعريف بمشروعي"></textarea><label for="field">مجال المشروع</label><select id="field"></select><button class="primary" type="submit">إنشاء خطة المشروع ✦</button></form><p id="status" role="status"></p><div id="result"></div></section><div class="grid"><section><h2>مشاريعي</h2><p id="cloudStatus" role="status">جارٍ التحقق من الحساب…</p><div class="bar"><a href="./">تسجيل الدخول من الموقع الرئيسي</a><button id="syncCloud" type="button">تحديث المشاريع</button></div><div id="projects"></div></section><section><h2>مولد البرومبتات</h2><label for="task">المهمة</label><textarea id="task" rows="3" maxlength="1000"></textarea><label for="tone">أسلوب الإجابة</label><select id="tone"><option>شرح مبسط</option><option>احترافي مفصل</option><option>مختصر وعملي</option></select><button id="generate" class="primary">توليد البرومبت</button><textarea id="prompt" rows="8" aria-label="البرومبت الناتج"></textarea><button id="copy">نسخ البرومبت</button><p id="copyStatus" role="status"></p></section></div><section><h2>حاسبة الاشتراكات</h2><p>أدخل أسعار اشتراكاتك بالدولار يدويًا؛ لا يتم جلب الأسعار مباشرة.</p><div id="costs"></div><button id="addCost">+ إضافة اشتراك</button><p id="total" aria-live="polite"></p></section></main><footer>AI Atlas Studio · Cloud Edition V2</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script>
 'use strict';
