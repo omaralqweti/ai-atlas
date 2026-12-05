@@ -182,17 +182,35 @@ const studioWorkspace = (() => {
     projectSearch.setAttribute('aria-label', placeholder);
     state.setAttribute('aria-label', tr('حالة المشروع', 'Project status'));
     state.replaceChildren(new Option(tr('جميع المشاريع', 'All projects'), ''),
-      new Option(tr('قيد العمل', 'In progress'), 'active'), new Option(tr('مكتملة', 'Completed'), 'complete'));
+      new Option(tr('قيد العمل', 'In progress'), 'active'), new Option(tr('مكتملة', 'Completed'), 'complete'),
+      new Option(tr('متأخرة', 'Overdue'), 'overdue'), new Option(tr('تستحق خلال 7 أيام', 'Due within 7 days'), 'soon'));
     state.value = previous;
     projectSearch.oninput = state.onchange = renderProjects;
+  }
+
+  function deadlineStatus(project) {
+    if (percent(project) === 100 || typeof project.deadline !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(project.deadline)) return '';
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = (Date.parse(project.deadline) - today) / 86400000;
+    return days < 0 ? 'overdue' : days <= 7 ? 'soon' : '';
+  }
+
+  function deadlineText(project) {
+    const state = deadlineStatus(project);
+    if (state === 'overdue') return tr('متأخر · ', 'Overdue · ');
+    if (state === 'soon') return tr('يستحق خلال 7 أيام · ', 'Due within 7 days · ');
+    return '';
   }
 
   function matches(project) {
     const query = $('project-search').value.trim().toLowerCase();
     const state = $('project-state').value;
     const finished = percent(project) === 100;
-    return (!state || (state === 'complete' ? finished : !finished)) &&
-      (!query || [project.goal, ...project.steps].join(' ').toLowerCase().includes(query));
+    const match = !state || (state === 'complete' && finished) ||
+      (state === 'active' && !finished) || state === deadlineStatus(project);
+    return match && (!query || [project.goal, ...project.steps].join(' ').toLowerCase().includes(query));
   }
 
   function toolLinks(project) {
@@ -208,5 +226,5 @@ const studioWorkspace = (() => {
     return list;
   }
 
-  return { notes, renderInbox, renderPrompts, filters, matches, toolLinks };
+  return { notes, renderInbox, renderPrompts, filters, matches, toolLinks, deadlineText };
 })();

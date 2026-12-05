@@ -87,3 +87,8 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Chromium checked role discovery, addition dates with a Supabase fixture, workflows, budget gaps, alternatives, personalized history and reset, collection sharing, sign-in UI, comparison, tool page and responsive layout. Exact-name search does not request the model worker. The bilingual generator, link and preview audits passed.
 - Reviewed the checked-in admin policy migration and private helper. Live RLS, sign-in transactions and real semantic inference were not exercised. No live data or policies changed.
 - Remaining V4 work includes review moderation and Studio extensions, global trending with an audited data source, login and recovery end-to-end testing, additional Arabic coverage, and real-model quality and performance benchmarks.
+
+## V4 phase 2
+
+- Studio shows and filters actionable deadlines, with local-date handling and separate completed tasks. Community can sort the loaded feed by date or rating. Rating summaries only use valid approved records and display the sample count. Superseded responses are ignored and pending previews are cleared when the account changes.
+- Chromium tested overdue, due-today and completed filters, anonymous pending exclusion, review sorting and rating counts using local fixtures. Account email delivery, production-authenticated moderation, real semantic benchmarks and a source for global trending still require verification. Supabase policies and live data were not modified.
