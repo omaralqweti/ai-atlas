@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { atlasPricing } = require('../../catalog-facts.js');
 const tools = require('../../tools.json');
+const { guides, sources } = require('./growth-guides.cjs');
 const previews = require('../../assets/previews/manifest.json');
 
 const root = path.resolve(__dirname, '../..');
@@ -92,7 +93,7 @@ ${tags('twitter', { card: 'summary_large_image', title, description, image: bran
 const jsonLd = data => '<script type="application/ld+json">' +
   JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
 
-const homeDescription = 'دليل عربي وإنجليزي لاكتشاف أدوات الذكاء الاصطناعي ومقارنة الخطط وبناء مسارات العمل.';
+const homeDescription = 'اكتشف أدوات الذكاء الاصطناعي المجانية للطلاب والبرمجة والتصميم. قارن الخطط واقرأ أدلة عملية بالعربية والإنجليزية.';
 const publicPages = [
   ['index.html', '', 'دليل أدوات الذكاء الاصطناعي', homeDescription],
   ['community.html', 'community.html', 'مجتمع أطلس', 'شارك الاقتراحات والبلاغات وتصفّح مجتمع AI Atlas.'],
@@ -180,6 +181,34 @@ ${related.length ? '<section><h2>' + (ar ? 'أدوات مشابهة' : 'Similar 
         description, content, { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.name,
           url: origin + address, sameAs: tool.url, description, applicationCategory: tool.category, inLanguage: lang }));
     }
+  }
+}
+
+for (const lang of languages) {
+  const ar = lang === 'ar';
+  const l = ar ? 0 : 1;
+  for (const [id, guide] of Object.entries(guides)) {
+    const address = lang + '/guides/' + id + '/';
+    const picks = guide.picks.map(([toolId, ...notes]) => {
+      const tool = tools.find(entry => entry.id === toolId);
+      if (!tool) throw new Error('Unknown guide tool: ' + toolId);
+      const source = sources[toolId] ?? atlasPricing[toolId]?.[1];
+      return anchor('../../tools/' + tool.id + '/', tool.name) + ' — ' + encode(notes[l]) +
+        (source ? ' · ' + anchor(source, ar ? 'المصدر الرسمي' : 'Official source') : '');
+    });
+    const comparison = '../../../?c=' + guide.picks.map(([toolId]) => toolId).join(',') + '&lang=' + lang;
+    const advisor = '../../../?advisor=1&lang=' + lang;
+    const related = Object.entries(guides).filter(([other]) => other !== id)
+      .map(([other, item]) => anchor('../' + other + '/', item.title[l]));
+    const content = `<h1>${encode(guide.title[l])}</h1><p>${encode(guide.intro[l])}</p>
+<section><h2>${ar ? 'ماذا تختار؟' : 'Which tool should you choose?'}</h2>${list(picks)}</section>
+<section><h2>${ar ? 'جرّب بنفسك' : 'Try it yourself'}</h2><p>${encode(guide.trial[l])}</p></section>
+<p>${anchor(comparison, ar ? 'قارن الأدوات' : 'Compare these tools')} · ${anchor(advisor, ar ? 'افتح مستشار أطلس' : 'Open Atlas Advisor')}</p>
+<section><h2>${ar ? 'أدلة ذات صلة' : 'Related guides'}</h2>${list(related)}</section>`;
+    const alternate = (ar ? 'en' : 'ar') + '/guides/' + id + '/';
+    generated.set(address + 'index.html', page(lang, address, alternate, guide.title[l], guide.intro[l],
+      content, { '@context': 'https://schema.org', '@type': 'WebPage', name: guide.title[l],
+        description: guide.intro[l], url: origin + address, inLanguage: lang }));
   }
 }
 

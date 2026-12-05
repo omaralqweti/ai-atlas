@@ -1282,6 +1282,10 @@ const cloudDirectoryReady = initSupabase();
     } else if (requested) {
       const selected = tools.find(tool => tool.id === requested);
       if (selected) details(selected);
+    } else if (params.get('advisor') === '1') {
+      if (params.get('lang') === 'en' || params.get('lang') === 'ar') ar = params.get('lang') === 'ar';
+      labels();
+      $('recommend').click();
     }
   } catch {
     $('status').textContent = t('تعذر تحميل الدليل.', 'Unable to load the directory.');
