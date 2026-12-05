@@ -879,3 +879,27 @@ body.light #grid .logo { color: #54697b; }
 
 .atlas-discovery-actions { margin-block: 1rem; }
 .atlas-discovery-actions button { min-height: 44px; }
+
+.atlas-hero { border: 1px solid #74dec332; }
+.atlas-jump { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1rem; }
+.atlas-jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: .85rem;
+  border: 1px solid var(--line); border-radius: 1.5rem; text-decoration: none; color: var(--text);
+}
+.atlas-jump a:focus-visible, .atlas-advanced summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.atlas-path-grid .atlas-path { border-inline-start: 3px solid var(--accent); min-height: 5rem; }
+.atlas-path-grid .atlas-path[data-path=video], .atlas-path-grid .atlas-path[data-path=slides] { border-inline-start-color: #ac87f4; }
+.atlas-path-grid .atlas-path[data-path=marketing], .atlas-path-grid .atlas-path[data-path=research] { border-inline-start-color: #70a9f1; }
+.atlas-advanced { margin-block: 1rem; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: .85rem; }
+.atlas-advanced summary { cursor: pointer; min-height: 32px; font-weight: 700; }
+.atlas-advanced-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .65rem; }
+.atlas-advanced-grid label { display: grid; gap: .3rem; min-width: 0; }
+.atlas-advanced-grid select { width: 100%; min-height: 44px; }
+.atlas-advanced p { color: var(--muted); }
+.atlas-tool-preview, .atlas-art { background-color: var(--panel); }
+#grid .atlas-tool-v2:focus-within { border-color: var(--tool-color); }
+@media (max-width: 520px) {
+  .atlas-jump a { font-size: .88rem; }
+  .atlas-hero .atlas-hero-studio { margin-block-start: .45rem; }
+  #grid .atlas-tool-cover.has-preview { gap: 10px; }
+}
