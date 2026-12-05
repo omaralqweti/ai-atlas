@@ -139,3 +139,13 @@ The 95 pre-audit WebP files were restored to scratch for review from commit `7cc
 The six attributed previews were kept. Aider and H2O Flow now use official source-repository screenshots under Apache-2.0. They were resized, padded and converted to WebP. Their manifest dates record this review. The [Apache-2.0 license](assets/previews/LICENSE-APACHE-2.0.txt) is included. The resulting directory has eight interface previews and 110 covers.
 
 Product-site icons take priority. The previous lazy favicon lookup returns for other tools, with the official site favicon as a fallback. The Atlas mark remains if those sources fail. No external icon binaries are copied into this repository.
+
+## Real Previews Restoration
+
+The 95 IDs from the historical manifest at `7cc94b4` were recovered for review. Three of those tools now display replacement images from their publishers instead of reusing unattributed captures.
+
+- Continue uses a still from the extension's official editor demonstration under Apache-2.0. Its icon is linked from the official VS Code extension source.
+- GitHub Copilot uses the Ask-mode interface from GitHub Docs under CC BY 4.0.
+- HuggingChat uses the Web Search interface from Hugging Face's documentation dataset. The adapted WebP retains CC BY-NC-SA 4.0 and is intended for this free, noncommercial directory. This screenshot depicts an earlier version of the interface.
+
+The previews retain the full source frame and use proportional resizing, padding and WebP compression. The manifest and tool details link to the sources and licenses. The directory now has 11 real previews and 107 covers. The rows and names above record the earlier audit. The manifest is the current inventory. The remaining historical captures still lack sufficient evidence for reuse or do not show an appropriate interface.

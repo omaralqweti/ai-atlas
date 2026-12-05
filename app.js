@@ -23,7 +23,7 @@ let previewCredits = {};
 let officialIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-2', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-3', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
@@ -182,7 +182,7 @@ function details(tool) {
     image.loading = 'lazy';
     image.decoding = 'async';
     image.src = new URL(
-      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-2`,
+      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-3`,
       document.baseURI
     ).href;
     const zoom = button(t('تكبير الواجهة ⤢', 'Enlarge preview ⤢'), () => {
@@ -423,7 +423,7 @@ function createToolCard(tool) {
       previewIds.delete(tool.id);
       preview.replaceWith(atlasCoverArt(tool));
     };
-    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-2`;
+    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-3`;
     cover.append(preview);
   } else {
     cover.append(atlasCoverArt(tool));
