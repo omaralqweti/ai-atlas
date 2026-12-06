@@ -385,7 +385,7 @@ export function localLab() {
       stop();
       status.textContent = t('تعذّر تشغيل النموذج على هذا الجهاز أو الاتصال.', 'The model could not run on this device or connection.');
     };
-    try { worker = new Worker(new URL('./search-worker.js?v=10', import.meta.url), { type: 'module' }); }
+    try { worker = new Worker(new URL('./search-worker.js?v=10.2', import.meta.url), { type: 'module' }); }
     catch { failed(); return; }
     worker.onerror = failed;
     timer = setTimeout(failed, 180000);

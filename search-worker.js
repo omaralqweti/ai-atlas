@@ -16,7 +16,7 @@ const database = new Promise(resolve => {
 });
 
 async function embed(inputs, onProgress) {
-  extractor ??= import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2')
+  extractor ??= import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js')
     .then(({ pipeline, env }) => {
       env.allowLocalModels = false;
       env.useBrowserCache = true;
@@ -87,7 +87,7 @@ self.onmessage = ({ data }) => {
         postMessage({ progress: Math.round(event.loaded / event.total * 100), file: event.file });
       }
     }).then(([a,b]) => {
-      postMessage({ similarity: a.reduce((sum, n, i) => sum + n * b[i], 0) });
+      postMessage({ similarity: Math.max(-1, Math.min(1, a.reduce((sum, n, i) => sum + n * b[i], 0))) });
     }).catch(() => postMessage({ failed: true }));
     return;
   }
