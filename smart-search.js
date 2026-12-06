@@ -3,7 +3,6 @@
   'use strict';
 
   const search = $('search');
-  const basicScore = atlasScoreV3;
   const workerUrl = new URL('./search-worker.js?v=11', document.currentScript.src);
   const suggestions = document.createElement('datalist');
   suggestions.id = 'atlas-search-suggestions';
@@ -15,39 +14,19 @@
   let timeout;
   let idle;
   let retryAt = 0;
-  let requireFree = false;
   let requestId = 0;
-  let scoreQuery = '';
-  let scores = new Map();
+  let catalog;
+  let passages;
+  let active;
+  const results = new Map();
 
   function describeTool(tool) {
-    return [
-      tool.name,
-      tool.category,
-      tool.category_ar,
-      tool.focus,
-      toolFocus.get(tool.focus),
-      tool.description_ar,
+    return atlasSemanticLanguage.passage([
+      tool.name, tool.category, tool.category_ar, tool.focus,
+      tool.focus_ar || toolFocus.get(tool.focus), tool.description_ar, tool.description_en,
       ...(featuredTools[tool.id] || []),
-      ...taskTags(tool).flatMap(
-        row => row.slice(0, 2)
-      )
-    ].filter(Boolean).join(' | ');
-  }
-
-  function finish({ id, scores: ranked }) {
-    if (id !== requestId) return;
-    clearTimeout(timeout);
-    window.atlasLoading?.(false);
-    if (!ranked) {
-      retryAt = Date.now() + 120000;
-      releaseWorker();
-      return;
-    }
-    if (scoreQuery !== search.value.trim()) return;
-    idle = setTimeout(releaseWorker, 45000);
-    scores = new Map(ranked);
-    refreshDirectoryRanking();
+      ...taskTags(tool).flatMap(row => row.slice(0, 2))
+    ].filter(Boolean).join(' | '), tool.category);
   }
 
   function releaseWorker() {
@@ -55,67 +34,85 @@
     worker = null;
   }
 
-  function stopWorker() {
-    releaseWorker();
-    finish({ id: requestId });
-  }
-
-  atlasScoreV3 = (tool, query) => {
-    const basic = basicScore(tool, query);
-    if (query === scoreQuery && requireFree && verifiedPrice(tool)?.[3] !== true) return 0;
-    const semantic = query === scoreQuery ? scores.get(tool.id) : undefined;
-    return atlasIntelligence.signal(basic, semantic);
-  };
-
-  function updateSearch() {
+  function cancel() {
     clearTimeout(timer);
     clearTimeout(timeout);
-    clearTimeout(idle);
-    const id = ++requestId;
-    const query = search.value.trim();
-    scores = new Map();
-    scoreQuery = query;
-    requireFree = atlasFreeIntent(query);
-    worker?.postMessage({ id });
+    worker?.postMessage({ id: ++requestId });
+    active = null;
     window.atlasLoading?.(false);
-    refreshDirectoryRanking();
+    clearTimeout(idle);
+    idle = setTimeout(releaseWorker, 45000);
+  }
 
-    const prefix = atlasNormalizeV3(query);
-    const matches = prefix ? tools.filter(tool => atlasNormalizeV3(tool.name).startsWith(prefix)) : [];
-    suggestions.replaceChildren(...matches.slice(0, 6).map(tool => new Option(tool.name)));
-    const exactName = matches.some(tool => atlasNormalizeV3(tool.name) === prefix);
-    if (preferences.get('atlas-semantic-enabled') !== '1' || exactName || query.length < 3 || !tools.length || Date.now() < retryAt || navigator.connection?.saveData ||
+  function stopWorker() {
+    cancel();
+    releaseWorker();
+    retryAt = Date.now() + 120000;
+  }
+
+  semanticValue = (tool, query) => catalog === tools ? results.get(query)?.get(tool.id) : undefined;
+
+  enhanceRanking = (query, redraw, fromSearch = false) => {
+    const normalized = atlasNormalizeV3(query);
+    if (preferences.get('atlas-semantic-enabled') !== '1' || query.length < 3 || !tools.length ||
+        Date.now() < retryAt || navigator.connection?.saveData ||
         /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '') ||
-        navigator.onLine === false || typeof Worker !== 'function') {
-      idle = setTimeout(releaseWorker, 45000);
-      return;
+        navigator.onLine === false || typeof Worker !== 'function' ||
+        tools.some(tool => atlasNormalizeV3(tool.name) === normalized)) return;
+    if (catalog !== tools) {
+      catalog = tools;
+      passages = tools.map(tool => [tool.id, describeTool(tool)]);
+      results.clear();
     }
-
+    if (results.has(query)) return;
+    cancel();
+    clearTimeout(idle);
+    const id = requestId;
+    const pending = { id, query, catalog, redraw, fromSearch };
+    active = pending;
     timer = setTimeout(() => {
+      if (active !== pending) return;
       try {
         if (!worker) {
           worker = new Worker(workerUrl, { type: 'module' });
           worker.onmessage = ({ data }) => {
-            if (!data.stage) return finish(data);
-            if (data.id === requestId) window.atlasLoading?.(true, data.stage);
+            if (!active || data.id !== active.id) return;
+            if (data.stage) {
+              if (active.fromSearch) window.atlasLoading?.(true, data.stage);
+              return;
+            }
+            const complete = active;
+            cancel();
+            if (!data.scores) { stopWorker(); return; }
+            if (tools !== complete.catalog) return;
+            if (results.size >= 8) results.delete(results.keys().next().value);
+            results.set(complete.query, new Map(data.scores));
+            complete.redraw();
           };
           worker.onerror = stopWorker;
         }
-        window.atlasLoading?.(true);
-        timeout = setTimeout(stopWorker, 45000);
-        worker.postMessage({
-          id, query: atlasSemanticLanguage.query(query),
-          catalog: tools.map(tool => [tool.id, atlasSemanticLanguage.passage(describeTool(tool), tool.category)])
-        });
+        if (fromSearch) window.atlasLoading?.(true);
+        timeout = setTimeout(stopWorker, 120000);
+        worker.postMessage({ id, query: atlasSemanticLanguage.query(query), catalog: passages });
       } catch {
         stopWorker();
       }
-    }, 450);
+    }, fromSearch ? 450 : 0);
+  };
+
+  function updateSearch() {
+    cancel();
+    const query = search.value.trim();
+    refreshDirectoryRanking();
+    const prefix = atlasNormalizeV3(query);
+    const matches = prefix ? tools.filter(tool => atlasNormalizeV3(tool.name).startsWith(prefix)) : [];
+    suggestions.replaceChildren(...matches.slice(0, 6).map(tool => new Option(tool.name)));
+    enhanceRanking(query, () => {
+      if (search.value.trim() === query) refreshDirectoryRanking();
+    }, true);
   }
 
-  const semanticToggle = el('button');
-  semanticToggle.type = 'button';
-  semanticToggle.className = 'atlas-semantic-toggle';
+  const semanticToggle = $('atlas-semantic-toggle');
   function semanticLabel() {
     const enabled = preferences.get('atlas-semantic-enabled') === '1';
     semanticToggle.setAttribute('aria-pressed', String(enabled));
@@ -125,11 +122,10 @@
   semanticToggle.onclick = () => {
     const enabled = preferences.get('atlas-semantic-enabled') === '1';
     preferences.set('atlas-semantic-enabled', enabled ? '0' : '1');
-    if (enabled) releaseWorker();
+    if (enabled) { results.clear(); cancel(); releaseWorker(); }
     semanticLabel();
     updateSearch();
   };
-  search.closest('.atlas-search').after(semanticToggle);
   semanticLabel();
 
   search.oninput = updateSearch;

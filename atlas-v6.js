@@ -26,12 +26,9 @@ export function mission(initialGoal = '') {
     event.preventDefault();
     const query = goal.value.trim();
     if (!query) return goal.focus();
-    const cap = budget.value === '' ? Infinity : budget.valueAsNumber;
-    const free = cap === 0 || atlasFreeIntent(query);
-    const fits = tool => {
-      const price = verifiedPrice(tool);
-      return cap === Infinity || price?.[3] || (price && Number(price[0]) <= cap);
-    };
+    const requirements = directoryRequirements(query, { cap: budget.value === '' ? undefined : budget.valueAsNumber });
+    const free = requirements.free;
+    const fits = tool => !needsEvidence(requirements) || atlasIntelligence.fits(directoryGraph().nodes.get(tool.id), requirements);
     // Rank without a budget first to preserve intent when pricing is missing.
     const plan = atlasExperience.plan(query, '', free, rankAdvisor(query, '', false), fits);
     output.replaceChildren();
@@ -322,15 +319,18 @@ export function agent() {
       return offer('راجعها في مسار عمل جديد', 'Review in a new workflow', () => flowBuilder.open({ title: query.slice(0,120),
         steps: named.slice(0,12).map(tool => ({ title: tool.name, category: tool.category, tool: tool.id, done: false })) }));
     }
-    const platform = /android|اندرويد|أندرويد/i.test(query) ? 'android' :
-      /iphone|ipad|آيفون|ايفون|آيباد/i.test(query) ? 'ios' : /\bweb\b|المتصفح/i.test(query) ? 'web' : '';
-    const rows = rankAdvisor(query, '', atlasFreeIntent(query), tool =>
-      !platform || directoryGraph().nodes.get(tool.id)?.evidence?.platforms.includes(platform));
-    if (!rows.length) result.append(el('p', t('لم أجد مطابقة موثّقة. جرّب ذكر المهمة أو اسم الأداة.', 'No documented match. Try naming the task or tool.')));
-    for (const row of rows) {
-      result.append(button(row.tool.name, () => details(row.tool)),
-        el('p', (row.matches.join(' · ') || cat(row.tool)) + ' · ' + priceSummary(row.tool)));
-    }
+    const drawMatches = () => {
+      if (!form.isConnected || !$('modal').open || input.value.trim() !== query) return;
+      result.replaceChildren();
+      const rows = rankAdvisor(query, '', false);
+      if (!rows.length) result.append(el('p', t('لم أجد مطابقة موثّقة. جرّب ذكر المهمة أو اسم الأداة.', 'No documented match. Try naming the task or tool.')));
+      for (const row of rows) {
+        result.append(button(row.tool.name, () => details(row.tool)),
+          el('p', (row.matches.join(' · ') || cat(row.tool)) + ' · ' + priceSummary(row.tool)));
+      }
+    };
+    drawMatches();
+    enhanceRanking(query, drawMatches);
   };
   show(el('h2', 'Atlas Agent'), el('p', t('مساعد محلي يستخدم قواعد وبيانات الدليل. راجع الإجراء واضغط لتنفيذه.',
     'A local assistant using rules and catalog evidence. Review an action and select it to run it.')), form, result);

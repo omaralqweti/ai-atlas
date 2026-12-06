@@ -47,3 +47,20 @@ test('release catalog survives live refresh without resurrecting deleted legacy 
   const duplicate = engine.mergeCatalog([ollama], [{ ...ollama, id: 'live-ollama' }]);
   assert.deepEqual(duplicate.map(tool => tool.id), ['live-ollama']);
 });
+
+test('one evidence policy applies to Gulf free requests, numeric caps and platform constraints', () => {
+  assert.equal(engine.intent('I need a tool for my science project'), 'find');
+  assert.equal(engine.intent('Find a free plan for video editing'), 'find');
+  assert.equal(engine.constraints('أبي أسوي فيديو بدون ما أدفع').free, true);
+  assert.equal(engine.constraints('أحتاج أداة مجانًا للدراسة').free, true);
+  assert.equal(engine.constraints('أداة لأندرويد تحت ٢٠٫٥٠ دولار').cap, 20.5);
+  assert.deepEqual(engine.constraints('Free tool for iPhone with Arabic support'), {
+    free: true, cap: Infinity, platform: 'ios', arabic: true
+  });
+  assert.equal(engine.constraints('Budget $48 per year').cap, Infinity);
+  const requirements = engine.constraints('Create a design on Android for under $10');
+  assert.equal(engine.fits({ price: ['8', '', '', false], evidence: { platforms: ['android'] } }, requirements), true);
+  assert.equal(engine.fits({ evidence: { platforms: ['android'] } }, requirements), false);
+  assert.equal(engine.fits({ price: ['8', '', '', false] }, requirements), false);
+  assert.equal(engine.fits({ price: ['50', '', '', true], evidence: { platforms: ['android'] } }, requirements), true);
+});

@@ -15,7 +15,7 @@ Status reflects evidence available in this repository and verified browser runs.
 |---|---|---|
 | 01 Audit | Partial. Base status, visual inventory, generated-directory and link checks | Full feature-by-feature audit |
 | 02 Architecture | Partial. Shared atlas-intelligence graph and lazy atlas-v6 module | Common state, cache and events |
-| 03 AI Core | Partial. Lexical fallback, multilingual WASM worker and graph | Unified intent benchmark, WebGPU and memory |
+| 03 AI Core | Partial. One lexical/hybrid path and documented constraints across Search, Advisor and Agent. Browser diagnostic uses the existing 50-query corpus | Expand tricky-query coverage, evaluate WebGPU and benchmark memory |
 | 04 Local AI Lab | Partial. Published V10.2 E5 returned 0.954 after downloading the original weights. Browser test on the follow-up exercised both models and all five lab tasks with real downloads | More languages, more task types, and broader inference evaluation |
 | 05 Agent | Partial. V7 commands and confirmed favorites, V7 browser smoke | Optional history and import/export |
 | 06 Workflows | Partial. V10 JSON draft import tested offline, task board joins existing editor | Dependency graph and pointer/touch reorder verification |
