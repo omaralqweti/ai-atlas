@@ -60,14 +60,37 @@ const atlasIntelligence = (() => {
     return { nodes, categories, related };
   }
 
+  function constraints(query) {
+    const text = String(query).normalize('NFKC').toLowerCase()
+      .replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[٠-٩۰-۹]/gu, digit => String(digit.charCodeAt(0) % 16))
+      .replace(/٫/g, '.');
+    const free = /مجان(?:ي|ا)|بدون (?:دفع|فلوس|اشتراك|ما ادفع)|(?:ببلاش|بلاش|بلا فلوس)|ما (?:ودي|ابغي|اريد) ادفع|\bfree\b|without paying|no cost/u.test(text);
+    const currency = /(?:\$\s*(\d+(?:\.\d{1,2})?)|(\d+(?:\.\d{1,2})?)\s*(?:usd\b|dollars?\b|دولار))/u.exec(text);
+    const amount = currency && !/per year|annual(?:ly)?|سنويا|السنه/u.test(text) ? Number(currency[1] ?? currency[2]) : Infinity;
+    const platform = /android|اندرويد/u.test(text) ? 'android' :
+      /iphone|ipad|ايفون|ايباد/u.test(text) ? 'ios' : /\bbrowser\b|on (?:the )?web\b|المتصفح/u.test(text) ? 'web' : '';
+    const arabic = /(?:يدعم|تدعم|دعم)\s+(?:اللغه\s+)?العربيه|\barabic (?:support|interface)\b|\bsupports? arabic\b/u.test(text);
+    return { free: free || amount === 0, cap: amount, platform, arabic };
+  }
+
+  function fits(node, requirements) {
+    const { price, evidence } = node ?? {};
+    const { free, cap, platform, arabic } = requirements;
+    if (free || Number(cap) === 0) {
+      if (price?.[3] !== true) return false;
+    } else if (Number.isFinite(cap) && price?.[3] !== true &&
+             !(Number.isFinite(Number(price?.[0])) && Number(price[0]) <= cap)) return false;
+    return (!platform || Boolean(evidence?.platforms?.includes(platform))) && (!arabic || Boolean(evidence?.language));
+  }
+
   function intent(query) {
     const text = query.trim().toLowerCase().replace(/[أإآ]/g, 'ا');
     if (/قارن|مقارنه|مقارنة|\bcompare\b|\bversus\b/.test(text)) return 'compare';
     if (/بديل|بدائل|\balternative(s)?\b/.test(text)) return 'alternatives';
     if (/برومبت|\bprompt\b/.test(text)) return 'prompt';
     if (/مفضل|\bfavou?rite(s)?\b/.test(text)) return 'favorite';
-    if (/خطة|خطه|\bworkflow\b|\bplan\b/.test(text)) return 'mission';
-    if (/احفظ|مشروعي|\b(save|project)\b/.test(text)) return 'project';
+    if (/خطة|خطه|\bworkflow\b|\bproject plan\b|\bplan (?:a|my|the|how)\b/.test(text)) return 'mission';
+    if (/احفظ|(?:ضيف|ضف|اضافه).*مشروعي|\bsave\b|\badd\b.*\b(?:my|the) project\b/.test(text)) return 'project';
     return 'find';
   }
 
@@ -83,7 +106,7 @@ const atlasIntelligence = (() => {
     return keyword + Math.max(0, ((semantic ?? 0) - .82) * 125);
   }
 
-  return { graph, intent, named, signal, mergeCatalog };
+  return { graph, intent, named, signal, mergeCatalog, constraints, fits };
 })();
 
 if (typeof module !== 'undefined') module.exports = atlasIntelligence;

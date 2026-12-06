@@ -170,3 +170,5 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 
 - B: Added 38 bilingual entries from official project repositories, bringing the directory to 156 tools and 344 generated bilingual pages. The release entries stay visible after a Supabase refresh without copying records into production or restoring deleted legacy entries. Prices not independently checked are displayed as unknown.
 - Added real Buzz and Invoke screenshots with provenance and five publisher icons. Sharp verifies 14 interface previews. The 142 other entries retain labelled illustrations. Prior previews are unchanged.
+
+- A shared ranking path now serves directory search, Advisor and Agent. It uses the same documented free-price, USD cap, Arabic support and platform rules. The existing model worker and catalog vector cache are reused across search surfaces after consent. Synchronous keyword results stay available while a semantic request is pending. English requests containing an incidental “project” or “free plan” route to discovery.

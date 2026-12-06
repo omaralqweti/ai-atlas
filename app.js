@@ -932,18 +932,19 @@ $('recommend').onclick = () => {
     submit.disabled = true;
     result.setAttribute('aria-busy', 'true');
     form.after(loading);
-    const calculate = () => {
+    const term = query.value.trim();
+    const calculate = (refine = false) => {
       try {
-        const freeOnly = free.checked || (cap.value !== '' && Number(cap.value) === 0) || atlasFreeIntent(query.value);
-        const maximum = cap.value === '' ? Infinity : Number(cap.value);
-        const accepts = tool => {
-          if (maximum === Infinity) return true;
-          const price = verifiedPrice(tool);
-          return price?.[3] === true || (price && Number(price[0]) <= maximum);
-        };
-        const results = rankAdvisor(query.value, category.value, freeOnly, accepts);
+        if (!panel.isConnected || !$('modal').open || term !== query.value.trim()) return;
+        const requirements = directoryRequirements(term, { free: free.checked, cap: cap.value === '' ? undefined : cap.valueAsNumber });
+        const freeOnly = requirements.free;
+        const maximum = requirements.cap;
+        const accepts = tool => !needsEvidence(requirements) ||
+          atlasIntelligence.fits(directoryGraph().nodes.get(tool.id), requirements);
+        const results = rankAdvisor(term, category.value, freeOnly, accepts);
+        if (!refine) enhanceRanking(term, () => calculate(true));
         result.replaceChildren();
-        const plan = atlasExperience.plan(query.value, category.value, freeOnly, results, accepts);
+        const plan = atlasExperience.plan(term, category.value, freeOnly, results, accepts);
         if (plan) result.append(atlasExperience.renderPlan(plan));
         if(!results.length){
           result.append(el('p',t('لم نجد مطابقة. جرّب وصفًا أقصر أو اختر مجالًا أوسع.','No matches. Try a shorter task or a broader category.')));
@@ -965,16 +966,22 @@ $('recommend').onclick = () => {
             'جرّب الملف نفسه في أداتين وقارن الإخراج والقيود قبل الاشتراك.',
             'Use the same sample in two tools and compare exports and limits before subscribing.')));
           if(row.matches.length)group.append(el('p',t('كلمات مطابقة','Matched keywords')+' · '+row.matches.join('، ')));
+          const evidence = directoryGraph().nodes.get(row.tool.id)?.evidence;
           const checks = [
-          [t('المهمة', 'Task'), row.matches.length ? true : null],
-          [t('المجال', 'Category'), category.value ? row.tool.category === category.value : null],
-          [t('الميزانية', 'Budget'), maximum !== Infinity || freeOnly ? (price ? (freeOnly ? price[3] === true : accepts(row.tool)) : null) : null]
-        ];
-        const confirmed = checks.filter(([, value]) => value === true).length;
-        group.append(el('small', t('الملاءمة الموثّقة: ', 'Confirmed fit: ') + confirmed + '/' + checks.length +
-          ' · ' + checks.map(([label, value]) => label + ': ' +
-            (value === null ? t('غير محسوم', 'undetermined') : value ? t('مطابق', 'matches') : t('غير مطابق', 'mismatch'))).join(' · ')));
-        group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
+            [t('المهمة', 'Task'), row.matches.length || semanticValue(row.tool, term) > .82 ? true : null],
+            [t('المجال', 'Category'), category.value ? row.tool.category === category.value : null],
+            [t('الميزانية', 'Budget'), maximum !== Infinity || freeOnly ? (price ? (freeOnly ? price[3] === true :
+              atlasIntelligence.fits({ price }, { cap: maximum })) : null) : null],
+            [t('المنصة', 'Platform'), requirements.platform ? Boolean(evidence?.platforms?.includes(requirements.platform)) : null],
+            [t('العربية', 'Arabic'), requirements.arabic ? Boolean(evidence?.language) : null]
+          ];
+          const requested = checks.filter(([label, value], index) => index === 0 || value !== null);
+          const confirmed = requested.filter(([, value]) => value === true).length;
+          group.append(el('small', t('مؤشرات الملاءمة: ', 'Fit signals: ') + confirmed + '/' + requested.length +
+            ' · ' + requested.map(([label, value]) => label + ': ' +
+              (value === null ? t('غير محسوم', 'undetermined') : value ? t('مطابق', 'matches') : t('غير مطابق', 'mismatch'))).join(' · ')));
+          if (evidence?.language && requirements.arabic) group.append(el('small', t(...evidence.language)));
+          group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
           result.append(group);
         }
       } finally {
@@ -984,7 +991,7 @@ $('recommend').onclick = () => {
       }
     };
     // Run immediately in the next task so input feedback stays responsive.
-    setTimeout(calculate, 0);
+    setTimeout(() => calculate(), 0);
   };
   panel.append(el('h2',t('مستشار أطلس','Atlas Advisor')),el('p',t('ترشيح محلي حسب وصف المهمة والمجال والخطط الموثقة.','Local matching by task description, category and verified plans.')),form,result);
   show(panel);
@@ -993,7 +1000,7 @@ $('recommend').onclick = () => {
 let v6Features;
 async function openV6(feature) {
   try {
-    v6Features ??= import('./atlas-v6.js?v=11');
+    v6Features ??= import('./atlas-v6.js?v=11.2');
     await (await v6Features)[feature]();
   } catch {
     v6Features = null;
@@ -1386,9 +1393,16 @@ const cloudDirectoryReady = initSupabase();
 
 // AI ATLAS — SMART SEARCH V3
 
-function atlasFreeIntent(query) {
-  return /مجاني|مجانا|بدون دفع|بدون فلوس|ببلاش|بلاش|بدون اشتراك|بدون ما ادفع|ما اريد ادفع|ما ودي ادفع|ما ابغي ادفع|بلا فلوس|بلاش فلوس|\bfree\b|without paying|no cost/.test(atlasNormalizeV3(query));
+function directoryRequirements(query, options = {}) {
+  const parsed = atlasIntelligence.constraints(query);
+  return { ...parsed, cap: options.cap ?? parsed.cap, free: parsed.free || options.free === true || options.cap === 0 };
 }
+
+const needsEvidence = requirements => requirements.free || Number.isFinite(requirements.cap) ||
+  Boolean(requirements.platform || requirements.arabic);
+let semanticValue = () => undefined;
+let enhanceRanking = () => {};
+
 
 function atlasNormalizeV3(value) {
   return normalizeSearch(String(value || ''))
@@ -1479,10 +1493,10 @@ let atlasScoreV3;
         terms.some(term => text.includes(term))
     ).map(([category]) => category);
 
-    const free = atlasFreeIntent(query);
+    const requirements = directoryRequirements(query);
 
     previousQuery = query;
-    previousIntent = { text, words, categories, free };
+    previousIntent = { text, words, categories, requirements };
     return previousIntent;
   }
 
@@ -1492,7 +1506,8 @@ let atlasScoreV3;
     const info = normalize([
       tool.name,
       tool.focus,
-      toolFocus.get(tool.focus),
+      tool.focus_ar || toolFocus.get(tool.focus),
+      tool.description_en,
       tool.category,
       tool.category_ar,
       tool.description_ar,
@@ -1515,7 +1530,8 @@ let atlasScoreV3;
     let points = 0;
     const price = verifiedPrice(tool);
 
-    if (intent.free && price?.[3] !== true) return { tool, score: 0, matches };
+    if (needsEvidence(intent.requirements) && !atlasIntelligence.fits(directoryGraph().nodes.get(tool.id), intent.requirements))
+      return { tool, score: 0, matches };
     if (intent.text === name) points += 100;
     if (intent.categories.includes('Video') && intent.categories.includes('Images')) {
       if (tool.category === 'Video') points += 40;
@@ -1545,16 +1561,16 @@ let atlasScoreV3;
       }
     }
 
-    if (intent.free && points > 0) points += 20;
+    if (intent.requirements.free && points > 0) points += 20;
 
     if (!intent.words.length &&
         !intent.categories.length) {
-      points = intent.free
+      points = intent.requirements.free
         ? (price?.[3] === true ? 20 : 0)
         : 1;
     }
 
-    return { tool, score: points, matches };
+    return { tool, score: atlasIntelligence.signal(points, semanticValue(tool, query)), matches };
   }
 
   atlasScoreV3 = function(tool, query) {
