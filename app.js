@@ -340,6 +340,7 @@ function render() {
   $('count').textContent = list.length + t(' أداة', ' tools');
   $('compare').textContent = t('مقارنة', 'Compare') + ' (' + chosen.size + ')';
   const grid = $('grid');
+  grid.removeAttribute('aria-busy');
   const more = $('directory-more');
   more.hidden = directoryLimit >= list.length;
   more.textContent = t('عرض أدوات أخرى', 'Show more tools') + ` · ${Math.min(directoryLimit, list.length)} / ${list.length}`;
@@ -887,42 +888,60 @@ $('recommend').onclick = () => {
   level.add(new Option(t('مبتدئ', 'Beginner'), 'beginner'));
   level.add(new Option(t('لدي خبرة', 'Experienced'), 'experienced'));
   form.append(query,category,budget,capLabel,level,submit);
+  const loading = el('p', t('جارٍ إعداد الترشيحات…', 'Preparing recommendations…'));
+  loading.className = 'atlas-advisor-busy';
+  loading.setAttribute('role', 'status');
   form.onsubmit = event => {
     event.preventDefault();
-    const freeOnly = free.checked || (cap.value !== '' && Number(cap.value) === 0) || atlasFreeIntent(query.value);
-    const maximum = cap.value === '' ? Infinity : Number(cap.value);
-    const accepts = tool => {
-      if (maximum === Infinity) return true;
-      const price = verifiedPrice(tool);
-      return price?.[3] === true || (price && Number(price[0]) <= maximum);
+    if (submit.disabled) return;
+    submit.disabled = true;
+    result.setAttribute('aria-busy', 'true');
+    form.after(loading);
+    const calculate = () => {
+      try {
+        const freeOnly = free.checked || (cap.value !== '' && Number(cap.value) === 0) || atlasFreeIntent(query.value);
+        const maximum = cap.value === '' ? Infinity : Number(cap.value);
+        const accepts = tool => {
+          if (maximum === Infinity) return true;
+          const price = verifiedPrice(tool);
+          return price?.[3] === true || (price && Number(price[0]) <= maximum);
+        };
+        const results = rankAdvisor(query.value, category.value, freeOnly, accepts);
+        result.replaceChildren();
+        const plan = atlasExperience.plan(query.value, category.value, freeOnly, results, accepts);
+        if (plan) result.append(atlasExperience.renderPlan(plan));
+        if(!results.length){
+          result.append(el('p',t('لم نجد مطابقة. جرّب وصفًا أقصر أو اختر مجالًا أوسع.','No matches. Try a shorter task or a broader category.')));
+          return;
+        }
+        for(const row of results){
+          const group = el('section');
+          group.className = 'profile-section';
+          group.append(toolTitle('h3',row.tool),el('p',focus(row.tool)),el('p',priceSummary(row.tool)));
+          const price = verifiedPrice(row.tool);
+          if (price?.[5]) group.append(el('p', t(price[5], price[6])));
+          group.append(el('p', t('المجال المطابق', 'Matched category') + ' · ' + cat(row.tool)));
+          const trial = (ar ? workflows : enSteps)[row.tool.category]?.[0];
+          const trialLabel = level.value === 'beginner'
+            ? t('خطوة أولى', 'First step')
+            : t('اختبار ملاءمة الأداة لعملك', 'Validate fit for your workflow');
+          if (level.value === 'beginner' && trial) group.append(el('p', trialLabel + ' · ' + trial));
+          if (level.value === 'experienced') group.append(el('p', trialLabel + ' · ' + t(
+            'جرّب الملف نفسه في أداتين وقارن الإخراج والقيود قبل الاشتراك.',
+            'Use the same sample in two tools and compare exports and limits before subscribing.')));
+          if(row.matches.length)group.append(el('p',t('كلمات مطابقة','Matched keywords')+' · '+row.matches.join('، ')));
+          group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
+          result.append(group);
+        }
+      } finally {
+        loading.remove();
+        result.removeAttribute('aria-busy');
+        submit.disabled = false;
+      }
     };
-    const results = rankAdvisor(query.value, category.value, freeOnly, accepts);
-    result.replaceChildren();
-    const plan = atlasExperience.plan(query.value, category.value, freeOnly, results, accepts);
-    if (plan) result.append(atlasExperience.renderPlan(plan));
-    if(!results.length){
-      result.append(el('p',t('لم نجد مطابقة. جرّب وصفًا أقصر أو اختر مجالًا أوسع.','No matches. Try a shorter task or a broader category.')));
-      return;
-    }
-    for(const row of results){
-      const group = el('section');
-      group.className = 'profile-section';
-      group.append(toolTitle('h3',row.tool),el('p',focus(row.tool)),el('p',priceSummary(row.tool)));
-      const price = verifiedPrice(row.tool);
-      if (price?.[5]) group.append(el('p', t(price[5], price[6])));
-      group.append(el('p', t('المجال المطابق', 'Matched category') + ' · ' + cat(row.tool)));
-      const trial = (ar ? workflows : enSteps)[row.tool.category]?.[0];
-      const trialLabel = level.value === 'beginner'
-        ? t('خطوة أولى', 'First step')
-        : t('اختبار ملاءمة الأداة لعملك', 'Validate fit for your workflow');
-      if (level.value === 'beginner' && trial) group.append(el('p', trialLabel + ' · ' + trial));
-      if (level.value === 'experienced') group.append(el('p', trialLabel + ' · ' + t(
-        'جرّب الملف نفسه في أداتين وقارن الإخراج والقيود قبل الاشتراك.',
-        'Use the same sample in two tools and compare exports and limits before subscribing.')));
-      if(row.matches.length)group.append(el('p',t('كلمات مطابقة','Matched keywords')+' · '+row.matches.join('، ')));
-      group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
-      result.append(group);
-    }
+    // Leave one paint for the loading state while preserving background execution.
+    if (document.hidden) setTimeout(calculate, 0);
+    else requestAnimationFrame(() => setTimeout(calculate, 0));
   };
   panel.append(el('h2',t('مستشار أطلس','Atlas Advisor')),el('p',t('ترشيح محلي حسب وصف المهمة والمجال والخطط الموثقة.','Local matching by task description, category and verified plans.')),form,result);
   show(panel);
@@ -1148,13 +1167,27 @@ $('account').onclick = async () => {
   show(el('h2', t('الحساب', 'Account')), el('p', user.email || t('تم تسجيل الدخول', 'Signed in')),
     button(t('مجموعاتي', 'My collections'), openCollections), saved, studio, signOut, message);
 };
-function showLoading(){const grid=$('grid');grid.replaceChildren();const skeleton=el('p',t('جارٍ تحميل الدليل…','Loading directory…'));skeleton.setAttribute('role','status');skeleton.style.color='var(--muted)';grid.append(skeleton)}
+function showLoading() {
+  if (tools.length) return;
+  const grid = $('grid');
+  const status = el('p', t('جارٍ تحميل الدليل…', 'Loading directory…'));
+  status.className = 'atlas-skeleton-status';
+  status.setAttribute('role', 'status');
+  grid.replaceChildren(status);
+  grid.setAttribute('aria-busy', 'true');
+  for (let i = 0; i < 3; i++) {
+    const card = el('div');
+    card.className = 'card atlas-skeleton';
+    card.setAttribute('aria-hidden', 'true');
+    grid.append(card);
+  }
+}
 let localTools = [];
 let catalogRequest = 0;
 
 async function load() {
   const request = ++catalogRequest;
-  if (!tools.length) showLoading();
+  const skeletonTimer = !tools.length ? setTimeout(showLoading, 150) : null;
   if (!localTools.length) {
     try {
       [localTools] = await Promise.all([
@@ -1164,10 +1197,14 @@ async function load() {
         }),
         loadPreviewManifest()
       ]);
+      clearTimeout(skeletonTimer);
       snapshotIds = new Set(localTools.map(tool => tool.id));
       tools = localTools;
       labels();
     } catch {
+      clearTimeout(skeletonTimer);
+      $('grid').removeAttribute('aria-busy');
+      $('grid').replaceChildren();
       $('status').textContent = t('تعذر تحميل الدليل المحلي.', 'Failed to load the local directory.');
     }
   }
