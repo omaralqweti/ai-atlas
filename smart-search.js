@@ -4,7 +4,7 @@
 
   const search = $('search');
   const basicScore = atlasScoreV3;
-  const workerUrl = new URL('./search-worker.js?v=3.1', document.currentScript.src);
+  const workerUrl = new URL('./search-worker.js?v=3.2', document.currentScript.src);
   const suggestions = document.createElement('datalist');
   suggestions.id = 'atlas-search-suggestions';
   search.after(suggestions);
@@ -95,7 +95,10 @@
       try {
         if (!worker) {
           worker = new Worker(workerUrl, { type: 'module' });
-          worker.onmessage = ({ data }) => finish(data);
+          worker.onmessage = ({ data }) => {
+            if (!data.stage) return finish(data);
+            if (data.id === requestId) window.atlasLoading?.(true, data.stage);
+          };
           worker.onerror = stopWorker;
         }
         window.atlasLoading?.(true);
@@ -190,11 +193,13 @@
 
   $('search').closest('.atlas-search').after(loader);
 
-  window.atlasLoading = function(active) {
+  window.atlasLoading = function(active, stage) {
     message.textContent = ar
       ? 'جاري تحليل طلبك بالذكاء الاصطناعي...'
       : 'AI is analyzing your request...';
 
+    if (stage === 'model') message.textContent = ar ? 'جارٍ تهيئة نموذج البحث الدلالي…' : 'Preparing the semantic search model…';
+    if (stage === 'ranking') message.textContent = ar ? 'جارٍ ترتيب النتائج حسب المعنى…' : 'Ranking results by meaning…';
     loader.hidden = !active;
   };
 })();

@@ -82,3 +82,65 @@
 @keyframes atlas-enter { from { opacity: .35; transform: translateY(12px) scale(.98); } }
 @keyframes atlas-fade { from { opacity: .45; } }
 @keyframes atlas-orbit { to { transform: rotate(360deg); } }
+
+/* Cinematic layers sit above the hero background and below its content. */
+.atlas-hero { position: relative; }
+.atlas-hero > .atlas-stars, .atlas-hero > .atlas-starfield, .atlas-hero > .atlas-nebula {
+  position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; border-radius: inherit;
+}
+.atlas-hero > .hero-copy, .atlas-hero > .hero-graphic { z-index: 1; }
+.atlas-hero > .hero-copy { position: relative; }
+.atlas-starfield { display: block; }
+.atlas-nebula {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 18% 73%, #13c7e01c, transparent 55%),
+              radial-gradient(ellipse at 75% 12%, #a97bff20, transparent 55%);
+}
+.atlas-nebula::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(112deg, transparent 28%, #63f6f31a 49%, transparent 60%);
+  opacity: 0;
+}
+body.light .atlas-nebula { background: radial-gradient(ellipse at 22% 70%, #0090b526, transparent 65%); }
+.atlas-motion-control { padding: .42rem .55rem; max-width: 9rem; }
+[data-motion="minimal"] .atlas-starfield, [data-motion="off"] .atlas-starfield { visibility: hidden; }
+[data-motion="minimal"] .atlas-mark, [data-motion="minimal"] .atlas-hero .hero-graphic::after { animation: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-motion="cinematic"], [data-motion="balanced"]) .atlas-stars::before,
+  html:is([data-motion="cinematic"], [data-motion="balanced"]) .atlas-stars::after { animation: none; }
+  html:is([data-motion="cinematic"], [data-motion="balanced"]) .atlas-hero[data-visible] .atlas-nebula::after {
+    animation: atlas-sweep 13s ease-in-out infinite;
+  }
+  html:is([data-motion="cinematic"], [data-motion="balanced"]) .hero-copy > :is(h1,p,.atlas-search,.hero-actions) {
+    animation: atlas-arrive .46s cubic-bezier(.2,.74,.2,1);
+  }
+  html:is([data-motion="cinematic"], [data-motion="balanced"]) .hero-copy > :is(p,.atlas-search,.hero-actions) { animation-duration: .64s; }
+  html:not([data-motion="off"]) button.atlas-tap { animation: atlas-tap .29s ease-out; }
+  html:not([data-motion="off"]) :is(input,select):focus-visible { outline-offset: 3px; }
+  html:not([data-motion="off"]) #atlas-ai-loading:not([hidden]) {
+    background-image: linear-gradient(100deg, transparent, #62dfd022, transparent);
+    background-size: 200% 100%;
+    animation: atlas-wave 1.8s ease-in-out infinite;
+  }
+  html:not([data-motion="off"]) #site-nav { scroll-behavior: smooth; }
+  @media (hover: hover) and (pointer: fine) {
+    html:is([data-motion="cinematic"], [data-motion="balanced"]) .hero-graphic picture {
+      translate: var(--hero-x, 0) var(--hero-y, 0); transition: translate .24s ease-out;
+    }
+    html:is([data-motion="cinematic"], [data-motion="balanced"]) #grid .card[data-tilt]:hover {
+      transform: perspective(850px) translateY(-5px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      background-image: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #64e6ce20, transparent 63%);
+    }
+    html:is([data-motion="cinematic"], [data-motion="balanced"]) .card :is(.atlas-tool-preview,.tool-header img) { transition: scale .24s ease; transform-origin: center; }
+    html:is([data-motion="cinematic"], [data-motion="balanced"]) .card:hover .atlas-tool-preview { scale: 1.015; }
+    html:is([data-motion="cinematic"], [data-motion="balanced"]) .card:hover .tool-header img { scale: 1.07; }
+  }
+}
+@keyframes atlas-sweep { 0%,100% { transform: translateX(-45%); opacity: 0; } 48% { opacity: .85; } 75% { transform: translateX(45%); opacity: 0; } }
+@keyframes atlas-arrive { from { opacity: .75; transform: translateY(10px); } }
+@keyframes atlas-tap { 35% { scale: .97; box-shadow: 0 0 0 3px #64e6ce55; } }
+@keyframes atlas-wave { to { background-position: -200% 0; } }
+[data-motion-paused] *, [data-motion-paused] *::before, [data-motion-paused] *::after { animation-play-state: paused !important; }
+[data-motion="minimal"] #grid .card:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) { .atlas-starfield { visibility: hidden; } }

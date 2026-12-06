@@ -127,3 +127,8 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - The bilingual Motion toggle persists locally and the system reduced-motion preference takes priority. The directory skeleton appears only if loading takes longer than 150 ms. Advisor uses the existing local ranker with an accessible busy state. Smart Search keeps its existing loading signal and model.
 - Local Chromium, median of five cold-cache reloads with third-party requests blocked. At 390 px with 4× CPU slowdown LCP was 124 → 152 ms, CLS 0 → 0, and first card ready 416 → 399 ms. At 1366 px LCP was 40 → 48 ms, CLS .045 → .045, and first card ready 76 → 106 ms. These are lab samples without WAN latency. The two motion assets total 8.1 kB uncompressed.
 - Existing previews and Google site verification are preserved.
+
+## V5 Cinematic Interactive Experience
+
+- Replaced the subdued CSS-only hero drift with a three-depth Canvas starfield with twinkle, irregular meteors, pointer parallax, and a CSS nebula. The Canvas stops outside the viewport, on hidden tabs, and in Minimal or Off. Phone particle count and backing resolution are capped.
+- Extended the existing motion engine with four persisted presets, retained system reduced-motion priority, and added pointer tilt, staggered viewport reveals, micro-interactions and real search-worker stages. Existing search scores, previews, routes and metadata are preserved. Homepage, Studio v3 and Community share the engine. Native form menus and static generated profiles keep their existing behavior.

@@ -33,6 +33,7 @@ async function embed(inputs) {
 
 async function rank({ id, query, catalog }) {
   if (id !== latest) return;
+  postMessage({ id, stage: extractor ? 'ranking' : 'model' });
   const db = await database;
   const catalogKey = JSON.stringify(catalog);
   if (!embeddings.size && db) {
@@ -52,6 +53,7 @@ async function rank({ id, query, catalog }) {
     if (id !== latest) return;
     const batch = missing.slice(i, i + 8);
     const vectors = await embed(batch.map(description => 'passage: ' + description));
+    if (i === 0 && id === latest) postMessage({ id, stage: 'ranking' });
     batch.forEach((description, index) => embeddings.set(description, vectors[index]));
     if (embeddings.size > 400) {
       const current = new Set(catalog.map(([, description]) => description));

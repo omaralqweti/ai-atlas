@@ -939,9 +939,8 @@ $('recommend').onclick = () => {
         submit.disabled = false;
       }
     };
-    // Leave one paint for the loading state while preserving background execution.
-    if (document.hidden) setTimeout(calculate, 0);
-    else requestAnimationFrame(() => setTimeout(calculate, 0));
+    // Run immediately in the next task so input feedback stays responsive.
+    setTimeout(calculate, 0);
   };
   panel.append(el('h2',t('مستشار أطلس','Atlas Advisor')),el('p',t('ترشيح محلي حسب وصف المهمة والمجال والخطط الموثقة.','Local matching by task description, category and verified plans.')),form,result);
   show(panel);
