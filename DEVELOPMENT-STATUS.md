@@ -141,3 +141,11 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Homepage personalization can be stopped or cleared and considers locally saved workflow categories. Advisor shows task/category/budget evidence and distinguishes unknowns. Added Gulf free-budget phrases using the existing lexical engine.
 - No Supabase changes. The workflow extensions and new prompt storage are browser-local. Full fit evidence for usability/language/platform/constraints and semantic-memory changes remain pending.
 - Chromium smoke covered Arabic mission creation, checklist, saving, sharing without private notes, Markdown export, 118 rendered map entries, keyboard command and English prompt creation.
+
+## V7 Project Singularity
+
+- Priority 1: Share catalog relationships across tool details, free alternatives, Universe and Agent platform filtering. The graph uses existing catalog tasks, category, documented prices and platform/language evidence. Semantic search still uses its on-demand WASM worker and lexical fallback.
+- Priority 2: Add a local Agent for discovery, comparison, free alternatives, Mission Control, Prompt Studio and workflow handoff. Favorites are persisted only after a separate confirmation action. The Agent does not execute third-party tools or silently edit existing projects.
+- Priority 3: Add evidence and dated price sources to interactive tool details, a community reporting link, and a read-only scheduled review artifact. HTTP status is a triage signal, not evidence of price changes or product availability. The workflow never publishes changes.
+- Reviewed checked-in RLS definitions for tool reads and admin writes. Production policies and account isolation were not exercised; Supabase is unchanged. Search AI, image assets, Google verification, canonicals and sitemap are retained.
+- Remaining: evidence for privacy/integrations and locale-specific restrictions, automated price-content diffs, model and PWA benchmarks, competitive evaluation and SEO improvements, and deeper browser regression coverage.
