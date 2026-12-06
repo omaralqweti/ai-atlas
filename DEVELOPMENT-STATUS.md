@@ -120,3 +120,10 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 
 - Added five editorial guides in Arabic and English, with practical trials, official source links, existing tool profiles, comparisons and Advisor.
 - Updated the homepage description, added crawlable guide links, and included all ten canonical guide URLs in the sitemap. Google ownership verification and existing visual assets are preserved.
+
+## Motion & Animation V1
+
+- Added lightweight star drift and logo lighting, scroll reveals, desktop card feedback, favorite feedback, animated dialogs, theme changes and the live directory count. Native page transitions are enabled between the homepage, Studio v3 and Community in supporting browsers.
+- The bilingual Motion toggle persists locally and the system reduced-motion preference takes priority. The directory skeleton appears only if loading takes longer than 150 ms. Advisor uses the existing local ranker with an accessible busy state. Smart Search keeps its existing loading signal and model.
+- Local Chromium, median of five cold-cache reloads with third-party requests blocked. At 390 px with 4× CPU slowdown LCP was 124 → 152 ms, CLS 0 → 0, and first card ready 416 → 399 ms. At 1366 px LCP was 40 → 48 ms, CLS .045 → .045, and first card ready 76 → 106 ms. These are lab samples without WAN latency. The two motion assets total 8.1 kB uncompressed.
+- Existing previews and Google site verification are preserved.
