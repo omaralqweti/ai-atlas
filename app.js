@@ -167,6 +167,18 @@ function renderTaskPicker() {
   };
 }
 
+let intelligenceCatalog;
+let intelligenceGraph;
+function directoryGraph() {
+  if (intelligenceCatalog !== tools) {
+    intelligenceGraph = atlasIntelligence.graph(tools, tool => ({
+      tasks: taskTags(tool), price: verifiedPrice(tool), evidence: atlasFilters.get(tool)
+    }));
+    intelligenceCatalog = tools;
+  }
+  return intelligenceGraph;
+}
+
 function details(tool) {
   atlasExperience.remember(tool);
   const detail = el('div');
@@ -251,8 +263,23 @@ function details(tool) {
   direct.target = '_blank';
   direct.rel = 'noopener noreferrer';
   links.append(direct);
-  const alternatives = tools.filter(candidate => candidate.id !== tool.id && candidate.category === tool.category);
-  alternatives.sort((a,b)=>taskTags(b).filter(tag=>tags.includes(tag)).length-taskTags(a).filter(tag=>tags.includes(tag)).length);
+  const alternatives = directoryGraph().related(tool.id).map(edge => edge.node.tool);
+  const graphEvidence = directoryGraph().nodes.get(tool.id);
+  const trust = el('div');
+  const verified = graphEvidence?.price;
+  trust.append(el('p', verified ? t('تمت مراجعة السعر: ', 'Price checked: ') + verified[4] :
+    t('السعر غير موثّق في الدليل.', 'Pricing is unverified in the directory.')));
+  if (verified) {
+    const source = el('a', t('مصدر السعر الرسمي', 'Official price source'));
+    source.href = verified[1];
+    trust.append(source);
+    if (verified[5]) trust.append(el('p', t(verified[5], verified[6])));
+  }
+  trust.append(el('p', t('الخصوصية والتكاملات: لا يوجد تحقق مسجل.', 'Privacy and integrations: no verification recorded.')));
+  const report = el('a', t('أبلغ عن معلومة خاطئة', 'Report incorrect information'));
+  report.href = './community.html';
+  trust.append(report);
+  section(t('حالة المعلومات', 'Information status'), trust);
   if(alternatives.length){
     const related = el('ul');
     for(const candidate of alternatives.slice(0,3)){
@@ -958,14 +985,14 @@ $('recommend').onclick = () => {
 let v6Features;
 async function openV6(feature) {
   try {
-    v6Features ??= import('./atlas-v6.js?v=1');
+    v6Features ??= import('./atlas-v6.js?v=7');
     (await v6Features)[feature]();
   } catch {
     v6Features = null;
     show(el('p', t('تعذّر فتح الميزة. حاول مرة أخرى.', 'Could not open this feature. Try again.')));
   }
 }
-for (const feature of ['mission', 'universe', 'command', 'promptStudio']) {
+for (const feature of ['mission', 'universe', 'command', 'promptStudio', 'agent']) {
   $('atlas-v6-' + feature).onclick = () => openV6(feature);
 }
 

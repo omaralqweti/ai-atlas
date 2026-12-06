@@ -47,16 +47,8 @@ const atlasDiscovery = (() => {
     select.onchange = () => {
       const source = tools.find(entry => entry.id === select.value);
       if (!source) return;
-      const sourceTasks = taskTags(source);
-      const matches = tools
-        .filter(entry => entry.id !== source.id && entry.category === source.category && verifiedPrice(entry)?.[3] === true)
-        .map(entry => {
-          const overlap = taskTags(entry).filter(tag => sourceTasks.includes(tag));
-          const specialty = entry.focus === source.focus;
-          return [entry, overlap, specialty];
-        })
-        .sort((a, b) => b[1].length - a[1].length || Number(b[2]) - Number(a[2]) ||
-          Number(verifiedPrice(a[0])[0]) - Number(verifiedPrice(b[0])[0]));
+      const matches = directoryGraph().related(source.id, true)
+        .map(({node, tasks, sameFocus}) => [node.tool, tasks, sameFocus]);
       result.replaceChildren();
       if (!matches.length) {
         result.append(el('p', t('لا توجد خطة مجانية مؤكدة لأداة أخرى في هذا المجال.',

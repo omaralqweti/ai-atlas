@@ -1,0 +1,25 @@
+name: Atlas directory review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 5 * * 2'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-directory-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/scripts/directory-review.cjs > directory-review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-directory-review
+          path: directory-review.json
+          retention-days: 14

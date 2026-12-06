@@ -5,12 +5,13 @@ const field = (form, control, label) => {
   return control;
 };
 
-export function mission() {
+export function mission(initialGoal = '') {
   const form = el('form');
   form.className = 'v6-fields';
   const goal = field(form, el('textarea'), t('هدف المشروع', 'Project goal'));
   goal.maxLength = 120;
   goal.required = true;
+  goal.value = initialGoal;
   const budget = field(form, el('input'), t('حد الاشتراك الشهري للأداة بالدولار (اختياري)', 'Monthly USD cap per tool (optional)'));
   budget.type = 'number';
   budget.min = '0';
@@ -89,8 +90,7 @@ export function universe() {
     selected = tool;
     const profile = el('a', t('صفحة الأداة ↗', 'Tool profile ↗'));
     profile.href = snapshotIds.has(tool.id) ? './' + (ar ? 'ar' : 'en') + '/tools/' + tool.id + '/' : link(tool).href;
-    const alternatives = tools.filter(row => row.id !== tool.id && row.category === tool.category)
-      .sort((a,b) => Number(b.focus === tool.focus) - Number(a.focus === tool.focus)).slice(0, 4);
+    const alternatives = directoryGraph().related(tool.id).slice(0, 4).map(edge => edge.node.tool);
     info.replaceChildren(el('h3', tool.name), el('p', focus(tool)), profile, el('p', t('أدوات من نفس التصنيف', 'Tools in the same category')));
     for (const candidate of alternatives) info.append(button(candidate.name, () => select(candidate)));
     draw();
@@ -163,7 +163,7 @@ export function command() {
   results.className = 'v6-tool-list';
   const closeThen = action => () => { $('modal').close(); action(); };
   const commands = [
-    ['Mission Control', mission], ['Universe', universe], ['Prompt Studio', promptStudio],
+    ['Mission Control', mission], ['Atlas Agent', agent], ['Universe', universe], ['Prompt Studio', promptStudio],
     [t('المستشار', 'Advisor'), () => $('recommend').click()],
     [t('المفضلة', 'Favorites'), closeThen(() => { if (!onlyFav) $('fav').click(); $('directory').scrollIntoView(); })],
     [t('المقارنات', 'Comparisons'), () => $('compare').click()],
@@ -198,7 +198,7 @@ export function command() {
   search.focus();
 }
 
-export function promptStudio() {
+export function promptStudio(initialGoal = '') {
   const root = el('div');
   root.className = 'v6-fields';
   const task = field(root, el('select'), t('نوع المهمة', 'Task type'));
@@ -207,6 +207,7 @@ export function promptStudio() {
     task.add(new Option(sample ? cat(sample) : category, category));
   }
   const goal = field(root, el('input'), t('الهدف', 'Goal'));
+  goal.value = initialGoal;
   const context = field(root, el('textarea'), t('السياق', 'Context'));
   const style = field(root, el('input'), t('أسلوب الإجابة', 'Response format'));
   const limits = field(root, el('input'), t('القيود', 'Constraints'));
@@ -253,4 +254,69 @@ export function promptStudio() {
   refresh();
   show(el('h2', 'Atlas Prompt Studio'), el('p', t('منشئ محلي يعتمد على قوالب وقواعد.', 'Local builder using templates and rules.')), root);
   goal.focus();
+}
+
+export function agent() {
+  const form = el('form');
+  form.className = 'v6-fields';
+  const input = field(form, el('textarea'), t('وش تريد تنجز؟', 'What do you want to do?'));
+  input.required = true;
+  input.maxLength = 200;
+  const submit = el('button', t('حلّل الطلب', 'Analyze request'));
+  const result = el('div');
+  result.setAttribute('aria-live', 'polite');
+  form.append(submit);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const query = input.value.trim();
+    const action = atlasIntelligence.intent(query);
+    const named = atlasIntelligence.named(query, tools);
+    result.replaceChildren();
+    const offer = (arLabel, enLabel, execute) => result.append(button(t(arLabel,enLabel), execute));
+    if (action === 'compare') {
+      if (named.length < 2 || named.length > 4) {
+        result.append(el('p', t('اذكر اسم أداتين إلى أربع أدوات كما تظهر في الدليل.', 'Name two to four tools as listed in the directory.')));
+      } else offer('افتح المقارنة', 'Open comparison', () => {
+        const address = new URL('./', location.href);
+        address.searchParams.set('c', named.map(tool => tool.id).join(','));
+        address.searchParams.set('lang', ar ? 'ar' : 'en');
+        location.assign(address);
+      });
+      return;
+    }
+    if (action === 'mission') return offer('افتح الخطة', 'Open plan', () => mission(query.slice(0,120)));
+    if (action === 'prompt') return offer('افتح منشئ البرومبت', 'Open Prompt Studio', () => promptStudio(query));
+    if (action === 'alternatives' && named.length === 1) return offer('اعرض البدائل المجانية لـ ' + named[0].name,
+      'Show free alternatives to ' + named[0].name, () => atlasDiscovery.discoverAlternatives(named[0]));
+    if (action === 'favorite' || action === 'project') {
+      if (!named.length) {
+        result.append(el('p', t('اذكر أسماء الأدوات التي تريد إضافتها.', 'Name the tools you want to add.')));
+        return;
+      }
+      if (action === 'favorite') return offer('أضف للمفضلة: ' + named.map(tool => tool.name).join(', '),
+        'Add to favorites: ' + named.map(tool => tool.name).join(', '), () => {
+          const updated = new Set([...favorites, ...named.map(tool => tool.id)]);
+          try {
+            localStorage.setItem('atlasFavorites', JSON.stringify([...updated]));
+            favorites = updated;
+            render();
+            result.replaceChildren(el('p', t('تمت الإضافة إلى المفضلة.', 'Added to favorites.')));
+          } catch { result.replaceChildren(el('p', t('تعذّر الحفظ المحلي.', 'Local save failed.'))); }
+        });
+      return offer('راجعها في مسار عمل جديد', 'Review in a new workflow', () => flowBuilder.open({ title: query.slice(0,120),
+        steps: named.slice(0,12).map(tool => ({ title: tool.name, category: tool.category, tool: tool.id, done: false })) }));
+    }
+    const platform = /android|اندرويد|أندرويد/i.test(query) ? 'android' :
+      /iphone|ipad|آيفون|ايفون|آيباد/i.test(query) ? 'ios' : /\bweb\b|المتصفح/i.test(query) ? 'web' : '';
+    const rows = rankAdvisor(query, '', atlasFreeIntent(query), tool =>
+      !platform || directoryGraph().nodes.get(tool.id)?.evidence?.platforms.includes(platform));
+    if (!rows.length) result.append(el('p', t('لم أجد مطابقة موثّقة. جرّب ذكر المهمة أو اسم الأداة.', 'No documented match. Try naming the task or tool.')));
+    for (const row of rows) {
+      result.append(button(row.tool.name, () => details(row.tool)),
+        el('p', (row.matches.join(' · ') || cat(row.tool)) + ' · ' + priceSummary(row.tool)));
+    }
+  };
+  show(el('h2', 'Atlas Agent'), el('p', t('مساعد محلي يستخدم قواعد وبيانات الدليل. راجع الإجراء واضغط لتنفيذه.',
+    'A local assistant using rules and catalog evidence. Review an action and select it to run it.')), form, result);
+  input.focus();
 }

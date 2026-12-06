@@ -64,7 +64,7 @@
     const basic = basicScore(tool, query);
     if (query === scoreQuery && requireFree && verifiedPrice(tool)?.[3] !== true) return 0;
     const semantic = query === scoreQuery ? scores.get(tool.id) : undefined;
-    return basic + Math.max(0, ((semantic ?? 0) - 0.82) * 125);
+    return atlasIntelligence.signal(basic, semantic);
   };
 
   function updateSearch() {
