@@ -11,7 +11,8 @@
     "h2o-ai",
     "huggingchat",
     "languagetool",
-    "perplexity"
+    "perplexity",
+    "tableau"
   ],
   "credits": {
     "chatgpt": {
@@ -101,6 +102,14 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "date": "2026-12-05",
       "sha256": "dcd719508f4d404ef0eef384d60d683ad7121b6bad7b4738757fef76cfb0f28b"
+    },
+    "tableau": {
+      "source": "https://commons.wikimedia.org/wiki/File:Sales_Dashboard_Full_screen_v2.png",
+      "author": "Marissa-anna",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2018-11-15",
+      "sha256": "fb250226350cd3b4f3adc75853df0c5833382461fde93106f3546acef9cfd680"
     }
   },
   "logos": {
@@ -109,7 +118,7 @@
     "fliki": "https://cdn.fliki.ai/public/favicon/favicon-32x32.png?v=0.1",
     "cursor": "https://cursor.com/marketing-static/favicon-light.ico",
     "continue": "https://raw.githubusercontent.com/continuedev/continue/main/extensions/vscode/media/icon.png",
-    "bolt": "https://bolt.new/static/favicon.svg",
+    "bolt": "https://bolt.new/static/favicon-48x48.png",
     "writesonic": "https://writesonic.com/icon.svg?icon.0hdydehcy1ouj.svg",
     "sudowrite": "https://framerusercontent.com/images/5P8G75bSTVJjQUUwQiqbW3rrU74.png",
     "rytr": "https://rytr.me/favicon.ico?favicon.1rqy3u3pdrfn3.ico",
@@ -122,6 +131,8 @@
     "tactiq": "https://tactiq.io/tactiq-icon.svg",
     "quizlet": "https://quizlet.com/_next/static/media/q-twilight.498404fc.png",
     "photomath": "https://photomath.com/favicon-32x32.png",
-    "obviously-ai": "https://cdn.prod.website-files.com/5fbb75c0795486e7856db4c8/611526cd885f408afe5b9185_favicon.png"
+    "obviously-ai": "https://cdn.prod.website-files.com/5fbb75c0795486e7856db4c8/611526cd885f408afe5b9185_favicon.png",
+    "languagetool": "https://languagetool.org/images/favicons/apple-touch-icon-57x57.png",
+    "h2o-ai": "https://h2o.ai/favicon.ico?favicon.2-931ole9xolg.ico"
   }
 }
