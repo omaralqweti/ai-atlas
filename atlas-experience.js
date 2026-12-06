@@ -244,6 +244,14 @@ const atlasExperience = (() => {
     };
   }
 
+  function editableSteps(value) {
+    return value.steps.map((step, index) => ({
+      id: 'stage-' + (index + 1), dependsOn: index ? 'stage-' + index : '',
+      title: step.title, category: step.category, tool: step.tool?.id || '', done: false,
+      input: step.input, output: step.output
+    }));
+  }
+
   function renderPlan(value) {
     const section = el('section');
     section.className = 'profile-section atlas-plan';
@@ -279,9 +287,7 @@ const atlasExperience = (() => {
     });
     const stack = button(t('عدّل حزمة الأدوات', 'Edit tool stack'), () => flowBuilder.open({
       title: value.title,
-      steps: value.steps.map(step => ({
-        title: step.title, category: step.category, tool: step.tool?.id || '', done: false
-      }))
+      steps: editableSteps(value)
     }));
     section.append(list, stack, handoff, storageStatus);
     return section;
@@ -312,5 +318,5 @@ const atlasExperience = (() => {
     return section;
   }
 
-  return { home, remember, plan, renderPlan, trial };
+  return { home, remember, plan, renderPlan, trial, editableSteps };
 })();

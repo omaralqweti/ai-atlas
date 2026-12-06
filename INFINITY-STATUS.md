@@ -18,10 +18,10 @@ Status reflects evidence available in this repository and verified browser runs.
 | 03 AI Core | Partial. One lexical/hybrid path and documented constraints across Search, Advisor and Agent. Browser diagnostic uses the existing 50-query corpus | Expand tricky-query coverage, evaluate WebGPU and benchmark memory |
 | 04 Local AI Lab | Partial. Published V10.2 E5 returned 0.954 after downloading the original weights. Browser test on the follow-up exercised both models and all five lab tasks with real downloads | More languages, more task types, and broader inference evaluation |
 | 05 Agent | Partial. V7 commands and confirmed favorites, V7 browser smoke | Optional history and import/export |
-| 06 Workflows | Partial. V10 JSON draft import tested offline, task board joins existing editor | Dependency graph and pointer/touch reorder verification |
-| 07 Mission Control | Partial. V6 planner, costs, task-board handoff and V10.2 due-date timeline | Dependency scheduling and reports |
-| 08 Workspace | Partial. Local project notes, progress, import/export and board | IndexedDB migration and isolated sync |
-| 09 Universe 3D | Partial. Canvas perspective mode changes the rendered frame, 2D and accessible list retained | Automatic tour, richer documented relationships |
+| 06 Workflows | Partial. JSON drafts, real mouse reorder, prerequisites and private inputs/outputs validated | Conditional/optional nodes, full diagram and touch reorder verification |
+| 07 Mission Control | Partial. Mission creates connected tasks; three-state Kanban and timeline verify dependencies | Schedule planning and progress reports |
+| 08 Workspace | Partial. Searched/grouped local projects; private notes, linked tasks, progress, import/export and board | IndexedDB migration and isolated sync |
+| 09 Universe 3D | Partial. Mouse/touch pan/rotation, category filter, related node overlay and accessible tool list | Automatic tour and publisher-documented integrations |
 | 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 38 entries | Verified integrations, hardware and privacy |
 | 11 Directory expansion | Partial. 156 tools after 38 additions citing official project repositories, with Arabic and English profiles | Verify the remaining 144 entries and expand documented pricing where available |
 | 12 Previews | Partial. Manifest and Sharp audit cover 14 interface images and 26 reviewed publisher icons | Additional authorized captures for the 142 entries with labelled covers |

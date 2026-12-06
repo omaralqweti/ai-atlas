@@ -50,9 +50,7 @@ export function mission(initialGoal = '') {
     output.append(el('p', t('راجع مخرج كل مرحلة وحدود الأدوات قبل بدء المشروع.', 'Review each stage deliverable and tool limits before starting.')));
     output.append(atlasExperience.renderPlan(plan));
     output.append(button(t('افتح قائمة المهام القابلة للتعديل', 'Open editable checklist'), () =>
-      flowBuilder.open({ title: plan.title, steps: plan.steps.map(step => ({
-        title: step.title, category: step.category, tool: step.tool?.id || '', done: false
-      })) })));
+      flowBuilder.open({ title: plan.title, steps: atlasExperience.editableSteps(plan) })));
   };
   show(el('h2', 'Atlas Mission Control'), form, output);
   goal.focus();
@@ -67,6 +65,10 @@ export function universe() {
   search.type = 'search';
   search.setAttribute('aria-label', t('ابحث في الخريطة', 'Search the map'));
   search.placeholder = t('ابحث في الخريطة', 'Search the map');
+  const categoryFilter = el('select');
+  categoryFilter.setAttribute('aria-label', t('مجرة التصنيف', 'Category galaxy'));
+  categoryFilter.add(new Option(t('كل التصنيفات', 'All categories'), ''));
+  for (const [category, nodes] of directoryGraph().categories) categoryFilter.add(new Option(cat(nodes[0].tool), category));
   const canvas = el('canvas');
   canvas.width = 660;
   canvas.height = 380;
@@ -88,7 +90,8 @@ export function universe() {
   const categories = [...new Set(tools.map(tool => tool.category))];
   const matches = () => {
     const q = atlasNormalizeV3(search.value);
-    return tools.filter(tool => !q || atlasNormalizeV3([tool.name, focus(tool), cat(tool), tool.category].join(' ')).includes(q));
+    return tools.filter(tool => (!categoryFilter.value || tool.category === categoryFilter.value) &&
+      (!q || atlasNormalizeV3([tool.name, focus(tool), cat(tool), tool.category].join(' ')).includes(q)));
   };
   function select(tool) {
     selected = tool;
@@ -96,7 +99,12 @@ export function universe() {
     profile.href = snapshotIds.has(tool.id) ? './' + (ar ? 'ar' : 'en') + '/tools/' + tool.id + '/' : link(tool).href;
     const alternatives = directoryGraph().related(tool.id).slice(0, 4).map(edge => edge.node.tool);
     info.replaceChildren(el('h3', tool.name), el('p', focus(tool)), profile, el('p', t('أدوات من نفس التصنيف', 'Tools in the same category')));
-    for (const candidate of alternatives) info.append(button(candidate.name, () => select(candidate)));
+    for (const candidate of alternatives) info.append(button(candidate.name, () => {
+      search.value = '';
+      categoryFilter.value = candidate.category;
+      select(candidate);
+      refresh();
+    }));
     draw();
   }
   function draw() {
@@ -129,6 +137,14 @@ export function universe() {
         nodes.push({ x,y,tool });
       });
     });
+    const origin = nodes.find(node => node.tool === selected);
+    if (origin) {
+      const neighbors = new Set(directoryGraph().related(selected.id).slice(0,4).map(edge => edge.node.tool.id));
+      ctx.strokeStyle = dark ? '#e7b953aa' : '#874900aa';
+      for (const node of nodes.filter(item => neighbors.has(item.tool.id))) {
+        ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(node.x, node.y); ctx.stroke();
+      }
+    }
   }
   const move = (dx,dy) => { xOffset += dx; yOffset += dy; draw(); };
   const dimension = button('3D', () => {
@@ -138,12 +154,31 @@ export function universe() {
   });
   dimension.setAttribute('aria-pressed', 'false');
   const rotate = direction => { if (spatial) { rotation += direction * .16; draw(); } else move(direction * 45,0); };
-  controls.append(search, dimension, button('+', () => { zoom = Math.min(3, zoom + .3); draw(); }),
+  controls.append(search, categoryFilter, dimension, button('+', () => { zoom = Math.min(3, zoom + .3); draw(); }),
     button('−', () => { zoom = Math.max(.7, zoom - .3); draw(); }),
     button('←', () => rotate(1)), button('→', () => rotate(-1)),
     button('↑', () => move(0,40)), button('↓', () => move(0,-40)),
-    button(t('إعادة ضبط الخريطة', 'Reset map'), () => { zoom = 1; xOffset = yOffset = 0; draw(); }));
+    button(t('إعادة ضبط الخريطة', 'Reset map'), () => { zoom = 1; rotation = .38; xOffset = yOffset = 0; draw(); }));
+  let pointer, dragged = false;
+  canvas.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    canvas.setPointerCapture(event.pointerId);
+  };
+  canvas.onpointermove = event => {
+    if (!pointer || event.pointerId !== pointer.id) return;
+    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    if (!dragged && Math.hypot(dx, dy) < 6) return;
+    dragged = true;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    if (spatial) { rotation += dx / 125; draw(); }
+    else move(dx * 660 / canvas.clientWidth, dy * 380 / canvas.clientHeight);
+  };
+  canvas.onlostpointercapture = () => { pointer = null; };
   canvas.onclick = event => {
+    if (dragged) return;
     const box = canvas.getBoundingClientRect();
     const x = (event.clientX - box.left) * 660 / box.width;
     const y = (event.clientY - box.top) * 380 / box.height;
@@ -160,7 +195,7 @@ export function universe() {
     if (!filtered.length) list.append(el('p', t('لا توجد نتائج.', 'No results.')));
     draw();
   }
-  search.oninput = refresh;
+  search.oninput = categoryFilter.onchange = refresh;
   root.append(controls, canvas, info, list);
   show(el('h2', 'Atlas Universe'), el('p', t('استكشف التصنيفات أو اختر أداة من القائمة النصية.', 'Explore category clusters or select a tool from the text list.')), root);
   refresh();
