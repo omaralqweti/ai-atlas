@@ -911,3 +911,9 @@ body.light #grid .logo { color: #54697b; }
 .atlas-lab-form, .atlas-prompt-variables { display: grid; gap: .55rem; }
 .atlas-lab-form label, .atlas-prompt-variables label, .atlas-learning label { display: block; margin-block: .4rem; }
 .atlas-lab-form select, .atlas-lab-form input, .atlas-lab-form textarea, .atlas-prompt-variables input { width: 100%; }
+
+.v6-fields { display: grid; gap: .8rem; }
+.v6-fields label { display: grid; gap: .35rem; }
+.v6-fields textarea { min-height: 5rem; resize: vertical; }
+.v6-universe canvas { display: block; width: 100%; height: auto; margin-block: .75rem; border-radius: .85rem; }
+.v6-tool-list { display: flex; gap: .45rem; flex-wrap: wrap; max-height: 15rem; overflow: auto; margin-block: .75rem; }

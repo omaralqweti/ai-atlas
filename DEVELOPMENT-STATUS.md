@@ -132,3 +132,12 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 
 - Replaced the subdued CSS-only hero drift with a three-depth Canvas starfield with twinkle, irregular meteors, pointer parallax, and a CSS nebula. The Canvas stops outside the viewport, on hidden tabs, and in Minimal or Off. Phone particle count and backing resolution are capped.
 - Extended the existing motion engine with four persisted presets, retained system reduced-motion priority, and added pointer tilt, staggered viewport reveals, micro-interactions and real search-worker stages. Existing search scores, previews, routes and metadata are preserved. Homepage, Studio v3 and Community share the engine. Native form menus and static generated profiles keep their existing behavior.
+
+## V6 Intelligence & Personalization
+
+- Mission Control reuses the existing Advisor ranking and workflow recipes for staged planning, known subscription costs, editable tasks, and Studio handoff. Unknown rates are reported separately.
+- Universe uses the live directory to draw category clusters on Canvas, plus a keyboard-accessible search and list. Command Center opens with Ctrl/Cmd+K and offers a mobile button.
+- Existing Workflow Builder now saves groups, private notes and task completion, and exports JSON and Markdown. Share links omit notes and groups. Prompt Studio builds, saves and copies bilingual local templates and links to the existing Prompt Library.
+- Homepage personalization can be stopped or cleared and considers locally saved workflow categories. Advisor shows task/category/budget evidence and distinguishes unknowns. Added Gulf free-budget phrases using the existing lexical engine.
+- No Supabase changes. The workflow extensions and new prompt storage are browser-local. Full fit evidence for usability/language/platform/constraints and semantic-memory changes remain pending.
+- Chromium smoke covered Arabic mission creation, checklist, saving, sharing without private notes, Markdown export, 118 rendered map entries, keyboard command and English prompt creation.

@@ -17,7 +17,9 @@ const flowBuilder = (() => {
       tool: typeof step.tool === 'string' && validId.test(step.tool) ? step.tool.slice(0, 80) : '',
       done: step.done === true
     }));
-    return { title: value.title.slice(0, 120), steps };
+    return { title: value.title.slice(0, 120), steps,
+      group: typeof value.group === 'string' ? value.group.slice(0, 60) : '',
+      notes: typeof value.notes === 'string' ? value.notes.slice(0, 4000) : '' };
   }
 
   function savedProjects() {
@@ -43,6 +45,22 @@ const flowBuilder = (() => {
     title.placeholder = t('اسم سير العمل', 'Workflow name');
     title.setAttribute('aria-label', title.placeholder);
     title.oninput = () => { plan.title = title.value; };
+    const group = el('input');
+    group.maxLength = 60;
+    group.placeholder = t('مجموعة المشروع', 'Project group');
+    group.setAttribute('aria-label', group.placeholder);
+    group.oninput = () => { plan.group = group.value; };
+    const notes = el('textarea');
+    notes.maxLength = 4000;
+    notes.placeholder = t('ملاحظات خاصة', 'Private notes');
+    notes.setAttribute('aria-label', notes.placeholder);
+    notes.oninput = () => { plan.notes = notes.value; };
+    const progress = el('output');
+    const updateProgress = () => {
+      const done = plan.steps.filter(step => step.done).length;
+      progress.textContent = done + '/' + plan.steps.length + ' · ' +
+        (plan.steps.length ? Math.round(done / plan.steps.length * 100) : 0) + '%';
+    };
     const steps = el('ol');
     steps.className = 'flow-steps';
     const status = el('p');
@@ -55,12 +73,25 @@ const flowBuilder = (() => {
 
     function updateProjects() {
       projectSelect.replaceChildren(new Option(t('مشروع جديد', 'New workflow'), ''));
-      for (const { id, plan: saved } of savedProjects()) projectSelect.add(new Option(saved.title, id));
+      const groups = new Map();
+      for (const { id, plan: saved } of savedProjects()) {
+        if (!saved.group) { projectSelect.add(new Option(saved.title, id)); continue; }
+        if (!groups.has(saved.group)) {
+          const cluster = el('optgroup');
+          cluster.label = saved.group;
+          projectSelect.append(cluster);
+          groups.set(saved.group, cluster);
+        }
+        groups.get(saved.group).append(new Option(saved.title, id));
+      }
       projectSelect.value = currentId || '';
     }
 
     function draw() {
       title.value = plan.title;
+      group.value = plan.group || '';
+      notes.value = plan.notes || '';
+      updateProgress();
       shareField.hidden = true;
       steps.replaceChildren();
       plan.steps.forEach((step, index) => {
@@ -101,7 +132,7 @@ const flowBuilder = (() => {
         const completed = el('input');
         completed.type = 'checkbox';
         completed.checked = step.done;
-        completed.onchange = () => { step.done = completed.checked; };
+        completed.onchange = () => { step.done = completed.checked; updateProgress(); };
         const done = el('label');
         done.append(completed, document.createTextNode(t(' اكتملت الخطوة', ' Step complete')));
         function move(offset) {
@@ -204,7 +235,7 @@ const flowBuilder = (() => {
     const share = button(t('أنشئ رابط مشاركة', 'Create share link'), () => {
       if (!ready()) return;
       const address = new URL(location.pathname, location.origin);
-      address.hash = new URLSearchParams({ workflow: JSON.stringify(plan) });
+      address.hash = new URLSearchParams({ workflow: JSON.stringify({ title: plan.title, steps: plan.steps }) });
       if (address.hash.length > 12000) {
         status.textContent = t('الخطة طويلة للرابط. استخدم التصدير.', 'The workflow is too long for a link. Use export.');
         return;
@@ -215,22 +246,27 @@ const flowBuilder = (() => {
       shareField.select();
       status.textContent = t('يمكن لمن يملك الرابط قراءة أسماء الخطوات.', 'Anyone with the link can read the step names.');
     });
-    const download = button(t('تصدير الخطة', 'Export workflow'), () => {
+    function exportPlan(markdown) {
       if (!ready()) return;
-      const address = URL.createObjectURL(new Blob([JSON.stringify(plan, null, 2)], { type: 'application/json' }));
+      const text = markdown
+        ? ['# ' + plan.title, '', ...plan.steps.map(step => '- [' + (step.done ? 'x' : ' ') +
+          '] ' + step.title + (step.tool ? ' (' + step.tool + ')' : '')), '', plan.notes || ''].join('\n')
+        : JSON.stringify(plan, null, 2);
+      const address = URL.createObjectURL(new Blob([text], { type: markdown ? 'text/markdown' : 'application/json' }));
       const file = el('a');
       file.href = address;
-      file.download = 'atlas-workflow.json';
+      file.download = markdown ? 'atlas-workflow.md' : 'atlas-workflow.json';
       file.click();
       setTimeout(() => URL.revokeObjectURL(address), 1000);
-    });
-
-    root.append(projectSelect, template, title, steps, add, save, remove, share, shareField, download, status);
+    }
+    const download = button(t('تصدير JSON', 'Export JSON'), () => exportPlan(false));
+    const markdown = button(t('تصدير Markdown', 'Export Markdown'), () => exportPlan(true));
+    root.append(projectSelect, template, title, group, notes, progress, steps, add, save, remove, share, shareField, download, markdown, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),
       el('p', t('رتّب الخطوات وافتح الأدوات لتنفيذها بنفسك.', 'Arrange the steps and open tools to complete them yourself.')), root);
   }
 
-  return { open, fromLink };
+  return { open, fromLink, savedProjects };
 })();
