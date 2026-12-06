@@ -1,5 +1,22 @@
-const MODEL = 'Xenova/multilingual-e5-small';
-let extractor;
+import { models, labTasks, cosine, sentenceList, summarize } from './atlas-models.js?v=11';
+
+const pipelines = new Map();
+let runtime;
+function loadModel(key, progress) {
+  if (!pipelines.has(key)) {
+    runtime ??= import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js')
+      .catch(error => { runtime = undefined; throw error; });
+    pipelines.set(key, runtime.then(({ env, pipeline }) => {
+      env.allowLocalModels = false;
+      env.useBrowserCache = true;
+      env.backends.onnx.wasm.numThreads = 1;
+      return pipeline(models[key].task, models[key].id, {
+        dtype: 'q8', device: 'wasm', progress_callback: progress
+      });
+    }).catch(error => { pipelines.delete(key); throw error; }));
+  }
+  return pipelines.get(key);
+}
 let latest = 0;
 let queue = Promise.resolve();
 const embeddings = new Map();
@@ -16,24 +33,42 @@ const database = new Promise(resolve => {
 });
 
 async function embed(inputs, onProgress) {
-  extractor ??= import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js')
-    .then(({ pipeline, env }) => {
-      env.allowLocalModels = false;
-      env.useBrowserCache = true;
-      env.backends.onnx.wasm.numThreads = 1;
-      return pipeline('feature-extraction', MODEL, { dtype: 'q8', device: 'wasm', progress_callback: onProgress });
-    })
-    .catch(error => {
-      extractor = null;
-      throw error;
-    });
-  const model = await extractor;
+  const model = await loadModel('e5', onProgress);
   return (await model(inputs, { pooling: 'mean', normalize: true })).tolist();
+}
+
+async function lab(data) {
+  const operation = data.operation ?? 'similarity';
+  if (!Object.hasOwn(labTasks, operation) || !Array.isArray(data.texts)) throw new Error('Invalid lab task');
+  const [first, second] = data.texts.map(value => typeof value === 'string' ? value.trim().slice(0, 1000) : '');
+  if (!first || (operation === 'similarity' && !second)) throw new Error('Missing texts');
+  const progress = event => {
+    if (event.status === 'progress' && event.total > 0) {
+      postMessage({ progress: Math.min(100, Math.round(event.loaded / event.total * 100)), file: event.file });
+    }
+  };
+  if (operation === 'similarity') {
+    const [a,b] = await embed([first, second].map(text => 'query: ' + text), progress);
+    return { similarity: cosine(a,b) };
+  }
+  if (operation === 'summary') {
+    const sentences = sentenceList(first);
+    if (sentences.length < 2) return { needsSentences: true };
+    const [doc, ...vectors] = await embed(['query: ' + first, ...sentences.map(text => 'passage: ' + text)], progress);
+    return { text: summarize(sentences, doc, vectors) };
+  }
+  const prompt = operation === 'translation' ? 'Translate English to French: ' + first :
+    operation === 'sentiment' ? 'Is the sentiment of this sentence positive or negative? ' + first : first;
+  const model = await loadModel('flan', progress);
+  const [result] = await model(prompt, { max_new_tokens: 96, do_sample: false });
+  const value = result.generated_text.trim();
+  if (operation === 'sentiment') return { label: /^(positive|negative)[.!]?$/i.exec(value)?.[1].toLowerCase() ?? null };
+  return { text: value };
 }
 
 async function rank({ id, query, catalog }) {
   if (id !== latest) return;
-  postMessage({ id, stage: extractor ? 'ranking' : 'model' });
+  postMessage({ id, stage: pipelines.has('e5') ? 'ranking' : 'model' });
   const db = await database;
   const catalogKey = JSON.stringify(catalog);
   if (!embeddings.size && db) {
@@ -82,13 +117,7 @@ async function rank({ id, query, catalog }) {
 
 self.onmessage = ({ data }) => {
   if (data.lab === true) {
-    embed(data.texts.map(text => 'query: ' + text), event => {
-      if (event.status === 'progress' && event.total > 0) {
-        postMessage({ progress: Math.round(event.loaded / event.total * 100), file: event.file });
-      }
-    }).then(([a,b]) => {
-      postMessage({ similarity: Math.max(-1, Math.min(1, a.reduce((sum, n, i) => sum + n * b[i], 0))) });
-    }).catch(() => postMessage({ failed: true }));
+    queue = queue.then(() => lab(data)).then(post => postMessage(post)).catch(() => postMessage({ failed: true }));
     return;
   }
   latest = data.id;

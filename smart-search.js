@@ -4,7 +4,7 @@
 
   const search = $('search');
   const basicScore = atlasScoreV3;
-  const workerUrl = new URL('./search-worker.js?v=10.2', document.currentScript.src);
+  const workerUrl = new URL('./search-worker.js?v=11', document.currentScript.src);
   const suggestions = document.createElement('datalist');
   suggestions.id = 'atlas-search-suggestions';
   search.after(suggestions);
@@ -84,7 +84,7 @@
     const matches = prefix ? tools.filter(tool => atlasNormalizeV3(tool.name).startsWith(prefix)) : [];
     suggestions.replaceChildren(...matches.slice(0, 6).map(tool => new Option(tool.name)));
     const exactName = matches.some(tool => atlasNormalizeV3(tool.name) === prefix);
-    if (exactName || query.length < 3 || !tools.length || Date.now() < retryAt || navigator.connection?.saveData ||
+    if (preferences.get('atlas-semantic-enabled') !== '1' || exactName || query.length < 3 || !tools.length || Date.now() < retryAt || navigator.connection?.saveData ||
         /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '') ||
         navigator.onLine === false || typeof Worker !== 'function') {
       idle = setTimeout(releaseWorker, 45000);
@@ -113,6 +113,25 @@
     }, 450);
   }
 
+  const semanticToggle = el('button');
+  semanticToggle.type = 'button';
+  semanticToggle.className = 'atlas-semantic-toggle';
+  function semanticLabel() {
+    const enabled = preferences.get('atlas-semantic-enabled') === '1';
+    semanticToggle.setAttribute('aria-pressed', String(enabled));
+    semanticToggle.textContent = enabled ? t('أوقف البحث الدلالي', 'Turn off semantic search') :
+      t('فعّل البحث الدلالي (تنزيل نحو 135 ميغابايت)', 'Enable semantic search (about 135 MB download)');
+  }
+  semanticToggle.onclick = () => {
+    const enabled = preferences.get('atlas-semantic-enabled') === '1';
+    preferences.set('atlas-semantic-enabled', enabled ? '0' : '1');
+    if (enabled) releaseWorker();
+    semanticLabel();
+    updateSearch();
+  };
+  search.closest('.atlas-search').after(semanticToggle);
+  semanticLabel();
+
   search.oninput = updateSearch;
 
   const originalLabels = labels;
@@ -123,6 +142,7 @@
   labels = function () {
     originalLabels();
     updatePlaceholder();
+    semanticLabel();
   };
   updatePlaceholder();
 
