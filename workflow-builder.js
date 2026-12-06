@@ -61,6 +61,32 @@ const flowBuilder = (() => {
       progress.textContent = done + '/' + plan.steps.length + ' · ' +
         (plan.steps.length ? Math.round(done / plan.steps.length * 100) : 0) + '%';
     };
+    const board = el('div');
+    board.className = 'v6-fields';
+    board.hidden = true;
+    function drawBoard() {
+      if (board.hidden) return;
+      board.replaceChildren();
+      for (const done of [false, true]) {
+        const lane = el('section');
+        lane.append(el('h3', done ? t('مكتملة', 'Done') : t('قيد التنفيذ', 'To do')));
+        for (const step of plan.steps.filter(item => item.done === done)) {
+          lane.append(button(step.title || t('خطوة بلا عنوان', 'Untitled step'), () => {
+            step.done = !done;
+            draw();
+            toggleBoard.focus();
+          }));
+        }
+        board.append(lane);
+      }
+    }
+    const toggleBoard = button(t('لوحة المهام', 'Task board'), () => {
+      board.hidden = !board.hidden;
+      steps.hidden = !board.hidden;
+      toggleBoard.setAttribute('aria-expanded', String(!board.hidden));
+      drawBoard();
+    });
+    toggleBoard.setAttribute('aria-expanded', 'false');
     const steps = el('ol');
     steps.className = 'flow-steps';
     const status = el('p');
@@ -162,6 +188,7 @@ const flowBuilder = (() => {
         }));
         steps.append(row);
       });
+      drawBoard();
       add.disabled = plan.steps.length >= MAX_STEPS;
       remove.disabled = !currentId;
     }
@@ -286,7 +313,7 @@ const flowBuilder = (() => {
       }
     };
 
-    root.append(projectSelect, template, title, group, notes, progress, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
+    root.append(projectSelect, template, title, group, notes, progress, toggleBoard, board, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),

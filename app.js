@@ -985,14 +985,14 @@ $('recommend').onclick = () => {
 let v6Features;
 async function openV6(feature) {
   try {
-    v6Features ??= import('./atlas-v6.js?v=7');
+    v6Features ??= import('./atlas-v6.js?v=10.1');
     (await v6Features)[feature]();
   } catch {
     v6Features = null;
     show(el('p', t('تعذّر فتح الميزة. حاول مرة أخرى.', 'Could not open this feature. Try again.')));
   }
 }
-for (const feature of ['mission', 'universe', 'command', 'promptStudio', 'agent']) {
+for (const feature of ['mission', 'universe', 'command', 'promptStudio', 'agent', 'localLab']) {
   $('atlas-v6-' + feature).onclick = () => openV6(feature);
 }
 
