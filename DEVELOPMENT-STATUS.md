@@ -155,3 +155,9 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Priority 1 (25, 27, 31): The public homepage and catalog now work offline after initial installation. The worker checks the network first and falls back to the versioned public shell. Its cache scope excludes Supabase, account configuration, and query-specific navigation cache keys.
 - Priority 2 (06, 08, 32): Workflow JSON exports can be imported as a new draft with a labeled file input, validation, a 64 KiB limit and explicit save. Existing projects stay separate.
 - Next: extend the existing intelligence and project modules before introducing independent systems. The model lab needs licensed model selection and real device tests; workspace sync needs isolation tests against a non-production project. The remaining V10 initiatives are pending.
+
+## V10.2 model verification and timeline
+
+- Downloaded and served the real 118,308,185-byte E5 ONNX artifact with its tokenizer and Transformers.js 3.5.2 browser bundle. Chromium WASM returned 1.000, 0.892 and 0.775 for identical, related bilingual and unrelated pairs. Used a local mirror of the upstream assets. No worker mock was used.
+- The workflow editor validates and persists task due dates and displays their order in Timeline. HTML drag/drop handlers reorder steps with the existing keyboard-accessible move buttons retained. Chromium verified sorting, drag event handling with DataTransfer and persistence. Physical drag remains unverified.
+- Other model tasks and directory expansion remain open. Supabase and visual assets were untouched.

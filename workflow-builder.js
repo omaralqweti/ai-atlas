@@ -7,6 +7,12 @@ const flowBuilder = (() => {
   const create = () => ({ title: '', steps: [] });
   const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+  function validDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+    const parsed = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(+parsed) && parsed.toISOString().slice(0, 10) === value ? value : '';
+  }
+
   function normalize(value) {
     if (!value || typeof value.title !== 'string' || !Array.isArray(value.steps)) return null;
     const steps = value.steps.slice(0, MAX_STEPS).filter(step =>
@@ -15,7 +21,8 @@ const flowBuilder = (() => {
       title: step.title.slice(0, 120),
       category: Object.hasOwn(enSteps, step.category) ? step.category : 'Chat',
       tool: typeof step.tool === 'string' && validId.test(step.tool) ? step.tool.slice(0, 80) : '',
-      done: step.done === true
+      done: step.done === true,
+      due: validDate(step.due)
     }));
     return { title: value.title.slice(0, 120), steps,
       group: typeof value.group === 'string' ? value.group.slice(0, 60) : '',
@@ -87,6 +94,27 @@ const flowBuilder = (() => {
       drawBoard();
     });
     toggleBoard.setAttribute('aria-expanded', 'false');
+    const timeline = el('ol');
+    timeline.hidden = true;
+    const toggleTimeline = button(t('الجدول الزمني', 'Timeline'), () => {
+      timeline.hidden = !timeline.hidden;
+      toggleTimeline.setAttribute('aria-expanded', String(!timeline.hidden));
+      drawTimeline();
+    });
+    toggleTimeline.setAttribute('aria-expanded', 'false');
+    function drawTimeline() {
+      if (timeline.hidden) return;
+      const scheduled = plan.steps.filter(step => step.due).sort((a,b) => a.due.localeCompare(b.due));
+      timeline.replaceChildren();
+      for (const step of scheduled) {
+        const row = el('li');
+        const date = el('time', step.due);
+        date.dateTime = step.due;
+        row.append(date, document.createTextNode(' · ' + step.title + (step.done ? ' ✓' : '')));
+        timeline.append(row);
+      }
+      if (!scheduled.length) timeline.append(el('li', t('حدّد تاريخًا لمهمة لعرضها هنا.', 'Set a task due date to see it here.')));
+    }
     const steps = el('ol');
     steps.className = 'flow-steps';
     const status = el('p');
@@ -127,7 +155,7 @@ const flowBuilder = (() => {
         name.maxLength = 120;
         name.value = step.title;
         name.setAttribute('aria-label', t('اسم الخطوة ', 'Step name ') + (index + 1));
-        name.oninput = () => { step.title = name.value; };
+        name.oninput = () => { step.title = name.value; drawTimeline(); };
         const category = el('select');
         category.setAttribute('aria-label', t('مجال الخطوة ', 'Step category ') + (index + 1));
         const catalog = new Map(tools.map(tool => [tool.category, tool]));
@@ -158,7 +186,7 @@ const flowBuilder = (() => {
         const completed = el('input');
         completed.type = 'checkbox';
         completed.checked = step.done;
-        completed.onchange = () => { step.done = completed.checked; updateProgress(); };
+        completed.onchange = () => { step.done = completed.checked; updateProgress(); drawTimeline(); };
         const done = el('label');
         done.append(completed, document.createTextNode(t(' اكتملت الخطوة', ' Step complete')));
         function move(offset) {
@@ -171,7 +199,34 @@ const flowBuilder = (() => {
         const down = button(t('لأسفل', 'Move down'), () => move(1));
         up.disabled = index === 0;
         down.disabled = index === plan.steps.length - 1;
-        row.append(name, category, toolPicker, done);
+        const due = el('input');
+        due.type = 'date';
+        due.value = step.due || '';
+        due.setAttribute('aria-label', t('موعد الخطوة ', 'Step due date ') + (index + 1));
+        due.onchange = () => { step.due = validDate(due.value); drawTimeline(); };
+        row.append(name, category, toolPicker, due, done);
+        row.addEventListener('dragover', event => {
+          if (event.dataTransfer.types.includes('application/x-atlas-step')) event.preventDefault();
+        });
+        row.addEventListener('drop', event => {
+          if (!event.dataTransfer.types.includes('application/x-atlas-step')) return;
+          event.preventDefault();
+          const source = Number(event.dataTransfer.getData('application/x-atlas-step'));
+          if (!Number.isInteger(source) || source < 0 || source >= plan.steps.length || source === index) return;
+          const [moved] = plan.steps.splice(source, 1);
+          plan.steps.splice(index, 0, moved);
+          draw();
+          steps.children[index].querySelector('input').focus();
+        });
+        const handle = el('span', '↕');
+        handle.draggable = true;
+        handle.title = t('اسحب لترتيب الخطوة', 'Drag to reorder the step');
+        handle.setAttribute('aria-hidden', 'true');
+        handle.addEventListener('dragstart', event => {
+          event.dataTransfer.effectAllowed = 'move';
+          event.dataTransfer.setData('application/x-atlas-step', String(index));
+        });
+        row.prepend(handle);
         if (tool) row.append(link(tool));
         const free = el('div');
         free.append(el('small', t('بدائل مجانية موثقة', 'Verified free alternatives')));
@@ -189,6 +244,7 @@ const flowBuilder = (() => {
         steps.append(row);
       });
       drawBoard();
+      drawTimeline();
       add.disabled = plan.steps.length >= MAX_STEPS;
       remove.disabled = !currentId;
     }
@@ -277,7 +333,7 @@ const flowBuilder = (() => {
       if (!ready()) return;
       const text = markdown
         ? ['# ' + plan.title, '', ...plan.steps.map(step => '- [' + (step.done ? 'x' : ' ') +
-          '] ' + step.title + (step.tool ? ' (' + step.tool + ')' : '')), '', plan.notes || ''].join('\n')
+          '] ' + step.title + (step.tool ? ' (' + step.tool + ')' : '') + (step.due ? ' · ' + step.due : '')), '', plan.notes || ''].join('\n')
         : JSON.stringify(plan, null, 2);
       const address = URL.createObjectURL(new Blob([text], { type: markdown ? 'text/markdown' : 'application/json' }));
       const file = el('a');
@@ -313,7 +369,7 @@ const flowBuilder = (() => {
       }
     };
 
-    root.append(projectSelect, template, title, group, notes, progress, toggleBoard, board, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
+    root.append(projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, timeline, board, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),

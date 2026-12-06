@@ -4,7 +4,7 @@
 
   const search = $('search');
   const basicScore = atlasScoreV3;
-  const workerUrl = new URL('./search-worker.js?v=3.2', document.currentScript.src);
+  const workerUrl = new URL('./search-worker.js?v=10.2', document.currentScript.src);
   const suggestions = document.createElement('datalist');
   suggestions.id = 'atlas-search-suggestions';
   search.after(suggestions);

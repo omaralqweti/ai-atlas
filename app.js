@@ -985,7 +985,7 @@ $('recommend').onclick = () => {
 let v6Features;
 async function openV6(feature) {
   try {
-    v6Features ??= import('./atlas-v6.js?v=10.1');
+    v6Features ??= import('./atlas-v6.js?v=10.2');
     (await v6Features)[feature]();
   } catch {
     v6Features = null;

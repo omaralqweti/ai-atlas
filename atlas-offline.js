@@ -1,14 +1,14 @@
 'use strict';
 
-const cacheName = 'atlas-infinity-shell-v2';
+const cacheName = 'atlas-infinity-shell-v3';
 const scope = new URL(self.registration.scope);
 const shell = [
-  './', 'app.js?v=10.1', 'tools.json', 'assets/previews/manifest.json?v=visual-4',
+  './', 'app.js?v=10.2', 'tools.json', 'assets/previews/manifest.json?v=visual-4',
   'atlas-intelligence.js?v=7', 'atlas-discovery.js?v=7', 'atlas-covers.js?v=visual-1',
-  'atlas-v6.js?v=10.1', 'atlas-motion.js?v=5', 'atlas-motion.css?v=5',
-  'atlas-experience.js?v=6', 'workflow-builder.js?v=10.1',
+  'atlas-v6.js?v=10.2', 'atlas-motion.js?v=5', 'atlas-motion.css?v=5',
+  'atlas-experience.js?v=6', 'workflow-builder.js?v=10.2',
   'premium.css?v=6.0', 'catalog-facts.js?v=4', 'atlas-lab.js?v=4.2',
-  'atlas-filters.js?v=4.1', 'semantic-language.js?v=4.2', 'smart-search.js?v=7',
+  'atlas-filters.js?v=4.1', 'semantic-language.js?v=4.2', 'smart-search.js?v=10.2',
   'assets/atlas-hero.webp', 'assets/atlas-hero-mobile.webp', 'manifest.webmanifest'
 ];
 
