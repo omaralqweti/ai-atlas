@@ -15,13 +15,13 @@ const database = new Promise(resolve => {
   }
 });
 
-async function embed(inputs) {
+async function embed(inputs, onProgress) {
   extractor ??= import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2')
     .then(({ pipeline, env }) => {
       env.allowLocalModels = false;
       env.useBrowserCache = true;
       env.backends.onnx.wasm.numThreads = 1;
-      return pipeline('feature-extraction', MODEL, { dtype: 'q8', device: 'wasm' });
+      return pipeline('feature-extraction', MODEL, { dtype: 'q8', device: 'wasm', progress_callback: onProgress });
     })
     .catch(error => {
       extractor = null;
@@ -81,6 +81,16 @@ async function rank({ id, query, catalog }) {
 }
 
 self.onmessage = ({ data }) => {
+  if (data.lab === true) {
+    embed(data.texts.map(text => 'query: ' + text), event => {
+      if (event.status === 'progress' && event.total > 0) {
+        postMessage({ progress: Math.round(event.loaded / event.total * 100), file: event.file });
+      }
+    }).then(([a,b]) => {
+      postMessage({ similarity: a.reduce((sum, n, i) => sum + n * b[i], 0) });
+    }).catch(() => postMessage({ failed: true }));
+    return;
+  }
   latest = data.id;
   if (!data.query) return;
   queue = queue.then(() => rank(data)).catch(() => postMessage({ id: data.id }));

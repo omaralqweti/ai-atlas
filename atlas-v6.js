@@ -79,7 +79,13 @@ export function universe() {
   list.setAttribute('aria-label', t('نتائج الخريطة النصية', 'Text map results'));
   const info = el('div');
   info.setAttribute('aria-live', 'polite');
-  let selected;
+  let selected, spatial = false, rotation = .38;
+  const project = (x, y, z) => {
+    if (!spatial) return [x, y];
+    const depth = z * Math.cos(rotation) - (x-330) * Math.sin(rotation);
+    const scale = 530 / Math.max(180, 530 + depth);
+    return [330 + ((x-330)*Math.cos(rotation) + z*Math.sin(rotation))*scale, 190 + (y-190)*scale];
+  };
   let zoom = 1, xOffset = 0, yOffset = 0, nodes = [];
   const categories = [...new Set(tools.map(tool => tool.category))];
   const matches = () => {
@@ -105,8 +111,10 @@ export function universe() {
     categories.forEach((category, index) => {
       const group = tools.filter(tool => tool.category === category && visible.has(tool));
       if (!group.length) return;
-      const centerX = (73 + (index % 4) * 162 - 330) * zoom + 330 + xOffset;
-      const centerY = (62 + Math.floor(index / 4) * 122 - 190) * zoom + 190 + yOffset;
+      const flatX = (73 + (index % 4) * 162 - 330) * zoom + 330 + xOffset;
+      const flatY = (62 + Math.floor(index / 4) * 122 - 190) * zoom + 190 + yOffset;
+      const depth = (index % 3 - 1) * 85;
+      const [centerX, centerY] = project(flatX, flatY, depth);
       const hue = index * 31 % 360;
       ctx.font = '12px system-ui';
       ctx.textAlign = 'center';
@@ -115,7 +123,7 @@ export function universe() {
       group.forEach((tool, i) => {
         const angle = i * 2.4;
         const radius = Math.sqrt(i + 1) * 7 * zoom;
-        const x = centerX + Math.cos(angle) * radius, y = centerY + Math.sin(angle) * radius;
+        const [x,y] = project(flatX + Math.cos(angle)*radius, flatY + Math.sin(angle)*radius, depth + Math.sin(i)*30);
         ctx.strokeStyle = 'hsla(' + hue + ',70%,55%,.26)';
         ctx.beginPath(); ctx.moveTo(centerX, centerY); ctx.lineTo(x,y); ctx.stroke();
         ctx.fillStyle = tool === selected ? '#ffb950' : 'hsl(' + hue + ',72%,' + (dark ? 72 : 36) + '%)';
@@ -125,9 +133,16 @@ export function universe() {
     });
   }
   const move = (dx,dy) => { xOffset += dx; yOffset += dy; draw(); };
-  controls.append(search, button('+', () => { zoom = Math.min(3, zoom + .3); draw(); }),
+  const dimension = button('3D', () => {
+    spatial = !spatial;
+    dimension.setAttribute('aria-pressed', String(spatial));
+    draw();
+  });
+  dimension.setAttribute('aria-pressed', 'false');
+  const rotate = direction => { if (spatial) { rotation += direction * .16; draw(); } else move(direction * 45,0); };
+  controls.append(search, dimension, button('+', () => { zoom = Math.min(3, zoom + .3); draw(); }),
     button('−', () => { zoom = Math.max(.7, zoom - .3); draw(); }),
-    button('←', () => move(45,0)), button('→', () => move(-45,0)),
+    button('←', () => rotate(1)), button('→', () => rotate(-1)),
     button('↑', () => move(0,40)), button('↓', () => move(0,-40)),
     button(t('إعادة ضبط الخريطة', 'Reset map'), () => { zoom = 1; xOffset = yOffset = 0; draw(); }));
   canvas.onclick = event => {
@@ -163,7 +178,7 @@ export function command() {
   results.className = 'v6-tool-list';
   const closeThen = action => () => { $('modal').close(); action(); };
   const commands = [
-    ['Mission Control', mission], ['Atlas Agent', agent], ['Universe', universe], ['Prompt Studio', promptStudio],
+    ['Mission Control', mission], ['Atlas Agent', agent], ['Universe', universe], ['Local AI Lab', localLab], ['Prompt Studio', promptStudio],
     [t('المستشار', 'Advisor'), () => $('recommend').click()],
     [t('المفضلة', 'Favorites'), closeThen(() => { if (!onlyFav) $('fav').click(); $('directory').scrollIntoView(); })],
     [t('المقارنات', 'Comparisons'), () => $('compare').click()],
@@ -319,4 +334,77 @@ export function agent() {
   show(el('h2', 'Atlas Agent'), el('p', t('مساعد محلي يستخدم قواعد وبيانات الدليل. راجع الإجراء واضغط لتنفيذه.',
     'A local assistant using rules and catalog evidence. Review an action and select it to run it.')), form, result);
   input.focus();
+}
+
+export function localLab() {
+  const form = el('form');
+  form.className = 'v6-fields';
+  const a = field(form, el('textarea'), t('النص الأول', 'First text'));
+  const b = field(form, el('textarea'), t('النص الثاني', 'Second text'));
+  a.maxLength = b.maxLength = 1000;
+  a.required = b.required = true;
+  const source = el('a', 'multilingual-e5-small · MIT');
+  source.href = 'https://huggingface.co/intfloat/multilingual-e5-small';
+  const status = el('p');
+  status.setAttribute('role','status');
+  const progress = el('progress');
+  progress.max = 100;
+  progress.hidden = true;
+  progress.setAttribute('aria-label', t('تقدم الملف الجاري', 'Current file progress'));
+  const run = el('button', t('وافق وشغّل المقارنة', 'Approve and compare'));
+  const dialog = $('modal');
+  let worker, timer;
+  function stop() {
+    worker?.terminate();
+    worker = null;
+    clearTimeout(timer);
+    progress.hidden = true;
+    run.disabled = cancel.disabled = false;
+  }
+  const cancel = button(t('إلغاء', 'Cancel'), () => {
+    stop();
+    status.textContent = t('ألغيت العملية.', 'Cancelled.');
+  });
+  cancel.type = 'button';
+  const watch = new MutationObserver(() => {
+    if (form.isConnected) return;
+    stop();
+    watch.disconnect();
+    dialog.removeEventListener('close', stop);
+  });
+  dialog.addEventListener('close', stop);
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!a.value.trim() || !b.value.trim()) return;
+    stop();
+    run.disabled = true;
+    progress.hidden = false;
+    progress.removeAttribute('value');
+    status.textContent = t('جارٍ تجهيز النموذج…', 'Preparing the model…');
+    const failed = () => {
+      stop();
+      status.textContent = t('تعذّر تشغيل النموذج على هذا الجهاز أو الاتصال.', 'The model could not run on this device or connection.');
+    };
+    try { worker = new Worker(new URL('./search-worker.js?v=10', import.meta.url), { type: 'module' }); }
+    catch { failed(); return; }
+    worker.onerror = failed;
+    timer = setTimeout(failed, 180000);
+    worker.onmessage = ({ data }) => {
+      if (data.failed) return failed();
+      if (Number.isFinite(data.similarity)) {
+        stop();
+        status.textContent = t('تشابه جيب التمام: ', 'Cosine similarity: ') + data.similarity.toFixed(3);
+      } else if (Number.isFinite(data.progress)) {
+        progress.value = data.progress;
+        status.textContent = t('تحميل الملف: ', 'Downloading file: ') + (data.file || '');
+      }
+    };
+    worker.postMessage({ lab: true, texts: [a.value.trim(), b.value.trim()] });
+  };
+  form.append(source, el('p', t('ملف النموذج نحو 118 ميغابايت، إضافة إلى ملفات التشغيل. يُنزّل عند الموافقة، وتُحلّل النصوص داخل المتصفح باستخدام WASM.',
+    'Model weights are about 118 MB plus runtime files. Download starts on approval. Text runs inside the browser using WASM.')),
+    run, cancel, progress, status);
+  show(el('h2','Atlas Local AI Lab'), form);
+  watch.observe($('content'), { childList: true });
+  a.focus();
 }
