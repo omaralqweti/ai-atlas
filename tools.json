@@ -1178,5 +1178,649 @@
     "focus": "Machine learning",
     "description_ar": "منصة تعلم آلي ونماذج ذكاء اصطناعي، منها مكتبات مفتوحة المصدر.",
     "pricing": "unknown"
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "url": "https://ollama.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Local model runner",
+    "focus_ar": "تشغيل النماذج محليًا",
+    "description_ar": "تشغيل نماذج اللغة وإدارتها محليًا من سطر الأوامر أو عبر واجهة برمجية محلية.",
+    "description_en": "Run and manage language models locally through a command-line interface and a local API.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ollama/ollama",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "jan",
+    "name": "Jan",
+    "url": "https://jan.ai/",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Local chat workspace",
+    "focus_ar": "محادثة محلية",
+    "description_ar": "تطبيق محادثة لسطح المكتب يشغّل نماذج لغة مدعومة على جهازك.",
+    "description_en": "Desktop chat application for running supported language models on your computer.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/janhq/jan",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0",
+      "license_url": "https://github.com/janhq/jan/blob/main/LICENSE"
+    }
+  },
+  {
+    "id": "gpt4all",
+    "name": "GPT4All",
+    "url": "https://nomic.ai/gpt4all",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Local desktop chat",
+    "focus_ar": "محادثة محلية على سطح المكتب",
+    "description_ar": "تشغيل نماذج اللغة المدعومة عبر تطبيق سطح المكتب، مع مكتبة بايثون للتكاملات المحلية.",
+    "description_en": "Run supported LLMs from a desktop application, with a Python library for local integrations.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/nomic-ai/gpt4all",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "open-webui",
+    "name": "Open WebUI",
+    "url": "https://openwebui.com",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Self-hosted chat interface",
+    "focus_ar": "واجهة محادثة مستضافة ذاتيًا",
+    "description_ar": "استضافة واجهة محادثة في المتصفح وربطها بخادم نماذج مثل Ollama أو واجهة متوافقة مع OpenAI.",
+    "description_en": "Self-host a browser interface for model servers such as Ollama or OpenAI-compatible endpoints.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/open-webui/open-webui",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "anythingllm",
+    "name": "AnythingLLM",
+    "url": "https://anythingllm.com",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Document chat workspace",
+    "focus_ar": "محادثة مع المستندات",
+    "description_ar": "إنشاء مساحات للمحادثة انطلاقًا من المستندات باستخدام نموذج ومخزن متجهات تختارهما.",
+    "description_en": "Create workspaces for document-based conversations with a model and vector store you configure.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/Mintplex-Labs/anything-llm",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "llama-cpp",
+    "name": "llama.cpp",
+    "url": "https://llama.app",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Local GGUF inference",
+    "focus_ar": "تشغيل نماذج GGUF محليًا",
+    "description_ar": "تشغيل نماذج لغة مدعومة بصيغة GGUF بمحرك استدلال مكتوب بلغة C/C++ وواجهة خادم.",
+    "description_en": "Run supported GGUF language models with a C/C++ inference engine and a server interface.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ggml-org/llama.cpp",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "koboldcpp",
+    "name": "KoboldCpp",
+    "url": "https://koboldcpp.net",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Local GGUF workspace",
+    "focus_ar": "بيئة محادثة محلية لنماذج GGUF",
+    "description_ar": "تشغيل نماذج GGUF محليًا باستخدام واجهتَي سطح المكتب والمتصفح في الحزمة نفسها.",
+    "description_en": "Run GGUF language models locally through a bundled graphical and browser interface.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/LostRuins/koboldcpp",
+      "checked": "2026-12-06",
+      "code_license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "localai",
+    "name": "LocalAI",
+    "url": "https://localai.io",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Self-hosted model API",
+    "focus_ar": "واجهة نماذج مستضافة ذاتيًا",
+    "description_ar": "تشغيل محركات نماذج محلية عبر واجهة برمجية تدعم محركات للنص والصورة والصوت.",
+    "description_en": "Run model backends locally behind an API, with supported engines for text, images and audio.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/mudler/LocalAI",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "vllm",
+    "name": "vLLM",
+    "url": "https://vllm.ai",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model inference serving",
+    "focus_ar": "خدمة استدلال النماذج",
+    "description_ar": "تقديم نماذج اللغة المدعومة كخدمة تدعم التجميع وواجهة متوافقة مع OpenAI.",
+    "description_en": "Serve supported language models with batching and an OpenAI-compatible API.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/vllm-project/vllm",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "sglang",
+    "name": "SGLang",
+    "url": "https://sglang.io",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Language model serving",
+    "focus_ar": "تقديم نماذج اللغة كخدمة",
+    "description_ar": "تقديم نماذج اللغة والوسائط المتعددة المدعومة باستخدام محرك استدلال للخدمات الخلفية.",
+    "description_en": "Serve supported language and multimodal models with an inference runtime for application backends.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/sgl-project/sglang",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "mlc-llm",
+    "name": "MLC LLM",
+    "url": "https://llm.mlc.ai/",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Cross-platform model deployment",
+    "focus_ar": "نشر النماذج عبر المنصات",
+    "description_ar": "ترجمة نماذج اللغة المدعومة إلى صيغ تشغيل ونشرها على بيئات أجهزة مختلفة.",
+    "description_en": "Compile and deploy supported language models across different device backends.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/mlc-ai/mlc-llm",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "transformers-js",
+    "name": "Transformers.js",
+    "url": "https://huggingface.co/docs/transformers.js",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Browser model inference",
+    "focus_ar": "تشغيل النماذج في المتصفح",
+    "description_ar": "استخدام نماذج مدربة في JavaScript لمهام مدعومة مثل التضمين أو التصنيف.",
+    "description_en": "Use pretrained models in JavaScript for supported tasks such as embedding or classification.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/huggingface/transformers.js",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "mlx-lm",
+    "name": "MLX LM",
+    "url": "https://github.com/ml-explore/mlx-lm",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Apple silicon model tooling",
+    "focus_ar": "أدوات نماذج لمعالجات Apple silicon",
+    "description_ar": "تشغيل وضبط نماذج اللغة المدعومة باستخدام MLX على أجهزة Apple silicon.",
+    "description_en": "Run and fine-tune supported language models with MLX on Apple silicon.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ml-explore/mlx-lm",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "dspy",
+    "name": "DSPy",
+    "url": "https://dspy.ai",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model pipeline optimization",
+    "focus_ar": "تحسين مسارات نماذج اللغة",
+    "description_ar": "تعريف برامج تعتمد على نماذج اللغة في بايثون وتحسينها باستخدام أمثلة ومقاييس.",
+    "description_en": "Define language-model programs in Python and optimize them against examples and metrics.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/stanfordnlp/dspy",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "langgraph",
+    "name": "LangGraph",
+    "url": "https://docs.langchain.com/oss/python/langgraph/",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Stateful workflows",
+    "focus_ar": "مسارات عمل ذات حالة",
+    "description_ar": "بناء مسارات لنماذج الذكاء الاصطناعي بعقد مترابطة تدعم حفظ نقاط الاستئناف.",
+    "description_en": "Build stateful model workflows with graph nodes and support for checkpoints.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/langchain-ai/langgraph",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "llamaindex",
+    "name": "LlamaIndex",
+    "url": "https://developers.llamaindex.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Document retrieval",
+    "focus_ar": "استرجاع المستندات",
+    "description_ar": "ربط مصادر المستندات والفهرسة والاسترجاع في التطبيقات المعتمدة على نماذج اللغة.",
+    "description_en": "Connect document sources, indexing and retrieval for applications using language models.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/run-llama/llama_index",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "haystack-ai",
+    "name": "Haystack",
+    "url": "https://haystack.deepset.ai",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Retrieval pipelines",
+    "focus_ar": "مسارات البحث والاسترجاع",
+    "description_ar": "تركيب مسارات للاسترجاع والتوليد في بايثون باستخدام مكوّنات قابلة لإعادة الاستخدام.",
+    "description_en": "Compose Python retrieval and generation pipelines using modular components.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/deepset-ai/haystack",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "dify",
+    "name": "Dify",
+    "url": "https://dify.ai",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Visual AI workflows",
+    "focus_ar": "مسارات ذكاء اصطناعي مرئية",
+    "description_ar": "بناء تطبيقات باستخدام محرر مرئي للمسارات مع نماذج ذكاء اصطناعي واسترجاع معرفي.",
+    "description_en": "Build applications with a visual workflow editor, models and knowledge retrieval.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/langgenius/dify",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "langflow",
+    "name": "Langflow",
+    "url": "https://github.com/langflow-ai/langflow",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Visual component editor",
+    "focus_ar": "محرر مرئي بالمكوّنات",
+    "description_ar": "ربط مكوّنات البيانات والنماذج في مسار مرئي لتطبيقات الذكاء الاصطناعي.",
+    "description_en": "Connect data and model components in a visual flow for AI applications.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/langflow-ai/langflow",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "n8n",
+    "name": "n8n",
+    "url": "https://n8n.io",
+    "category": "Productivity",
+    "category_ar": "الإنتاجية",
+    "focus": "Workflow automation",
+    "focus_ar": "أتمتة سير العمل",
+    "description_ar": "أتمتة مهام التطبيقات عبر محرر مرئي لمسارات العمل يدعم عقد ذكاء اصطناعي اختيارية.",
+    "description_en": "Automate application tasks with a visual workflow editor and optional AI nodes.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/n8n-io/n8n",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "comfyui",
+    "name": "ComfyUI",
+    "url": "https://www.comfy.org/",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Node-based generation",
+    "focus_ar": "توليد الصور بالعقد",
+    "description_ar": "بناء مسارات توليد الصور على شكل عقد مترابطة بمدخلات ومخرجات قابلة للضبط.",
+    "description_en": "Build image generation workflows as node graphs with configurable inputs and outputs.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/Comfy-Org/ComfyUI",
+      "checked": "2026-12-06",
+      "code_license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "invoke-ai",
+    "name": "Invoke",
+    "url": "https://invoke-ai.github.io/InvokeAI/",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Canvas and image generation",
+    "focus_ar": "لوحة لتحرير الصور وتوليدها",
+    "description_ar": "توليد الصور وتحريرها على لوحة عمل وبأدوات مسارات تدعم نماذج انتشار محددة.",
+    "description_en": "Generate and edit images using a canvas and workflow tools for supported diffusion models.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/invoke-ai/InvokeAI",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "fooocus",
+    "name": "Fooocus",
+    "url": "https://github.com/lllyasviel/Fooocus",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Image generation interface",
+    "focus_ar": "واجهة لتوليد الصور",
+    "description_ar": "توليد صور من وصف نصي بواجهة متصفح تدعم نماذج محلية محددة.",
+    "description_en": "Generate images from prompts through a browser interface for supported local models.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/lllyasviel/Fooocus",
+      "checked": "2026-12-06",
+      "code_license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "sd-webui",
+    "name": "Stable Diffusion WebUI",
+    "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Diffusion model interface",
+    "focus_ar": "واجهة لنماذج الانتشار",
+    "description_ar": "تشغيل مسارات Stable Diffusion بواجهة ويب تدعم التوليد من النص ومن صورة موجودة.",
+    "description_en": "Run Stable Diffusion workflows through a web interface with text-to-image and image-to-image tools.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+      "checked": "2026-12-06",
+      "code_license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "krita-ai-diffusion",
+    "name": "Krita AI Diffusion",
+    "url": "https://www.interstice.cloud",
+    "category": "Design",
+    "category_ar": "التصميم",
+    "focus": "In-editor image generation",
+    "focus_ar": "توليد الصور داخل محرر الرسم",
+    "description_ar": "توليد مناطق من الصورة أو تحريرها من داخل Krita باستخدام إضافة نماذج الانتشار.",
+    "description_en": "Generate or edit regions of an image from inside Krita with the diffusion plugin.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/Acly/krita-ai-diffusion",
+      "checked": "2026-12-06",
+      "code_license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "whisper-cpp",
+    "name": "whisper.cpp",
+    "url": "https://github.com/ggml-org/whisper.cpp",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Local speech transcription",
+    "focus_ar": "تفريغ الكلام محليًا",
+    "description_ar": "تفريغ الصوت بنماذج Whisper المدعومة عبر محرك تشغيل بلغة C/C++.",
+    "description_en": "Transcribe audio with supported Whisper models using a C/C++ runtime.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ggml-org/whisper.cpp",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "sherpa-onnx",
+    "name": "sherpa-onnx",
+    "url": "https://k2-fsa.github.io/sherpa/onnx/index.html",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Offline speech tools",
+    "focus_ar": "أدوات كلام دون اتصال",
+    "description_ar": "تشغيل نماذج التعرف على الكلام وتوليده عبر ONNX Runtime على المنصات المدعومة.",
+    "description_en": "Run speech recognition and synthesis models on supported platforms through ONNX Runtime.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/k2-fsa/sherpa-onnx",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "piper-tts",
+    "name": "Piper",
+    "url": "https://github.com/OHF-Voice/piper1-gpl",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Local text-to-speech",
+    "focus_ar": "تحويل النص إلى صوت محليًا",
+    "description_ar": "توليد الكلام محليًا باستخدام Piper ونموذج صوت متوافق.",
+    "description_en": "Synthesize speech locally with Piper and a compatible voice model.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/OHF-Voice/piper1-gpl",
+      "checked": "2026-12-06",
+      "code_license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "buzz",
+    "name": "Buzz",
+    "url": "https://chidiwilliams.github.io/buzz",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Desktop audio transcription",
+    "focus_ar": "تفريغ صوتي على سطح المكتب",
+    "description_ar": "تفريغ الصوت وترجمته من واجهة سطح المكتب باستخدام محركات Whisper المدعومة.",
+    "description_en": "Transcribe and translate audio from a desktop interface using supported Whisper backends.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/chidiwilliams/buzz",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "docling",
+    "name": "Docling",
+    "url": "https://docling-project.github.io/docling",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document conversion",
+    "focus_ar": "تحويل المستندات",
+    "description_ar": "تحليل مستندات مثل PDF وتصدير محتوى منظم بصيغ منها Markdown.",
+    "description_en": "Parse documents such as PDFs and export structured content including Markdown.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/docling-project/docling",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "marker-pdf",
+    "name": "Marker",
+    "url": "https://www.datalab.to",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Structured PDF conversion",
+    "focus_ar": "تحويل PDF إلى بيانات منظمة",
+    "description_ar": "تحويل ملفات PDF إلى صيغ منها Markdown وJSON عبر مسار لمعالجة المستندات.",
+    "description_en": "Convert PDFs into formats such as Markdown and JSON through a document-processing pipeline.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/datalab-to/marker",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "paddleocr",
+    "name": "PaddleOCR",
+    "url": "https://www.paddleocr.com",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "OCR and document parsing",
+    "focus_ar": "التعرف الضوئي وتحليل المستندات",
+    "description_ar": "استخراج النص وبنية المستند من الصور أو ملفات PDF باستخدام نماذج OCR المدعومة.",
+    "description_en": "Extract text and document structure from images or PDFs with supported OCR models.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/PaddlePaddle/PaddleOCR",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "tesseract",
+    "name": "Tesseract",
+    "url": "https://tesseract-ocr.github.io/",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Optical character recognition",
+    "focus_ar": "التعرف الضوئي على الحروف",
+    "description_ar": "التعرف على النص المطبوع في الصور بمحرك OCR محلي وملفات لغات مثبتة.",
+    "description_en": "Recognize printed text in images using a locally installed OCR engine and language files.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/tesseract-ocr/tesseract",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "argos-translate",
+    "name": "Argos Translate",
+    "url": "https://www.argosopentech.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Offline translation library",
+    "focus_ar": "مكتبة ترجمة دون اتصال",
+    "description_ar": "ترجمة النصوص محليًا بين أزواج اللغات المثبتة باستخدام مكتبة بايثون.",
+    "description_en": "Translate between installed language pairs locally using a Python library.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/argosopentech/argos-translate",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "libretranslate",
+    "name": "LibreTranslate",
+    "url": "https://libretranslate.com",
+    "category": "Writing",
+    "category_ar": "الكتابة",
+    "focus": "Self-hosted translation",
+    "focus_ar": "ترجمة مستضافة ذاتيًا",
+    "description_ar": "تقديم الترجمة الآلية عبر واجهة ويب وواجهة برمجية يمكن استضافتهما ذاتيًا.",
+    "description_en": "Serve machine translation through a self-hostable web interface and API.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/LibreTranslate/LibreTranslate",
+      "checked": "2026-12-06",
+      "code_license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "openhands",
+    "name": "OpenHands",
+    "url": "https://openhands.dev",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Software development agent",
+    "focus_ar": "مساعد تطوير برمجي",
+    "description_ar": "استخدام مساعد المشروع للتطوير البرمجي مع نموذج لغة ومساحة عمل يهيئهما المستخدم.",
+    "description_en": "Use the project’s software development agent with a configured language model and workspace.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/OpenHands/OpenHands",
+      "checked": "2026-12-06",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "cline",
+    "name": "Cline",
+    "url": "https://cline.bot",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Editor and CLI coding",
+    "focus_ar": "مساعدة برمجية داخل المحرر وسطر الأوامر",
+    "description_ar": "استخدام مساعد برمجي في المحررات المدعومة أو سطر الأوامر مع نموذج يختاره المستخدم.",
+    "description_en": "Use a coding assistant in supported editors or the terminal with a configured model.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/cline/cline",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "goose",
+    "name": "goose",
+    "url": "https://goose-docs.ai/",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Extensible coding assistant",
+    "focus_ar": "مساعد برمجي قابل للتوسعة",
+    "description_ar": "استخدام واجهة تطوير محلية مع نموذج وإضافات لمهام العمل البرمجي.",
+    "description_en": "Use a local developer interface with a configured model and extensions for project tasks.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/aaif-goose/goose",
+      "checked": "2026-12-06",
+      "code_license": "Apache-2.0"
+    }
   }
 ]

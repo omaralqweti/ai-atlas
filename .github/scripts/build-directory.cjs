@@ -54,6 +54,12 @@ for (const tool of tools) {
   const websiteKey = website.href.replace(/\/$/, '').replace('://www.', '://');
   if (websites.has(websiteKey)) throw new Error('Duplicate website ' + tool.url);
   websites.add(websiteKey);
+  if (tool.verification) {
+    const source = new URL(tool.verification.source);
+    if (source.protocol !== 'https:' || source.username || source.password ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(tool.verification.checked) ||
+        !tool.focus_ar || !tool.description_en) throw new Error('Incomplete verified entry ' + tool.id);
+  }
   ids.add(tool.id);
   const category = tool.category.toLowerCase();
   if (!slug.test(category)) throw new Error('Invalid category ' + category);
@@ -150,9 +156,9 @@ for (const lang of languages) {
 
     for (const tool of group) {
       const address = profile(lang, tool.id);
-      const description = ar ? tool.description_ar : tool.name + ' · ' + tool.focus + ' · ' + tool.category;
+      const description = ar ? tool.description_ar : tool.description_en || tool.name + ' · ' + tool.focus + ' · ' + tool.category;
       const pricing = Object.hasOwn(atlasPricing, tool.id) ? atlasPricing[tool.id] : null;
-      const related = ordered.filter(candidate => candidate.id !== tool.id)
+      const related = ordered.filter(candidate => candidate.id !== tool.id && (tool.verification || !candidate.verification))
         .sort((a, b) => Number(b.focus === tool.focus) - Number(a.focus === tool.focus)).slice(0, 4);
       const priceText = pricing ? (ar
         ? `${pricing[3] ? 'خطة مجانية · ' : ''}${pricing[2]} بسعر ${pricing[0]} دولار شهريًا`
@@ -160,7 +166,10 @@ for (const lang of languages) {
       const content = `
 <p>${anchor('../../categories/' + category + '/', title)}</p>
 <h1>${encode(tool.name)}</h1>
-<p>${encode(description)}</p>
+<p>${encode(description)}</p>${tool.verification ? '\n<p>' + anchor(tool.verification.source, ar ? 'وثائق المشروع الرسمية' : 'Official project documentation') +
+  ' · ' + (ar ? 'رُوجع المصدر في ' : 'Source reviewed on ') + '<time datetime="' + encode(tool.verification.checked) + '">' +
+  encode(tool.verification.checked) + '</time>' + (tool.verification.code_license ? ' · ' +
+  (ar ? 'رخصة الكود: ' : 'Code license: ') + encode(tool.verification.code_license) : '') + '</p>' : ''}
 <section><h2>${ar ? 'الاستخدام الأساسي' : 'Primary use'}</h2><p>${encode(ar ? title + ' · ' + tool.description_ar : tool.focus)}</p></section>
 <section><h2>${ar ? 'الخطط والأسعار' : 'Plans and pricing'}</h2>${pricing
   ? '<p>' + encode(priceText) + '</p>' + (pricing[5] ? '<p>' + encode(pricing[ar ? 5 : 6]) + '</p>' : '') +

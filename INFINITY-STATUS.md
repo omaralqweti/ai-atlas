@@ -22,9 +22,9 @@ Status reflects evidence available in this repository and verified browser runs.
 | 07 Mission Control | Partial. V6 planner, costs, task-board handoff and V10.2 due-date timeline | Dependency scheduling and reports |
 | 08 Workspace | Partial. Local project notes, progress, import/export and board | IndexedDB migration and isolated sync |
 | 09 Universe 3D | Partial. Canvas perspective mode changes the rendered frame, 2D and accessible list retained | Automatic tour, richer documented relationships |
-| 10 Knowledge Graph | Partial. Catalog task/category/price edges covered by node tests | Verified integrations, hardware and privacy |
-| 11 Directory expansion | Pending. Builder reports 118 tools | Source and verify entries toward 300 |
-| 12 Previews | Partial. Visual inventory and Sharp audit cover 12 real previews | Additional authorized assets |
+| 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 38 entries | Verified integrations, hardware and privacy |
+| 11 Directory expansion | Partial. 156 tools after 38 additions citing official project repositories, with Arabic and English profiles | Verify the remaining 144 entries and expand documented pricing where available |
+| 12 Previews | Partial. Manifest and Sharp audit cover 14 interface images and 26 reviewed publisher icons | Additional authorized captures for the 142 entries with labelled covers |
 | 13 Academy | Partial. Baseline Academy | Advanced curricula and progress |
 | 14 Prompts | Partial. Baseline library and Studio | Advanced prompt engine |
 | 15 Compare | Partial. Existing comparison route tested in previous releases | Advanced criteria and evidence |
@@ -41,7 +41,7 @@ Status reflects evidence available in this repository and verified browser runs.
 | 26 Localization | Partial. Current bilingual interface and language URLs | Unified translation dictionary |
 | 27 Security | Partial. Local import validation, scoped cache and existing RLS review | Staging auth and isolation, dependency review |
 | 28 Performance | Partial. Lazy module and explicit model download | New Lighthouse and memory measurements |
-| 29 SEO | Partial. Existing canonical/hreflang and generated sitemap checks | Indexing and content audit |
+| 29 SEO | Partial. Established canonicals retained; 76 profiles added with source and verification date | Indexing and content audit |
 | 30 Innovation | Pending | Competitor analysis and 20 evaluated ideas |
 | 31 Testing | Partial. CI node tests and Chromium smoke | Reusable browser suite and wider scenario coverage |
 | 32 Accessibility | Partial. Labeled inputs, accessible map list and motion preferences | WCAG audit |

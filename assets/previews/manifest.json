@@ -2,6 +2,7 @@
   "version": 3,
   "tools": [
     "aider",
+    "buzz",
     "chatgpt",
     "continue",
     "deepseek",
@@ -10,6 +11,7 @@
     "google-translate",
     "h2o-ai",
     "huggingchat",
+    "invoke-ai",
     "languagetool",
     "perplexity",
     "tableau"
@@ -110,6 +112,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "date": "2018-11-15",
       "sha256": "fb250226350cd3b4f3adc75853df0c5833382461fde93106f3546acef9cfd680"
+    },
+    "buzz": {
+      "source": "https://github.com/chidiwilliams/buzz/blob/11009639446eb3b6dc886a8e50a1a2ca5ab22dbb/share/screenshots/buzz-2-main_screen.png",
+      "author": "Chidi Williams",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/chidiwilliams/buzz/blob/11009639446eb3b6dc886a8e50a1a2ca5ab22dbb/LICENSE",
+      "date": "2026-12-06",
+      "sha256": "d46cd4e81b337dcd652fe397ee6153d4ba779f09958e8e9b4bb48426cbc109e2"
+    },
+    "invoke-ai": {
+      "source": "https://github.com/invoke-ai/InvokeAI/blob/f9c489687277bc6fda5cd8ecb246bb6290614b60/docs/src/content/docs/Users%20Guide/08.Workflows/assets/workflow-compositor-nodes.webp",
+      "author": "InvokeAI contributors",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/invoke-ai/InvokeAI/blob/f9c489687277bc6fda5cd8ecb246bb6290614b60/LICENSE",
+      "date": "2026-12-06",
+      "sha256": "bddaeec8b94ebcc77b6d554bc1f7367dfafa4665f5634a08803b6ae2a043960c"
     }
   },
   "logos": {
@@ -133,6 +151,11 @@
     "photomath": "https://photomath.com/favicon-32x32.png",
     "obviously-ai": "https://cdn.prod.website-files.com/5fbb75c0795486e7856db4c8/611526cd885f408afe5b9185_favicon.png",
     "languagetool": "https://languagetool.org/images/favicons/apple-touch-icon-57x57.png",
-    "h2o-ai": "https://h2o.ai/favicon.ico?favicon.2-931ole9xolg.ico"
+    "h2o-ai": "https://h2o.ai/favicon.ico?favicon.2-931ole9xolg.ico",
+    "buzz": "https://raw.githubusercontent.com/chidiwilliams/buzz/11009639446eb3b6dc886a8e50a1a2ca5ab22dbb/docs/static/img/favicon.ico",
+    "invoke-ai": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/f9c489687277bc6fda5cd8ecb246bb6290614b60/docs/public/favicon.svg",
+    "krita-ai-diffusion": "https://raw.githubusercontent.com/Acly/krita-ai-diffusion/82ea878239fcd6b84707dbb8d91e75f0291b44a2/docs/public/favicon.png",
+    "jan": "https://raw.githubusercontent.com/janhq/jan/49a84bdeaebdfc0f36c00f252eb638f516a48432/docs/public/favicon.ico",
+    "libretranslate": "https://raw.githubusercontent.com/LibreTranslate/LibreTranslate/343d9533f5b61322dd72ef264c5727ed137861f0/libretranslate/static/icon.svg"
   }
 }

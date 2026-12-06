@@ -27,3 +27,23 @@ test('intent routes Arabic, Gulf and English requests and recognizes whole names
   assert.deepEqual(engine.named('Compare Claude with ChatGPT', tools).map(tool => tool.id).sort(), ['chatgpt','claude']);
   assert.deepEqual(engine.named('a boltless design',tools), []);
 });
+
+test('release catalog survives live refresh without resurrecting deleted legacy rows', () => {
+  const chat = tools.find(tool => tool.id === 'chatgpt');
+  const ollama = tools.find(tool => tool.id === 'ollama');
+  const legacyClaude = tools.find(tool => tool.id === 'claude');
+  const live = { ...chat, description_ar: 'Updated live text' };
+  const merged = engine.mergeCatalog([chat, legacyClaude, ollama], [live]);
+  assert.deepEqual(merged.map(tool => tool.id), ['chatgpt', 'ollama']);
+  assert.equal(merged[0].description_ar, 'Updated live text');
+  assert.equal(merged[1].verification, ollama.verification);
+  const same = engine.mergeCatalog([ollama], [{
+    ...ollama, verification: { source: 'https://example.invalid' }, description_en: 'untrusted replacement'
+  }]);
+  assert.equal(same[0].verification.source, ollama.verification.source);
+  assert.equal(same[0].description_en, ollama.description_en);
+  const different = engine.mergeCatalog([ollama], [{ ...ollama, url: 'https://example.com/' }]);
+  assert.equal(different[0].verification, undefined);
+  const duplicate = engine.mergeCatalog([ollama], [{ ...ollama, id: 'live-ollama' }]);
+  assert.deepEqual(duplicate.map(tool => tool.id), ['live-ollama']);
+});
