@@ -161,3 +161,9 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Downloaded and served the real 118,308,185-byte E5 ONNX artifact with its tokenizer and Transformers.js 3.5.2 browser bundle. Chromium WASM returned 1.000, 0.892 and 0.775 for identical, related bilingual and unrelated pairs. Used a local mirror of the upstream assets. No worker mock was used.
 - The workflow editor validates and persists task due dates and displays their order in Timeline. HTML drag/drop handlers reorder steps with the existing keyboard-accessible move buttons retained. Chromium verified sorting, drag event handling with DataTransfer and persistence. Physical drag remains unverified.
 - Other model tasks and directory expansion remain open. Supabase and visual assets were untouched.
+
+## Infinity Deep Execution
+
+- A: Verified live V10.2 E5 inference with its original 118,308,185-byte download. Lab now reuses that model for extractive summaries and adds bounded English sentiment, English-to-French translation and short English text generation with FLAN-T5 Small. Browser test uses actual downloads and output assertions. Downloads require an explicit action. Users can inspect and remove each model's saved assets. The browser keeps model compute local and releases an idle Lab worker.
+- Search displays lexical results by default. Enabling semantic search is an explicit opt-in because downloading the E5 bundle can transfer about 135 MB. Existing directory search and filters still work without a model.
+- Evidence and outstanding dependencies are tracked in [the Infinity matrix](INFINITY-STATUS.md).

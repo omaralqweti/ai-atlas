@@ -1,5 +1,6 @@
 const field = (form, control, label) => {
   const wrapper = el('label', label);
+  control.setAttribute('aria-label', label);
   wrapper.append(control);
   form.append(wrapper);
   return control;
@@ -336,36 +337,95 @@ export function agent() {
   input.focus();
 }
 
-export function localLab() {
+export async function localLab() {
+  const { models, labTasks, modelCache, sentenceList } = await import('./atlas-models.js?v=11');
   const form = el('form');
   form.className = 'v6-fields';
+  const operation = field(form, el('select'), t('المهمة', 'Task'));
+  for (const [key, [, arabic, english]] of Object.entries(labTasks)) operation.add(new Option(t(arabic, english), key));
   const a = field(form, el('textarea'), t('النص الأول', 'First text'));
   const b = field(form, el('textarea'), t('النص الثاني', 'Second text'));
   a.maxLength = b.maxLength = 1000;
-  a.required = b.required = true;
-  const source = el('a', 'multilingual-e5-small · MIT');
-  source.href = 'https://huggingface.co/intfloat/multilingual-e5-small';
+  a.required = true;
+  const source = el('a');
+  const help = el('p');
+  const cached = el('p');
   const status = el('p');
   status.setAttribute('role','status');
+  const result = el('output');
+  result.style.whiteSpace = 'pre-wrap';
+  result.setAttribute('aria-live','polite');
   const progress = el('progress');
   progress.max = 100;
   progress.hidden = true;
   progress.setAttribute('aria-label', t('تقدم الملف الجاري', 'Current file progress'));
-  const run = el('button', t('وافق وشغّل المقارنة', 'Approve and compare'));
+  const run = el('button', t('وافق وشغّل النموذج', 'Approve and run model'));
   const dialog = $('modal');
-  let worker, timer;
-  function stop() {
-    worker?.terminate();
-    worker = null;
+  let worker, loadedModel, timer, idle;
+  const currentModel = () => models[labTasks[operation.value][0]];
+
+  function finish() {
     clearTimeout(timer);
     progress.hidden = true;
-    run.disabled = cancel.disabled = false;
+    run.disabled = operation.disabled = clear.disabled = false;
+    cancel.disabled = true;
   }
-  const cancel = button(t('إلغاء', 'Cancel'), () => {
+  function stop() {
+    clearTimeout(idle);
+    worker?.terminate();
+    worker = loadedModel = null;
+    finish();
+  }
+  const cancel = button(t('إلغاء التشغيل', 'Cancel run'), () => {
     stop();
     status.textContent = t('ألغيت العملية.', 'Cancelled.');
+    refreshCache();
   });
   cancel.type = 'button';
+  cancel.disabled = true;
+  const clear = button(t('أزل ملفات النموذج من التخزين', 'Remove cached model files'), async () => {
+    stop();
+    clear.disabled = run.disabled = operation.disabled = true;
+    try {
+      if (!window.caches) throw Error('no cache');
+      await modelCache(currentModel(), true);
+      status.textContent = t('أزيلت ملفات النموذج المخزنة في أطلس.', 'Cached model files removed from Atlas.');
+    } catch {
+      status.textContent = t('تعذّرت إدارة التخزين في هذا المتصفح.', 'Could not manage cache storage in this browser.');
+    } finally {
+      clear.disabled = run.disabled = operation.disabled = false;
+      refreshCache();
+    }
+  });
+  clear.type = 'button';
+  async function refreshCache() {
+    const model = currentModel();
+    try {
+      const ready = await modelCache(model);
+      if (currentModel() === model) cached.textContent = ready ? t('أوزان النموذج مخزّنة في هذا المتصفح.', 'Model weights are cached in this browser.') :
+        t('أوزان النموذج غير مخزّنة بالكامل.', 'Model weights are not fully cached.');
+    } catch {
+      if (currentModel() === model) cached.textContent = t('حالة التخزين غير متاحة.', 'Cache status unavailable.');
+    }
+  }
+  function describe() {
+    const model = currentModel();
+    if (loadedModel && loadedModel !== model) stop();
+    source.textContent = model.id.split('/')[1] + ' · ' + model.license;
+    source.href = model.source;
+    const similarity = operation.value === 'similarity';
+    b.required = similarity;
+    b.parentElement.hidden = !similarity;
+    b.parentElement.style.display = similarity ? '' : 'none';
+    help.textContent = t(
+      `ملفات النموذج: ${(model.bytes / 1e6).toFixed(1)} ميغابايت، بخلاف ملفات WASM. يُنزّل النموذج بعد الضغط على زر التشغيل. يبقى النص في المتصفح.`,
+      `Model files: ${(model.bytes / 1e6).toFixed(1)} MB plus WASM runtime. The run button approves download. Input stays in your browser.`);
+    if (operation.value === 'summary') help.textContent += t(' أدخل جملتين على الأقل. يختار النموذج جملًا أصلية من النص.', ' Provide at least two sentences. The model selects original sentences.');
+    if (operation.value === 'generation') help.textContent += t(' جرّب تعليمات إنجليزية قصيرة وراجع الناتج.', ' Try a short English instruction and review the output.');
+    result.textContent = status.textContent = '';
+    refreshCache();
+  }
+  operation.onchange = describe;
   const watch = new MutationObserver(() => {
     if (form.isConnected) return;
     stop();
@@ -375,36 +435,57 @@ export function localLab() {
   dialog.addEventListener('close', stop);
   form.onsubmit = event => {
     event.preventDefault();
-    if (!a.value.trim() || !b.value.trim()) return;
-    stop();
-    run.disabled = true;
+    const task = operation.value;
+    const texts = [a.value.trim(), b.value.trim()];
+    if (!texts[0] || (task === 'similarity' && !texts[1])) return;
+    if (task === 'summary' && sentenceList(texts[0]).length < 2) {
+      status.textContent = t('أدخل جملتين منفصلتين على الأقل.', 'Enter at least two separate sentences.');
+      return;
+    }
+    if (currentModel() === models.flan && /\p{Script=Arabic}/u.test(texts[0])) {
+      status.textContent = t('تحتاج هذه المهمة إلى نص إنجليزي.', 'This task requires English input.');
+      return;
+    }
+    clearTimeout(idle);
+    result.textContent = '';
+    run.disabled = operation.disabled = clear.disabled = true;
+    cancel.disabled = false;
     progress.hidden = false;
     progress.removeAttribute('value');
     status.textContent = t('جارٍ تجهيز النموذج…', 'Preparing the model…');
     const failed = () => {
       stop();
-      status.textContent = t('تعذّر تشغيل النموذج على هذا الجهاز أو الاتصال.', 'The model could not run on this device or connection.');
+      status.textContent = t('تعذّر تشغيل النموذج. تحقّق من الاتصال ومساحة التخزين وتوافق المتصفح.', 'Could not run the model. Check connectivity, storage and browser compatibility.');
+      refreshCache();
     };
-    try { worker = new Worker(new URL('./search-worker.js?v=10.2', import.meta.url), { type: 'module' }); }
+    try {
+      worker ??= new Worker(new URL('./search-worker.js?v=11', import.meta.url), { type: 'module' });
+      loadedModel = currentModel();
+    }
     catch { failed(); return; }
     worker.onerror = failed;
     timer = setTimeout(failed, 180000);
     worker.onmessage = ({ data }) => {
-      if (data.failed) return failed();
-      if (Number.isFinite(data.similarity)) {
-        stop();
-        status.textContent = t('تشابه جيب التمام: ', 'Cosine similarity: ') + data.similarity.toFixed(3);
-      } else if (Number.isFinite(data.progress)) {
+      if (data.failed || data.needsSentences) return failed();
+      if (Number.isFinite(data.progress)) {
         progress.value = data.progress;
-        status.textContent = t('تحميل الملف: ', 'Downloading file: ') + (data.file || '');
+        status.textContent = t('معالجة الملف: ', 'Processing file: ') + (data.file || '');
+        return;
       }
+      finish();
+      idle = setTimeout(stop, 30000);
+      status.textContent = t('اكتملت المعالجة.', 'Run complete.');
+      if (Number.isFinite(data.similarity)) result.textContent = t('تشابه جيب التمام: ', 'Cosine similarity: ') + data.similarity.toFixed(3);
+      else if (Object.hasOwn(data, 'label')) result.textContent = data.label === 'positive' ? t('إيجابي', 'Positive') :
+        data.label === 'negative' ? t('سلبي', 'Negative') : t('تصنيف غير محسوم.', 'Classification inconclusive.');
+      else result.textContent = data.text || t('لم ينتج النموذج نصًا.', 'The model returned no text.');
+      refreshCache();
     };
-    worker.postMessage({ lab: true, texts: [a.value.trim(), b.value.trim()] });
+    worker.postMessage({ lab: true, operation: task, texts });
   };
-  form.append(source, el('p', t('ملف النموذج نحو 118 ميغابايت، إضافة إلى ملفات التشغيل. يُنزّل عند الموافقة، وتُحلّل النصوص داخل المتصفح باستخدام WASM.',
-    'Model weights are about 118 MB plus runtime files. Download starts on approval. Text runs inside the browser using WASM.')),
-    run, cancel, progress, status);
+  form.append(source, help, cached, run, cancel, clear, progress, status, result);
   show(el('h2','Atlas Local AI Lab'), form);
   watch.observe($('content'), { childList: true });
+  describe();
   a.focus();
 }
