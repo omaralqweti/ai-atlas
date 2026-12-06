@@ -930,7 +930,16 @@ $('recommend').onclick = () => {
             'جرّب الملف نفسه في أداتين وقارن الإخراج والقيود قبل الاشتراك.',
             'Use the same sample in two tools and compare exports and limits before subscribing.')));
           if(row.matches.length)group.append(el('p',t('كلمات مطابقة','Matched keywords')+' · '+row.matches.join('، ')));
-          group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
+          const checks = [
+          [t('المهمة', 'Task'), row.matches.length ? true : null],
+          [t('المجال', 'Category'), category.value ? row.tool.category === category.value : null],
+          [t('الميزانية', 'Budget'), maximum !== Infinity || freeOnly ? (price ? (freeOnly ? price[3] === true : accepts(row.tool)) : null) : null]
+        ];
+        const confirmed = checks.filter(([, value]) => value === true).length;
+        group.append(el('small', t('الملاءمة الموثّقة: ', 'Confirmed fit: ') + confirmed + '/' + checks.length +
+          ' · ' + checks.map(([label, value]) => label + ': ' +
+            (value === null ? t('غير محسوم', 'undetermined') : value ? t('مطابق', 'matches') : t('غير مطابق', 'mismatch'))).join(' · ')));
+        group.append(button(t('التفاصيل والبدائل','Details and alternatives'),()=>details(row.tool)),link(row.tool));
           result.append(group);
         }
       } finally {
@@ -946,6 +955,20 @@ $('recommend').onclick = () => {
   show(panel);
   query.focus();
 };
+let v6Features;
+async function openV6(feature) {
+  try {
+    v6Features ??= import('./atlas-v6.js?v=1');
+    (await v6Features)[feature]();
+  } catch {
+    v6Features = null;
+    show(el('p', t('تعذّر فتح الميزة. حاول مرة أخرى.', 'Could not open this feature. Try again.')));
+  }
+}
+for (const feature of ['mission', 'universe', 'command', 'promptStudio']) {
+  $('atlas-v6-' + feature).onclick = () => openV6(feature);
+}
+
 let recoveryPending = false;
 const accountRedirect = () => location.origin + location.pathname;
 
@@ -1331,7 +1354,7 @@ const cloudDirectoryReady = initSupabase();
 // AI ATLAS — SMART SEARCH V3
 
 function atlasFreeIntent(query) {
-  return /مجاني|مجانا|بدون دفع|بدون فلوس|ببلاش|بلاش|بدون اشتراك|بدون ما ادفع|ما اريد ادفع|\bfree\b|without paying|no cost/.test(atlasNormalizeV3(query));
+  return /مجاني|مجانا|بدون دفع|بدون فلوس|ببلاش|بلاش|بدون اشتراك|بدون ما ادفع|ما اريد ادفع|ما ودي ادفع|ما ابغي ادفع|بلا فلوس|بلاش فلوس|\bfree\b|without paying|no cost/.test(atlasNormalizeV3(query));
 }
 
 function atlasNormalizeV3(value) {

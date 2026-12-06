@@ -74,8 +74,10 @@ const atlasExperience = (() => {
     } catch { return false; }
   }
 
+  const personalizationOn = () => preferences.get('atlas-personalization-off') !== '1';
+
   function remember(tool) {
-    if (readList(interestsKey).length) {
+    if (personalizationOn() && readList(interestsKey).length) {
       write(activityKey, [tool.id, ...readList(activityKey).filter(id => id !== tool.id)].slice(0, 12));
       write(viewsKey, [tool.id, ...readList(viewsKey)].slice(0, 24));
       home();
@@ -163,14 +165,17 @@ const atlasExperience = (() => {
     personalized.className = 'atlas-personal';
     const title = el('h2', t('اختيارات لك', 'Picked for you'));
     personalized.append(title);
-    const interests = readList(interestsKey);
+    const interests = personalizationOn() ? readList(interestsKey) : [];
+    const projectSteps = personalizationOn() ? flowBuilder.savedProjects().flatMap(({ plan }) => plan.steps) : [];
+    const projectCategories = new Set(projectSteps.map(step => step.category));
+    const projectTools = new Set(projectSteps.map(step => step.tool));
     const recent = readList(activityKey);
-    if (interests.length) {
+    if (interests.length || projectCategories.size) {
       const viewed = recent.map(id => tools.find(tool => tool.id === id)).filter(Boolean);
       const frequency = new Map();
       for (const tool of viewed) frequency.set(tool.category, (frequency.get(tool.category) || 0) + 1);
-      const picks = tools.filter(tool => !recent.includes(tool.id) && interests.includes(tool.category))
-        .sort((a, b) => (frequency.get(b.category) || 0) - (frequency.get(a.category) || 0) ||
+      const picks = tools.filter(tool => !recent.includes(tool.id) && !projectTools.has(tool.id) && (interests.includes(tool.category) || projectCategories.has(tool.category)))
+        .sort((a, b) => Number(projectCategories.has(b.category)) - Number(projectCategories.has(a.category)) || (frequency.get(b.category) || 0) - (frequency.get(a.category) || 0) ||
           Number(favorites.has(b.id)) - Number(favorites.has(a.id)) || a.name.localeCompare(b.name))
         .slice(0, 6);
       const list = el('div');
@@ -191,7 +196,11 @@ const atlasExperience = (() => {
     }
     const edit = button(t('تعديل الاهتمامات', 'Edit interests'), chooseInterests);
     edit.disabled = !tools.length;
-    personalized.append(edit);
+    personalized.append(edit, button(personalizationOn() ? t('أوقف التخصيص', 'Turn personalization off') :
+      t('شغّل التخصيص', 'Turn personalization on'), () => {
+      preferences.set('atlas-personalization-off', personalizationOn() ? '1' : '0');
+      home();
+    }), button(t('امسح سجل الترشيحات', 'Clear recommendation history'), clear));
     root.append(personalized);
   }
 

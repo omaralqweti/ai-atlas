@@ -1,0 +1,256 @@
+const field = (form, control, label) => {
+  const wrapper = el('label', label);
+  wrapper.append(control);
+  form.append(wrapper);
+  return control;
+};
+
+export function mission() {
+  const form = el('form');
+  form.className = 'v6-fields';
+  const goal = field(form, el('textarea'), t('هدف المشروع', 'Project goal'));
+  goal.maxLength = 120;
+  goal.required = true;
+  const budget = field(form, el('input'), t('حد الاشتراك الشهري للأداة بالدولار (اختياري)', 'Monthly USD cap per tool (optional)'));
+  budget.type = 'number';
+  budget.min = '0';
+  budget.step = '.01';
+  const launch = el('button', t('أنشئ الخطة', 'Build plan'));
+  launch.className = 'primary';
+  const output = el('div');
+  output.setAttribute('aria-live', 'polite');
+  form.append(launch);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const query = goal.value.trim();
+    if (!query) return goal.focus();
+    const cap = budget.value === '' ? Infinity : budget.valueAsNumber;
+    const free = cap === 0 || atlasFreeIntent(query);
+    const fits = tool => {
+      const price = verifiedPrice(tool);
+      return cap === Infinity || price?.[3] || (price && Number(price[0]) <= cap);
+    };
+    // Rank without a budget first to preserve intent when pricing is missing.
+    const plan = atlasExperience.plan(query, '', free, rankAdvisor(query, '', false), fits);
+    output.replaceChildren();
+    if (!plan) {
+      output.append(el('p', t('اذكر مخرجًا محددًا مثل موقع أو عرض أو فيديو.', 'Name a concrete deliverable such as a website, presentation or video.')));
+      return;
+    }
+    const chosen = [...new Map(plan.steps.filter(step => step.tool).map(step => [step.tool.id, step.tool])).values()];
+    let estimate = 0, unknown = 0;
+    for (const tool of chosen) {
+      const price = verifiedPrice(tool);
+      if (price?.[3]) continue;
+      if (price) estimate += Number(price[0]);
+      else unknown++;
+    }
+    output.append(el('p', t('اشتراكات شهرية معروفة (دولار): ', 'Known monthly subscriptions (USD): ') +
+      estimate.toFixed(2) + t(' · أسعار غير معروفة: ', ' · unknown prices: ') + unknown +
+      t(' · تقدير بافتراض البدء بالخطط المجانية الموثقة حيث تتوفر.', ' · Assumes verified free tiers where available.')));
+    output.append(el('p', t('راجع مخرج كل مرحلة وحدود الأدوات قبل بدء المشروع.', 'Review each stage deliverable and tool limits before starting.')));
+    output.append(atlasExperience.renderPlan(plan));
+    output.append(button(t('افتح قائمة المهام القابلة للتعديل', 'Open editable checklist'), () =>
+      flowBuilder.open({ title: plan.title, steps: plan.steps.map(step => ({
+        title: step.title, category: step.category, tool: step.tool?.id || '', done: false
+      })) })));
+  };
+  show(el('h2', 'Atlas Mission Control'), form, output);
+  goal.focus();
+}
+
+export function universe() {
+  const root = el('div');
+  root.className = 'v6-universe';
+  const controls = el('div');
+  controls.className = 'bar';
+  const search = el('input');
+  search.type = 'search';
+  search.setAttribute('aria-label', t('ابحث في الخريطة', 'Search the map'));
+  search.placeholder = t('ابحث في الخريطة', 'Search the map');
+  const canvas = el('canvas');
+  canvas.width = 660;
+  canvas.height = 380;
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d');
+  const list = el('div');
+  list.className = 'v6-tool-list';
+  list.setAttribute('aria-label', t('نتائج الخريطة النصية', 'Text map results'));
+  const info = el('div');
+  info.setAttribute('aria-live', 'polite');
+  let selected;
+  let zoom = 1, xOffset = 0, yOffset = 0, nodes = [];
+  const categories = [...new Set(tools.map(tool => tool.category))];
+  const matches = () => {
+    const q = atlasNormalizeV3(search.value);
+    return tools.filter(tool => !q || atlasNormalizeV3([tool.name, focus(tool), cat(tool), tool.category].join(' ')).includes(q));
+  };
+  function select(tool) {
+    selected = tool;
+    const profile = el('a', t('صفحة الأداة ↗', 'Tool profile ↗'));
+    profile.href = snapshotIds.has(tool.id) ? './' + (ar ? 'ar' : 'en') + '/tools/' + tool.id + '/' : link(tool).href;
+    const alternatives = tools.filter(row => row.id !== tool.id && row.category === tool.category)
+      .sort((a,b) => Number(b.focus === tool.focus) - Number(a.focus === tool.focus)).slice(0, 4);
+    info.replaceChildren(el('h3', tool.name), el('p', focus(tool)), profile, el('p', t('أدوات من نفس التصنيف', 'Tools in the same category')));
+    for (const candidate of alternatives) info.append(button(candidate.name, () => select(candidate)));
+    draw();
+  }
+  function draw() {
+    if (!ctx) return;
+    const visible = new Set(matches());
+    const dark = !document.body.classList.contains('light');
+    ctx.fillStyle = dark ? '#091625' : '#e8f5fa';
+    ctx.fillRect(0, 0, 660, 380);
+    nodes = [];
+    categories.forEach((category, index) => {
+      const group = tools.filter(tool => tool.category === category && visible.has(tool));
+      if (!group.length) return;
+      const centerX = (73 + (index % 4) * 162 - 330) * zoom + 330 + xOffset;
+      const centerY = (62 + Math.floor(index / 4) * 122 - 190) * zoom + 190 + yOffset;
+      const hue = index * 31 % 360;
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = dark ? '#e5f5ff' : '#152a41';
+      ctx.fillText(cat(group[0]), centerX, centerY - 39 * zoom);
+      group.forEach((tool, i) => {
+        const angle = i * 2.4;
+        const radius = Math.sqrt(i + 1) * 7 * zoom;
+        const x = centerX + Math.cos(angle) * radius, y = centerY + Math.sin(angle) * radius;
+        ctx.strokeStyle = 'hsla(' + hue + ',70%,55%,.26)';
+        ctx.beginPath(); ctx.moveTo(centerX, centerY); ctx.lineTo(x,y); ctx.stroke();
+        ctx.fillStyle = tool === selected ? '#ffb950' : 'hsl(' + hue + ',72%,' + (dark ? 72 : 36) + '%)';
+        ctx.beginPath(); ctx.arc(x,y,tool === selected ? 6 : 3.2,0,Math.PI*2); ctx.fill();
+        nodes.push({ x,y,tool });
+      });
+    });
+  }
+  const move = (dx,dy) => { xOffset += dx; yOffset += dy; draw(); };
+  controls.append(search, button('+', () => { zoom = Math.min(3, zoom + .3); draw(); }),
+    button('−', () => { zoom = Math.max(.7, zoom - .3); draw(); }),
+    button('←', () => move(45,0)), button('→', () => move(-45,0)),
+    button('↑', () => move(0,40)), button('↓', () => move(0,-40)),
+    button(t('إعادة ضبط الخريطة', 'Reset map'), () => { zoom = 1; xOffset = yOffset = 0; draw(); }));
+  canvas.onclick = event => {
+    const box = canvas.getBoundingClientRect();
+    const x = (event.clientX - box.left) * 660 / box.width;
+    const y = (event.clientY - box.top) * 380 / box.height;
+    let closest, distance = 16;
+    for (const node of nodes) {
+      const d = Math.hypot(x - node.x, y - node.y);
+      if (d < distance) { closest = node; distance = d; }
+    }
+    if (closest) select(closest.tool);
+  };
+  function refresh() {
+    const filtered = matches();
+    list.replaceChildren(...filtered.map(tool => button(tool.name, () => select(tool))));
+    if (!filtered.length) list.append(el('p', t('لا توجد نتائج.', 'No results.')));
+    draw();
+  }
+  search.oninput = refresh;
+  root.append(controls, canvas, info, list);
+  show(el('h2', 'Atlas Universe'), el('p', t('استكشف التصنيفات أو اختر أداة من القائمة النصية.', 'Explore category clusters or select a tool from the text list.')), root);
+  refresh();
+  search.focus();
+}
+
+export function command() {
+  const search = el('input');
+  search.type = 'search';
+  search.placeholder = t('ابحث عن أداة أو أمر…', 'Find a tool or command…');
+  search.setAttribute('aria-label', search.placeholder);
+  const results = el('div');
+  results.className = 'v6-tool-list';
+  const closeThen = action => () => { $('modal').close(); action(); };
+  const commands = [
+    ['Mission Control', mission], ['Universe', universe], ['Prompt Studio', promptStudio],
+    [t('المستشار', 'Advisor'), () => $('recommend').click()],
+    [t('المفضلة', 'Favorites'), closeThen(() => { if (!onlyFav) $('fav').click(); $('directory').scrollIntoView(); })],
+    [t('المقارنات', 'Comparisons'), () => $('compare').click()],
+    [t('محرر المشاريع', 'Project workflows'), () => flowBuilder.open()],
+    ['Atlas Studio', () => location.assign('./studio-v3.html')],
+    [t('المجتمع', 'Community'), () => location.assign('./community.html')],
+    [t('مكتبة البرومبتات', 'Prompt library'), () => $('atlas-prompts').click()],
+    [t('الأكاديمية', 'Academy'), () => $('atlas-academy').click()],
+    [t('اللغة', 'Language'), () => { $('lang').click(); command(); }],
+    [t('المظهر', 'Theme'), closeThen(() => $('theme').click())]
+  ];
+  function refresh() {
+    const q = atlasNormalizeV3(search.value);
+    const actions = [...commands, ...tools.map(tool => [tool.name, () => details(tool)])];
+    results.replaceChildren(...actions.filter(([label]) => !q || atlasNormalizeV3(label).includes(q))
+      .slice(0, 16).map(([label, action]) => button(label, action)));
+    if (!results.children.length) results.append(el('p', t('لا توجد نتائج.', 'No results.')));
+  }
+  search.oninput = refresh;
+  search.onkeydown = event => {
+    if (event.key === 'Enter') results.querySelector('button')?.click();
+    if (event.key === 'ArrowDown') { event.preventDefault(); results.querySelector('button')?.focus(); }
+  };
+  results.onkeydown = event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      (event.key === 'ArrowDown' ? event.target.nextElementSibling : event.target.previousElementSibling || search)?.focus();
+    }
+  };
+  show(el('h2', 'Atlas Command Center'), search, results);
+  refresh();
+  search.focus();
+}
+
+export function promptStudio() {
+  const root = el('div');
+  root.className = 'v6-fields';
+  const task = field(root, el('select'), t('نوع المهمة', 'Task type'));
+  for (const category of ['Writing', 'Research', 'Learning', 'Code', 'Design']) {
+    const sample = tools.find(tool => tool.category === category);
+    task.add(new Option(sample ? cat(sample) : category, category));
+  }
+  const goal = field(root, el('input'), t('الهدف', 'Goal'));
+  const context = field(root, el('textarea'), t('السياق', 'Context'));
+  const style = field(root, el('input'), t('أسلوب الإجابة', 'Response format'));
+  const limits = field(root, el('input'), t('القيود', 'Constraints'));
+  const lang = field(root, el('select'), t('لغة البرومبت', 'Prompt language'));
+  lang.add(new Option('العربية', 'ar'));
+  lang.add(new Option('English', 'en'));
+  lang.value = ar ? 'ar' : 'en';
+  const output = field(root, el('textarea'), t('البرومبت القابل للتعديل', 'Editable prompt'));
+  output.maxLength = 5000;
+  for (const input of [goal, context, style, limits]) input.maxLength = 750;
+  const suggestions = el('div');
+  const status = el('p');
+  status.setAttribute('role','status');
+  const key = 'atlas-v6-prompts';
+  const saved = field(root, el('select'), t('برومبتاتي المحلية', 'My local prompts'));
+  function refresh() {
+    saved.replaceChildren(new Option(t('اختر برومبتًا', 'Choose a prompt'), ''));
+    personalList(key).forEach((value, i) => {
+      if (typeof value === 'string') saved.add(new Option(value.split('\n')[0].slice(0, 80), String(i)));
+    });
+  }
+  saved.onchange = () => { if (saved.value !== '') output.value = personalList(key)[Number(saved.value)] || ''; };
+  root.append(button(t('أنشئ البرومبت', 'Build prompt'), () => {
+    if (!goal.value.trim()) return goal.focus();
+    const arabic = lang.value === 'ar';
+    const headers = arabic ? ['الهدف','السياق','شكل الإجابة','القيود'] : ['Goal','Context','Response format','Constraints'];
+    const values = [goal,context,style,limits].map((input,i) =>
+      input.value.trim() ? headers[i] + ': ' + input.value.trim() : '').filter(Boolean);
+    const steps = (arabic ? workflows : enSteps)[task.value] || [];
+    output.value = [...values, ...(steps.length ? [arabic ? 'خطوات' : 'Steps', ...steps.map(step => '- ' + step)] : [])].join('\n');
+    suggestions.replaceChildren(...rankAdvisor(goal.value, task.value, false).slice(0, 4).map(row =>
+      button(row.tool.name, () => details(row.tool))));
+  }), button(t('نسخ', 'Copy'), async () => {
+    if (!output.value) return;
+    try { await navigator.clipboard.writeText(output.value); status.textContent = t('تم النسخ.', 'Copied.'); }
+    catch { output.focus(); output.select(); status.textContent = t('النص محدد للنسخ.', 'Text selected for copying.'); }
+  }), button(t('حفظ محلي', 'Save locally'), () => {
+    const value = output.value.trim();
+    if (!value) return output.focus();
+    try { localStorage.setItem(key, JSON.stringify([value, ...personalList(key).filter(x => x !== value)].slice(0, 30))); refresh();
+      status.textContent = t('تم الحفظ على هذا الجهاز.', 'Saved on this device.');
+    } catch { status.textContent = t('تعذّر الحفظ.', 'Could not save.'); }
+  }), button(t('افتح مكتبة البرومبتات', 'Open Prompt Library'), () => $('atlas-prompts').click()), suggestions, status);
+  refresh();
+  show(el('h2', 'Atlas Prompt Studio'), el('p', t('منشئ محلي يعتمد على قوالب وقواعد.', 'Local builder using templates and rules.')), root);
+  goal.focus();
+}

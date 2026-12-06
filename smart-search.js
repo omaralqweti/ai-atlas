@@ -129,8 +129,7 @@
   document.addEventListener('keydown', event => {
     if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k' || $('modal').open) return;
     event.preventDefault();
-    search.focus();
-    search.select();
+    openV6('command');
   });
 })();
 
