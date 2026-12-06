@@ -23,7 +23,7 @@ let previewCredits = {};
 let officialIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-4', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-5', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
@@ -60,7 +60,7 @@ const examples = {
   Learning: ['اختر مفهومًا للمراجعة ثم اختبر فهمك بتمرين.', 'Choose a concept to review and test your understanding with an exercise.'],
   Data: ['ابدأ بجدول تجريبي وحدد السؤال الذي تريد الإجابة عنه.', 'Use a sample table and define the question you want to answer.']
 };
-const focus = tool => ar ? toolFocus.get(tool.focus) || tool.focus : tool.focus;
+const focus = tool => ar ? tool.focus_ar || toolFocus.get(tool.focus) || tool.focus : tool.focus;
 
 function brandImage(tool) {
   const badge = el('span', '◈');
@@ -194,7 +194,7 @@ function details(tool) {
     image.loading = 'lazy';
     image.decoding = 'async';
     image.src = new URL(
-      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-4`,
+      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-5`,
       document.baseURI
     ).href;
     const zoom = button(t('تكبير الواجهة ⤢', 'Enlarge preview ⤢'), () => {
@@ -236,7 +236,8 @@ function details(tool) {
     grid.append(group);
   }
 
-  const description = ar && tool.description_ar && !tool.description_ar.startsWith('أداة ضمن مجال') ? tool.description_ar : '';
+  const description = ar ? (tool.description_ar && !tool.description_ar.startsWith('أداة ضمن مجال') ? tool.description_ar : '') :
+    (tool.description_en || '');
   const primary = el('p', focus(tool));
   section(t('الاستخدامات الأساسية', 'Main uses'), primary, ...(profile ? [el('p', ar ? profile[0] : profile[3])] : description ? [el('p', description)] : []));
 
@@ -276,6 +277,13 @@ function details(tool) {
     if (verified[5]) trust.append(el('p', t(verified[5], verified[6])));
   }
   trust.append(el('p', t('الخصوصية والتكاملات: لا يوجد تحقق مسجل.', 'Privacy and integrations: no verification recorded.')));
+  if (tool.verification) {
+    const documented = el('a', t('وثائق المشروع الرسمية', 'Official project documentation'));
+    documented.href = tool.verification.source;
+    trust.append(el('p', t('رُوجع المصدر في ', 'Source reviewed on ') + tool.verification.checked), documented);
+    if (tool.verification.code_license) trust.append(el('p',
+      t('رخصة كود المشروع: ', 'Project code license: ') + tool.verification.code_license));
+  }
   const report = el('a', t('أبلغ عن معلومة خاطئة', 'Report incorrect information'));
   report.href = './community.html';
   trust.append(report);
@@ -450,7 +458,7 @@ function createToolCard(tool) {
       previewIds.delete(tool.id);
       preview.replaceWith(atlasCoverArt(tool));
     };
-    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-4`;
+    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-5`;
     cover.append(preview);
   } else {
     cover.append(atlasCoverArt(tool));
@@ -486,7 +494,7 @@ function createToolCard(tool) {
   const description = el('p',
     profile
       ? t(profile[0], profile[3])
-      : focus(tool)
+      : t(tool.description_ar && tool.verification ? tool.description_ar : focus(tool), tool.description_en || focus(tool))
   );
 
   description.className = 'atlas-tool-description';
@@ -1232,6 +1240,7 @@ function showLoading() {
   }
 }
 let localTools = [];
+let remoteToolIds = new Set();
 let catalogRequest = 0;
 
 async function load() {
@@ -1263,16 +1272,13 @@ async function load() {
     const { data, error } = await db.from('tools').select('*').order('name').abortSignal(AbortSignal.timeout(5000));
     if (request !== catalogRequest) return;
     if (error) throw error;
-    const previous = new Map(tools.map(tool => [tool.id, tool]));
-    tools = data?.length ? data.map(tool => {
-      const existing = previous.get(tool.id);
-      return existing && ['name', 'url', 'category', 'category_ar', 'focus', 'description_ar', 'pricing', 'created_at']
-        .every(key => existing[key] === tool[key]) ? existing : tool;
-    }) : localTools;
+    remoteToolIds = new Set(Array.isArray(data) ? data.map(row => row?.id) : []);
+    tools = atlasIntelligence.mergeCatalog(localTools, data, tools);
     $('status').textContent = data?.length ? '' :
       t('عرض الدليل المحلي؛ قاعدة البيانات فارغة.', 'Showing local directory; database is empty.');
   } catch {
     if (request !== catalogRequest) return;
+    remoteToolIds = new Set();
     tools = localTools;
     $('status').textContent = t('عرض الدليل المحلي؛ قاعدة البيانات غير متاحة.', 'Showing local directory; database unavailable.');
   }
@@ -1300,7 +1306,7 @@ async function session(current) {
   labels();
   admin();
 }
-function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option(t('أداة جديدة','New tool'),''));tools.forEach(x=>select.add(new Option(x.name,x.id)));let fields={};const fieldLabels={id:t('المعرّف','ID'),name:t('الاسم','Name'),url:'URL',category:t('المجال (إنجليزي)','Category (EN)'),category_ar:t('المجال (عربي)','Category (AR)'),focus:t('التخصص','Focus'),description_ar:t('الوصف (عربي)','Description (AR)'),pricing:t('التسعير','Pricing')};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=fieldLabels[k];fields[k].setAttribute('aria-label',fieldLabels[k])}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');msg.setAttribute('role','status');function validate(x){if(!x.id||!x.name)return t('المعرّف والاسم مطلوبان.','ID and name are required.');if(!/^https:\/\//.test(x.url))return t('الرابط يجب أن يبدأ بـ https://','URL must start with https://');if(!workflows[x.category])return t('المجال غير معروف.','Unknown category.');return null}a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const err=validate(x);if(err){msg.dataset.state='error';msg.textContent=err;return}delete msg.dataset.state;msg.textContent=t('جارٍ الحفظ…','Saving…');try{const r=await db.from('tools').upsert(x);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحفظ.','Saved.');await load()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm(t('حذف هذه الأداة؟','Delete this tool?')))return;msg.textContent=t('جارٍ الحذف…','Deleting…');try{const r=await db.from('tools').delete().eq('id',select.value);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحذف.','Deleted.');await load();admin()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),msg)}
+function admin(){let a=$('admin');a.hidden=!isAdmin;a.replaceChildren();if(!isAdmin)return;let select=el('select');select.add(new Option(t('أداة جديدة','New tool'),''));tools.filter(x=>!x.verification||remoteToolIds.has(x.id)).forEach(x=>select.add(new Option(x.name,x.id)));let fields={};const fieldLabels={id:t('المعرّف','ID'),name:t('الاسم','Name'),url:'URL',category:t('المجال (إنجليزي)','Category (EN)'),category_ar:t('المجال (عربي)','Category (AR)'),focus:t('التخصص','Focus'),description_ar:t('الوصف (عربي)','Description (AR)'),pricing:t('التسعير','Pricing')};for(let k of ['id','name','url','category','category_ar','focus','description_ar','pricing']){fields[k]=el('input');fields[k].placeholder=fieldLabels[k];fields[k].setAttribute('aria-label',fieldLabels[k])}select.onchange=()=>{let x=tools.find(x=>x.id===select.value)||{};for(let k in fields)fields[k].value=x[k]||''};let msg=el('p');msg.setAttribute('role','status');function validate(x){if(!x.id||!x.name)return t('المعرّف والاسم مطلوبان.','ID and name are required.');if(!/^https:\/\//.test(x.url))return t('الرابط يجب أن يبدأ بـ https://','URL must start with https://');if(!workflows[x.category])return t('المجال غير معروف.','Unknown category.');return null}a.append(el('h2',t('لوحة الإدارة','Admin panel')),select,...Object.values(fields),button(t('حفظ','Save'),async()=>{let x=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));const err=validate(x);if(err){msg.dataset.state='error';msg.textContent=err;return}delete msg.dataset.state;msg.textContent=t('جارٍ الحفظ…','Saving…');try{const r=await db.from('tools').upsert(x);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحفظ.','Saved.');await load()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),button(t('حذف','Delete'),async()=>{if(!select.value||!confirm(t('حذف هذه الأداة؟','Delete this tool?')))return;msg.textContent=t('جارٍ الحذف…','Deleting…');try{const r=await db.from('tools').delete().eq('id',select.value);if(r.error){msg.dataset.state='error';msg.textContent=r.error.message}else{msg.textContent=t('تم الحذف.','Deleted.');await load();admin()}}catch(e){msg.dataset.state='error';msg.textContent=e.message||t('خطأ غير متوقع.','Unexpected error.')}}),msg)}
 function initSupabase() {
   const config = window.ATLAS_CONFIG;
   if (!config?.url || !config.anonKey) return Promise.resolve();

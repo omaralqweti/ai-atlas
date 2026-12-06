@@ -1,6 +1,40 @@
 'use strict';
 
 const atlasIntelligence = (() => {
+  function mergeCatalog(snapshot, remote, previous = snapshot) {
+    if (!Array.isArray(remote) || !remote.length) return snapshot;
+    const cached = new Map(previous.map(tool => [tool.id, tool]));
+    const published = new Map(snapshot.filter(tool => tool.verification).map(tool => [tool.id, tool]));
+    const fields = ['name', 'url', 'category', 'category_ar', 'focus', 'description_ar', 'pricing', 'created_at'];
+    const urlKey = value => {
+      try {
+        const url = new URL(value);
+        if (url.protocol !== 'https:' || url.username || url.password) return '';
+        return url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '');
+      } catch { return ''; }
+    };
+    const merged = new Map();
+    const urls = new Set();
+    for (const row of remote) {
+      const key = urlKey(row?.url);
+      if (!row || typeof row.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.id) ||
+          typeof row.name !== 'string' || !row.name.trim() || !key || merged.has(row.id)) continue;
+      const release = published.get(row.id);
+      const same = release && fields.slice(0, 6).every(field => release[field] === row[field]);
+      const old = cached.get(row.id);
+      const extras = same ? release.verification : undefined;
+      const unchanged = old && old.verification === extras && fields.every(field => old[field] === row[field]);
+      merged.set(row.id, unchanged ? old : { ...row, verification: extras, focus_ar: same ? release.focus_ar : undefined,
+        description_en: same ? release.description_en : undefined });
+      urls.add(key);
+    }
+    if (!merged.size) return snapshot;
+    for (const tool of published.values()) {
+      if (!merged.has(tool.id) && !urls.has(urlKey(tool.url))) merged.set(tool.id, tool);
+    }
+    return [...merged.values()];
+  }
+
   function graph(catalog, facts) {
     const nodes = new Map();
     const categories = new Map();
@@ -49,7 +83,7 @@ const atlasIntelligence = (() => {
     return keyword + Math.max(0, ((semantic ?? 0) - .82) * 125);
   }
 
-  return { graph, intent, named, signal };
+  return { graph, intent, named, signal, mergeCatalog };
 })();
 
 if (typeof module !== 'undefined') module.exports = atlasIntelligence;
