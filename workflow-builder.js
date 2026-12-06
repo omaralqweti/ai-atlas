@@ -261,7 +261,32 @@ const flowBuilder = (() => {
     }
     const download = button(t('تصدير JSON', 'Export JSON'), () => exportPlan(false));
     const markdown = button(t('تصدير Markdown', 'Export Markdown'), () => exportPlan(true));
-    root.append(projectSelect, template, title, group, notes, progress, steps, add, save, remove, share, shareField, download, markdown, status);
+    const importFile = el('input');
+    importFile.type = 'file';
+    importFile.accept = '.json,application/json';
+    importFile.setAttribute('aria-label', t('استيراد مسار JSON', 'Import workflow JSON'));
+    importFile.onchange = async () => {
+      const file = importFile.files[0];
+      importFile.value = '';
+      if (!file) return;
+      try {
+        if (file.size > 65536) throw new Error('size');
+        const imported = normalize(JSON.parse(await file.text()));
+        if (!imported?.title.trim() || !imported.steps.length || imported.steps.some(step => !step.title.trim())) {
+          throw new Error('format');
+        }
+        if (!root.isConnected) return;
+        currentId = null;
+        plan = imported;
+        updateProjects();
+        draw();
+        status.textContent = t('راجع المسار المستورد ثم احفظه.', 'Review the imported workflow before saving it.');
+      } catch {
+        status.textContent = t('تعذّر استيراد الملف. اختر تصدير JSON صالحًا من أطلس.', 'Import failed. Choose a valid Atlas JSON export.');
+      }
+    };
+
+    root.append(projectSelect, template, title, group, notes, progress, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),

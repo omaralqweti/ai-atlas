@@ -1,0 +1,46 @@
+'use strict';
+
+const cacheName = 'atlas-infinity-shell-v1';
+const scope = new URL(self.registration.scope);
+const shell = [
+  './', 'app.js?v=7.0', 'tools.json', 'assets/previews/manifest.json?v=visual-4',
+  'atlas-intelligence.js?v=7', 'atlas-discovery.js?v=7', 'atlas-covers.js?v=visual-1',
+  'atlas-v6.js?v=7', 'atlas-motion.js?v=5', 'atlas-motion.css?v=5',
+  'atlas-experience.js?v=6', 'workflow-builder.js?v=10',
+  'premium.css?v=6.0', 'catalog-facts.js?v=4', 'atlas-lab.js?v=4.2',
+  'atlas-filters.js?v=4.1', 'semantic-language.js?v=4.2', 'smart-search.js?v=7',
+  'assets/atlas-hero.webp', 'assets/atlas-hero-mobile.webp', 'manifest.webmanifest'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key =>
+    key.startsWith('atlas-infinity-shell-') && key !== cacheName).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const relative = url.pathname.slice(scope.pathname.length);
+  const navigation = request.mode === 'navigate';
+  const publicAsset = /^(?:[\w-]+\.(?:css|js|webmanifest)|tools\.json|assets\/[\w./-]+\.(?:webp|png|jpg|json))$/.test(relative) &&
+    !['config.js','atlas-offline.js'].includes(relative);
+  const publicPage = ['', 'index.html'].includes(relative);
+  if ((!navigation || !publicPage) && !publicAsset) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    // Account and shared-link parameters are never used as cache keys.
+    const key = navigation ? scope.href : url.href;
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === 'basic' && (!navigation || !url.search)) await cache.put(key, response.clone()).catch(() => {});
+      return response;
+    } catch (error) {
+      const cached = await cache.match(key);
+      if (cached) return cached;
+      throw error;
+    }
+  })());
+});

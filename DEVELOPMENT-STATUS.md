@@ -149,3 +149,9 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Priority 3: Add evidence and dated price sources to interactive tool details, a community reporting link, and a read-only scheduled review artifact. HTTP status is a triage signal, not evidence of price changes or product availability. The workflow never publishes changes.
 - Reviewed checked-in RLS definitions for tool reads and admin writes. Production policies and account isolation were not exercised; Supabase is unchanged. Search AI, image assets, Google verification, canonicals and sitemap are retained.
 - Remaining: evidence for privacy/integrations and locale-specific restrictions, automated price-content diffs, model and PWA benchmarks, competitive evaluation and SEO improvements, and deeper browser regression coverage.
+
+## V10 Infinity — first delivery
+
+- Priority 1 (25, 27, 31): The public homepage and catalog now work offline after initial installation. The worker checks the network first and falls back to the versioned public shell. Its cache scope excludes Supabase, account configuration, and query-specific navigation cache keys.
+- Priority 2 (06, 08, 32): Workflow JSON exports can be imported as a new draft with a labeled file input, validation, a 64 KiB limit and explicit save. Existing projects stay separate.
+- Next: extend the existing intelligence and project modules before introducing independent systems. The model lab needs licensed model selection and real device tests; workspace sync needs isolation tests against a non-production project. The remaining V10 initiatives are pending.
