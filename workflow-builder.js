@@ -1,5 +1,32 @@
 'use strict';
 
+const workflowLogic = (() => {
+  const lanes = ['todo', 'doing', 'done'];
+  function allowsDependency(steps, stepId, prerequisite) {
+    if (!prerequisite) return true;
+    const lookup = new Map(steps.map(step => [step.id, step]));
+    const seen = new Set([stepId]);
+    for (let id = prerequisite; id; id = lookup.get(id)?.dependsOn) {
+      if (!lookup.has(id) || seen.has(id)) return false;
+      seen.add(id);
+    }
+    return true;
+  }
+
+  function canTransition(steps, step, lane) {
+    if (!lanes.includes(lane)) return false;
+    const prerequisite = steps.find(item => item.id === step.dependsOn);
+    return !(lane !== 'todo' && prerequisite && prerequisite.status !== 'done') &&
+      !(lane !== 'done' && steps.some(item => item.dependsOn === step.id && item.status !== 'todo'));
+  }
+
+  function publicPlan(plan) {
+    return { title: plan.title, steps: plan.steps.map(({ id, title, category, tool, done, due, status, dependsOn }) =>
+      ({ id, title, category, tool, done, due, status, dependsOn })) };
+  }
+  return { lanes, allowsDependency, canTransition, publicPlan };
+})();
+
 const flowBuilder = (() => {
   const key = 'atlas-workflow-projects-v1';
   const MAX_STEPS = 12;
@@ -15,15 +42,36 @@ const flowBuilder = (() => {
 
   function normalize(value) {
     if (!value || typeof value.title !== 'string' || !Array.isArray(value.steps)) return null;
+    const usedIds = new Set();
     const steps = value.steps.slice(0, MAX_STEPS).filter(step =>
       step && typeof step.title === 'string' && typeof step.category === 'string'
-    ).map(step => ({
-      title: step.title.slice(0, 120),
-      category: Object.hasOwn(enSteps, step.category) ? step.category : 'Chat',
-      tool: typeof step.tool === 'string' && validId.test(step.tool) ? step.tool.slice(0, 80) : '',
-      done: step.done === true,
-      due: validDate(step.due)
-    }));
+    ).map((step, index) => {
+      let id = typeof step.id === 'string' && validId.test(step.id) && step.id.length <= 80 ? step.id : '';
+      if (!id || usedIds.has(id)) {
+        id = 'step-' + (index + 1);
+        while (usedIds.has(id)) id = 'local-' + id;
+      }
+      usedIds.add(id);
+      const status = workflowLogic.lanes.includes(step.status) ? step.status : step.done === true ? 'done' : 'todo';
+      return {
+        id, status, done: status === 'done', title: step.title.slice(0, 120),
+        category: Object.hasOwn(enSteps, step.category) ? step.category : 'Chat',
+        tool: typeof step.tool === 'string' && validId.test(step.tool) ? step.tool.slice(0, 80) : '',
+        due: validDate(step.due),
+        dependsOn: typeof step.dependsOn === 'string' ? step.dependsOn.slice(0, 80) : '',
+        input: typeof step.input === 'string' ? step.input.slice(0, 500) : '',
+        output: typeof step.output === 'string' ? step.output.slice(0, 500) : ''
+      };
+    });
+    for (const step of steps) {
+      if (!workflowLogic.allowsDependency(steps, step.id, step.dependsOn)) step.dependsOn = '';
+    }
+    for (let i = 0; i < steps.length; i++) for (const step of steps) {
+      if (step.dependsOn && steps.find(item => item.id === step.dependsOn)?.status !== 'done') {
+        step.status = 'todo';
+        step.done = false;
+      }
+    }
     return { title: value.title.slice(0, 120), steps,
       group: typeof value.group === 'string' ? value.group.slice(0, 60) : '',
       notes: typeof value.notes === 'string' ? value.notes.slice(0, 4000) : '' };
@@ -47,6 +95,12 @@ const flowBuilder = (() => {
     root.className = 'flow-builder';
     const projectSelect = el('select');
     projectSelect.setAttribute('aria-label', t('المشاريع المحفوظة', 'Saved workflows'));
+    const projectSearch = el('input');
+    projectSearch.type = 'search';
+    projectSearch.maxLength = 120;
+    projectSearch.placeholder = t('ابحث في المشاريع المحفوظة', 'Search saved projects');
+    projectSearch.setAttribute('aria-label', projectSearch.placeholder);
+    projectSearch.oninput = () => updateProjects();
     const title = el('input');
     title.maxLength = 120;
     title.placeholder = t('اسم سير العمل', 'Workflow name');
@@ -69,20 +123,41 @@ const flowBuilder = (() => {
         (plan.steps.length ? Math.round(done / plan.steps.length * 100) : 0) + '%';
     };
     const board = el('div');
-    board.className = 'v6-fields';
+    board.className = 'workflow-board';
     board.hidden = true;
+    const laneNames = new Map([
+      ['todo', t('للعمل', 'To do')], ['doing', t('قيد التنفيذ', 'In progress')], ['done', t('مكتملة', 'Done')]
+    ]);
+    function transition(step, lane) {
+      if (!workflowLogic.canTransition(plan.steps, step, lane)) {
+        status.textContent = t('أكمل المتطلب أولًا، أو أعد المهام المعتمدة إلى قائمة العمل قبل التراجع.',
+          'Complete the prerequisite first, or move dependent tasks back to To do before undoing this step.');
+        return false;
+      }
+      step.status = lane;
+      step.done = lane === 'done';
+      status.textContent = '';
+      return true;
+    }
     function drawBoard() {
       if (board.hidden) return;
       board.replaceChildren();
-      for (const done of [false, true]) {
+      for (const [key, name] of laneNames) {
         const lane = el('section');
-        lane.append(el('h3', done ? t('مكتملة', 'Done') : t('قيد التنفيذ', 'To do')));
-        for (const step of plan.steps.filter(item => item.done === done)) {
-          lane.append(button(step.title || t('خطوة بلا عنوان', 'Untitled step'), () => {
-            step.done = !done;
-            draw();
-            toggleBoard.focus();
-          }));
+        const items = plan.steps.filter(step => step.status === key);
+        lane.append(el('h3', name + ' · ' + items.length));
+        for (const step of items) {
+          const item = el('label', step.title || t('خطوة بلا عنوان', 'Untitled step'));
+          const select = el('select');
+          select.setAttribute('aria-label', t('حالة ', 'Status for ') + step.title);
+          for (const [value, label] of laneNames) select.add(new Option(label, value));
+          select.value = key;
+          select.onchange = () => {
+            if (transition(step, select.value)) { draw(); toggleBoard.focus(); }
+            else select.value = key;
+          };
+          item.append(select);
+          lane.append(item);
         }
         board.append(lane);
       }
@@ -111,6 +186,9 @@ const flowBuilder = (() => {
         const date = el('time', step.due);
         date.dateTime = step.due;
         row.append(date, document.createTextNode(' · ' + step.title + (step.done ? ' ✓' : '')));
+        const prerequisite = plan.steps.find(item => item.id === step.dependsOn);
+        if (prerequisite?.due && prerequisite.due > step.due) row.append(el('small',
+          t(' · يبدأ قبل موعد متطلبه: ', ' · Due before its prerequisite: ') + prerequisite.title));
         timeline.append(row);
       }
       if (!scheduled.length) timeline.append(el('li', t('حدّد تاريخًا لمهمة لعرضها هنا.', 'Set a task due date to see it here.')));
@@ -128,7 +206,9 @@ const flowBuilder = (() => {
     function updateProjects() {
       projectSelect.replaceChildren(new Option(t('مشروع جديد', 'New workflow'), ''));
       const groups = new Map();
+      const query = normalizeSearch(projectSearch.value);
       for (const { id, plan: saved } of savedProjects()) {
+        if (query && id !== currentId && !normalizeSearch([saved.title, saved.group, ...saved.steps.map(item => item.title)].join(' ')).includes(query)) continue;
         if (!saved.group) { projectSelect.add(new Option(saved.title, id)); continue; }
         if (!groups.has(saved.group)) {
           const cluster = el('optgroup');
@@ -151,11 +231,19 @@ const flowBuilder = (() => {
       plan.steps.forEach((step, index) => {
         const row = el('li');
         row.className = 'profile-section';
+        row.dataset.stepIndex = String(index);
         const name = el('input');
         name.maxLength = 120;
         name.value = step.title;
         name.setAttribute('aria-label', t('اسم الخطوة ', 'Step name ') + (index + 1));
-        name.oninput = () => { step.title = name.value; drawTimeline(); };
+        name.oninput = () => {
+          step.title = name.value;
+          drawTimeline();
+          for (const picker of steps.querySelectorAll('select[data-dependency]')) {
+            const option = [...picker.options].find(item => item.value === step.id);
+            if (option) option.textContent = step.title || (index + 1).toString();
+          }
+        };
         const category = el('select');
         category.setAttribute('aria-label', t('مجال الخطوة ', 'Step category ') + (index + 1));
         const catalog = new Map(tools.map(tool => [tool.category, tool]));
@@ -186,15 +274,21 @@ const flowBuilder = (() => {
         const completed = el('input');
         completed.type = 'checkbox';
         completed.checked = step.done;
-        completed.onchange = () => { step.done = completed.checked; updateProgress(); drawTimeline(); };
+        completed.onchange = () => {
+          if (!transition(step, completed.checked ? 'done' : 'todo')) completed.checked = step.done;
+          updateProgress();
+          drawTimeline();
+        };
         const done = el('label');
         done.append(completed, document.createTextNode(t(' اكتملت الخطوة', ' Step complete')));
-        function move(offset) {
-          const target = index + offset;
-          [plan.steps[index], plan.steps[target]] = [plan.steps[target], plan.steps[index]];
+        function moveTo(target) {
+          if (target === index || target < 0 || target >= plan.steps.length) return;
+          const [moved] = plan.steps.splice(index, 1);
+          plan.steps.splice(target, 0, moved);
           draw();
           steps.children[target].querySelector('input').focus();
         }
+        const move = offset => moveTo(index + offset);
         const up = button(t('لأعلى', 'Move up'), () => move(-1));
         const down = button(t('لأسفل', 'Move down'), () => move(1));
         up.disabled = index === 0;
@@ -204,29 +298,69 @@ const flowBuilder = (() => {
         due.value = step.due || '';
         due.setAttribute('aria-label', t('موعد الخطوة ', 'Step due date ') + (index + 1));
         due.onchange = () => { step.due = validDate(due.value); drawTimeline(); };
-        row.append(name, category, toolPicker, due, done);
-        row.addEventListener('dragover', event => {
-          if (event.dataTransfer.types.includes('application/x-atlas-step')) event.preventDefault();
+        const dependency = el('select');
+        dependency.dataset.dependency = '';
+        dependency.setAttribute('aria-label', t('المتطلب السابق للخطوة ', 'Prerequisite for step ') + (index + 1));
+        dependency.add(new Option(t('بلا متطلب سابق', 'No prerequisite'), ''));
+        plan.steps.forEach((item, i) => {
+          if (item !== step) dependency.add(new Option(item.title || String(i + 1), item.id));
         });
-        row.addEventListener('drop', event => {
-          if (!event.dataTransfer.types.includes('application/x-atlas-step')) return;
-          event.preventDefault();
-          const source = Number(event.dataTransfer.getData('application/x-atlas-step'));
-          if (!Number.isInteger(source) || source < 0 || source >= plan.steps.length || source === index) return;
-          const [moved] = plan.steps.splice(source, 1);
-          plan.steps.splice(index, 0, moved);
-          draw();
-          steps.children[index].querySelector('input').focus();
-        });
+        dependency.value = step.dependsOn || '';
+        dependency.onchange = () => {
+          const prerequisite = plan.steps.find(item => item.id === dependency.value);
+          if (!workflowLogic.allowsDependency(plan.steps, step.id, dependency.value) ||
+              (prerequisite && step.status !== 'todo' && prerequisite.status !== 'done')) {
+            dependency.value = step.dependsOn || '';
+            status.textContent = t('هذا المتطلب ينشئ حلقة أو يمنع خطوة بدأت بالفعل.',
+              'This prerequisite creates a cycle or blocks a task that has already started.');
+            return;
+          }
+          step.dependsOn = dependency.value;
+          status.textContent = '';
+          drawTimeline();
+        };
+        const details = el('details');
+        details.append(el('summary', t('المدخلات والمخرجات الخاصة', 'Private inputs and outputs')));
+        for (const [key, name] of [['input', t('المدخل', 'Input')], ['output', t('المخرج', 'Output')]]) {
+          const label = el('label', name);
+          const area = el('textarea');
+          area.maxLength = 500;
+          area.value = step[key] || '';
+          area.oninput = () => { step[key] = area.value; };
+          label.append(area);
+          details.append(label);
+        }
         const handle = el('span', '↕');
-        handle.draggable = true;
+        handle.className = 'workflow-drag-handle';
         handle.title = t('اسحب لترتيب الخطوة', 'Drag to reorder the step');
         handle.setAttribute('aria-hidden', 'true');
-        handle.addEventListener('dragstart', event => {
-          event.dataTransfer.effectAllowed = 'move';
-          event.dataTransfer.setData('application/x-atlas-step', String(index));
-        });
-        row.prepend(handle);
+        let pointer, hovered, startY;
+        function reset() {
+          hovered?.removeAttribute('data-workflow-drop');
+          hovered = pointer = undefined;
+        }
+        handle.onpointerdown = event => {
+          if (!event.isPrimary || event.button !== 0) return;
+          event.preventDefault();
+          pointer = event.pointerId;
+          startY = event.clientY;
+          handle.setPointerCapture(pointer);
+        };
+        handle.onpointermove = event => {
+          if (event.pointerId !== pointer || Math.abs(event.clientY - startY) < 8) return;
+          const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-step-index]');
+          hovered?.removeAttribute('data-workflow-drop');
+          hovered = target?.parentElement === steps && target !== row ? target : undefined;
+          hovered?.setAttribute('data-workflow-drop', '');
+        };
+        handle.onpointerup = event => {
+          if (event.pointerId !== pointer) return;
+          const destination = hovered ? Number(hovered.dataset.stepIndex) : index;
+          reset();
+          moveTo(destination);
+        };
+        handle.onpointercancel = handle.onlostpointercapture = reset;
+        row.append(handle, name, category, toolPicker, due, dependency, done, details);
         if (tool) row.append(link(tool));
         const free = el('div');
         free.append(el('small', t('بدائل مجانية موثقة', 'Verified free alternatives')));
@@ -238,6 +372,7 @@ const flowBuilder = (() => {
         }
         row.append(free, up, down, button(t('حذف الخطوة', 'Remove step'), () => {
           plan.steps.splice(index, 1);
+          for (const item of plan.steps) if (item.dependsOn === step.id) item.dependsOn = '';
           draw();
           (steps.children[index]?.querySelector('input') || add).focus();
         }));
@@ -257,7 +392,7 @@ const flowBuilder = (() => {
     };
 
     const add = button(t('أضف خطوة', 'Add step'), () => {
-      plan.steps.push({ title: '', category: 'Chat', tool: '', done: false });
+      plan.steps.push({ id: crypto.randomUUID(), title: '', category: 'Chat', tool: '', done: false, status: 'todo' });
       draw();
       steps.lastElementChild.querySelector('input').focus();
     });
@@ -271,7 +406,7 @@ const flowBuilder = (() => {
           [t('صمّم الصور', 'Create visuals'), 'Images'],
           [t('جهّز التعليق الصوتي', 'Prepare narration'), 'Audio'],
           [t('حرّر الفيديو وراجعه', 'Edit and review the video'), 'Video']
-        ].map(([name, category]) => ({ title: name, category, tool: '', done: false }))
+        ].map(([name, category], i) => ({ id: 'template-step-' + (i + 1), title: name, category, tool: '', done: false, status: 'todo' }))
       };
       updateProjects();
       draw();
@@ -318,7 +453,7 @@ const flowBuilder = (() => {
     const share = button(t('أنشئ رابط مشاركة', 'Create share link'), () => {
       if (!ready()) return;
       const address = new URL(location.pathname, location.origin);
-      address.hash = new URLSearchParams({ workflow: JSON.stringify({ title: plan.title, steps: plan.steps }) });
+      address.hash = new URLSearchParams({ workflow: JSON.stringify(workflowLogic.publicPlan(plan)) });
       if (address.hash.length > 12000) {
         status.textContent = t('الخطة طويلة للرابط. استخدم التصدير.', 'The workflow is too long for a link. Use export.');
         return;
@@ -327,7 +462,7 @@ const flowBuilder = (() => {
       shareField.hidden = false;
       shareField.focus();
       shareField.select();
-      status.textContent = t('يمكن لمن يملك الرابط قراءة أسماء الخطوات.', 'Anyone with the link can read the step names.');
+      status.textContent = t('يتضمن الرابط أسماء الخطوات ومواعيدها وحالاتها. تبقى الملاحظات والمدخلات والمخرجات الخاصة على جهازك.', 'The link includes step names, dates and states. Private notes, inputs and outputs stay on this device.');
     });
     function exportPlan(markdown) {
       if (!ready()) return;
@@ -369,7 +504,7 @@ const flowBuilder = (() => {
       }
     };
 
-    root.append(projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, timeline, board, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
+    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, timeline, board, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),
@@ -378,3 +513,5 @@ const flowBuilder = (() => {
 
   return { open, fromLink, savedProjects };
 })();
+
+if (typeof module !== 'undefined') module.exports = workflowLogic;

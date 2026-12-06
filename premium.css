@@ -917,3 +917,17 @@ body.light #grid .logo { color: #54697b; }
 .v6-fields textarea { min-height: 5rem; resize: vertical; }
 .v6-universe canvas { display: block; width: 100%; height: auto; margin-block: .75rem; border-radius: .85rem; }
 .v6-tool-list { display: flex; gap: .45rem; flex-wrap: wrap; max-height: 15rem; overflow: auto; margin-block: .75rem; }
+
+.workflow-board { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .65rem; }
+.workflow-board section { min-width: 0; margin: 0; padding: .65rem; }
+.workflow-board label { display: grid; gap: .3rem; margin-block: .55rem; }
+.workflow-board[hidden], .flow-steps[hidden] { display: none; }
+.workflow-drag-handle {
+  display: inline-grid; place-items: center; justify-self: start; width: 44px; min-height: 44px;
+  border: 1px solid var(--line); border-radius: .6rem; cursor: grab; touch-action: none; user-select: none;
+}
+.workflow-drag-handle:active { cursor: grabbing; }
+.flow-steps [data-workflow-drop] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.flow-steps details textarea { display: block; width: 100%; margin-block: .35rem; min-height: 3rem; }
+.v6-universe canvas { touch-action: pan-y; cursor: grab; }
+.v6-universe canvas:active { cursor: grabbing; }
