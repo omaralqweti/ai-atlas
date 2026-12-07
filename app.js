@@ -714,21 +714,38 @@ const atlasFlows = [
 function openAtlasWorkflows() {
   const picker = el('select');
   picker.setAttribute('aria-label',t('اختر مسار عمل','Choose a workflow'));
-  for(const row of atlasFlows)picker.add(new Option(t(row[1],row[2]),row[0]));
+  const flows = new Map(atlasFlows.map(([id, arabic, english, arSteps, enSteps, ids]) => {
+    const parts = t(arSteps, enSteps).split(' | ');
+    const steps = [];
+    for (let i = 0; i < parts.length; i += 2) steps.push({name:parts[i], instruction:parts[i + 1]});
+    return [id, {id, title:t(arabic, english), category:{study:'Learning', slides:'Design', site:'Code'}[id], steps, ids:ids.split(' ')}];
+  }));
+  for (const flow of flows.values()) picker.add(new Option(flow.title, flow.id));
+  const libraryStatus = el('p');
+  libraryStatus.setAttribute('role', 'status');
+  import('./atlas-workflow-library.js?v=1').then(({workflowLibrary}) => {
+    for (const recipe of workflowLibrary) {
+      const title = t(...recipe.title);
+      flows.set(recipe.id, {id:recipe.id, title, category:recipe.category, ids:[],
+        steps:recipe.steps.map(pair => ({name:t(...pair)}))});
+      picker.add(new Option(title, recipe.id));
+    }
+  }).catch(() => {
+    libraryStatus.textContent = t('تعذّر تحميل المسارات الإضافية.', 'Additional workflows could not load.');
+  });
   const body = el('div');
   body.className = 'profile-grid';
   picker.onchange = () => {
-    const row=atlasFlows.find(flow=>flow[0]===picker.value);
-    const parts=t(row[3],row[4]).split(' | ');
+    const flow = flows.get(picker.value);
     const indicators=[];
     const progress=el('p');
     progress.setAttribute('role','status');
     const update=()=>{progress.textContent=indicators.filter(input=>input.checked).length+' / '+indicators.length+' '+t('خطوات مكتملة','steps completed')};
     body.replaceChildren();
-    for(let i=0;i<parts.length;i+=2){
+    for (const [i, step] of flow.steps.entries()) {
       const item=el('section');
       item.className='profile-section';
-      const key='atlas-flow:'+row[0]+':'+i;
+      const key='atlas-flow:'+flow.id+':'+(i * 2);
       const check=el('input');
       check.type='checkbox';
       check.checked=preferences.get(key)==='1';
@@ -736,22 +753,31 @@ function openAtlasWorkflows() {
       indicators.push(check);
       const caption=el('label');
       caption.append(check,document.createTextNode(t(' اكتملت الخطوة',' Step complete')));
-      item.append(el('h3',(i/2+1)+'. '+parts[i]),el('p',parts[i+1]),caption);
+      item.append(el('h3',(i+1)+'. '+step.name));
+      if (step.instruction) item.append(el('p',step.instruction));
+      item.append(caption);
       body.append(item);
     }
     const resources=el('section');
     resources.className='profile-section';
     resources.append(el('h3',t('أدوات مقترحة','Suggested tools')));
-    for(const id of row[5].split(' ')){
+    for(const id of flow.ids){
       const tool=tools.find(candidate=>candidate.id===id);
       if(tool)resources.append(button(tool.name,()=>details(tool)));
     }
-    body.append(resources,progress);
+    const edit = button(t('استخدم المسار في مشروع', 'Use workflow in a project'), () => flowBuilder.open({
+      title: flow.title, steps: flow.steps.map((step, i) => ({
+        id: flow.id + '-' + (i + 1), title:step.name, input:step.instruction || '',
+        category:flow.category, done:indicators[i].checked
+      }))
+    }));
+    if (resources.children.length > 1) body.append(resources);
+    body.append(progress,edit);
     update();
   };
   picker.onchange();
   show(el('h2',t('مسارات عمل أطلس','Atlas Workflows')),
-    button(t('افتح محرر سير العمل', 'Open workflow builder'), () => flowBuilder.open()), picker, body);
+    button(t('افتح محرر سير العمل', 'Open workflow builder'), () => flowBuilder.open()), picker, libraryStatus, body);
 }
 const workflowNav=$('atlas-workflows');
 if(workflowNav)workflowNav.onclick=openAtlasWorkflows;
