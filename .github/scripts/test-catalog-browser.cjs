@@ -20,8 +20,10 @@ async function main() {
     await page.goto(base, {waitUntil:'domcontentloaded'});
     await page.locator('#grid article').first().waitFor();
     const released = await (await page.request.get(new URL('tools.json',base).href)).json();
-    assert.ok(released.length >= 202);
-    for (const { id, name } of [{id:'librechat',name:'LibreChat'},{id:'chainner',name:'chaiNNer'}]) {
+    assert.ok(released.length >= 417);
+    assert.ok(released.filter(tool => tool.verification?.source && tool.verification.checked).length >= 300);
+    for (const { id, name } of [{id:'librechat',name:'LibreChat'},{id:'chainner',name:'chaiNNer'},
+      {id:'doccano',name:'doccano'},{id:'label-studio',name:'Label Studio'}]) {
       await page.locator('#search').fill(name);
       const card = page.locator('#grid article').filter({has:page.getByRole('heading',{name,exact:true})});
       const preview = card.locator('img.atlas-tool-preview');
@@ -55,7 +57,7 @@ async function main() {
     const xml = await (await page.request.get(new URL('sitemap.xml',base).href)).text();
     assert.ok(xml.includes('/en/tools/easyocr/') && xml.includes('/ar/tools/easyocr/'));
     assert.deepEqual(errors,[]);
-    console.log(released.length + ' catalog records, 2 decoded interface previews, rights/zoom, correct icon fallback, bilingual profiles and sitemap passed.');
+    console.log(released.length + ' catalog records, 4 decoded interface previews, rights/zoom, correct icon fallback, bilingual profiles and sitemap passed.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
