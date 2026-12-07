@@ -398,10 +398,38 @@ const flowBuilder = (() => {
         handle.className = 'workflow-drag-handle';
         handle.title = t('اسحب لترتيب الخطوة', 'Drag to reorder the step');
         handle.setAttribute('aria-hidden', 'true');
-        let pointer, hovered, startY;
+        let pointer, hovered, startY, lastX, lastY, frame, dragging;
+        const dialog = steps.closest('dialog') || $('modal');
         function reset() {
+          cancelAnimationFrame(frame);
+          frame = undefined;
           hovered?.removeAttribute('data-workflow-drop');
           hovered = pointer = undefined;
+          dragging = false;
+        }
+        function targetAt(x, y) {
+          const node = document.elementFromPoint(x, y)?.closest('[data-step-index]');
+          return node?.parentElement === steps && node !== row ? node : undefined;
+        }
+        function updateTarget() {
+          frame = undefined;
+          if (!handle.isConnected || !dialog.open) return reset();
+          const target = targetAt(lastX, lastY);
+          if (target !== hovered) {
+            hovered?.removeAttribute('data-workflow-drop');
+            hovered = target;
+            hovered?.setAttribute('data-workflow-drop', '');
+          }
+          const box = dialog.getBoundingClientRect();
+          if (lastX < box.left || lastX > box.right || lastY < box.top || lastY > box.bottom) return;
+          const edge = 56;
+          const top = lastY - box.top;
+          const bottom = box.bottom - lastY;
+          const delta = top < edge ? -Math.ceil((edge - top) / 3) :
+            bottom < edge ? Math.ceil((edge - bottom) / 3) : 0;
+          const previous = dialog.scrollTop;
+          if (delta) dialog.scrollTop += delta;
+          if (dialog.scrollTop !== previous) frame = requestAnimationFrame(updateTarget);
         }
         handle.onpointerdown = event => {
           if (!event.isPrimary || event.button !== 0) return;
@@ -411,17 +439,18 @@ const flowBuilder = (() => {
           handle.setPointerCapture(pointer);
         };
         handle.onpointermove = event => {
-          if (event.pointerId !== pointer || Math.abs(event.clientY - startY) < 8) return;
-          const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-step-index]');
-          hovered?.removeAttribute('data-workflow-drop');
-          hovered = target?.parentElement === steps && target !== row ? target : undefined;
-          hovered?.setAttribute('data-workflow-drop', '');
+          if (event.pointerId !== pointer) return;
+          dragging ||= Math.abs(event.clientY - startY) >= 8;
+          if (!dragging) return;
+          lastX = event.clientX;
+          lastY = event.clientY;
+          if (frame === undefined) frame = requestAnimationFrame(updateTarget);
         };
         handle.onpointerup = event => {
           if (event.pointerId !== pointer) return;
-          const destination = hovered ? Number(hovered.dataset.stepIndex) : index;
+          const target = dragging && targetAt(event.clientX, event.clientY);
           reset();
-          moveTo(destination);
+          if (target) moveTo(Number(target.dataset.stepIndex));
         };
         handle.onpointercancel = handle.onlostpointercapture = reset;
         row.append(handle, name, category, toolPicker, due, dependency, done, details);
