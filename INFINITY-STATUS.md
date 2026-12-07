@@ -49,3 +49,60 @@ Status reflects evidence available in this repository and verified browser runs.
 | 34 Execution | Partial. PRs #22, #23 and #25–#32 published in verified slices | Continue the remaining checkpoints below |
 | 35 Zero cost | Maintained for implemented slices | Verify future model and provider limits |
 | 36 Delivery | Partial. V10 delivered incrementally | Close remaining axes with evidence |
+
+## Acceptance and handoff — 2026-12-07
+
+Production baseline reviewed at `91bd348`. The following changes are in review branches. Recheck Pages after the corresponding PR merges.
+
+| Pull request | Measured on the branch |
+|---|---|
+| [#34](https://github.com/omaralqweti/ai-atlas/pull/34) | 417 catalog records, 301 dated primary sources, 17 audited interface images, 866 generated bilingual pages and 12,046 local links checked. |
+| [#35](https://github.com/omaralqweti/ai-atlas/pull/35) | Chromium ran multilingual E5 and selected the football topic over cooking and astronomy. Duplicate labels were rejected. |
+| [#36](https://github.com/omaralqweti/ai-atlas/pull/36) | Mouse and emulated touch reorder passed, including held-edge scrolling at 390 × 650. |
+| [#37](https://github.com/omaralqweti/ai-atlas/pull/37) | 50 templates selected, transferred to editable projects and reopened in each language. These are repeated localized journeys. |
+| [#38](https://github.com/omaralqweti/ai-atlas/pull/38) | Installed Chromium service worker reopened three visited pages offline. Tested distinct canonical URLs and language metadata. |
+
+### Performance checkpoint
+
+Combined local checkout of PRs #34–#37, Python static HTTP server, cold Chromium 156.0.8078.79 and Lighthouse 12.8.2. External HTTPS requests were blocked. One simulated-throttling run per preset returned mobile **78**, LCP **4.72 s**, and desktop **97**, LCP **1.26 s**. The mobile hero image loaded early but its simulated render delay exceeded four seconds. Repeat on the same server before accepting performance changes.
+
+### Completion criteria
+
+| Axis | Evidence needed for sign-off |
+|---|---|
+| 01 Audit | Inventory each public entry point and record a successful journey or reproducible failure for each language. |
+| 02 Architecture | Verify one catalog merge, cache invalidation and state update reach all consumers after a live refresh. |
+| 03 AI Core | Benchmark the versioned bilingual query corpus and retain top-1/top-5 by language and first-run resource measurements. |
+| 04 Local AI Lab | Exercise each advertised operation with real input and weights. Verify opt-in, cancellation, error handling and model removal. |
+| 05 Agent | Run recommendations and confirmed actions. Exercise history export, import and removal before marking those features shipped. |
+| 06 Workflows | Exercise 50 useful templates, draft persistence, dependency validation and touch/mouse/keyboard reorder. Verify optional and conditional steps separately. |
+| 07 Mission Control | Convert a goal into scheduled tasks, move them on Kanban, and verify progress and dates match Timeline after reload. |
+| 08 Workspace | Test legacy migration, stale saves, export/import, offline edits and Studio handoff. Use isolated identities to verify private sync. |
+| 09 Universe | Verify projection, rotation, selection, filtered lists and tour controls with pointer and keyboard, including reduced motion. |
+| 10 Knowledge Graph | Show a source for every declared integration, hardware limit and privacy fact. Label category-based similarity accurately. |
+| 11 Directory | Count at least 300 unique entries with a dated primary source, working bilingual profiles and sitemap entries. |
+| 12 Previews | Decode every manifest image and verify its rights, origin and digest. Count actual interfaces separately from covers. |
+| 13 Academy | Complete lessons, submit correct and incorrect answers, restore progress after reload and open lesson steps in the editor. |
+| 14 Prompts | Count at least 100 distinct prompts and test editing, version history, export and project collections. |
+| 15 Compare | Compare tools on source-backed criteria and preserve an explicit unknown state for unavailable evidence. |
+| 16 Costs | Recompute totals from documented plan, billing period and currency. Check unknown and free-tier cases. |
+| 17 Hardware Match | Run supported tasks on documented device profiles and check insufficient storage and unsupported API states. |
+| 18 Discovery | Exercise role-based discovery, opt-out and persistence. Check explanations against the current catalog. |
+| 19 Community | Test submissions, reports and moderation on isolated fixtures with separate user and moderator roles. |
+| 20 Owner Center | Verify owner-only actions and anonymous/non-owner denial with isolated fixtures. |
+| 21 Automation | Detect changed pricing evidence and distinguish unavailable sources from actual changes without writing production data. |
+| 22 UI/UX | Complete a keyboard and pointer walkthrough of each primary route. Record actionable failures by route and viewport. |
+| 23 Cinematic | Measure frame pacing under each motion preset. Verify that reduced motion overrides animation across routes. |
+| 24 Mobile | Complete navigation, search, projects and Universe at narrow widths, plus physical touch-device checks. |
+| 25 PWA | Verify install, offline reload, visited profile navigation and update recovery with separate old/new caches. |
+| 26 Localization | Exercise all visible controls in Arabic and English, check RTL and LTR layout and language switching on stable URLs. |
+| 27 Security | Review data boundaries and dependencies, then run private-data isolation checks against authorized staging fixtures. |
+| 28 Performance | Record environment and cold-run measurements. Targets are desktop 95, mobile 90 and LCP below 2 s. |
+| 29 SEO | Check canonical and alternate URLs, ownership verification, sitemap consistency and local links. Record live indexing separately. |
+| 30 Innovation | Evaluate 20 distinct ideas against existing features, evidence of user need, implementation cost and a measurable outcome. |
+| 31 Testing | Maintain 200 distinct functional scenarios across features. Record supported browser runs and failures separately from parameterized repetitions. |
+| 32 Accessibility | Audit names, focus, contrast, keyboard control, reduced motion and screen-reader feedback on primary journeys. |
+| 33 Documentation | Reproduce setup, static build, functional tests, model troubleshooting and rollback from the runbook. |
+| 34 Execution | Link tested commits, PRs, review outcomes and remaining work for each delivery. |
+| 35 Zero cost | Verify all shipped journeys have a zero-cost path and identify any optional service and quota assumptions. |
+| 36 Delivery | Reconcile every axis with merged commits and tested deployment evidence. Keep unverified or blocked axes open. |
