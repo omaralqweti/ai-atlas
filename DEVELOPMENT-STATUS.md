@@ -197,3 +197,10 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Local Chromium fetched 11,770,741 bytes of ResNet weights and 40,852,295 bytes of Whisper weights. The top image label was `tiger, Panthera tigris` for the publisher's example image. A generated WAV saying “The public library opens at nine in the morning” produced “The Public Library opens at 9 in the morning.”
 - The existing E5 and FLAN-T5 browser tasks also ran with real weights. The tests checked selective model cache removal and inspected model-origin requests for uploads. A lab control reports available browser features and an optional storage estimate. No GPU or external inference service is required.
 - Repeat the media test with `.github/scripts/test-local-lab.cjs --media`, setting `ATLAS_LAB_IMAGE_FIXTURE` to the [ResNet example image](https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg) and `ATLAS_LAB_AUDIO_FIXTURE` to a local WAV of the test sentence. Tests require Playwright/Chromium and network access to the model files.
+
+### Infinity local workspace checkpoint
+
+- Workflow Builder migrates validated local projects to IndexedDB in a single transaction. Per-project revisions prevent a stale tab from overwriting a newer edit. The legacy snapshot is retained as a migration backup and the corresponding backup record is removed on explicit project deletion.
+- The keyboard-accessible dependency map follows existing prerequisites and focuses the editor of the selected step. Existing sharing continues to omit private notes, inputs and outputs.
+- Chromium at 390 px verified migration, persistence after reload, two-tab conflict protection, share privacy and explicit deletion. The same project loaded and saved after the test browser disconnected locally. The existing reorder, Kanban, Timeline and Universe regression test passed.
+- [Catalog #31](https://github.com/omaralqweti/ai-atlas/pull/31) and [Local AI Lab #32](https://github.com/omaralqweti/ai-atlas/pull/32) passed their targeted browser checks on GitHub Pages. The deployment reran both new actual model downloads and both returned the expected results.

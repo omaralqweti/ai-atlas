@@ -56,6 +56,7 @@ async function main() {
     await page.setViewportSize({width:390,height:850});
     await dialog.getByPlaceholder('Private notes').fill('Local private project note');
     await dialog.getByRole('button',{name:'Save on this device'}).click();
+    await dialog.getByText('Workflow saved.',{exact:true}).waitFor();
     await dialog.getByRole('button',{name:'Create share link'}).click();
     const address = await dialog.getByLabel('Share workflow link').inputValue();
     assert.ok(!decodeURIComponent(address).includes('Local private project note'));

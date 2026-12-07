@@ -33,6 +33,7 @@ const flowBuilder = (() => {
   const MAX_PROJECTS = 30;
   const create = () => ({ title: '', steps: [] });
   const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  let workspace, snapshot, loading;
 
   function validDate(value) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
@@ -78,8 +79,29 @@ const flowBuilder = (() => {
   }
 
   function savedProjects() {
+    if (snapshot) return snapshot;
+    if (preferences.get(key + ':indexed')) {
+      loadProjects().catch(() => {});
+      return [];
+    }
     return personalList(key).filter(row => row && typeof row.id === 'string' && normalize(row.plan))
       .slice(0, MAX_PROJECTS);
+  }
+  function storage() {
+    workspace ??= import('./atlas-workspace-store.js?v=1')
+      .then(({ createWorkspaceStore }) => createWorkspaceStore(key, normalize, MAX_PROJECTS))
+      .catch(error => { workspace = undefined; throw error; });
+    return workspace;
+  }
+  function updateSnapshot(rows) {
+    snapshot = rows;
+    document.dispatchEvent(new Event('atlas-workspace-change'));
+    return rows;
+  }
+  function loadProjects() {
+    loading ??= storage().then(store => store.load()).then(updateSnapshot)
+      .finally(() => { loading = undefined; });
+    return loading;
   }
 
   function fromLink() {
@@ -90,6 +112,9 @@ const flowBuilder = (() => {
 
   function open(shared) {
     let currentId = null;
+    let revision = null;
+    let hydrated = false;
+    let busy = false;
     let plan = normalize(shared) || create();
     const root = el('div');
     root.className = 'flow-builder';
@@ -193,6 +218,43 @@ const flowBuilder = (() => {
       }
       if (!scheduled.length) timeline.append(el('li', t('حدّد تاريخًا لمهمة لعرضها هنا.', 'Set a task due date to see it here.')));
     }
+    const map = el('ol');
+    map.className = 'workflow-dependencies';
+    map.hidden = true;
+    map.setAttribute('aria-label', t('خريطة الاعتماديات', 'Dependency map'));
+    const showMap = button(t('خريطة الاعتماديات', 'Dependency map'), () => {
+      map.hidden = !map.hidden;
+      showMap.setAttribute('aria-expanded', String(!map.hidden));
+      drawMap();
+    });
+    showMap.setAttribute('aria-expanded', 'false');
+    function drawMap() {
+      if (map.hidden) return;
+      const branches = new Map();
+      for (const step of plan.steps) {
+        const parent = step.dependsOn || '';
+        if (!branches.has(parent)) branches.set(parent, []);
+        branches.get(parent).push(step);
+      }
+      function branch(parent) {
+        return (branches.get(parent) || []).map(step => {
+          const item = el('li');
+          const title = step.title || t('خطوة بلا عنوان', 'Untitled step');
+          item.append(button(title + ' · ' + laneNames.get(step.status), () => {
+            if (!board.hidden) toggleBoard.click();
+            steps.children[plan.steps.indexOf(step)]?.querySelector('input')?.focus();
+          }));
+          if (branches.has(step.id)) {
+            const children = el('ol');
+            children.append(...branch(step.id));
+            item.append(children);
+          }
+          return item;
+        });
+      }
+      map.replaceChildren(...branch(''));
+      if (!map.children.length) map.append(el('li', t('أضف خطوات واعتماديات لعرضها هنا.', 'Add steps and dependencies to map them here.')));
+    }
     const steps = el('ol');
     steps.className = 'flow-steps';
     const status = el('p');
@@ -239,6 +301,7 @@ const flowBuilder = (() => {
         name.oninput = () => {
           step.title = name.value;
           drawTimeline();
+          drawMap();
           for (const picker of steps.querySelectorAll('select[data-dependency]')) {
             const option = [...picker.options].find(item => item.value === step.id);
             if (option) option.textContent = step.title || (index + 1).toString();
@@ -318,6 +381,7 @@ const flowBuilder = (() => {
           step.dependsOn = dependency.value;
           status.textContent = '';
           drawTimeline();
+          drawMap();
         };
         const details = el('details');
         details.append(el('summary', t('المدخلات والمخرجات الخاصة', 'Private inputs and outputs')));
@@ -380,13 +444,16 @@ const flowBuilder = (() => {
       });
       drawBoard();
       drawTimeline();
+      drawMap();
       add.disabled = plan.steps.length >= MAX_STEPS;
-      remove.disabled = !currentId;
+      controlsReady();
     }
 
     projectSelect.onchange = () => {
       currentId = projectSelect.value || null;
-      plan = normalize(savedProjects().find(project => project.id === currentId)?.plan) || create();
+      const current = savedProjects().find(project => project.id === currentId);
+      revision = current?.revision ?? null;
+      plan = normalize(current?.plan) || create();
       status.textContent = '';
       draw();
     };
@@ -398,6 +465,7 @@ const flowBuilder = (() => {
     });
     const template = button(t('قالب فيديو تعليمي', 'Educational video template'), () => {
       currentId = null;
+      revision = null;
       plan = {
         title: t('فيديو تعليمي', 'Educational video'),
         steps: [
@@ -416,38 +484,60 @@ const flowBuilder = (() => {
       status.textContent = t('أضف اسمًا للمشروع ولكل خطوة.', 'Name the workflow and every step.');
       return false;
     }
-    const save = button(t('حفظ على هذا الجهاز', 'Save on this device'), () => {
-      if (!ready()) return;
-      const projects = savedProjects();
+    function controlsReady() {
+      save.disabled = !hydrated || busy;
+      projectSelect.disabled = !hydrated || busy;
+      remove.disabled = !hydrated || busy || !currentId;
+    }
+    function storageError(error) {
+      if (error.code === 'limit') return t('بلغت الحد الأقصى للمشاريع المحفوظة.', 'You reached the saved workflow limit.');
+      if (error.code === 'conflict') return t('تغيّر المشروع في تبويب آخر. صدّر مسودتك قبل إعادة فتح المشروع.',
+        'This workflow changed in another tab. Export your draft before reopening the workflow.');
+      return t('تعذّر الوصول إلى مساحة العمل المحلية. يمكنك تصدير المسودة.', 'Local workspace is unavailable. You can export this draft.');
+    }
+    const save = button(t('حفظ على هذا الجهاز', 'Save on this device'), async () => {
+      if (!hydrated || busy || !ready()) return;
       const id = currentId || crypto.randomUUID();
-      const existing = projects.findIndex(project => project.id === id);
-      if (existing < 0 && projects.length >= MAX_PROJECTS) {
-        status.textContent = t('بلغت الحد الأقصى للمشاريع المحفوظة.', 'You reached the saved workflow limit.');
-        return;
-      }
-      if (existing >= 0) projects[existing] = { id, plan };
-      else projects.unshift({ id, plan });
+      const draft = plan;
+      const record = normalize(draft);
+      const expected = revision;
+      busy = true;
+      controlsReady();
       try {
-        localStorage.setItem(key, JSON.stringify(projects));
-        currentId = id;
+        const projects = updateSnapshot(await (await storage()).save(id, record, expected));
+        if (plan === draft) {
+          currentId = id;
+          revision = projects.find(project => project.id === id).revision;
+        }
         updateProjects();
-        remove.disabled = false;
         status.textContent = t('تم الحفظ.', 'Workflow saved.');
-      } catch {
-        status.textContent = t('تعذر الحفظ المحلي.', 'Local storage is unavailable.');
+      } catch (error) {
+        status.textContent = storageError(error);
+        if (error.code === 'conflict') loadProjects().then(updateProjects).catch(() => {});
+      } finally {
+        busy = false;
+        controlsReady();
       }
     });
-    const remove = button(t('حذف المشروع المحفوظ', 'Delete saved workflow'), () => {
-      if (!currentId || !confirm(t('حذف المشروع المحفوظ؟', 'Delete the saved workflow?'))) return;
+    const remove = button(t('حذف المشروع المحفوظ', 'Delete saved workflow'), async () => {
+      if (busy || !currentId || !confirm(t('حذف المشروع المحفوظ؟', 'Delete the saved workflow?'))) return;
+      const draft = plan;
+      const id = currentId;
+      const expected = revision;
+      busy = true;
+      controlsReady();
       try {
-        localStorage.setItem(key, JSON.stringify(savedProjects().filter(project => project.id !== currentId)));
-        currentId = null;
-        plan = create();
+        updateSnapshot(await (await storage()).remove(id, expected));
+        if (plan === draft) { currentId = revision = null; plan = create(); }
         updateProjects();
         draw();
         status.textContent = t('تم الحذف.', 'Workflow deleted.');
-      } catch {
-        status.textContent = t('تعذر الحذف المحلي.', 'Could not remove the local workflow.');
+      } catch (error) {
+        status.textContent = storageError(error);
+        if (error.code === 'conflict') loadProjects().then(updateProjects).catch(() => {});
+      } finally {
+        busy = false;
+        controlsReady();
       }
     });
     const share = button(t('أنشئ رابط مشاركة', 'Create share link'), () => {
@@ -495,6 +585,7 @@ const flowBuilder = (() => {
         }
         if (!root.isConnected) return;
         currentId = null;
+        revision = null;
         plan = imported;
         updateProjects();
         draw();
@@ -504,11 +595,26 @@ const flowBuilder = (() => {
       }
     };
 
-    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, timeline, board, steps, add, save, remove, share, shareField, download, markdown, importFile, status);
+    const retry = button(t('أعد تحميل المشاريع', 'Retry loading workflows'), () => hydrate());
+    retry.hidden = true;
+    function hydrate() {
+      retry.hidden = true;
+      status.textContent = t('جارٍ تحميل مساحة العمل المحلية…', 'Loading local workspace…');
+      loadProjects().then(() => {
+        hydrated = true;
+        status.textContent = '';
+        updateProjects();
+      }).catch(error => {
+        status.textContent = storageError(error);
+        retry.hidden = false;
+      }).finally(controlsReady);
+    }
+    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, showMap, timeline, map, board, steps, add, save, remove, share, shareField, download, markdown, importFile, retry, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),
       el('p', t('رتّب الخطوات وافتح الأدوات لتنفيذها بنفسك.', 'Arrange the steps and open tools to complete them yourself.')), root);
+    hydrate();
   }
 
   return { open, fromLink, savedProjects };
