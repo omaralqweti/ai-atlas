@@ -7,12 +7,14 @@
     "chatgpt",
     "continue",
     "deepseek",
+    "doccano",
     "gemini",
     "github-copilot",
     "google-translate",
     "h2o-ai",
     "huggingchat",
     "invoke-ai",
+    "label-studio",
     "languagetool",
     "librechat",
     "mlflow",
@@ -155,6 +157,22 @@
       "licenseUrl": "https://github.com/mlflow/mlflow/blob/f577526529b893bf7c2f1d9d45fd70adaf5f8a24/LICENSE.txt",
       "date": "2026-12-07",
       "sha256": "89e06f67a7c3e7cc3d87b46735ea24cb4ced99c5c4e697601d3dac8044cb4e94"
+    },
+    "doccano": {
+      "source": "https://github.com/doccano/doccano/blob/ea363ce41f2c84ba89a675edf2d269f8b175004f/docs/images/tutorial/create_project.png",
+      "author": "Hiroki Nakayama and doccano contributors",
+      "license": "MIT (resized and converted to WebP)",
+      "licenseUrl": "https://github.com/doccano/doccano/blob/ea363ce41f2c84ba89a675edf2d269f8b175004f/LICENSE",
+      "date": "2026-12-07",
+      "sha256": "fd5399386db8aa000dfd92fa0ae193721b704a7d302757ccf127a6251f138b6c"
+    },
+    "label-studio": {
+      "source": "https://github.com/HumanSignal/label-studio/blob/1f8d9d129fa58724750ae7b5d008650875f3c8d2/images/screenshots/text_classification.png",
+      "author": "Heartex, Inc. and Label Studio contributors",
+      "license": "Apache-2.0 (resized and converted to WebP)",
+      "licenseUrl": "https://github.com/HumanSignal/label-studio/blob/1f8d9d129fa58724750ae7b5d008650875f3c8d2/LICENSE",
+      "date": "2026-12-07",
+      "sha256": "051181e20555abd19f5e060e0daba5aa357ded89fc2ce2340b746e27ca99f8e8"
     }
   },
   "logos": {
