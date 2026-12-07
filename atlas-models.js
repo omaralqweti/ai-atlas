@@ -25,6 +25,7 @@ export const models = Object.freeze({
 
 export const labTasks = Object.freeze({
   similarity: ['e5', 'تشابه نصين', 'Text similarity'],
+  topic: ['e5', 'تصنيف الموضوع بفئات تختارها', 'Classify text with your own topics'],
   summary: ['e5', 'تلخيص استخراجي', 'Extractive summary'],
   translation: ['flan', 'ترجمة من الإنجليزية إلى الفرنسية', 'English to French translation'],
   sentiment: ['flan', 'تصنيف المشاعر بالإنجليزية', 'English sentiment classification'],
@@ -49,6 +50,12 @@ export async function localAudioSamples(file) {
     for (let i = 0; i < mono.length; i++) mono[i] += samples[i] / audio.numberOfChannels;
   }
   return mono;
+}
+
+export function topicLabels(text) {
+  if (typeof text !== 'string' || text.length > 500) return [];
+  const labels = [...new Set(text.split(/[,،\n]/u).map(part => part.trim()).filter(Boolean))];
+  return labels.length >= 2 && labels.length <= 8 && labels.every(label => label.length <= 60) ? labels : [];
 }
 
 export function sentenceList(text) {

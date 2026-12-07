@@ -80,6 +80,15 @@ async function main() {
     }
     const similarity = await run('similarity', 'build a website', 'إنشاء موقع إلكتروني');
     assert.ok(Number(similarity.split(': ').at(-1)) > .8);
+    await task.selectOption('topic');
+    await dialog.getByLabel('First text', {exact:true}).fill('The goalkeeper saved a penalty in a football match.');
+    const topics = dialog.getByLabel('Candidate topics');
+    await topics.fill('sport,sport');
+    await dialog.getByRole('button', {name:'Approve and run model'}).click();
+    await dialog.getByText('Enter two to eight distinct topics', {exact:false}).waitFor();
+    await topics.fill('cooking,football and sport,astronomy');
+    await dialog.getByRole('button', {name:'Approve and run model'}).click();
+    assert.equal(await finished(), 'football and sport');
     const passage = 'A new public library opened near the school. The library offers computer classes to residents. It has a reading room.';
     const summary = await run('summary', passage);
     assert.ok(passage.includes(summary) && summary.length < passage.length);
