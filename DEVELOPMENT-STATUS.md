@@ -190,3 +190,10 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Kept all 14 approved previews and added official interface frames for LibreChat and chaiNNer. Bundled two small logos with documented provenance for LibreChat and Chatbox Community Edition. Project links hosted on GitHub use the project icon or the neutral fallback.
 - Verified 16 previews and two local icons with Sharp, 11 Node tests, 6,026 internal links and 436 generated pages. Browser checks load both new preview files, their zoom controls and attribution, and both EasyOCR profiles and canonicals at 390 px.
 - The [visual audit](VISUAL-AUDIT.md) explains which reviewed candidates could not be approved. The [36-axis register](INFINITY-STATUS.md) records the remaining 98 catalog entries and media coverage.
+
+### Infinity local model checkpoint
+
+- Local AI Lab adds image classification with ResNet-18 and short English audio transcription with Whisper Tiny English. The browser downloads model weights on approval and passes the inputs only to its module worker. Weights for both models are revision-pinned.
+- Local Chromium fetched 11,770,741 bytes of ResNet weights and 40,852,295 bytes of Whisper weights. The top image label was `tiger, Panthera tigris` for the publisher's example image. A generated WAV saying “The public library opens at nine in the morning” produced “The Public Library opens at 9 in the morning.”
+- The existing E5 and FLAN-T5 browser tasks also ran with real weights. The tests checked selective model cache removal and inspected model-origin requests for uploads. A lab control reports available browser features and an optional storage estimate. No GPU or external inference service is required.
+- Repeat the media test with `.github/scripts/test-local-lab.cjs --media`, setting `ATLAS_LAB_IMAGE_FIXTURE` to the [ResNet example image](https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg) and `ATLAS_LAB_AUDIO_FIXTURE` to a local WAV of the test sentence. Tests require Playwright/Chromium and network access to the model files.

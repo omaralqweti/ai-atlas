@@ -2,12 +2,24 @@ export const models = Object.freeze({
   e5: {
     id: 'Xenova/multilingual-e5-small', task: 'feature-extraction',
     source: 'https://huggingface.co/intfloat/multilingual-e5-small', license: 'MIT',
-    bytes: 135392016, weights: ['onnx/model_quantized.onnx']
+    bytes: 118308185, weights: ['onnx/model_quantized.onnx']
   },
   flan: {
     id: 'Xenova/flan-t5-small', task: 'text2text-generation',
     source: 'https://huggingface.co/google/flan-t5-small', license: 'Apache-2.0',
-    bytes: 97524650, weights: ['onnx/decoder_model_merged_quantized.onnx', 'onnx/encoder_model_quantized.onnx']
+    bytes: 95098458, weights: ['onnx/decoder_model_merged_quantized.onnx', 'onnx/encoder_model_quantized.onnx']
+  },
+  resnet: {
+    id: 'Xenova/resnet-18', task: 'image-classification',
+    source: 'https://huggingface.co/microsoft/resnet-18', license: 'Apache-2.0',
+    revision: '549a3007ab1a7a2a4d3af94c287ebbb27f8f65c5',
+    bytes: 11770741, weights: ['onnx/model_quantized.onnx']
+  },
+  whisper: {
+    id: 'Xenova/whisper-tiny.en', task: 'automatic-speech-recognition',
+    source: 'https://huggingface.co/openai/whisper-tiny.en', license: 'Apache-2.0',
+    revision: '79fb389fc764e7c395bd330e9531d9d32ada7049',
+    bytes: 40852295, weights: ['onnx/decoder_model_merged_quantized.onnx', 'onnx/encoder_model_quantized.onnx']
   }
 });
 
@@ -16,8 +28,28 @@ export const labTasks = Object.freeze({
   summary: ['e5', 'تلخيص استخراجي', 'Extractive summary'],
   translation: ['flan', 'ترجمة من الإنجليزية إلى الفرنسية', 'English to French translation'],
   sentiment: ['flan', 'تصنيف المشاعر بالإنجليزية', 'English sentiment classification'],
-  generation: ['flan', 'توليد نص قصير بالإنجليزية', 'Short English text generation']
+  generation: ['flan', 'توليد نص قصير بالإنجليزية', 'Short English text generation'],
+  image: ['resnet', 'تصنيف الصور', 'Image classification', 'image'],
+  speech: ['whisper', 'تفريغ الكلام بالإنجليزية', 'English speech transcription', 'audio']
 });
+
+export const audioRate = 16000;
+export const maxAudioSeconds = 30;
+
+export async function localAudioSamples(file) {
+  const decoder = new OfflineAudioContext(1, 1, audioRate);
+  const audio = await decoder.decodeAudioData(await file.arrayBuffer());
+  if (!audio.length || audio.length > maxAudioSeconds * audioRate) {
+    throw new RangeError('Audio duration out of range');
+  }
+  if (audio.numberOfChannels === 1) return audio.getChannelData(0).slice();
+  const mono = new Float32Array(audio.length);
+  for (let channel = 0; channel < audio.numberOfChannels; channel++) {
+    const samples = audio.getChannelData(channel);
+    for (let i = 0; i < mono.length; i++) mono[i] += samples[i] / audio.numberOfChannels;
+  }
+  return mono;
+}
 
 export function sentenceList(text) {
   return text.split(/(?<=[.!?؟])\s+|\n+/u).map(line => line.trim()).filter(Boolean).slice(0, 12);
@@ -43,5 +75,6 @@ export async function modelCache(model, clear = false) {
     await Promise.all(entries.map(request => cache.delete(request)));
     return false;
   }
-  return model.weights.every(file => entries.some(request => request.url.endsWith('/' + file)));
+  const revision = model.revision ?? 'main';
+  return model.weights.every(file => entries.some(request => request.url === base + revision + '/' + file));
 }

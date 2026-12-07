@@ -373,18 +373,22 @@ export function agent() {
 }
 
 export async function localLab() {
-  const { models, labTasks, modelCache, sentenceList } = await import('./atlas-models.js?v=11');
+  const { models, labTasks, modelCache, sentenceList, localAudioSamples } = await import('./atlas-models.js?v=11.5');
   const form = el('form');
   form.className = 'v6-fields';
   const operation = field(form, el('select'), t('المهمة', 'Task'));
   for (const [key, [, arabic, english]] of Object.entries(labTasks)) operation.add(new Option(t(arabic, english), key));
   const a = field(form, el('textarea'), t('النص الأول', 'First text'));
   const b = field(form, el('textarea'), t('النص الثاني', 'Second text'));
+  const file = field(form, el('input'), t('ملف محلي', 'Local file'));
+  file.type = 'file';
   a.maxLength = b.maxLength = 1000;
   a.required = true;
   const source = el('a');
   const help = el('p');
   const cached = el('p');
+  const device = el('p');
+  device.setAttribute('role','status');
   const status = el('p');
   status.setAttribute('role','status');
   const result = el('output');
@@ -396,16 +400,18 @@ export async function localLab() {
   progress.setAttribute('aria-label', t('تقدم الملف الجاري', 'Current file progress'));
   const run = el('button', t('وافق وشغّل النموذج', 'Approve and run model'));
   const dialog = $('modal');
-  let worker, loadedModel, timer, idle;
+  let worker, loadedModel, timer, idle, token = 0;
   const currentModel = () => models[labTasks[operation.value][0]];
 
   function finish() {
     clearTimeout(timer);
     progress.hidden = true;
     run.disabled = operation.disabled = clear.disabled = false;
+    file.disabled = !labTasks[operation.value][3];
     cancel.disabled = true;
   }
   function stop() {
+    token++;
     clearTimeout(idle);
     worker?.terminate();
     worker = loadedModel = null;
@@ -433,6 +439,32 @@ export async function localLab() {
     }
   });
   clear.type = 'button';
+  const checkDevice = button(t('افحص التوافق والمساحة', 'Check compatibility and storage'), async () => {
+    const model = currentModel();
+    const kind = labTasks[operation.value][3];
+    const supported = typeof Worker === 'function' && typeof WebAssembly === 'object' &&
+      (kind !== 'image' || typeof createImageBitmap === 'function') &&
+      (kind !== 'audio' || typeof OfflineAudioContext === 'function');
+    if (!supported) {
+      device.textContent = t('بعض تقنيات المتصفح اللازمة غير متاحة لهذه المهمة.', 'This browser lacks some of the required features.');
+      return;
+    }
+    let estimate, ready;
+    try {
+      [estimate, ready] = await Promise.all([navigator.storage?.estimate?.(), modelCache(model)]);
+    } catch { /* A storage estimate is optional. */ }
+    if (currentModel() !== model) return;
+    device.textContent = t('ميزات المتصفح الأساسية متاحة. لا يتطلب هذا الوضع بطاقة رسوميات.', 'Required browser features are available. This mode uses the CPU.');
+    if (estimate?.quota && Number.isFinite(estimate.usage)) {
+      device.textContent += t(' المساحة التقريبية المتاحة لهذا الموقع: ', ' Estimated browser storage available: ') +
+        Math.max(0, Math.floor((estimate.quota - estimate.usage) / 1e6)) + ' MB.';
+      if (!ready && estimate.quota - estimate.usage < model.bytes) {
+        device.textContent += t(' قد لا تكفي لحفظ الأوزان.', ' It may be too small to cache the weights.');
+      }
+    }
+    device.textContent += t(' تعتمد الذاكرة المطلوبة على الجهاز والمتصفح.', ' Memory use depends on the device and browser.');
+  });
+  checkDevice.type = 'button';
   async function refreshCache() {
     const model = currentModel();
     try {
@@ -449,15 +481,27 @@ export async function localLab() {
     source.textContent = model.id.split('/')[1] + ' · ' + model.license;
     source.href = model.source;
     const similarity = operation.value === 'similarity';
+    const kind = labTasks[operation.value][3];
+    a.required = !kind;
+    a.parentElement.hidden = !!kind;
+    a.parentElement.style.display = kind ? 'none' : '';
     b.required = similarity;
     b.parentElement.hidden = !similarity;
     b.parentElement.style.display = similarity ? '' : 'none';
+    file.value = '';
+    file.required = !!kind;
+    file.disabled = !kind;
+    file.accept = kind === 'image' ? 'image/jpeg,image/png,image/webp' : 'audio/*';
+    file.parentElement.hidden = !kind;
+    file.parentElement.style.display = kind ? '' : 'none';
     help.textContent = t(
-      `ملفات النموذج: ${(model.bytes / 1e6).toFixed(1)} ميغابايت، بخلاف ملفات WASM. يُنزّل النموذج بعد الضغط على زر التشغيل. يبقى النص في المتصفح.`,
-      `Model files: ${(model.bytes / 1e6).toFixed(1)} MB plus WASM runtime. The run button approves download. Input stays in your browser.`);
+      `أوزان النموذج: ${(model.bytes / 1e6).toFixed(1)} ميغابايت، بالإضافة إلى ملفات التهيئة وWASM. يبدأ التنزيل عند التشغيل. تبقى المدخلات في متصفحك.`,
+      `Model weights: ${(model.bytes / 1e6).toFixed(1)} MB plus configuration and WASM. Running approves download. Input stays in your browser.`);
+    if (kind === 'image') help.textContent += t(' اختر JPEG أو PNG أو WebP حتى 10 ميغابايت. الأسماء من ImageNet بالإنجليزية.', ' Choose a JPEG, PNG or WebP up to 10 MB. Labels are in English from ImageNet.');
+    if (kind === 'audio') help.textContent += t(' اختر تسجيلًا إنجليزيًا حتى 30 ثانية و10 ميغابايت. راجع دقة التفريغ.', ' Choose English audio up to 30 seconds and 10 MB. Review the transcript for errors.');
     if (operation.value === 'summary') help.textContent += t(' أدخل جملتين على الأقل. يختار النموذج جملًا أصلية من النص.', ' Provide at least two sentences. The model selects original sentences.');
     if (operation.value === 'generation') help.textContent += t(' جرّب تعليمات إنجليزية قصيرة وراجع الناتج.', ' Try a short English instruction and review the output.');
-    result.textContent = status.textContent = '';
+    result.textContent = status.textContent = device.textContent = '';
     refreshCache();
   }
   operation.onchange = describe;
@@ -468,11 +512,21 @@ export async function localLab() {
     dialog.removeEventListener('close', stop);
   });
   dialog.addEventListener('close', stop);
-  form.onsubmit = event => {
+  form.onsubmit = async event => {
     event.preventDefault();
     const task = operation.value;
+    const kind = labTasks[task][3];
+    const chosen = file.files[0];
     const texts = [a.value.trim(), b.value.trim()];
-    if (!texts[0] || (task === 'similarity' && !texts[1])) return;
+    if (!kind && (!texts[0] || (task === 'similarity' && !texts[1]))) return;
+    if (kind && (!chosen?.size || chosen.size > 10_000_000)) {
+      status.textContent = t('اختر ملفًا صالحًا حتى 10 ميغابايت.', 'Choose a valid file up to 10 MB.');
+      return;
+    }
+    if (kind === 'image' && !/^image\/(?:jpeg|png|webp)$/.test(chosen.type)) {
+      status.textContent = t('اختر صورة JPEG أو PNG أو WebP.', 'Choose a JPEG, PNG or WebP image.');
+      return;
+    }
     if (task === 'summary' && sentenceList(texts[0]).length < 2) {
       status.textContent = t('أدخل جملتين منفصلتين على الأقل.', 'Enter at least two separate sentences.');
       return;
@@ -482,19 +536,33 @@ export async function localLab() {
       return;
     }
     clearTimeout(idle);
+    const request = ++token;
     result.textContent = '';
     run.disabled = operation.disabled = clear.disabled = true;
+    file.disabled = true;
     cancel.disabled = false;
     progress.hidden = false;
     progress.removeAttribute('value');
     status.textContent = t('جارٍ تجهيز النموذج…', 'Preparing the model…');
+    let samples;
+    if (kind === 'audio') {
+      status.textContent = t('جارٍ تجهيز التسجيل محليًا…', 'Preparing audio locally…');
+      try { samples = await localAudioSamples(chosen); }
+      catch {
+        if (request !== token) return;
+        finish();
+        status.textContent = t('تعذّرت قراءة التسجيل. جرّب ملف WAV أو MP3 مدته 30 ثانية أو أقل.', 'Could not read the audio. Try a WAV or MP3 of 30 seconds or less.');
+        return;
+      }
+      if (request !== token || !dialog.open || !form.isConnected) return;
+    }
     const failed = () => {
       stop();
       status.textContent = t('تعذّر تشغيل النموذج. تحقّق من الاتصال ومساحة التخزين وتوافق المتصفح.', 'Could not run the model. Check connectivity, storage and browser compatibility.');
       refreshCache();
     };
     try {
-      worker ??= new Worker(new URL('./search-worker.js?v=11', import.meta.url), { type: 'module' });
+      worker ??= new Worker(new URL('./search-worker.js?v=11.5', import.meta.url), { type: 'module' });
       loadedModel = currentModel();
     }
     catch { failed(); return; }
@@ -511,14 +579,19 @@ export async function localLab() {
       idle = setTimeout(stop, 30000);
       status.textContent = t('اكتملت المعالجة.', 'Run complete.');
       if (Number.isFinite(data.similarity)) result.textContent = t('تشابه جيب التمام: ', 'Cosine similarity: ') + data.similarity.toFixed(3);
+      else if (Array.isArray(data.labels)) result.textContent = data.labels.map(({label, score}) =>
+        label + ' · ' + new Intl.NumberFormat(ar ? 'ar-OM' : 'en', {style:'percent', maximumFractionDigits:1}).format(score)
+      ).join('\n');
       else if (Object.hasOwn(data, 'label')) result.textContent = data.label === 'positive' ? t('إيجابي', 'Positive') :
         data.label === 'negative' ? t('سلبي', 'Negative') : t('تصنيف غير محسوم.', 'Classification inconclusive.');
       else result.textContent = data.text || t('لم ينتج النموذج نصًا.', 'The model returned no text.');
       refreshCache();
     };
-    worker.postMessage({ lab: true, operation: task, texts });
+    if (samples) worker.postMessage({lab:true, operation:task, samples}, [samples.buffer]);
+    else if (kind === 'image') worker.postMessage({lab:true, operation:task, file:chosen});
+    else worker.postMessage({lab:true, operation:task, texts});
   };
-  form.append(source, help, cached, run, cancel, clear, progress, status, result);
+  form.append(source, help, cached, checkDevice, device, run, cancel, clear, progress, status, result);
   show(el('h2','Atlas Local AI Lab'), form);
   watch.observe($('content'), { childList: true });
   describe();

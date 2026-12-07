@@ -16,7 +16,7 @@ Status reflects evidence available in this repository and verified browser runs.
 | 01 Audit | Partial. Base status, visual inventory, generated-directory and link checks | Full feature-by-feature audit |
 | 02 Architecture | Partial. Shared atlas-intelligence graph and lazy atlas-v6 module | Common state, cache and events |
 | 03 AI Core | Partial. One lexical/hybrid path and documented constraints across Search, Advisor and Agent. Browser diagnostic uses the existing 50-query corpus | Expand tricky-query coverage, evaluate WebGPU and benchmark memory |
-| 04 Local AI Lab | Partial. Published V10.2 E5 returned 0.954 after downloading the original weights. Browser test on the follow-up exercised both models and all five lab tasks with real downloads | More languages, more task types, and broader inference evaluation |
+| 04 Local AI Lab | Partial. Browser inference with downloaded weights for E5, FLAN-T5, ResNet-18 and Whisper Tiny English. Added image classification and English speech transcription, verified alongside the five existing text tasks | OCR, more languages, keyword extraction, evaluation across devices |
 | 05 Agent | Partial. V7 commands and confirmed favorites, V7 browser smoke | Optional history and import/export |
 | 06 Workflows | Partial. JSON drafts, real mouse reorder, prerequisites and private inputs/outputs validated | Conditional/optional nodes, full diagram and touch reorder verification |
 | 07 Mission Control | Partial. Mission creates connected tasks; three-state Kanban and timeline verify dependencies | Schedule planning and progress reports |
@@ -29,7 +29,7 @@ Status reflects evidence available in this repository and verified browser runs.
 | 14 Prompts | Partial. 102 bilingual templates, editable fields, local diagnostics, version comparison and text export tested in Chromium | Reusable project-linked collections and expanded categories |
 | 15 Compare | Partial. Existing comparison route tested in previous releases | Advanced criteria and evidence |
 | 16 Costs | Partial. Existing calculator and Mission estimates | Broader verified price coverage |
-| 17 Hardware Match | Pending | Source actual requirements |
+| 17 Hardware Match | Partial. Local lab checks browser support and device-local storage estimates against published model weight sizes. CPU/WASM path tested in Chromium | Document tested RAM/OS combinations and optional GPU models |
 | 18 Discovery | Partial. Existing role discovery and opt-out | Advanced discovery |
 | 19 Community | Partial. Existing forms and reporting route | Moderation and isolation fixtures |
 | 20 Owner Center | Partial. Existing admin flow | Non-production authorization QA |

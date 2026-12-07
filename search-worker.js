@@ -1,17 +1,21 @@
-import { models, labTasks, cosine, sentenceList, summarize } from './atlas-models.js?v=11';
+import { models, labTasks, audioRate, maxAudioSeconds, cosine, sentenceList, summarize } from './atlas-models.js?v=11.5';
 
 const pipelines = new Map();
 let runtime;
+function loadRuntime() {
+  runtime ??= import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js')
+    .catch(error => { runtime = undefined; throw error; });
+  return runtime;
+}
 function loadModel(key, progress) {
   if (!pipelines.has(key)) {
-    runtime ??= import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js')
-      .catch(error => { runtime = undefined; throw error; });
-    pipelines.set(key, runtime.then(({ env, pipeline }) => {
+    pipelines.set(key, loadRuntime().then(({ env, pipeline }) => {
       env.allowLocalModels = false;
       env.useBrowserCache = true;
       env.backends.onnx.wasm.numThreads = 1;
       return pipeline(models[key].task, models[key].id, {
-        dtype: 'q8', device: 'wasm', progress_callback: progress
+        dtype: 'q8', device: 'wasm', revision: models[key].revision ?? 'main',
+        progress_callback: progress
       });
     }).catch(error => { pipelines.delete(key); throw error; }));
   }
@@ -39,14 +43,34 @@ async function embed(inputs, onProgress) {
 
 async function lab(data) {
   const operation = data.operation ?? 'similarity';
-  if (!Object.hasOwn(labTasks, operation) || !Array.isArray(data.texts)) throw new Error('Invalid lab task');
-  const [first, second] = data.texts.map(value => typeof value === 'string' ? value.trim().slice(0, 1000) : '');
-  if (!first || (operation === 'similarity' && !second)) throw new Error('Missing texts');
+  if (!Object.hasOwn(labTasks, operation)) throw new Error('Invalid lab task');
   const progress = event => {
     if (event.status === 'progress' && event.total > 0) {
       postMessage({ progress: Math.min(100, Math.round(event.loaded / event.total * 100)), file: event.file });
     }
   };
+  if (operation === 'image') {
+    if (!(data.file instanceof Blob) || !data.file.size || data.file.size > 10_000_000 ||
+        !/^image\/(?:jpeg|png|webp)$/.test(data.file.type)) throw new Error('Invalid image file');
+    const { RawImage } = await loadRuntime();
+    const picture = await RawImage.fromBlob(data.file);
+    if (picture.width * picture.height > 16_000_000) throw new Error('Image resolution out of range');
+    const model = await loadModel('resnet', progress);
+    const rows = await model(picture, { top_k: 3 });
+    return { labels: rows.map(({ label, score }) => ({ label, score })) };
+  }
+  if (operation === 'speech') {
+    const audio = data.samples;
+    if (!(audio instanceof Float32Array) || !audio.length || audio.length > maxAudioSeconds * audioRate) {
+      throw new Error('Invalid audio data');
+    }
+    const model = await loadModel('whisper', progress);
+    const result = await model(audio, { max_new_tokens: 160 });
+    return { text: result.text.trim() };
+  }
+  if (!Array.isArray(data.texts)) throw new Error('Invalid text task');
+  const [first, second] = data.texts.map(value => typeof value === 'string' ? value.trim().slice(0,1000) : '');
+  if (!first || (operation === 'similarity' && !second)) throw new Error('Missing texts');
   if (operation === 'similarity') {
     const [a,b] = await embed([first, second].map(text => 'query: ' + text), progress);
     return { similarity: cosine(a,b) };
