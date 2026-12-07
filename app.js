@@ -44,7 +44,18 @@ function visualHttps(value) {
 const t=(a,b)=>ar?a:b, cat=x=>ar?x.category_ar:x.category;
 const workflows={Chat:['حدد السؤال والسياق','اطلب إجابة أو مثالاً','راجع الحقائق والمصادر'],Research:['حدد سؤال البحث','ابحث عن الدراسات والكلمات المفتاحية','راجع المصادر الأصلية'],Images:['صف الصورة المطلوبة','اختر الإعدادات المتاحة وجرب','راجع النتيجة وحقوق الاستخدام'],Video:['جهز وصف المشهد أو ملفاً تملك حقوقه','جرب إعدادات الفيديو المتاحة','راجع المقطع قبل التصدير'],Code:['حدد المشكلة وبيئة العمل','اطلب اقتراحاً للكود','اختبر الكود وراجع الأمان'],Writing:['أدخل مسودة غير حساسة','حدد الجمهور والنبرة','راجع الصياغة بنفسك'],Audio:['جهز نصاً أو تسجيلاً مصرحاً به','اختر ميزة الصوت المناسبة','راجع الجودة والحقوق'],Design:['حدد الهدف والمقاس','أنشئ مسودة تصميم','راجع النصوص والتنسيق'],Productivity:['حدد المهمة','جرب الميزة على بيانات غير حساسة','راجع النتائج قبل اعتمادها'],Learning:['حدد المفهوم الذي تريد تعلمه','اطلب شرحاً وتمريناً','تحقق من فهمك بحل مستقل'],Data:['جهز بيانات غير حساسة','حدد سؤال التحليل','تحقق من الحسابات والنتائج']};
 const enSteps={Chat:['Define your question and context','Request an answer or example','Verify facts and sources'],Research:['Define a research question','Search for papers and keywords','Check original sources'],Images:['Describe the desired image','Try available settings','Review output and usage rights'],Video:['Prepare a scene description or authorized asset','Try available video settings','Review before exporting'],Code:['Define the problem and environment','Request a code suggestion','Test and review security'],Writing:['Enter a non-sensitive draft','Specify audience and tone','Review the wording'],Audio:['Prepare authorized text or audio','Choose the relevant audio feature','Check quality and rights'],Design:['Define goal and dimensions','Create a design draft','Review layout and text'],Productivity:['Define the task','Try with non-sensitive data','Review before adopting'],Learning:['Choose a concept','Request an explanation and practice','Solve independently to check understanding'],Data:['Prepare non-sensitive data','Define an analysis question','Verify calculations and results']};
-function button(label,fn){let b=el('button',label);b.onclick=fn;return b}function show(...nodes){$('modal').removeAttribute('aria-labelledby');$('content').replaceChildren(...nodes);if(!$('modal').open)$('modal').showModal()}$('close').onclick=()=>$('modal').close();
+function button(label,fn){let b=el('button',label);b.onclick=fn;return b}
+function show(...nodes) {
+  const modal = $('modal');
+  const heading = nodes.find(node => node?.tagName === 'H2');
+  if (heading) {
+    heading.id ||= 'atlas-dialog-heading';
+    modal.setAttribute('aria-labelledby', heading.id);
+  } else modal.removeAttribute('aria-labelledby');
+  $('content').replaceChildren(...nodes);
+  if (!modal.open) modal.showModal();
+}
+$('close').onclick=()=>$('modal').close();
 function link(x){let a=el('a',t('الموقع الرسمي ↗','Official website ↗'));try{let u=new URL(x.url);if(u.protocol==='https:')a.href=u.href}catch{}a.target='_blank';a.rel='noopener noreferrer';return a}
 const toolFocus = new Map([["General assistance","المساعدة العامة"],["Long documents","قراءة المستندات الطويلة"],["Multimodal assistance","المساعدة بالنص والصور"],["Everyday assistance","المهام اليومية"],["Multiple models","تجربة نماذج متعددة"],["Reasoning","الاستدلال وحل المسائل"],["Multilingual assistance","المساعدة بلغات متعددة"],["Open models","تجربة نماذج مفتوحة"],["Research assistance","المساعدة في البحث"],["Source discovery","العثور على المصادر"],["Literature review","مراجعة الأدبيات"],["Scientific questions","الأسئلة العلمية"],["Citation context","فهم سياق الاستشهادات"],["Paper discovery","اكتشاف الدراسات"],["Paper relationships","تتبّع العلاقات بين الأبحاث"],["Academic search","البحث الأكاديمي"],["Paper explanation","شرح الأوراق البحثية"],["Source-based notes","إعداد ملاحظات من المصادر"],["Computational answers","حل المسائل بالحوسبة"],["Artistic imagery","إنشاء صور فنية"],["Creative imagery","إنشاء صور إبداعية"],["Text in images","كتابة نص داخل الصور"],["Visual assets","إنشاء عناصر بصرية"],["Vector design","تصميم رسوم متجهة"],["Visual exploration","استكشاف أفكار بصرية"],["Design assets","إعداد مواد للتصميم"],["Creative assets","مواد بصرية إبداعية"],["Digital art","إنشاء فن رقمي"],["Image generation","توليد الصور"],["Image editing","تحرير الصور"],["Product photos","إعداد صور المنتجات"],["Video generation","توليد الفيديو"],["Short clips","إنشاء مقاطع قصيرة"],["Motion generation","إنشاء مشاهد متحركة"],["Presenter videos","إنشاء فيديو بمقدّم"],["Avatar videos","إنشاء فيديو بأفاتار"],["Video editing","تحرير الفيديو"],["Social videos","إعداد مقاطع للتواصل الاجتماعي"],["Transcript editing","تحرير الفيديو من النص المفرّغ"],["Script to video","تحويل النص إلى فيديو"],["Narrated videos","إنتاج فيديو بسرد صوتي"],["Code editing","تحرير الأكواد"],["Code suggestions","اقتراح الأكواد"],["IDE assistance","المساعدة داخل محرر البرمجة"],["Browser development","التطوير من المتصفح"],["Code completion","إكمال الأكواد"],["IDE integration","الدمج مع محرر البرمجة"],["Terminal coding","البرمجة من سطر الأوامر"],["Code search","البحث في الأكواد"],["UI prototypes","إنشاء نماذج للواجهات"],["Web prototypes","إنشاء نماذج لمواقع الويب"],["App prototypes","إنشاء نماذج للتطبيقات"],["Code review","مراجعة الأكواد"],["Grammar","تصحيح القواعد"],["Paraphrasing","إعادة الصياغة"],["Rewriting","تحسين الصياغة"],["Marketing copy","كتابة المحتوى التسويقي"],["Business copy","كتابة المحتوى التجاري"],["Content drafts","إعداد مسودات المحتوى"],["Creative writing","الكتابة الإبداعية"],["Proofreading","التدقيق اللغوي"],["Editing","تحرير النصوص"],["Short drafts","كتابة مسودات قصيرة"],["Voice synthesis","توليد الصوت"],["Narration","التعليق الصوتي"],["Reading aloud","قراءة النص بصوت مسموع"],["Audio cleanup","تنظيف التسجيلات الصوتية"],["Noise reduction","تقليل ضوضاء الخلفية"],["Speech enhancement","تحسين وضوح الكلام"],["Music generation","توليد الموسيقى"],["Background music","إنتاج موسيقى خلفية"],["Graphic design","التصميم الجرافيكي"],["Presentations","إنشاء العروض التقديمية"],["Slide layouts","تنسيق الشرائح"],["Slide drafts","إعداد مسودات الشرائح"],["Interface design","تصميم الواجهات"],["UI mockups","تخطيط نماذج الواجهات"],["Web design","تصميم صفحات الويب"],["Site planning","تخطيط هيكل المواقع"],["Logo concepts","ابتكار أفكار للشعارات"],["Workspace writing","الكتابة داخل مساحة العمل"],["Task management","إدارة المهام"],["Project workflows","تنظيم سير المشاريع"],["Work management","تنظيم العمل"],["Automation","أتمتة المهام"],["Workflow automation","أتمتة سير العمل"],["Meeting notes","إعداد ملاحظات للاجتماعات"],["Meeting summaries","تلخيص الاجتماعات"],["Transcripts","تفريغ المحادثات"],["Knowledge notes","تنظيم ملاحظات المعرفة"],["Task planning","تخطيط المهام"],["Guided learning","التعلّم الموجّه"],["Flashcards","المراجعة ببطاقات التعلّم"],["Math explanations","شرح مسائل الرياضيات"],["Study support","المساعدة في الدراسة"],["Language practice","ممارسة اللغات"],["Translation","ترجمة النصوص"],["Math practice","التدرّب على الرياضيات"],["Teaching support","مساعدة المعلمين"],["Lesson planning","تخطيط الدروس"],["Learning materials","إعداد مواد تعليمية"],["Paper explanations","شرح الأوراق البحثية"],["Data exploration","استكشاف البيانات"],["Spreadsheets","العمل على جداول البيانات"],["Analytics","تحليل البيانات"],["Predictive analytics","التحليل التنبؤي"],["Predictive modeling","بناء نماذج تنبؤية"],["Visual analytics","تحليل البيانات بصريًا"],["Business analytics","تحليل بيانات الأعمال"],["Data notebooks","تحليل البيانات في دفاتر تفاعلية"],["Data workflows","تنظيم سير معالجة البيانات"],["Machine learning","تعلّم الآلة"]]);
 const examples = {
@@ -536,63 +547,156 @@ const promptLibrary = [
   ['البحث','Research','تلخيص مصدر','Summarize a source','لخّص [المصدر] في خمس نقاط. ميّز بين استنتاجات المصدر والأسئلة التي تحتاج إلى تحقق.','Summarize [source] in five points. Separate its conclusions from questions requiring verification.']
 ];
 
-function openPromptLibrary() {
-  const heading = el('h2',t('مكتبة أوامر أطلس','Atlas Prompt Library'));
+let learningModule;
+function loadLearningModule() {
+  learningModule ??= import('./atlas-learning-content.js?v=11.4').catch(error => { learningModule = null; throw error; });
+  return learningModule;
+}
+
+async function openPromptLibrary() {
+  const heading = el('h2', t('مكتبة أوامر أطلس','Atlas Prompt Library'));
+  const panel = el('div');
+  panel.className = 'atlas-prompt-library';
+  panel.append(el('p', t('جارٍ تحميل القوالب…', 'Loading templates…')));
+  show(heading, panel);
+  let content;
+  try { content = await loadLearningModule(); }
+  catch {
+    panel.replaceChildren(el('p', t('تعذّر تحميل المكتبة.', 'The library could not load.')), button(t('جرّب مجددًا', 'Retry'), openPromptLibrary));
+    return;
+  }
+  if (!panel.isConnected || !$('modal').open) return;
+  const records = [...promptLibrary, ...content.supplementalPrompts];
   const search = el('input');
   search.type = 'search';
-  search.setAttribute('aria-label',t('ابحث عن أمر','Search prompts'));
-  search.placeholder = t('ابحث عن أمر أو مجال','Search prompts or categories');
+  search.setAttribute('aria-label', t('ابحث عن أمر', 'Search prompts'));
+  search.placeholder = t('ابحث بعنوان أو مهمة', 'Search by task or title');
+  const category = el('select');
+  category.setAttribute('aria-label', t('تصنيف الأوامر', 'Prompt category'));
+  category.add(new Option(t('كل التصنيفات', 'All categories'), ''));
+  for (const [english, arabic] of new Map(records.map(row => [row[1],row[0]]))) category.add(new Option(t(arabic,english),english));
+  const count = el('p');
+  count.setAttribute('aria-live', 'polite');
   const results = el('div');
-  results.className = 'profile-grid';
-  function update() {
+  results.className = 'atlas-prompt-results';
+  const editorPanel = el('section');
+  editorPanel.hidden = true;
+  const more = button(t('اعرض قوالب أخرى', 'Show more prompts'), () => { limit += 12; drawNames(); });
+  let limit = 12;
+
+  function drawNames() {
     const query = normalizeSearch(search.value);
+    const rows = records.filter(row => (!category.value || category.value === row[1]) &&
+      (!query || normalizeSearch(row.join(' ')).includes(query)));
+    count.textContent = new Intl.NumberFormat(ar ? 'ar-OM' : 'en').format(rows.length) +
+      t(' قالبًا مطابقًا', ' matching templates');
     results.replaceChildren();
-    for (const row of promptLibrary) {
-      if (!normalizeSearch(row.join(' ')).includes(query)) continue;
-      const item = el('section');
-      item.className = 'profile-section';
-      const name = t(row[2],row[3]);
-      const editor = el('textarea');
-      const template = t(row[4],row[5]);
-      editor.value = template;
-      const variables = el('div');
-      variables.className = 'atlas-prompt-variables';
-      const tokens = [...new Set(template.match(/\[[^\]]+\]/g) || [])];
-      const values = new Map();
-      for (const token of tokens) {
-        const field = el('input');
-        field.maxLength = 600;
-        const label = el('label', token.slice(1, -1));
-        field.oninput = () => {
-          values.set(token, field.value);
-          editor.value = template.replace(/\[[^\]]+\]/g, match => values.get(match) || match);
-        };
-        label.append(field);
-        variables.append(label);
-      }
-      editor.rows = 5;
-      editor.style.cssText = 'width:100%;margin-block:8px;resize:vertical';
-      editor.setAttribute('aria-label',name);
-      const status = el('p');
-      status.setAttribute('role','status');
-      const copy = button(t('نسخ الأمر','Copy prompt'),async()=>{
-        try {
-          await navigator.clipboard.writeText(editor.value);
-          status.textContent = t('تم النسخ.','Copied.');
-        } catch {
-          editor.focus();
-          editor.select();
-          status.textContent = t('النص محدد. انسخه من قائمة النسخ.','Text selected. Use your device’s copy command.');
-        }
-      });
-      item.append(el('h3',name),el('small',t(row[0],row[1])),variables,editor,copy,status);
+    for (const row of rows.slice(0,limit)) {
+      const item = button(t(row[2],row[3]), () => edit(row));
+      item.append(el('small', t(row[0],row[1])));
       results.append(item);
     }
-    if (!results.children.length) results.append(el('p',t('لم نجد أوامر مطابقة.','No matching prompts.')));
+    more.hidden = rows.length <= limit;
+    if (!rows.length) results.append(el('p',t('لم نجد أوامر مطابقة.','No matching prompts.')));
   }
-  search.oninput = update;
-  update();
-  show(heading,search,results);
+
+  function edit(row) {
+    const name = t(row[2],row[3]);
+    const template = t(row[4],row[5]);
+    const variables = el('div');
+    variables.className = 'atlas-prompt-variables';
+    const editor = el('textarea');
+    editor.value = template;
+    editor.maxLength = 5000;
+    editor.rows = 6;
+    editor.setAttribute('aria-label', name);
+    const state = el('p');
+    state.setAttribute('role','status');
+    const diagnostics = el('p');
+    function updateDiagnostics() {
+      const { variables, differingLimits } = content.promptWarnings(editor.value);
+      const notices = [];
+      if (variables) notices.push(t('حقول لم تُملأ: ', 'Unfilled fields: ') + variables);
+      if (differingLimits) notices.push(t('راجع حدود الطول المختلفة.', 'Review the differing length limits.'));
+      diagnostics.textContent = notices.join(' · ');
+      diagnostics.hidden = !notices.length;
+    }
+    const values = new Map();
+    for (const token of content.promptVariables(template)) {
+      const input = el('input');
+      input.maxLength = 600;
+      const label = el('label', token.slice(1,-1));
+      input.oninput = () => values.set(token, input.value);
+      label.append(input);
+      variables.append(label);
+    }
+    if (variables.children.length) {
+      variables.append(button(t('املأ الحقول في النص', 'Fill fields in prompt'), () => {
+        editor.value = content.applyVariables(editor.value, values).slice(0, editor.maxLength);
+        updateDiagnostics();
+      }));
+    }
+    editor.oninput = updateDiagnostics;
+    const baseline = el('select');
+    baseline.setAttribute('aria-label',t('نسخة البرومبت للمقارنة','Prompt version to compare'));
+    const reference = el('textarea');
+    reference.readOnly = true;
+    reference.rows = 6;
+    reference.hidden = true;
+    reference.setAttribute('aria-label',t('نص النسخة الأخرى','Other prompt version'));
+    const key = 'atlas-v6-prompts';
+    function refreshVersions() {
+      baseline.replaceChildren(new Option(t('قارن بنسخة محفوظة', 'Compare with a saved version'), ''),
+        new Option(t('القالب الأصلي', 'Original template'), 'original'));
+      personalList(key).filter(value => typeof value === 'string').forEach((value, i) =>
+        baseline.add(new Option((i+1) + ' · ' + value.split('\n')[0].slice(0, 68), String(i))));
+      reference.hidden = true;
+    }
+    baseline.onchange = () => {
+      reference.hidden = !baseline.value;
+      reference.value = baseline.value === 'original' ? template :
+        personalList(key).filter(value => typeof value === 'string')[Number(baseline.value)] || '';
+    };
+    const actions = el('div');
+    actions.className = 'bar';
+    actions.append(button(t('نسخ الأمر','Copy prompt'), async () => {
+      try { await navigator.clipboard.writeText(editor.value); state.textContent = t('تم النسخ.','Copied.'); }
+      catch { editor.focus(); editor.select(); state.textContent = t('النص محدد للنسخ.', 'Text selected for copying.'); }
+    }), button(t('احفظ هذه النسخة', 'Save this version'), () => {
+      const value = editor.value.trim();
+      if (!value) return editor.focus();
+      try {
+        const saved = personalList(key).filter(item => typeof item === 'string');
+        if (!saved.includes(value) && saved.length >= 30) {
+          state.textContent = t('اكتمل الحد المحلي (30 نسخة). صدّر النسخة قبل المتابعة.', 'Local storage has 30 versions. Export this version before continuing.');
+          return;
+        }
+        localStorage.setItem(key, JSON.stringify([value, ...saved.filter(item => item !== value)]));
+        refreshVersions();
+        state.textContent = t('حُفظت النسخة على جهازك.', 'Version saved on this device.');
+      } catch { state.textContent = t('تعذّر الحفظ على هذا الجهاز.', 'Local save failed.'); }
+    }), button(t('صدّر نصًا', 'Export text'), () => {
+      const url = URL.createObjectURL(new Blob([editor.value], {type:'text/plain;charset=utf-8'}));
+      const download = el('a');
+      download.href = url;
+      download.download = 'atlas-prompt.txt';
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }));
+    const editors = el('div');
+    editors.className = 'atlas-prompt-editors';
+    editors.append(editor,reference);
+    editorPanel.replaceChildren(el('h3', name), variables, baseline, editors, diagnostics, actions, state);
+    editorPanel.hidden = false;
+    refreshVersions();
+    updateDiagnostics();
+    editor.focus();
+  }
+
+  search.oninput = category.onchange = () => { limit = 12; drawNames(); };
+  panel.replaceChildren(search, category, count, results, more, editorPanel);
+  drawNames();
+  search.focus();
 }
 const promptNav = $('atlas-prompts');
 if (promptNav) promptNav.onclick = openPromptLibrary;
@@ -761,21 +865,18 @@ function openCollections(){
   update();
   show(el('h2',t('مجموعاتي','My collections')),el('p',t('تُحفظ على هذا المتصفح.','Saved in this browser.')),name,create,status,panel);
 }
-function openAcademy(){
-  const grid=el('div');
-  grid.className='profile-grid';
-  const lessons=[
-    ['اكتب طلبًا واضحًا','Write a clear prompt','اذكر الهدف، والسياق، وشكل الإجابة. جرّب: اشرح مفهومًا في ثلاث نقاط لطالب مبتدئ مع مثال واحد.','Specify the goal, context and output. Try asking for a beginner explanation in three points with one example.'],
-    ['تحقق من الإجابة','Verify an answer','اختر ادعاءً واحدًا وابحث عنه في مصدر أصلي. قارن التاريخ والأرقام قبل استخدام الإجابة.','Pick one claim and check a primary source. Check dates and figures before using the answer.'],
-    ['احمِ بياناتك','Protect your data','قبل رفع مستند، احذف بيانات التعريف الشخصية وكلمات المرور، وراجع سياسة الاحتفاظ بالملفات للأداة.','Before uploading a file, remove identifiers and passwords and review the tool’s retention policy.']
-  ];
-  for(const lesson of lessons){
-    const card=el('section');
-    card.className='profile-section';
-    card.append(el('h3',t(lesson[0],lesson[1])),el('p',t(lesson[2],lesson[3])));
-    grid.append(card);
+async function openAcademy() {
+  const panel = el('div');
+  panel.append(el('p', t('جارٍ تحميل الدروس…', 'Loading courses…')));
+  show(el('h2',t('أكاديمية أطلس','Atlas Academy')), panel);
+  try {
+    const { courses } = await loadLearningModule();
+    if (!panel.isConnected || !$('modal').open) return;
+    panel.replaceChildren(atlasLab.lessons(courses),
+      button(t('تدرّب بقالب جاهز','Practice with a prompt'),openPromptLibrary));
+  } catch {
+    panel.replaceChildren(el('p', t('تعذّر تحميل الدروس.', 'The courses could not load.')), button(t('جرّب مجددًا', 'Retry'),openAcademy));
   }
-  show(el('h2',t('أكاديمية أطلس','Atlas Academy')),atlasLab.lessons(),grid,button(t('تدرّب بقالب جاهز','Practice with a prompt'),openPromptLibrary));
 }
 const collectionsNav=$('atlas-collections');
 const academyNav=$('atlas-academy');
