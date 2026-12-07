@@ -3,7 +3,6 @@
 const cacheName = 'atlas-infinity-shell-v11';
 const scope = new URL(self.registration.scope);
 const shell = [
-  'atlas-workflow-library.js?v=1',
   './', 'app.js?v=11.5', 'tools.json', 'assets/previews/manifest.json?v=visual-6',
   'atlas-intelligence.js?v=11.2', 'atlas-discovery.js?v=7', 'atlas-covers.js?v=visual-1',
   'atlas-v6.js?v=11.5', 'atlas-motion.js?v=11.4', 'atlas-motion.css?v=5',
@@ -14,7 +13,7 @@ const shell = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([...shell, 'atlas-workflow-library.js?v=1'])));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key =>
