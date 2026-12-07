@@ -56,11 +56,13 @@ Production baseline reviewed at `91bd348`. The following changes are in review b
 
 | Pull request | Measured on the branch |
 |---|---|
-| [#34](https://github.com/omaralqweti/ai-atlas/pull/34) | 417 catalog records, 301 dated primary sources, 17 audited interface images, 866 generated bilingual pages and 12,046 local links checked. |
+| [#34](https://github.com/omaralqweti/ai-atlas/pull/34) | 417 catalog records, 301 dated primary sources, 19 audited interface images, 866 generated bilingual pages and 12,046 local links checked. |
 | [#35](https://github.com/omaralqweti/ai-atlas/pull/35) | Chromium ran multilingual E5 and selected the football topic over cooking and astronomy. Duplicate labels were rejected. |
 | [#36](https://github.com/omaralqweti/ai-atlas/pull/36) | Mouse and emulated touch reorder passed, including held-edge scrolling at 390 × 650. |
 | [#37](https://github.com/omaralqweti/ai-atlas/pull/37) | 50 templates selected, transferred to editable projects and reopened in each language. These are repeated localized journeys. |
 | [#38](https://github.com/omaralqweti/ai-atlas/pull/38) | Installed Chromium service worker reopened three visited pages offline. Tested distinct canonical URLs and language metadata. |
+| [#40](https://github.com/omaralqweti/ai-atlas/pull/40) | Seven pricing sources reached; five returned visible dollar amounts. Three new regression tests cover changed amounts, unavailable evidence and response limits. |
+| [#41](https://github.com/omaralqweti/ai-atlas/pull/41) | A timed 3D tour, pause control, keyboard stepping and one/zero-result filters passed in Chromium. |
 
 ### Performance checkpoint
 
