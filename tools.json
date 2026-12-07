@@ -147,7 +147,13 @@
     "category_ar": "البحث",
     "focus": "Paper discovery",
     "description_ar": "أداة لاكتشاف الأوراق العلمية المرتبطة وبناء مجموعات قراءة وخرائط تربط الأبحاث والمؤلفين.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "description_en": "Discover related papers, build citation maps and organize a literature review.",
+    "focus_ar": "اكتشاف الأوراق العلمية",
+    "verification": {
+      "source": "https://www.researchrabbit.ai/",
+      "checked": "2026-12-07"
+    }
   },
   {
     "id": "connected-papers",
@@ -157,7 +163,13 @@
     "category_ar": "البحث",
     "focus": "Paper relationships",
     "description_ar": "يرسم خريطة بصرية للأوراق العلمية المرتبطة بورقة معينة لمساعدتك على اكتشاف الأبحاث القريبة منها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "description_en": "Explore papers related to a starting paper in a visual graph.",
+    "focus_ar": "العلاقات بين الأوراق العلمية",
+    "verification": {
+      "source": "https://www.connectedpapers.com/index.html",
+      "checked": "2026-12-07"
+    }
   },
   {
     "id": "semantic-scholar",
@@ -4490,6 +4502,1748 @@
     "verification": {
       "source": "https://github.com/stumpy-dev/stumpy",
       "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "adtk",
+    "name": "ADTK",
+    "url": "https://github.com/arundo/adtk",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Detect anomalies in time series using configurable detectors.",
+    "description_ar": "اكشف الشذوذ في السلاسل الزمنية بكواشف قابلة للضبط.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/arundo/adtk",
+      "checked": "2026-12-07",
+      "code_license": "MPL-2.0"
+    }
+  },
+  {
+    "id": "hmmlearn",
+    "name": "hmmlearn",
+    "url": "https://github.com/hmmlearn/hmmlearn",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Fit hidden Markov models to sequential observations.",
+    "description_ar": "لائم نماذج ماركوف المخفية مع المشاهدات المتتابعة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/hmmlearn/hmmlearn",
+      "checked": "2026-12-07",
+      "code_license": "BSD-3-Clause"
+    }
+  },
+  {
+    "id": "lifelines",
+    "name": "lifelines",
+    "url": "https://github.com/CamDavidsonPilon/lifelines",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Estimate survival curves and fit time-to-event models.",
+    "description_ar": "قدّر منحنيات البقاء ودرّب نماذج الزمن حتى وقوع الحدث.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/CamDavidsonPilon/lifelines",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "scikit-survival",
+    "name": "scikit-survival",
+    "url": "https://github.com/sebp/scikit-survival",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Predict time-to-event outcomes with censored training data.",
+    "description_ar": "تنبّأ بزمن وقوع الحدث من بيانات قد تنتهي متابعتها قبل وقوعه.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/sebp/scikit-survival",
+      "checked": "2026-12-07",
+      "code_license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "statsmodels",
+    "name": "statsmodels",
+    "url": "https://github.com/statsmodels/statsmodels",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Fit statistical models and inspect estimates and diagnostics.",
+    "description_ar": "لائم النماذج الإحصائية وافحص تقديراتها ومؤشرات تشخيصها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/statsmodels/statsmodels",
+      "checked": "2026-12-07",
+      "code_license": "BSD-3-Clause"
+    }
+  },
+  {
+    "id": "pymc",
+    "name": "PyMC",
+    "url": "https://github.com/pymc-devs/pymc",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Define Bayesian models and draw samples from posterior distributions.",
+    "description_ar": "عرّف نماذج بايزية واسحب عينات من التوزيعات اللاحقة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pymc-devs/pymc",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "pyro",
+    "name": "Pyro",
+    "url": "https://github.com/pyro-ppl/pyro",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Express probabilistic models with PyTorch and estimate latent variables.",
+    "description_ar": "صِغ نماذج احتمالية باستخدام PyTorch وقدّر المتغيرات الكامنة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pyro-ppl/pyro",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "numpyro",
+    "name": "NumPyro",
+    "url": "https://github.com/pyro-ppl/numpyro",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Run probabilistic inference with JAX-backed model primitives.",
+    "description_ar": "شغّل الاستدلال الاحتمالي بمكوّنات نمذجة مبنية على JAX.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pyro-ppl/numpyro",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "cmdstanpy",
+    "name": "CmdStanPy",
+    "url": "https://github.com/stan-dev/cmdstanpy",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Fit Stan models and inspect their posterior samples from Python.",
+    "description_ar": "لائم نماذج Stan وافحص عيناتها اللاحقة من بايثون.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/stan-dev/cmdstanpy",
+      "checked": "2026-12-07",
+      "code_license": "BSD-3-Clause"
+    }
+  },
+  {
+    "id": "gpytorch",
+    "name": "GPyTorch",
+    "url": "https://github.com/cornellius-gp/gpytorch",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Train Gaussian process models using PyTorch tensors.",
+    "description_ar": "درّب نماذج العمليات الغاوسية باستخدام موترات PyTorch.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/cornellius-gp/gpytorch",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "botorch",
+    "name": "BoTorch",
+    "url": "https://github.com/meta-pytorch/botorch",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Select new trials using Bayesian optimization in PyTorch.",
+    "description_ar": "اختر تجارب جديدة بالتحسين البايزي في PyTorch.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/meta-pytorch/botorch",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "gpflow",
+    "name": "GPflow",
+    "url": "https://github.com/GPflow/GPflow",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Build Gaussian process models on TensorFlow.",
+    "description_ar": "ابنِ نماذج عمليات غاوسية فوق TensorFlow.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/GPflow/GPflow",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "dynamax",
+    "name": "Dynamax",
+    "url": "https://github.com/probml/dynamax",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Model sequential observations with state space models in JAX.",
+    "description_ar": "نمذج المشاهدات المتتابعة بنماذج فضاء الحالة في JAX.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/probml/dynamax",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "greykite",
+    "name": "Greykite",
+    "url": "https://github.com/linkedin/greykite",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Statistical learning",
+    "focus_ar": "التعلم الإحصائي",
+    "description_en": "Build and evaluate interpretable time series forecasts.",
+    "description_ar": "أنشئ تنبؤات زمنية قابلة للتفسير وقيّمها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/linkedin/greykite",
+      "checked": "2026-12-07",
+      "code_license": "BSD-2-Clause"
+    }
+  },
+  {
+    "id": "gymnasium",
+    "name": "Gymnasium",
+    "url": "https://github.com/Farama-Foundation/Gymnasium",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Run reinforcement learning agents against a common environment interface.",
+    "description_ar": "شغّل وكلاء التعلم المعزز عبر واجهة موحدة للبيئات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/Farama-Foundation/Gymnasium",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "stable-baselines3",
+    "name": "Stable Baselines3",
+    "url": "https://github.com/DLR-RM/stable-baselines3",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Train and evaluate reinforcement learning policies in PyTorch.",
+    "description_ar": "درّب سياسات التعلم المعزز وقيّمها في PyTorch.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/DLR-RM/stable-baselines3",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "cleanrl",
+    "name": "CleanRL",
+    "url": "https://github.com/vwxyzjn/cleanrl",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Inspect and run single-file implementations of reinforcement learning algorithms.",
+    "description_ar": "افحص وشغّل خوارزميات تعلم معزز منفّذة في ملفات مستقلة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/vwxyzjn/cleanrl",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "tianshou",
+    "name": "Tianshou",
+    "url": "https://github.com/thu-ml/tianshou",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Compare reinforcement learning policies with reusable training components.",
+    "description_ar": "قارن سياسات التعلم المعزز بمكوّنات تدريب قابلة لإعادة الاستخدام.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/thu-ml/tianshou",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "ray",
+    "name": "Ray",
+    "url": "https://github.com/ray-project/ray",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Distribute model training and tuning jobs across workers.",
+    "description_ar": "وزّع مهام تدريب النماذج وضبطها على عمّال حوسبة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ray-project/ray",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "pettingzoo",
+    "name": "PettingZoo",
+    "url": "https://github.com/Farama-Foundation/PettingZoo",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Test multiple agents in shared reinforcement learning environments.",
+    "description_ar": "اختبر عدة وكلاء في بيئات تعلم معزز مشتركة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/Farama-Foundation/PettingZoo",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "openspiel",
+    "name": "OpenSpiel",
+    "url": "https://github.com/google-deepmind/open_spiel",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Evaluate decision-making algorithms against game environments.",
+    "description_ar": "قيّم خوارزميات اتخاذ القرار في بيئات الألعاب.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/google-deepmind/open_spiel",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "deepmind-control-suite",
+    "name": "DeepMind Control Suite",
+    "url": "https://github.com/google-deepmind/dm_control",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Train control policies in simulated physical environments.",
+    "description_ar": "درّب سياسات التحكم في بيئات فيزيائية محاكاة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/google-deepmind/dm_control",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "habitat-lab",
+    "name": "Habitat-Lab",
+    "url": "https://github.com/facebookresearch/habitat-lab",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Train embodied agents on simulated navigation tasks.",
+    "description_ar": "درّب وكلاء مجسّدين على مهام الملاحة في المحاكاة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/facebookresearch/habitat-lab",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "dopamine",
+    "name": "Dopamine",
+    "url": "https://github.com/google/dopamine",
+    "category": "Research",
+    "category_ar": "البحث",
+    "focus": "Reinforcement learning",
+    "focus_ar": "التعلم المعزز",
+    "description_en": "Run reproducible experiments on reinforcement learning agents.",
+    "description_ar": "شغّل تجارب قابلة للتكرار على وكلاء التعلم المعزز.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/google/dopamine",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "implicit",
+    "name": "Implicit",
+    "url": "https://github.com/benfred/implicit",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Learn recommendations from implicit feedback such as item interactions.",
+    "description_ar": "تعلّم التوصيات من إشارات ضمنية مثل تفاعل المستخدم مع العناصر.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/benfred/implicit",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "lightfm",
+    "name": "LightFM",
+    "url": "https://github.com/lyst/lightfm",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Combine interaction histories and metadata for recommendation.",
+    "description_ar": "ادمج سجلات التفاعل والبيانات الوصفية لتوليد التوصيات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/lyst/lightfm",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "surprise",
+    "name": "Surprise",
+    "url": "https://github.com/NicolasHug/Surprise",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Evaluate rating prediction algorithms on explicit feedback.",
+    "description_ar": "قيّم خوارزميات توقع التقييمات على بيانات آراء صريحة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/NicolasHug/Surprise",
+      "checked": "2026-12-07",
+      "code_license": "BSD-3-Clause"
+    }
+  },
+  {
+    "id": "tensorflow-recommenders",
+    "name": "TensorFlow Recommenders",
+    "url": "https://github.com/tensorflow/recommenders",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Build retrieval and ranking models using TensorFlow.",
+    "description_ar": "ابنِ نماذج استرجاع وترتيب باستخدام TensorFlow.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/tensorflow/recommenders",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "recommenders",
+    "name": "Recommenders",
+    "url": "https://github.com/recommenders-team/recommenders",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Compare implementations and evaluation recipes for recommender systems.",
+    "description_ar": "قارن تطبيقات أنظمة التوصية ووصفات تقييمها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/recommenders-team/recommenders",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "metarank",
+    "name": "Metarank",
+    "url": "https://github.com/metarank/metarank",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Learn personalized rankings from interaction events.",
+    "description_ar": "تعلّم الترتيب المخصص من أحداث التفاعل.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/metarank/metarank",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "fastembed",
+    "name": "FastEmbed",
+    "url": "https://github.com/qdrant/fastembed",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Generate embeddings locally for retrieval and indexing.",
+    "description_ar": "ولّد تمثيلات متجهية محليًا للاسترجاع والفهرسة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/qdrant/fastembed",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "vespa",
+    "name": "Vespa",
+    "url": "https://github.com/vespa-engine/vespa",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Serve search queries with retrieval and learned ranking.",
+    "description_ar": "قدّم نتائج البحث بالاسترجاع والترتيب المتعلّم.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/vespa-engine/vespa",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "annoy",
+    "name": "Annoy",
+    "url": "https://github.com/spotify/annoy",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Index dense vectors for approximate nearest-neighbor lookup.",
+    "description_ar": "فهرس المتجهات الكثيفة للبحث التقريبي عن أقرب الجيران.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/spotify/annoy",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "hnswlib",
+    "name": "hnswlib",
+    "url": "https://github.com/nmslib/hnswlib",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Build graph-based indexes for approximate vector search.",
+    "description_ar": "ابنِ فهارس بيانية للبحث المتجهي التقريبي.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/nmslib/hnswlib",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "usearch",
+    "name": "USearch",
+    "url": "https://github.com/unum-cloud/USearch",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Find nearest neighbors in a vector index.",
+    "description_ar": "ابحث عن أقرب الجيران في فهرس متجهي.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/unum-cloud/USearch",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "pyserini",
+    "name": "Pyserini",
+    "url": "https://github.com/castorini/pyserini",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Run sparse and dense retrieval experiments from Python.",
+    "description_ar": "نفّذ تجارب استرجاع بتمثيلات متناثرة وكثيفة من بايثون.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/castorini/pyserini",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "pyterrier",
+    "name": "PyTerrier",
+    "url": "https://github.com/terrier-org/pyterrier",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Compose and evaluate information retrieval pipelines.",
+    "description_ar": "ركّب مسارات لاسترجاع المعلومات وقيّم أداءها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/terrier-org/pyterrier",
+      "checked": "2026-12-07",
+      "code_license": "MPL-2.0"
+    }
+  },
+  {
+    "id": "beir",
+    "name": "BEIR",
+    "url": "https://github.com/beir-cellar/beir",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Benchmark retrieval systems across varied text datasets.",
+    "description_ar": "قِس أداء أنظمة الاسترجاع على مجموعات نصية متنوعة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/beir-cellar/beir",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "mteb",
+    "name": "MTEB",
+    "url": "https://github.com/embeddings-benchmark/mteb",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Benchmark embeddings across tasks and datasets.",
+    "description_ar": "قِس أداء التمثيلات المتجهية عبر مهام ومجموعات بيانات مختلفة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/embeddings-benchmark/mteb",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "txtai",
+    "name": "txtai",
+    "url": "https://github.com/neuml/txtai",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Recommendations and retrieval",
+    "focus_ar": "التوصيات واسترجاع المعلومات",
+    "description_en": "Build semantic search indexes and query document embeddings.",
+    "description_ar": "ابنِ فهارس للبحث الدلالي واستعلم عن تمثيلات الوثائق.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/neuml/txtai",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "docling-parse",
+    "name": "docling-parse",
+    "url": "https://github.com/docling-project/docling-parse",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Extract structured page content from PDF files for document processing.",
+    "description_ar": "استخرج محتوى صفحات PDF المهيكل لمعالجة الوثائق.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/docling-project/docling-parse",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "mineru",
+    "name": "MinerU",
+    "url": "https://github.com/opendatalab/MinerU",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Convert documents into machine-readable content for downstream analysis.",
+    "description_ar": "حوّل الوثائق إلى محتوى قابل للقراءة آليًا لتحليله لاحقًا.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/opendatalab/MinerU",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "pdfplumber",
+    "name": "pdfplumber",
+    "url": "https://github.com/jsvine/pdfplumber",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Inspect PDF text layout and extract tables for data preparation.",
+    "description_ar": "افحص تخطيط النص في PDF واستخرج الجداول لتهيئة البيانات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/jsvine/pdfplumber",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "parsr",
+    "name": "Parsr",
+    "url": "https://github.com/axa-group/Parsr",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Transform document layouts into structured text and objects.",
+    "description_ar": "حوّل تخطيطات الوثائق إلى نص وكائنات مهيكلة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/axa-group/Parsr",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "spacy-layout",
+    "name": "spaCy Layout",
+    "url": "https://github.com/explosion/spacy-layout",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Represent document layout and text in spaCy pipelines.",
+    "description_ar": "مثّل تخطيط الوثائق ونصوصها في مسارات spaCy.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/explosion/spacy-layout",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "presidio",
+    "name": "Presidio",
+    "url": "https://github.com/data-privacy-stack/presidio",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Detect and anonymize personal information in text.",
+    "description_ar": "اكتشف المعلومات الشخصية في النص وطبّق إخفاء الهوية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/data-privacy-stack/presidio",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "argilla",
+    "name": "Argilla",
+    "url": "https://github.com/argilla-io/argilla",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Collect human annotations and feedback for language datasets.",
+    "description_ar": "اجمع الوسوم البشرية والتغذية الراجعة لمجموعات البيانات اللغوية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/argilla-io/argilla",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "doccano",
+    "name": "doccano",
+    "url": "https://github.com/doccano/doccano",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Annotate text for classification and sequence labeling.",
+    "description_ar": "وسم النصوص لمهام التصنيف ووسم المتتاليات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/doccano/doccano",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "label-studio-ml-backend",
+    "name": "Label Studio ML Backend",
+    "url": "https://github.com/HumanSignal/label-studio-ml-backend",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Connect model predictions to Label Studio annotation tasks.",
+    "description_ar": "اربط تنبؤات النماذج بمهام الوسم في Label Studio.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/HumanSignal/label-studio-ml-backend",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "snorkel",
+    "name": "Snorkel",
+    "url": "https://github.com/snorkel-team/snorkel",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document processing and annotation",
+    "focus_ar": "معالجة الوثائق ووسمها",
+    "description_en": "Combine weak labeling functions into training labels.",
+    "description_ar": "ادمج دوال الوسم ضعيفة الإشراف لإنتاج وسوم التدريب.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/snorkel-team/snorkel",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "vizier",
+    "name": "Vizier",
+    "url": "https://github.com/google/vizier",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Optimize black-box objectives across a sequence of trials.",
+    "description_ar": "حسّن دوال الهدف مجهولة البنية عبر سلسلة من التجارب.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/google/vizier",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "gradio",
+    "name": "Gradio",
+    "url": "https://github.com/gradio-app/gradio",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Build interactive interfaces for model input and output.",
+    "description_ar": "أنشئ واجهات تفاعلية لمدخلات النماذج ومخرجاتها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/gradio-app/gradio",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "streamlit",
+    "name": "Streamlit",
+    "url": "https://github.com/streamlit/streamlit",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Turn Python data and model code into interactive applications.",
+    "description_ar": "حوّل شيفرة البيانات والنماذج في بايثون إلى تطبيقات تفاعلية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/streamlit/streamlit",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "w-b-weave",
+    "name": "W&B Weave",
+    "url": "https://github.com/wandb/weave",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Trace model calls and evaluate language application outputs.",
+    "description_ar": "تتبّع استدعاءات النماذج وقيّم مخرجات التطبيقات اللغوية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/wandb/weave",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "arize-phoenix",
+    "name": "Arize Phoenix",
+    "url": "https://github.com/Arize-ai/phoenix",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Inspect traces and evaluate language model applications.",
+    "description_ar": "افحص تتبّع التنفيذ وقيّم تطبيقات النماذج اللغوية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/Arize-ai/phoenix",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "langfuse",
+    "name": "Langfuse",
+    "url": "https://github.com/langfuse/langfuse",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Track traces, prompts and evaluations for language model apps.",
+    "description_ar": "تتبّع عمليات التنفيذ والبرومبتات والتقييمات لتطبيقات النماذج اللغوية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/langfuse/langfuse",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "trulens",
+    "name": "TruLens",
+    "url": "https://github.com/truera/trulens",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Instrument and evaluate the behavior of language model pipelines.",
+    "description_ar": "سجّل سلوك مسارات النماذج اللغوية وقيّمه.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/truera/trulens",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "ragas",
+    "name": "Ragas",
+    "url": "https://github.com/vibrantlabsai/ragas",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Evaluate retrieval-augmented answers and their context.",
+    "description_ar": "قيّم إجابات التوليد المعزّز بالاسترجاع وسياقها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/vibrantlabsai/ragas",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "deepeval",
+    "name": "DeepEval",
+    "url": "https://github.com/confident-ai/deepeval",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Write evaluation tests for language model outputs.",
+    "description_ar": "اكتب اختبارات تقييم لمخرجات النماذج اللغوية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/confident-ai/deepeval",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "lm-evaluation-harness",
+    "name": "LM Evaluation Harness",
+    "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Compare language models with standardized evaluation tasks.",
+    "description_ar": "قارن النماذج اللغوية بمهام تقييم موحّدة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "openai-evals",
+    "name": "OpenAI Evals",
+    "url": "https://github.com/openai/evals",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Define and run evaluation tasks for language models.",
+    "description_ar": "عرّف مهام تقييم للنماذج اللغوية وشغّلها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/openai/evals",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "opencompass",
+    "name": "OpenCompass",
+    "url": "https://github.com/open-compass/opencompass",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Evaluate large models against benchmark datasets.",
+    "description_ar": "قيّم النماذج الكبيرة باستخدام مجموعات بيانات معيارية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/open-compass/opencompass",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "mlperf-inference",
+    "name": "MLPerf Inference",
+    "url": "https://github.com/mlcommons/inference",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Measure inference performance under standardized benchmark workloads.",
+    "description_ar": "قِس أداء الاستدلال تحت أحمال اختبار معيارية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/mlcommons/inference",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "prompt-flow",
+    "name": "Prompt flow",
+    "url": "https://github.com/microsoft/promptflow",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Compose, test and evaluate prompt-based workflows.",
+    "description_ar": "ركّب مسارات عمل قائمة على البرومبتات واختبرها وقيّمها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/microsoft/promptflow",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "guidance",
+    "name": "Guidance",
+    "url": "https://github.com/guidance-ai/guidance",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Constrain and structure text generated by language models.",
+    "description_ar": "اضبط بنية النص الذي تولّده النماذج اللغوية وقيّده.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/guidance-ai/guidance",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "outlines",
+    "name": "Outlines",
+    "url": "https://github.com/dottxt-ai/outlines",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Generate structured model outputs with format constraints.",
+    "description_ar": "ولّد مخرجات مهيكلة من النماذج بقيود على الصيغة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/dottxt-ai/outlines",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "instructor",
+    "name": "Instructor",
+    "url": "https://github.com/567-labs/instructor",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Parse model responses into validated structured objects.",
+    "description_ar": "حوّل ردود النموذج إلى كائنات مهيكلة يجري التحقق منها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/567-labs/instructor",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "litellm",
+    "name": "LiteLLM",
+    "url": "https://github.com/BerriAI/litellm",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Call different model providers through a common interface.",
+    "description_ar": "استدعِ مزوّدي نماذج مختلفين عبر واجهة موحّدة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/BerriAI/litellm",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "langchain",
+    "name": "LangChain",
+    "url": "https://github.com/langchain-ai/langchain",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Compose language model calls with tools and retrieval steps.",
+    "description_ar": "اربط استدعاءات النماذج اللغوية بأدوات وخطوات استرجاع.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/langchain-ai/langchain",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "agno",
+    "name": "Agno",
+    "url": "https://github.com/agno-agi/agno",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Build agents that combine model reasoning and tool calls.",
+    "description_ar": "ابنِ وكلاء يدمجون استدلال النماذج مع استدعاء الأدوات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/agno-agi/agno",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "semantic-kernel",
+    "name": "Semantic Kernel",
+    "url": "https://github.com/microsoft/semantic-kernel",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Model development and evaluation",
+    "focus_ar": "تطوير النماذج وتقييمها",
+    "description_en": "Integrate model prompts and functions into applications.",
+    "description_ar": "ادمج برومبتات النماذج والدوال في التطبيقات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/microsoft/semantic-kernel",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "text-embeddings-inference",
+    "name": "Text Embeddings Inference",
+    "url": "https://github.com/huggingface/text-embeddings-inference",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Serve text embedding models through an inference endpoint.",
+    "description_ar": "قدّم نماذج التمثيل المتجهي للنص عبر نقطة استدلال.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/huggingface/text-embeddings-inference",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "llm-compressor",
+    "name": "LLM Compressor",
+    "url": "https://github.com/vllm-project/llm-compressor",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Compress language models for more efficient inference.",
+    "description_ar": "اضغط النماذج اللغوية لتحسين كفاءة الاستدلال.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/vllm-project/llm-compressor",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "ggml",
+    "name": "ggml",
+    "url": "https://github.com/ggml-org/ggml",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Implement model inference with a lightweight tensor library.",
+    "description_ar": "نفّذ استدلال النماذج بمكتبة خفيفة لعمليات الموترات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ggml-org/ggml",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "mlx",
+    "name": "MLX",
+    "url": "https://github.com/ml-explore/mlx",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Train and run machine learning models on Apple silicon.",
+    "description_ar": "درّب نماذج التعلم الآلي وشغّلها على معالجات Apple silicon.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ml-explore/mlx",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "core-ml-tools",
+    "name": "Core ML Tools",
+    "url": "https://github.com/apple/coremltools",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Convert trained models into Core ML format.",
+    "description_ar": "حوّل النماذج المدرّبة إلى صيغة Core ML.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/apple/coremltools",
+      "checked": "2026-12-07",
+      "code_license": "BSD-3-Clause"
+    }
+  },
+  {
+    "id": "executorch",
+    "name": "ExecuTorch",
+    "url": "https://github.com/pytorch/executorch",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Deploy PyTorch inference to supported edge devices.",
+    "description_ar": "انشر استدلال PyTorch على الأجهزة الطرفية المدعومة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pytorch/executorch",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "torch-tensorrt",
+    "name": "Torch-TensorRT",
+    "url": "https://github.com/pytorch/TensorRT",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Compile PyTorch models for TensorRT execution.",
+    "description_ar": "ترجم نماذج PyTorch للتنفيذ باستخدام TensorRT.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pytorch/TensorRT",
+      "checked": "2026-12-07",
+      "code_license": "BSD-3-Clause"
+    }
+  },
+  {
+    "id": "mediapipe",
+    "name": "MediaPipe",
+    "url": "https://github.com/google-ai-edge/mediapipe",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Integrate on-device perception models into applications.",
+    "description_ar": "ادمج نماذج الإدراك العاملة على الجهاز في التطبيقات.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/google-ai-edge/mediapipe",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "litert",
+    "name": "LiteRT",
+    "url": "https://github.com/google-ai-edge/LiteRT",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Run optimized inference on mobile and edge devices.",
+    "description_ar": "شغّل استدلالًا محسّنًا على الهواتف والأجهزة الطرفية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/google-ai-edge/LiteRT",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "tensorflow-js",
+    "name": "TensorFlow.js",
+    "url": "https://github.com/tensorflow/tfjs",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Train and run models with JavaScript.",
+    "description_ar": "درّب النماذج وشغّلها باستخدام JavaScript.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/tensorflow/tfjs",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "brain-js",
+    "name": "Brain.js",
+    "url": "https://github.com/BrainJS/brain.js",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Define and train neural networks in JavaScript.",
+    "description_ar": "عرّف الشبكات العصبية ودرّبها في JavaScript.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/BrainJS/brain.js",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "ml5-js",
+    "name": "ml5.js",
+    "url": "https://github.com/ml5js/ml5-library",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Use accessible browser APIs for common machine learning tasks.",
+    "description_ar": "استخدم واجهات متصفح مبسّطة لمهام التعلم الآلي الشائعة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ml5js/ml5-library",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "paddle-js",
+    "name": "Paddle.js",
+    "url": "https://github.com/PaddlePaddle/Paddle.js",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Execute supported Paddle models in web applications.",
+    "description_ar": "شغّل نماذج Paddle المدعومة في تطبيقات الويب.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/PaddlePaddle/Paddle.js",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "tensorflow-js-models",
+    "name": "TensorFlow.js Models",
+    "url": "https://github.com/tensorflow/tfjs-models",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Load pretrained JavaScript models for vision and language tasks.",
+    "description_ar": "حمّل نماذج JavaScript مدرّبة لمهام الرؤية واللغة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/tensorflow/tfjs-models",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "onnx-mlir",
+    "name": "ONNX-MLIR",
+    "url": "https://github.com/onnx/onnx-mlir",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Compile ONNX graphs using MLIR compiler infrastructure.",
+    "description_ar": "ترجم رسوم ONNX الحسابية باستخدام بنية المترجم MLIR.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/onnx/onnx-mlir",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "apache-tvm",
+    "name": "Apache TVM",
+    "url": "https://github.com/apache/tvm",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Compile machine learning operators for supported hardware targets.",
+    "description_ar": "ترجم عمليات التعلم الآلي للعتاد المستهدف المدعوم.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/apache/tvm",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "iree",
+    "name": "IREE",
+    "url": "https://github.com/iree-org/iree",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Inference and deployment",
+    "focus_ar": "الاستدلال والنشر",
+    "description_en": "Compile and execute machine learning programs across hardware backends.",
+    "description_ar": "ترجم برامج التعلم الآلي ونفّذها على أنواع مختلفة من العتاد.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/iree-org/iree",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "tortoise-tts",
+    "name": "Tortoise TTS",
+    "url": "https://github.com/neonbjb/tortoise-tts",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Synthesize speech from text with a multi-stage voice model.",
+    "description_ar": "ولّد كلامًا من النص بنموذج صوت متعدد المراحل.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/neonbjb/tortoise-tts",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "coqui-tts",
+    "name": "Coqui TTS",
+    "url": "https://github.com/coqui-ai/TTS",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Train text-to-speech models and synthesize spoken audio.",
+    "description_ar": "درّب نماذج تحويل النص إلى كلام وولّد تسجيلات منطوقة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/coqui-ai/TTS",
+      "checked": "2026-12-07",
+      "code_license": "MPL-2.0"
+    }
+  },
+  {
+    "id": "melotts",
+    "name": "MeloTTS",
+    "url": "https://github.com/myshell-ai/MeloTTS",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Generate multilingual speech from written text.",
+    "description_ar": "ولّد كلامًا متعدد اللغات من النص المكتوب.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/myshell-ai/MeloTTS",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "kokoro",
+    "name": "Kokoro",
+    "url": "https://github.com/hexgrad/kokoro",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Generate speech with the Kokoro text-to-speech model.",
+    "description_ar": "ولّد الكلام بنموذج Kokoro لتحويل النص إلى صوت.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/hexgrad/kokoro",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "espnet",
+    "name": "ESPnet",
+    "url": "https://github.com/espnet/espnet",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Train speech recognition and speech synthesis systems.",
+    "description_ar": "درّب أنظمة للتعرف على الكلام وتوليده.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/espnet/espnet",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "icefall",
+    "name": "Icefall",
+    "url": "https://github.com/k2-fsa/icefall",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Run speech recognition training recipes built on k2.",
+    "description_ar": "نفّذ وصفات تدريب للتعرّف على الكلام مبنية على k2.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/k2-fsa/icefall",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "vosk",
+    "name": "Vosk",
+    "url": "https://github.com/alphacep/vosk-api",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Recognize speech offline using supported language models.",
+    "description_ar": "تعرّف على الكلام دون اتصال بنماذج اللغات المدعومة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/alphacep/vosk-api",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "openai-whisper",
+    "name": "OpenAI Whisper",
+    "url": "https://github.com/openai/whisper",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Transcribe recordings using multilingual speech recognition.",
+    "description_ar": "فرّغ التسجيلات بالتعرّف متعدد اللغات على الكلام.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/openai/whisper",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "nemo-speech",
+    "name": "NeMo Speech",
+    "url": "https://github.com/NVIDIA-NeMo/Speech",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Train and adapt speech recognition and synthesis models.",
+    "description_ar": "درّب نماذج التعرّف على الكلام وتوليده وكيّفها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/NVIDIA-NeMo/Speech",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "librosa",
+    "name": "librosa",
+    "url": "https://github.com/librosa/librosa",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Extract spectral and rhythmic features from audio recordings.",
+    "description_ar": "استخرج السمات الطيفية والإيقاعية من التسجيلات الصوتية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/librosa/librosa",
+      "checked": "2026-12-07",
+      "code_license": "ISC"
+    }
+  },
+  {
+    "id": "basic-pitch",
+    "name": "Basic Pitch",
+    "url": "https://github.com/spotify/basic-pitch",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Transcribe musical notes from recorded audio into MIDI.",
+    "description_ar": "حوّل النغمات الموسيقية المسجّلة إلى MIDI.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/spotify/basic-pitch",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "spleeter",
+    "name": "Spleeter",
+    "url": "https://github.com/deezer/spleeter",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Separate mixed music recordings into component stems.",
+    "description_ar": "افصل التسجيلات الموسيقية المختلطة إلى مسارات مكوّنة.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/deezer/spleeter",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "asteroid",
+    "name": "Asteroid",
+    "url": "https://github.com/asteroid-team/asteroid",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Train and evaluate models for separating audio sources.",
+    "description_ar": "درّب نماذج لفصل المصادر الصوتية وقيّمها.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/asteroid-team/asteroid",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "audiocraft",
+    "name": "AudioCraft",
+    "url": "https://github.com/facebookresearch/audiocraft",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Generate audio and music with neural generative models.",
+    "description_ar": "ولّد الصوت والموسيقى بنماذج توليدية عصبية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/facebookresearch/audiocraft",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "pyannote-metrics",
+    "name": "pyannote.metrics",
+    "url": "https://github.com/pyannote/pyannote-metrics",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech and music processing",
+    "focus_ar": "معالجة الكلام والموسيقى",
+    "description_en": "Evaluate speaker diarization against reference annotations.",
+    "description_ar": "قيّم فصل المتحدثين زمنيًا بمقارنة النتائج مع وسوم مرجعية.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pyannote/pyannote-metrics",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
     }
   }
 ]
