@@ -17,7 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: pricing-evidence.json
+          key: atlas-price-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: atlas-price-v1-
       - run: node .github/scripts/directory-review.cjs > directory-review.json
+        env:
+          ATLAS_PRICE_STATE: pricing-evidence.json
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-directory-review
