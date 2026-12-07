@@ -23,8 +23,8 @@ Status reflects evidence available in this repository and verified browser runs.
 | 08 Workspace | Partial. Workflow projects migrate to IndexedDB and keep working offline. Tested saved drafts, stale-tab conflict, dependency map and private share boundary | Studio storage convergence and isolated account sync |
 | 09 Universe 3D | Partial. Mouse/touch pan/rotation, category filter, related node overlay and accessible tool list | Automatic tour and publisher-documented integrations |
 | 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 84 entries | Verified integrations, hardware and privacy |
-| 11 Directory expansion | Partial. 202 tools, including 84 additions with official project evidence and Arabic and English profiles | Verify the remaining 98 entries and expand documented pricing where available |
-| 12 Previews | Partial. Manifest and Sharp audit cover 16 interface images and 28 reviewed publisher icons. Two icons are served from Atlas | Additional authorized captures for the 186 entries with labelled covers |
+| 11 Directory expansion | Partial. 314 tools, including 196 additions with official project evidence and Arabic and English profiles | Review the original 118 entries for dated evidence and expand documented pricing where available |
+| 12 Previews | Partial. Manifest and Sharp audit cover 16 interface images and 28 reviewed publisher icons. Two icons are served from Atlas | Additional authorized captures for the 298 entries with labelled covers |
 | 13 Academy | Partial. 12 bilingual practice tracks with device-local checklists, quizzes and handoff to Workflow Builder tested in Chromium | More advanced exercises, resources and cross-device progress |
 | 14 Prompts | Partial. 102 bilingual templates, editable fields, local diagnostics, version comparison and text export tested in Chromium | Reusable project-linked collections and expanded categories |
 | 15 Compare | Partial. Existing comparison route tested in previous releases | Advanced criteria and evidence |

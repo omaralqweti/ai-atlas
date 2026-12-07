@@ -20,7 +20,7 @@ async function main() {
     await page.goto(base, {waitUntil:'domcontentloaded'});
     await page.locator('#grid article').first().waitFor();
     const released = await (await page.request.get(new URL('tools.json',base).href)).json();
-    assert.ok(released.length >= 202);
+    assert.ok(released.length >= 314);
     for (const { id, name } of [{id:'librechat',name:'LibreChat'},{id:'chainner',name:'chaiNNer'}]) {
       await page.locator('#search').fill(name);
       const card = page.locator('#grid article').filter({has:page.getByRole('heading',{name,exact:true})});
