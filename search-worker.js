@@ -1,4 +1,4 @@
-import { models, labTasks, audioRate, maxAudioSeconds, cosine, sentenceList, summarize } from './atlas-models.js?v=11.5';
+import { models, labTasks, audioRate, maxAudioSeconds, cosine, topicLabels, sentenceList, summarize } from './atlas-models.js?v=11.7';
 
 const pipelines = new Map();
 let runtime;
@@ -74,6 +74,14 @@ async function lab(data) {
   if (operation === 'similarity') {
     const [a,b] = await embed([first, second].map(text => 'query: ' + text), progress);
     return { similarity: cosine(a,b) };
+  }
+  if (operation === 'topic') {
+    const labels = topicLabels(second);
+    if (!labels.length) throw new Error('Provide two to eight distinct topics');
+    const [document, ...topics] = await embed(['query: ' + first, ...labels.map(label => 'passage: ' + label)], progress);
+    const ranked = labels.map((label, i) => ({ label, score: cosine(document, topics[i]) }))
+      .sort((a, b) => b.score - a.score);
+    return { text: ranked[0].label };
   }
   if (operation === 'summary') {
     const sentences = sentenceList(first);
