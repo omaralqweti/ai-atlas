@@ -96,6 +96,16 @@ async function main() {
     await dialog.getByLabel('Search the map').fill('Ollama');
     await dialog.getByRole('button',{name:'Ollama',exact:true}).click();
     assert.match(await dialog.getByRole('link',{name:'Tool profile ↗'}).getAttribute('href'), /en\/tools\/ollama\//);
+    await dialog.getByRole('button',{name:'Next stop'}).press('Enter');
+    assert.match(await dialog.locator('output').textContent(), /1\/1/);
+    await dialog.getByLabel('Search the map').fill('');
+    await dialog.getByLabel('Category galaxy').selectOption('');
+    await dialog.getByRole('button',{name:'Play tour'}).click();
+    await page.waitForFunction(() => document.querySelector('dialog output').textContent.startsWith('Stop 2/'));
+    await dialog.getByRole('button',{name:'Pause tour'}).click();
+    await dialog.getByLabel('Search the map').fill('no-atlas-tool-matches-this');
+    await dialog.getByRole('button',{name:'Next stop'}).click();
+    assert.equal(await dialog.locator('output').textContent(), 'No matching stops.');
     assert.deepEqual(errors, []);
     console.log((touchReorder ? 'Touch' : 'Mouse') + ' reorder, dependency cycle/block, Kanban/Timeline, private-share exclusion and 3D text selection passed.');
   } finally { await browser.close(); }

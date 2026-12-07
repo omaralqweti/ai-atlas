@@ -102,8 +102,8 @@ export function universe() {
     for (const candidate of alternatives) info.append(button(candidate.name, () => {
       search.value = '';
       categoryFilter.value = candidate.category;
+      categoryFilter.onchange();
       select(candidate);
-      refresh();
     }));
     draw();
   }
@@ -159,6 +159,60 @@ export function universe() {
     button('←', () => rotate(1)), button('→', () => rotate(-1)),
     button('↑', () => move(0,40)), button('↓', () => move(0,-40)),
     button(t('إعادة ضبط الخريطة', 'Reset map'), () => { zoom = 1; rotation = .38; xOffset = yOffset = 0; draw(); }));
+  const tourStatus = el('output');
+  tourStatus.setAttribute('aria-live', 'polite');
+  let timer, stops = [], stopIndex = -1;
+  function pauseTour() {
+    clearInterval(timer);
+    timer = undefined;
+    play.textContent = t('تشغيل الجولة', 'Play tour');
+    play.setAttribute('aria-pressed', 'false');
+  }
+  function advance() {
+    if (!stops.length || stopIndex === stops.length - 1) {
+      const filtered = matches();
+      stops = categoryFilter.value || search.value.trim() ? filtered :
+        categories.map(category => filtered.find(tool => tool.category === category)).filter(Boolean);
+      stopIndex = -1;
+    }
+    const tool = stops[++stopIndex];
+    if (!tool) {
+      tourStatus.textContent = t('لا توجد محطات تطابق البحث.', 'No matching stops.');
+      pauseTour();
+      return;
+    }
+    spatial = true;
+    dimension.setAttribute('aria-pressed', 'true');
+    // Center the selected category in the projected viewport without animating the camera.
+    const index = categories.indexOf(tool.category);
+    rotation = .38;
+    zoom = 1;
+    xOffset = 330 - (73 + index % 4 * 162) - Math.tan(rotation) * (index % 3 - 1) * 85;
+    yOffset = 190 - (62 + Math.floor(index / 4) * 122);
+    select(tool);
+    tourStatus.textContent = t('محطة', 'Stop') + ' ' + (stopIndex + 1) + '/' + stops.length + ' · ' + cat(tool);
+    if (stopIndex === stops.length - 1) pauseTour();
+  }
+  const play = button('', () => {
+    if (timer !== undefined) { pauseTour(); return; }
+    play.textContent = t('إيقاف الجولة مؤقتًا', 'Pause tour');
+    play.setAttribute('aria-pressed', 'true');
+    timer = setInterval(() => {
+      if (document.hidden || !root.isConnected || !$('modal').open) pauseTour();
+      else advance();
+    }, 5000);
+    advance();
+  });
+  pauseTour();
+  const next = button(t('المحطة التالية', 'Next stop'), () => { pauseTour(); advance(); });
+  controls.append(play, next, tourStatus);
+  root.addEventListener('pointerdown', event => {
+    if (event.target !== play) pauseTour();
+  });
+  root.addEventListener('keydown', event => {
+    if (event.target !== play) pauseTour();
+  });
+  $('modal').addEventListener('close', pauseTour, {once:true});
   let pointer, dragged = false;
   canvas.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -195,7 +249,15 @@ export function universe() {
     if (!filtered.length) list.append(el('p', t('لا توجد نتائج.', 'No results.')));
     draw();
   }
-  search.oninput = categoryFilter.onchange = refresh;
+  search.oninput = categoryFilter.onchange = () => {
+    pauseTour();
+    stops = [];
+    stopIndex = -1;
+    selected = undefined;
+    info.replaceChildren();
+    tourStatus.textContent = '';
+    refresh();
+  };
   root.append(controls, canvas, info, list);
   show(el('h2', 'Atlas Universe'), el('p', t('استكشف التصنيفات أو اختر أداة من القائمة النصية.', 'Explore category clusters or select a tool from the text list.')), root);
   refresh();
