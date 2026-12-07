@@ -25,8 +25,8 @@ Status reflects evidence available in this repository and verified browser runs.
 | 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 38 entries | Verified integrations, hardware and privacy |
 | 11 Directory expansion | Partial. 156 tools after 38 additions citing official project repositories, with Arabic and English profiles | Verify the remaining 144 entries and expand documented pricing where available |
 | 12 Previews | Partial. Manifest and Sharp audit cover 14 interface images and 26 reviewed publisher icons | Additional authorized captures for the 142 entries with labelled covers |
-| 13 Academy | Partial. Baseline Academy | Advanced curricula and progress |
-| 14 Prompts | Partial. Baseline library and Studio | Advanced prompt engine |
+| 13 Academy | Partial. 12 bilingual practice tracks with device-local checklists, quizzes and handoff to Workflow Builder tested in Chromium | More advanced exercises, resources and cross-device progress |
+| 14 Prompts | Partial. 102 bilingual templates, editable fields, local diagnostics, version comparison and text export tested in Chromium | Reusable project-linked collections and expanded categories |
 | 15 Compare | Partial. Existing comparison route tested in previous releases | Advanced criteria and evidence |
 | 16 Costs | Partial. Existing calculator and Mission estimates | Broader verified price coverage |
 | 17 Hardware Match | Pending | Source actual requirements |
@@ -34,18 +34,18 @@ Status reflects evidence available in this repository and verified browser runs.
 | 19 Community | Partial. Existing forms and reporting route | Moderation and isolation fixtures |
 | 20 Owner Center | Partial. Existing admin flow | Non-production authorization QA |
 | 21 Automation | Partial. Existing Pages, directory and review workflows | Price content change detection |
-| 22 UI/UX | Partial. V5 styles retained | Full usability review |
-| 23 Cinematic | Partial. V5 Canvas stars and motion presets | V2 enhancements and device FPS |
-| 24 Mobile | Partial. Chromium 390px smoke tested project and map | Physical devices and broader coverage |
+| 22 UI/UX | Partial. Grouped Explore and motion menus, clearer hero links and updated bilingual navigation | Full usability review |
+| 23 Cinematic | Partial. V5 Canvas stars retained. Four motion presets and system preference override tested | Longer frame pacing measurements on devices |
+| 24 Mobile | Partial. Chromium tests at 320 and 390 px cover RTL navigation, project menus and map | Physical devices and broader coverage |
 | 25 PWA | Partial. PR #22 offline reload tested | Deeper offline support and update fixtures |
 | 26 Localization | Partial. Current bilingual interface and language URLs | Unified translation dictionary |
 | 27 Security | Partial. Local import validation, scoped cache and existing RLS review | Staging auth and isolation, dependency review |
 | 28 Performance | Partial. Lazy module and explicit model download | New Lighthouse and memory measurements |
 | 29 SEO | Partial. Established canonicals retained; 76 profiles added with source and verification date | Indexing and content audit |
 | 30 Innovation | Pending | Competitor analysis and 20 evaluated ideas |
-| 31 Testing | Partial. CI node tests and Chromium smoke | Reusable browser suite and wider scenario coverage |
-| 32 Accessibility | Partial. Labeled inputs, accessible map list and motion preferences | WCAG audit |
+| 31 Testing | Partial. CI Node tests and reusable browser fixtures for Academy, prompts, workflow, map and search | More browser engines and production account fixtures |
+| 32 Accessibility | Partial. Labeled inputs, accessible map list, skip link, keyboard-accessible disclosure menus and tested motion preferences | WCAG audit |
 | 33 Documentation | Partial. Existing README, status and visual inventory, this matrix | Full architecture and operations runbook |
-| 34 Execution | Partial. PRs #22, #23 and #25 published | Continue stable slices |
+| 34 Execution | Partial. PRs #22, #23 and #25–#29 published in verified slices | Continue with catalog sources, verified media and inference |
 | 35 Zero cost | Maintained for implemented slices | Verify future model and provider limits |
 | 36 Delivery | Partial. V10 delivered incrementally | Close remaining axes with evidence |

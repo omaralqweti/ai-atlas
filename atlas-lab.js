@@ -1,53 +1,95 @@
 'use strict';
 
 const atlasLab = (() => {
-  const tracks = [
-    ['study', ['الدراسة والمراجعة', 'Study and revision'], [
-      ['قسّم فقرة من كتابك إلى ثلاثة مفاهيم رئيسية.', 'Split a textbook paragraph into three key concepts.'],
-      ['اطلب سؤالًا لكل مفهوم وأجب قبل عرض الحل.', 'Generate one question per concept and answer before revealing the solution.'],
-      ['قارن الإجابات بالكتاب وأعد السؤال الذي أخطأت فيه.', 'Check against the textbook and retry a missed question.']
-    ]],
-    ['research', ['بحث بمراجع قابلة للتحقق', 'Research with verifiable sources'], [
-      ['صغ سؤالًا محددًا وحدد نوع المصدر المطلوب.', 'Write a narrow question and choose a suitable source type.'],
-      ['ابحث عن مصدرين أصليين وسجّل الرابط والتاريخ.', 'Find two primary sources and record their URLs and dates.'],
-      ['راجع ما إذا كان كل استنتاج مدعومًا بالدليل المرتبط به.', 'Check that every conclusion has supporting evidence.']
-    ]],
-    ['slides', ['عرض من فكرة واحدة', 'A presentation from one idea'], [
-      ['حدّد الجمهور ورسالة العرض في جملة.', 'Define the audience and one-sentence message.'],
-      ['ضع رسالة واحدة لكل شريحة وراجع دقة الأرقام.', 'Use one point per slide and verify numerical claims.'],
-      ['اختبر قراءة النص على الهاتف وصدّر نسخة للمراجعة.', 'Check readability on a phone and export a review copy.']
-    ]]
-  ];
-
-  function lessons() {
+  function lessons(courses) {
     const area = el('div');
-    area.className = 'profile-grid';
-    for (const [key, label, steps] of tracks) {
-      const card = el('section');
-      card.className = 'profile-section atlas-learning';
-      const storage = 'atlas-academy:' + key;
-      const done = new Set(personalList(storage));
+    area.className = 'academy-view';
+    const pick = el('select');
+    pick.setAttribute('aria-label', t('مسار التعلم', 'Learning track'));
+    for (const course of courses) pick.add(new Option(t(...course.title), course.id));
+    const body = el('div');
+    function drawCourse() {
+      const course = courses.find(item => item.id === pick.value);
+      if (!course) return;
+      const {id, tasks, quiz} = course;
+      const storage = 'atlas-academy:' + id;
+      const quizKey = storage + ':quiz';
+      const completed = new Set(personalList(storage).filter(i => Number.isInteger(i) && i >= 0 && i < tasks.length));
+      let passed = preferences.get(quizKey) === 'passed';
       const progress = el('output');
       progress.setAttribute('aria-live', 'polite');
-      const draw = () => { progress.textContent = t('الإنجاز', 'Progress') + ' · ' + done.size + '/' + steps.length; };
-      card.append(el('h3', t(...label)), progress);
-      for (const [i, step] of steps.entries()) {
+      const meter = el('progress');
+      meter.max = tasks.length + 1;
+      meter.setAttribute('aria-label', t('تقدم المسار', 'Track progress'));
+      const update = () => {
+        meter.value = completed.size + Number(passed);
+        progress.textContent = t('الإنجاز', 'Progress') + ' · ' + meter.value + '/' + meter.max;
+      };
+      const checklist = el('ol');
+      tasks.forEach((step, i) => {
+        const item = el('li');
         const label = el('label');
         const check = el('input');
         check.type = 'checkbox';
-        check.checked = done.has(i);
+        check.checked = completed.has(i);
         check.onchange = () => {
-          if (check.checked) done.add(i);
-          else done.delete(i);
-          preferences.set(storage, JSON.stringify([...done]));
-          draw();
+          if (check.checked) completed.add(i);
+          else completed.delete(i);
+          preferences.set(storage, JSON.stringify([...completed]));
+          update();
         };
         label.append(check, document.createTextNode(' ' + t(...step)));
-        card.append(label);
+        item.append(label);
+        checklist.append(item);
+      });
+      const [question, first, second, correct, explanation] = quiz;
+      const options = el('fieldset');
+      options.append(el('legend', t(...question)));
+      [first, second].forEach((choice, i) => {
+        const label = el('label');
+        const input = el('input');
+        input.type = 'radio';
+        input.name = 'academy-answer';
+        input.value = String(i);
+        label.append(input, document.createTextNode(' ' + t(...choice)));
+        options.append(label);
+      });
+      const status = el('p');
+      status.setAttribute('role', 'status');
+      if (passed) status.textContent = t('تم اجتياز الاختبار القصير.', 'Quiz passed.');
+      const score = button(t('تحقق من الإجابة', 'Check answer'), () => {
+        const answer = options.querySelector('input:checked');
+        if (!answer) {
+          options.querySelector('input').focus();
+          status.textContent = t('اختر إجابة أولًا.', 'Choose an answer first.');
+          return;
+        }
+        if (Number(answer.value) === correct) {
+          passed = true;
+          preferences.set(quizKey, 'passed');
+        }
+        status.textContent = (Number(answer.value) === correct ? t('صحيح. ', 'Correct. ') :
+          t('جرّب مرة أخرى. ', 'Try again. ')) + t(...explanation);
+        update();
+      });
+      const related = el('div');
+      related.className = 'bar';
+      for (const tool of course.tools.map(id => tools.find(item => item.id === id)).filter(Boolean)) {
+        related.append(button(tool.name, () => details(tool)));
       }
-      draw();
-      area.append(card);
+      const plan = button(t('افتح خطوات الدرس في محرر المسارات', 'Open lesson steps in Workflow Builder'), () =>
+        flowBuilder.open({ title: t(...course.title), steps: tasks.map(([arabic, english], index) => ({
+          id: 'lesson-' + (index + 1), title: t(arabic, english), category: 'Learning',
+          done: completed.has(index)
+        })) }));
+      update();
+      body.replaceChildren(el('h3', t(...course.title)), meter, progress, checklist, options, score, status);
+      if (related.children.length) body.append(el('h4', t('أدوات للتجربة', 'Tools to try')), related);
+      body.append(plan);
     }
+    pick.onchange = drawCourse;
+    area.append(pick, body);
+    drawCourse();
     return area;
   }
 

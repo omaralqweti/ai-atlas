@@ -931,3 +931,101 @@ body.light #grid .logo { color: #54697b; }
 .flow-steps details textarea { display: block; width: 100%; margin-block: .35rem; min-height: 3rem; }
 .v6-universe canvas { touch-action: pan-y; cursor: grab; }
 .v6-universe canvas:active { cursor: grabbing; }
+
+.atlas-skip {
+  position: fixed; z-index: 10; inset-block-start: .6rem; inset-inline-start: .6rem;
+  padding: .65rem 1rem; color: var(--text); background: var(--panel); border-radius: .6rem;
+  transform: translateY(-180%);
+}
+.atlas-skip:focus { transform: none; }
+.site-header { display: flex; gap: .6rem; }
+.site-nav { flex: 1; justify-content: center; }
+.atlas-nav-menu, .atlas-motion-menu { position: relative; }
+.atlas-nav-menu summary, .atlas-motion-menu summary {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px;
+  padding-inline: .8rem; border: 1px solid var(--line); border-radius: .7rem;
+  cursor: pointer; list-style: none; color: var(--text); background: var(--panel);
+}
+.atlas-nav-menu summary::-webkit-details-marker, .atlas-motion-menu summary::-webkit-details-marker { display: none; }
+.atlas-nav-chevron {
+  width: .45rem; height: .45rem; transform: rotate(45deg);
+  border: solid currentColor; border-width: 0 1px 1px 0; margin-block-end: .25rem;
+}
+.atlas-nav-menu[open] .atlas-nav-chevron { transform: rotate(225deg); margin-block-end: -.25rem; }
+.atlas-menu-panel, .atlas-motion-options {
+  position: absolute; z-index: 4; inset-block-start: calc(100% + .55rem); inset-inline-end: 0;
+  border: 1px solid var(--line); border-radius: 1.1rem; padding: .8rem;
+  background: var(--panel); color: var(--text); box-shadow: 0 18px 56px #0010166a;
+}
+.atlas-menu-panel { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: min(35rem,calc(100vw - 2rem)); gap: .7rem; }
+.atlas-menu-group { display: grid; align-content: start; gap: .15rem; min-width: 0; }
+.atlas-menu-group h2 { color: var(--accent); font-size: .89rem; margin: .15rem .55rem .35rem; }
+.site-nav .atlas-menu-group :is(a,button) { text-align: start; white-space: normal; min-height: 42px; display: flex; align-items: center; border-radius: .6rem; }
+.site-nav .atlas-menu-group :is(a,button):hover, .atlas-motion-options button:hover { background: var(--bg); color: var(--text); }
+.atlas-motion-options { width: min(18rem,calc(100vw - 2rem)); }
+.atlas-motion-options button {
+  width: 100%; display: grid; grid-template-columns: 1rem 1fr; align-items: center; gap: .7rem;
+  text-align: start; background: transparent; border-color: transparent; margin-block: .2rem;
+}
+.atlas-motion-options button[aria-pressed="true"] { border-color: var(--accent); }
+.atlas-motion-options small { display: block; font-size: .76rem; margin-block-start: .22rem; }
+.atlas-motion-options small[hidden] { display: none; }
+.atlas-command { display: inline-flex; align-items: center; gap: .35rem; }
+.atlas-command > span:first-child { color: var(--accent); font-weight: 700; }
+.atlas-hero-agent { background: #102437; border-color: #487c86; color: #e0fff7; }
+.atlas-semantic-toggle {
+  display: block; min-height: 44px; margin-block: .25rem .55rem; padding: .28rem .65rem;
+  border-color: transparent; background: transparent; color: #d2e4f2; font-size: .82rem; text-align: start;
+}
+.atlas-semantic-toggle[aria-pressed="true"] { border-color: #74dfc68a; color: #aff7e7; }
+.hero-graphic picture {
+  mask-image: linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),
+              linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);
+  mask-composite: intersect;
+}
+.site-header :is(a,button,summary):focus-visible, .atlas-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 880px) {
+  .site-header .site-nav { order: 0; width: auto; flex: 1 0 auto; justify-content: start; overflow: visible; }
+  .site-nav .atlas-nav-direct { display: none; }
+  .atlas-nav-menu, .atlas-motion-menu { position: static; }
+  .atlas-menu-panel, .atlas-motion-options { inset-inline: .75rem; inset-block-start: calc(100% + .35rem); width: auto; }
+  .atlas-menu-panel { max-height: min(72svh,36rem); overflow: auto; }
+  .atlas-motion-options { max-width: 21rem; margin-inline-start: auto; }
+  .atlas-command-label { display: none; }
+  .header-actions #atlas-motion-current { display: none; }
+  .header-actions :is(button,summary) { min-height: 44px; }
+}
+@media (max-width: 480px) {
+  .site-header { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .site-header .header-actions { grid-column: 1 / -1; justify-content: space-between; }
+}
+@media (max-width: 440px) {
+  .site-header { padding: .6rem .8rem; gap: .35rem; }
+  .site-header .header-actions { gap: .25rem; }
+  .site-header .atlas-brand strong { font-size: .95rem; }
+  .site-header .atlas-mark { width: 29px; height: 29px; }
+  .atlas-nav-menu summary, .atlas-motion-menu summary { padding-inline: .45rem; }
+  .atlas-menu-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .atlas-menu-group:last-child { grid-column: span 2; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .atlas-menu-group:last-child h2 { grid-column: span 2; }
+}
+@media (max-width: 360px) {
+  .site-header .atlas-brand { gap: .3rem; }
+  .site-header #account { padding-inline: .4rem; }
+}
+.atlas-nav-menu { position: static; }
+.atlas-menu-panel { inset-inline: .75rem; margin-inline: auto; }
+.atlas-nav-menu:not([open]) .atlas-menu-panel, .atlas-motion-menu:not([open]) .atlas-motion-options { display: none; }
+.academy-view { display: grid; gap: .85rem; margin-block-end: 1rem; }
+.academy-view ol { padding-inline-start: 1.4rem; }
+.academy-view :is(li,fieldset label) { margin-block: .6rem; }
+.academy-view fieldset { border: 1px solid var(--line); border-radius: .8rem; }
+.academy-view fieldset label { display: block; }
+.academy-view progress { width: min(12rem,65%); margin-inline-end: .7rem; accent-color: var(--accent); }
+.atlas-prompt-library { display: grid; gap: .65rem; }
+.atlas-prompt-results, .atlas-prompt-editors { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.atlas-prompt-results button { text-align: start; min-height: 44px; }
+.atlas-prompt-results small { display: block; }
+.atlas-prompt-editors textarea { width: 100%; margin-block: .5rem; min-height: 8rem; resize: vertical; }
+.atlas-prompt-library section { padding: .85rem; }
+.atlas-prompt-library [hidden] { display: none; }

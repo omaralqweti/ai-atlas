@@ -175,3 +175,11 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 
 - C: Replaced native drag/drop with a pointer-captured reorder handle and kept the keyboard move controls. A real Chromium mouse moved a step across rows. Workspace now rejects cyclic prerequisites and blocks status transitions until their dependencies are complete. Kanban has three persisted states, Timeline flags known schedule conflicts, and Mission Control transfers linked tasks and private inputs/outputs into the existing editor. Workflow share payload tests exclude private fields.
 - Universe now filters galaxies, supports direct mouse/touch pan or 3D rotation, and highlights links to actually related tools in the catalog. Chromium touched the 3D canvas at 390px and verified its frame changed.
+
+### Infinity learning and navigation checkpoint
+
+- Expanded Atlas Academy to 12 bilingual, practical tracks with task completion, quizzes and Workflow Builder handoff. Expanded the prompt library to 102 bilingual templates with editable fields, local checks, saved versions and plain-text export.
+- Grouped existing destinations in keyboard-accessible menus, kept Ctrl+K, and tested motion preference overrides. A mobile regression check caught overlapping header controls at 390 px in English. The two-row layout resolved it and passed at 320 px RTL as well.
+- Chromium scenarios in `.github/scripts/test-learning-browser.cjs` and `.github/scripts/test-workspace-browser.cjs` passed locally. The search fixture retained 42/50 expected results in the top five across Arabic, Gulf Arabic and English. All 11 Node tests and generated directory and link checks passed.
+- Earlier Workspace/Universe slice [#29](https://github.com/omaralqweti/ai-atlas/pull/29) passed its browser checks on the published site, including dependency constraints, private-note exclusion from share links and touch interaction in the map.
+- Next: validate additional publisher sources and authorized interface images, then extend real local inference. See the [36-axis register](INFINITY-STATUS.md).

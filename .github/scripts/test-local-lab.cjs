@@ -24,6 +24,7 @@ async function main() {
     await page.addInitScript(() => localStorage.setItem('lang', 'en'));
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     await page.locator('#grid article').first().waitFor();
+    if (await page.locator('#atlas-nav-menu').count()) await page.locator('#atlas-nav-menu summary').click();
     await page.locator('#atlas-v6-localLab').click();
     const dialog = page.locator('dialog[open]');
     const task = dialog.getByLabel('Task', { exact: true });

@@ -5,7 +5,8 @@
   const system = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const modes = ['cinematic', 'balanced', 'minimal', 'off'];
-  const control = document.getElementById('atlas-motion-control');
+  const menu = document.getElementById('atlas-motion-menu');
+  const choices = menu ? [...menu.querySelectorAll('[data-motion-value]')] : [];
   const running = new Set();
   const hero = document.querySelector('.atlas-hero');
   const canvas = hero?.querySelector('canvas');
@@ -105,20 +106,24 @@
       if (!stars.length) resize();
       if (stars.length) frame = requestAnimationFrame(tick);
     }
-    if (control) {
-      control.value = mode;
-      control.disabled = system.matches;
-      const ar = root.lang === 'ar';
-      control.setAttribute('aria-label', ar ? 'مستوى الحركة' : 'Motion level');
-      const labels = ar ? ['سينمائي', 'متوازن', 'بسيط', 'إيقاف'] : ['Cinematic', 'Balanced', 'Minimal', 'Off'];
-      Array.from(control.options).forEach((option, i) => { option.textContent = labels[i]; });
+    if (menu) {
+      const labels = root.lang === 'ar' ? ['سينمائي', 'متوازن', 'بسيط', 'إيقاف'] : ['Cinematic', 'Balanced', 'Minimal', 'Off'];
+      const effective = system.matches ? 'off' : mode;
+      menu.querySelector('#atlas-motion-current').textContent = labels[modes.indexOf(effective)];
+      menu.querySelector('#atlas-motion-system').hidden = !system.matches;
+      for (const choice of choices) {
+        choice.disabled = system.matches;
+        choice.setAttribute('aria-pressed', String(choice.dataset.motionValue === effective));
+      }
     }
   }
 
-  control?.addEventListener('change', () => {
-    mode = control.value;
+  for (const choice of choices) choice.addEventListener('click', () => {
+    mode = choice.dataset.motionValue;
     try { localStorage.setItem('atlasMotion', mode); } catch {}
     stars = [];
+    menu.open = false;
+    menu.querySelector('summary').focus({ preventScroll: true });
     sync();
   });
   system.addEventListener('change', sync);
@@ -126,7 +131,7 @@
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = 0; });
   window.addEventListener('pageshow', sync);
-  if (control) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  if (menu) new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
   const selector = 'main > section, main > nav, main > h1, #fields h2, #directory-title, #grid article, #content > *, #content .profile-section, .workspace-card';
   if ('IntersectionObserver' in window) {

@@ -23,6 +23,7 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.locator('#grid article').first().waitFor();
+    if (await page.locator('#atlas-nav-menu').count()) await page.locator('#atlas-nav-menu summary').click();
     await page.locator('#atlas-workflows').click();
     const dialog = page.locator('dialog[open]');
     await dialog.getByRole('button',{name:'Open workflow builder'}).click();
@@ -60,6 +61,7 @@ async function main() {
     assert.ok(!decodeURIComponent(address).includes('Local private project note'));
     await page.locator('#close').click();
 
+    if (await page.locator('#atlas-nav-menu').count()) await page.locator('#atlas-nav-menu summary').click();
     await page.locator('#atlas-v6-universe').click();
     await dialog.getByRole('button',{name:'3D',exact:true}).click();
     assert.equal(await dialog.getByRole('button',{name:'3D',exact:true}).getAttribute('aria-pressed'),'true');
