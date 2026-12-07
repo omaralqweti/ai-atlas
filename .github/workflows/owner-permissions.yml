@@ -1,0 +1,21 @@
+name: Catalog permission checks
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/**'
+      - '.github/scripts/test-owner-permissions.cjs'
+      - '.github/workflows/owner-permissions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  permissions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false --ignore-scripts @electric-sql/pglite@0.3.15
+      - run: node --test .github/scripts/test-owner-permissions.cjs
