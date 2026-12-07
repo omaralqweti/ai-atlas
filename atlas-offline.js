@@ -27,15 +27,18 @@ self.addEventListener('fetch', event => {
   const navigation = request.mode === 'navigate';
   const publicAsset = /^(?:[\w-]+\.(?:css|js|webmanifest)|tools\.json|assets\/[\w./-]+\.(?:webp|png|jpg|json))$/.test(relative) &&
     !['config.js','atlas-offline.js'].includes(relative);
-  const publicPage = ['', 'index.html'].includes(relative);
-  if ((!navigation || !publicPage) && !publicAsset) return;
+  const home = relative === '' || relative === 'index.html';
+  const directoryPage = /^(?:ar|en)\/(?:tools|categories|guides)\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:index\.html)?$/.test(relative);
+  if (navigation ? !(home || (directoryPage && !url.search)) : !publicAsset) return;
+  if (!navigation && url.search && !/^\?v=[a-z0-9.-]+$/i.test(url.search)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     // Account and shared-link parameters are never used as cache keys.
-    const key = navigation ? scope.href : url.href;
+    const key = navigation ? (home ? scope.href : url.href.replace(/index\.html$/, '')) : url.href;
     try {
       const response = await fetch(request);
-      if (response.ok && response.type === 'basic' && (!navigation || !url.search)) await cache.put(key, response.clone()).catch(() => {});
+      if (directoryPage && [404, 410].includes(response.status)) await cache.delete(key).catch(() => {});
+      if (response.ok && !response.redirected && response.type === 'basic' && (!navigation || !url.search)) await cache.put(key, response.clone()).catch(() => {});
       return response;
     } catch (error) {
       const cached = await cache.match(key);
