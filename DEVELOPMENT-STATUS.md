@@ -183,3 +183,10 @@ Reviewed all 118 entries, the 90 published candidates and the five previously he
 - Chromium scenarios in `.github/scripts/test-learning-browser.cjs` and `.github/scripts/test-workspace-browser.cjs` passed locally. The search fixture retained 42/50 expected results in the top five across Arabic, Gulf Arabic and English. All 11 Node tests and generated directory and link checks passed.
 - Earlier Workspace/Universe slice [#29](https://github.com/omaralqweti/ai-atlas/pull/29) passed its browser checks on the published site, including dependency constraints, private-note exclusion from share links and touch interaction in the map.
 - Next: validate additional publisher sources and authorized interface images, then extend real local inference. See the [36-axis register](INFINITY-STATUS.md).
+
+### Infinity catalog and media checkpoint
+
+- Expanded the snapshot from 156 to 202 tools by checking 46 publisher repositories for their documented scope and availability. Each tool has a bilingual description and indexed profiles with a review date and source link. Code licenses are listed where the publisher declares one. Hosted prices remain unconfirmed for these entries.
+- Kept all 14 approved previews and added official interface frames for LibreChat and chaiNNer. Bundled two small logos with documented provenance for LibreChat and Chatbox Community Edition. Project links hosted on GitHub use the project icon or the neutral fallback.
+- Verified 16 previews and two local icons with Sharp, 11 Node tests, 6,026 internal links and 436 generated pages. Browser checks load both new preview files, their zoom controls and attribution, and both EasyOCR profiles and canonicals at 390 px.
+- The [visual audit](VISUAL-AUDIT.md) explains which reviewed candidates could not be approved. The [36-axis register](INFINITY-STATUS.md) records the remaining 98 catalog entries and media coverage.

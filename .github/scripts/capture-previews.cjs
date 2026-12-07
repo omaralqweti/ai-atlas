@@ -210,6 +210,13 @@ async function main() {
     for (const [id, url] of Object.entries(manifest.logos)) {
       if (!known.has(id) || !isHttps(url)) throw new Error('Invalid official icon: ' + id);
     }
+    for (const [id, hash] of Object.entries(manifest.localLogos || {})) {
+      if (!/^[a-z0-9-]+$/.test(id) || !Object.hasOwn(manifest.logos, id)) throw new Error('No logo source: ' + id);
+      const buffer = await fs.readFile(path.join(ROOT, 'assets', 'logos', id + '.webp'));
+      const metadata = await sharp(buffer).metadata();
+      if (metadata.format !== 'webp' || metadata.width !== 128 || metadata.height !== 128 ||
+          createHash('sha256').update(buffer).digest('hex') !== hash) throw new Error('Invalid local logo: ' + id);
+    }
     for (const filename of await fs.readdir(OUTPUT)) {
       if (filename.endsWith('.webp') && !ids.has(filename.slice(0, -5))) throw new Error('Unlisted public image: ' + filename);
     }

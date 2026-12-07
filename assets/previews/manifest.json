@@ -3,6 +3,7 @@
   "tools": [
     "aider",
     "buzz",
+    "chainner",
     "chatgpt",
     "continue",
     "deepseek",
@@ -13,6 +14,7 @@
     "huggingchat",
     "invoke-ai",
     "languagetool",
+    "librechat",
     "perplexity",
     "tableau"
   ],
@@ -128,6 +130,22 @@
       "licenseUrl": "https://github.com/invoke-ai/InvokeAI/blob/f9c489687277bc6fda5cd8ecb246bb6290614b60/LICENSE",
       "date": "2026-12-06",
       "sha256": "bddaeec8b94ebcc77b6d554bc1f7367dfafa4665f5634a08803b6ae2a043960c"
+    },
+    "librechat": {
+      "source": "https://github.com/LibreChat-AI/docs/blob/a903091c510762754cb3d3f49c223145a05067a6/components/home/img/demo_dark.png",
+      "author": "LibreChat",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/LibreChat-AI/docs/blob/a903091c510762754cb3d3f49c223145a05067a6/LICENSE",
+      "date": "2026-12-07",
+      "sha256": "b364b5c485baf458024185751ff88d1c4f52ab16675754f830d77564837e11cf"
+    },
+    "chainner": {
+      "source": "https://github.com/chaiNNer-org/chaiNNer/blob/f223edb6abaef9ba0343e025270c92bca7a5ffdf/docs/assets/screenshot.png",
+      "author": "chaiNNer contributors",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/chaiNNer-org/chaiNNer/blob/f223edb6abaef9ba0343e025270c92bca7a5ffdf/LICENSE",
+      "date": "2026-12-07",
+      "sha256": "4cf8dacb984069364d81fc9000c98220725e1ff2ab340601d8a01f02c09bae50"
     }
   },
   "logos": {
@@ -156,6 +174,12 @@
     "invoke-ai": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/f9c489687277bc6fda5cd8ecb246bb6290614b60/docs/public/favicon.svg",
     "krita-ai-diffusion": "https://raw.githubusercontent.com/Acly/krita-ai-diffusion/82ea878239fcd6b84707dbb8d91e75f0291b44a2/docs/public/favicon.png",
     "jan": "https://raw.githubusercontent.com/janhq/jan/49a84bdeaebdfc0f36c00f252eb638f516a48432/docs/public/favicon.ico",
-    "libretranslate": "https://raw.githubusercontent.com/LibreTranslate/LibreTranslate/343d9533f5b61322dd72ef264c5727ed137861f0/libretranslate/static/icon.svg"
+    "libretranslate": "https://raw.githubusercontent.com/LibreTranslate/LibreTranslate/343d9533f5b61322dd72ef264c5727ed137861f0/libretranslate/static/icon.svg",
+    "librechat": "https://raw.githubusercontent.com/LibreChat-AI/docs/a903091c510762754cb3d3f49c223145a05067a6/public/librechat.png",
+    "chatbox-ce": "https://raw.githubusercontent.com/chatboxai/chatbox/main/doc/statics/icon.png"
+  },
+  "localLogos": {
+    "librechat": "a271e00f2745cbb79e39a5940eef5785f845e375a4973d176193ffc42ba82176",
+    "chatbox-ce": "ab9e6fb29c381029e1c3651428091cf6c94bb469d731e418cb0ae502d67a6a11"
   }
 }

@@ -149,3 +149,17 @@ The 95 IDs from the historical manifest at `7cc94b4` were recovered for review. 
 - HuggingChat uses the Web Search interface from Hugging Face's documentation dataset. The adapted WebP retains CC BY-NC-SA 4.0 and is intended for this free, noncommercial directory. This screenshot depicts an earlier version of the interface.
 
 The previews retain the full source frame and use proportional resizing, padding and WebP compression. The manifest and tool details link to the sources and licenses. The directory now has 11 real previews and 107 covers. The rows and names above record the earlier audit. The manifest is the current inventory. The remaining historical captures still lack sufficient evidence for reuse or do not show an appropriate interface.
+
+## Infinity directory expansion to 202 tools
+
+Preserved all 14 previously approved previews. Added two images with publisher attribution, pinned source and license links and approved hashes. Converted the full source frames to 1024×576 WebP using proportional resizing and padding where required.
+
+| Tool | Review decision |
+| --- | --- |
+| LibreChat | Official documentation's interface image and mark. MIT notice packaged with the asset. |
+| chaiNNer | Published workflow editor screenshot from the project's documentation. GPL-3.0 text and a link to the original image are supplied. |
+| Chatbox Community Edition | Official mark served locally. The candidate screenshot shows a desktop wallpaper with separate image rights. |
+| Upscayl and Label Studio | Reviewed candidates were a donation graphic and a diagram of template types, respectively. An authorized interface frame has yet to be selected. |
+| Textgen | The interface frame is hosted separately from the project, with no reuse terms confirmed for that image. |
+
+Sharp verified all 16 published previews and both new local logo files. The directory has 186 tools with labeled covers and 28 official logo sources. Source details are in the [visual manifest](assets/previews/manifest.json).

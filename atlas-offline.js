@@ -1,9 +1,9 @@
 'use strict';
 
-const cacheName = 'atlas-infinity-shell-v8';
+const cacheName = 'atlas-infinity-shell-v9-catalog';
 const scope = new URL(self.registration.scope);
 const shell = [
-  './', 'app.js?v=11.4', 'tools.json', 'assets/previews/manifest.json?v=visual-5',
+  './', 'app.js?v=11.4.1', 'tools.json', 'assets/previews/manifest.json?v=visual-6',
   'atlas-intelligence.js?v=11.2', 'atlas-discovery.js?v=7', 'atlas-covers.js?v=visual-1',
   'atlas-v6.js?v=11.3', 'atlas-motion.js?v=11.4', 'atlas-motion.css?v=5',
   'atlas-experience.js?v=11.3', 'workflow-builder.js?v=11.3',
