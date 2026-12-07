@@ -22,9 +22,9 @@ Status reflects evidence available in this repository and verified browser runs.
 | 07 Mission Control | Partial. Mission creates connected tasks; three-state Kanban and timeline verify dependencies | Schedule planning and progress reports |
 | 08 Workspace | Partial. Searched/grouped local projects; private notes, linked tasks, progress, import/export and board | IndexedDB migration and isolated sync |
 | 09 Universe 3D | Partial. Mouse/touch pan/rotation, category filter, related node overlay and accessible tool list | Automatic tour and publisher-documented integrations |
-| 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 38 entries | Verified integrations, hardware and privacy |
-| 11 Directory expansion | Partial. 156 tools after 38 additions citing official project repositories, with Arabic and English profiles | Verify the remaining 144 entries and expand documented pricing where available |
-| 12 Previews | Partial. Manifest and Sharp audit cover 14 interface images and 26 reviewed publisher icons | Additional authorized captures for the 142 entries with labelled covers |
+| 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 84 entries | Verified integrations, hardware and privacy |
+| 11 Directory expansion | Partial. 202 tools, including 84 additions with official project evidence and Arabic and English profiles | Verify the remaining 98 entries and expand documented pricing where available |
+| 12 Previews | Partial. Manifest and Sharp audit cover 16 interface images and 28 reviewed publisher icons. Two icons are served from Atlas | Additional authorized captures for the 186 entries with labelled covers |
 | 13 Academy | Partial. 12 bilingual practice tracks with device-local checklists, quizzes and handoff to Workflow Builder tested in Chromium | More advanced exercises, resources and cross-device progress |
 | 14 Prompts | Partial. 102 bilingual templates, editable fields, local diagnostics, version comparison and text export tested in Chromium | Reusable project-linked collections and expanded categories |
 | 15 Compare | Partial. Existing comparison route tested in previous releases | Advanced criteria and evidence |
@@ -41,7 +41,7 @@ Status reflects evidence available in this repository and verified browser runs.
 | 26 Localization | Partial. Current bilingual interface and language URLs | Unified translation dictionary |
 | 27 Security | Partial. Local import validation, scoped cache and existing RLS review | Staging auth and isolation, dependency review |
 | 28 Performance | Partial. Lazy module and explicit model download | New Lighthouse and memory measurements |
-| 29 SEO | Partial. Established canonicals retained; 76 profiles added with source and verification date | Indexing and content audit |
+| 29 SEO | Partial. Established canonicals retained; 168 profiles added with source and verification date | Indexing and content audit |
 | 30 Innovation | Pending | Competitor analysis and 20 evaluated ideas |
 | 31 Testing | Partial. CI Node tests and reusable browser fixtures for Academy, prompts, workflow, map and search | More browser engines and production account fixtures |
 | 32 Accessibility | Partial. Labeled inputs, accessible map list, skip link, keyboard-accessible disclosure menus and tested motion preferences | WCAG audit |

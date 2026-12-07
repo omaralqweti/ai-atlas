@@ -1822,5 +1822,783 @@
       "checked": "2026-12-06",
       "code_license": "Apache-2.0"
     }
+  },
+  {
+    "id": "librechat",
+    "name": "LibreChat",
+    "url": "https://github.com/LibreChat-AI/LibreChat",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Self-hosted model chat",
+    "focus_ar": "محادثة مع نماذج باستضافة ذاتية",
+    "description_ar": "استضف واجهة محادثة في المتصفح وربطها بمزود نموذج محلي أو سحابي تختاره.",
+    "description_en": "Self-host a browser chat interface that connects to configured local or hosted model providers.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/LibreChat-AI/LibreChat",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "chatbox-ce",
+    "name": "Chatbox Community Edition",
+    "url": "https://github.com/chatboxai/chatbox",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Desktop model client",
+    "focus_ar": "عميل سطح مكتب للنماذج",
+    "description_ar": "استخدم النسخة المجتمعية من عميل المحادثة على سطح المكتب مع مزود نموذج تضبطه بنفسك.",
+    "description_en": "Use the community chat client on desktop with a supported model provider that you configure.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/chatboxai/chatbox",
+      "checked": "2026-12-07",
+      "code_license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "nextchat",
+    "name": "NextChat",
+    "url": "https://github.com/ChatGPTNextWeb/NextChat",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Cross-platform model chat",
+    "focus_ar": "محادثة متعددة المنصات",
+    "description_ar": "استخدم واجهة محادثة متعددة النماذج بخيارات للويب والتطبيقات الأصلية. تحقق من شروط الوصول وتكاليف المزود.",
+    "description_en": "Use a multi-model conversation interface with web and native app options. Check access and provider charges separately.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ChatGPTNextWeb/NextChat",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "textgen",
+    "name": "Textgen",
+    "url": "https://github.com/oobabooga/textgen",
+    "category": "Chat",
+    "category_ar": "المحادثة",
+    "focus": "Local text generation interface",
+    "focus_ar": "واجهة توليد النص محليًا",
+    "description_ar": "شغّل النماذج المحلية المدعومة في تطبيق سطح المكتب وجرّب توليد النص عبر واجهة المحادثة.",
+    "description_en": "Run supported local models in a desktop app and try text generation using its chat interface.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/oobabooga/textgen",
+      "checked": "2026-12-07",
+      "code_license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "llamafile",
+    "name": "llamafile",
+    "url": "https://github.com/mozilla-ai/llamafile",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Single-file model runtime",
+    "focus_ar": "تشغيل النموذج بملف واحد",
+    "description_ar": "جمّع نموذجًا لغويًا مدعومًا وشغّله بملف تنفيذي واحد. راجع ترخيص النموذج ومتطلبات الجهاز.",
+    "description_en": "Package and run a supported language model as a single executable. Check the model's separate terms and hardware requirements.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/mozilla-ai/llamafile",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "exo",
+    "name": "EXO",
+    "url": "https://github.com/exo-explore/exo",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Distributed local inference",
+    "focus_ar": "استدلال محلي موزع",
+    "description_ar": "شغّل نماذج مدعومة على أجهزة متوافقة باستخدام أدوات EXO للاستدلال المحلي.",
+    "description_en": "Run supported AI models across compatible hardware using EXO's local inference tools.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/exo-explore/exo",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "ramalama",
+    "name": "RamaLama",
+    "url": "https://github.com/containers/ramalama",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Containerized model serving",
+    "focus_ar": "خدمة نماذج عبر الحاويات",
+    "description_ar": "استخدم أوامر مخصصة للحاويات لتشغيل نموذج ذكاء اصطناعي أو إتاحته محليًا. تختلف المتطلبات بحسب النموذج.",
+    "description_en": "Use container-oriented commands to run or serve an AI model locally. Model requirements vary.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/containers/ramalama",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "llama-swap",
+    "name": "llama-swap",
+    "url": "https://github.com/mostlygeek/llama-swap",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Switching local model servers",
+    "focus_ar": "التبديل بين خوادم النماذج المحلية",
+    "description_ar": "وجّه الطلبات إلى خوادم الاستدلال المحلية المضبوطة وبدّل النموذج النشط عند الحاجة.",
+    "description_en": "Route requests to configured local inference servers and switch the active model when needed.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/mostlygeek/llama-swap",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "url": "https://github.com/anomalyco/opencode",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Coding with configurable models",
+    "focus_ar": "مساعدة برمجية بنموذج قابل للضبط",
+    "description_ar": "استخدم مساعدًا برمجيًا مفتوح المصدر مع مزود نموذج مدعوم وراجع التغييرات المقترحة في مشروعك.",
+    "description_en": "Use an open-source coding assistant with a supported model provider and review its proposed changes in your project.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/anomalyco/opencode",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "tabby",
+    "name": "Tabby",
+    "url": "https://github.com/TabbyML/tabby",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Self-hosted coding assistance",
+    "focus_ar": "مساعدة برمجية باستضافة ذاتية",
+    "description_ar": "انشر مساعدًا برمجيًا على بنيتك الخاصة واربطه بمحرر مدعوم.",
+    "description_en": "Deploy a self-hosted coding assistant and connect it to a supported editor.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/TabbyML/tabby",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "rapidocr",
+    "name": "RapidOCR",
+    "url": "https://github.com/RapidAI/RapidOCR",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "OCR across inference runtimes",
+    "focus_ar": "التعرف البصري بمحركات متعددة",
+    "description_ar": "استخرج النص من الصور بحزم تعرف بصري تدعم لغات ومحركات استدلال متعددة.",
+    "description_en": "Extract text from images using OCR packages designed for multiple languages and inference backends.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/RapidAI/RapidOCR",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "easyocr",
+    "name": "EasyOCR",
+    "url": "https://github.com/JaidedAI/EasyOCR",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Arabic and multilingual OCR",
+    "focus_ar": "تعرف بصري عربي ومتعدد اللغات",
+    "description_ar": "اقرأ النص المطبوع في الصور بحزمة Python للتعرف البصري تذكر العربية ضمن اللغات المدعومة.",
+    "description_en": "Read printed text in images using a Python OCR package that documents Arabic among its supported scripts.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/JaidedAI/EasyOCR",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "doctr",
+    "name": "docTR",
+    "url": "https://github.com/mindee/doctr",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Deep learning document text recognition",
+    "focus_ar": "استخراج نص المستند بالتعلم العميق",
+    "description_ar": "حدد النص في المستند الممسوح واستخرجه باستخدام مكتبة تعرف بصري قائمة على التعلم العميق.",
+    "description_en": "Detect and recognize text in scanned documents using a deep-learning OCR library.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/mindee/doctr",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "surya",
+    "name": "Surya",
+    "url": "https://github.com/datalab-to/surya",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document layout and tables",
+    "focus_ar": "هيكلة الصفحات والجداول",
+    "description_ar": "استخرج تخطيط الصفحات وترتيب قراءة النص والجداول بحزمة لمعالجة المستندات متعددة اللغات.",
+    "description_en": "Identify document layout, text reading order and tables with a package for multilingual OCR workflows.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/datalab-to/surya",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "ocrmypdf",
+    "name": "OCRmyPDF",
+    "url": "https://github.com/ocrmypdf/OCRmyPDF",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Searchable scanned PDFs",
+    "focus_ar": "ملفات PDF ممسوحة قابلة للبحث",
+    "description_ar": "أضف طبقة نص قابلة للبحث إلى ملف PDF ممسوح مع الاحتفاظ بصور صفحاته.",
+    "description_en": "Add a searchable OCR text layer to a scanned PDF while retaining its rendered pages.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ocrmypdf/OCRmyPDF",
+      "checked": "2026-12-07",
+      "code_license": "MPL-2.0"
+    }
+  },
+  {
+    "id": "tesseract-js",
+    "name": "Tesseract.js",
+    "url": "https://github.com/naptha/tesseract.js",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Browser OCR integration",
+    "focus_ar": "دمج التعرف البصري في المتصفح",
+    "description_ar": "ادمج محرك Tesseract للتعرف البصري في تطبيق JavaScript. تجد المحرك الأصلي في صفحته المستقلة في أطلس.",
+    "description_en": "Integrate the Tesseract OCR engine into a JavaScript application. Use the separate Atlas Tesseract profile for the original engine.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/naptha/tesseract.js",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "unstructured",
+    "name": "Unstructured",
+    "url": "https://github.com/Unstructured-IO/unstructured",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document ingestion for language models",
+    "focus_ar": "تجهيز المستندات للنماذج اللغوية",
+    "description_ar": "قسّم مدخلات المستندات إلى وحدات منظمة للاستخدام في سير عمل الاسترجاع والنماذج اللغوية.",
+    "description_en": "Partition document input into structured units suitable for retrieval and language-model workflows.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/Unstructured-IO/unstructured",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "markitdown",
+    "name": "MarkItDown",
+    "url": "https://github.com/microsoft/markitdown",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Document-to-Markdown preparation",
+    "focus_ar": "تهيئة المستندات بصيغة Markdown",
+    "description_ar": "حوّل ملفات المكاتب وغيرها من الصيغ المدعومة إلى Markdown لمعالجة النصوص.",
+    "description_en": "Convert supported office and other document formats to Markdown for text processing.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/microsoft/markitdown",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "qdrant",
+    "name": "Qdrant",
+    "url": "https://github.com/qdrant/qdrant",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Vector search engine",
+    "focus_ar": "محرك بحث متجهي",
+    "description_ar": "خزّن متجهات التضمين واعثر على السجلات المتشابهة بمحرك بحث متجهي مخصص.",
+    "description_en": "Store embedding vectors and find similar records using a dedicated vector search engine.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/qdrant/qdrant",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "chroma",
+    "name": "Chroma",
+    "url": "https://github.com/chroma-core/chroma",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Search infrastructure for AI",
+    "focus_ar": "بنية بحث لتطبيقات الذكاء الاصطناعي",
+    "description_ar": "استخدم خدمة استرجاع لفهرسة بيانات تطبيق ذكاء اصطناعي واستعلام السجلات ذات الصلة.",
+    "description_en": "Use a retrieval backend to index data for an AI application and query relevant records.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/chroma-core/chroma",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "weaviate",
+    "name": "Weaviate",
+    "url": "https://github.com/weaviate/weaviate",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Object and vector search",
+    "focus_ar": "بحث بالكيانات والمتجهات",
+    "description_ar": "خزّن كيانات التطبيق وتضميناتها في قاعدة متجهية تتيح الترشيح والبحث المتجهي.",
+    "description_en": "Store application objects and embeddings in a vector database with filtering and vector search.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/weaviate/weaviate",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "lancedb",
+    "name": "LanceDB",
+    "url": "https://github.com/lancedb/lancedb",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Embedded multimodal retrieval",
+    "focus_ar": "استرجاع مضمّن للبيانات متعددة الوسائط",
+    "description_ar": "أضف مكتبة استرجاع مضمّنة لمشروع يفهرس البيانات لمسارات ذكاء اصطناعي متعددة الوسائط.",
+    "description_en": "Add an embedded retrieval library to a project that indexes data for multimodal AI workflows.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/lancedb/lancedb",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "pgvector",
+    "name": "pgvector",
+    "url": "https://github.com/pgvector/pgvector",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Vector similarity inside PostgreSQL",
+    "focus_ar": "تشابه المتجهات داخل PostgreSQL",
+    "description_ar": "خزّن التضمينات واستعلم عنها داخل PostgreSQL باستخدام معاملات تشابه المتجهات.",
+    "description_en": "Store and query embeddings in PostgreSQL with vector similarity operators.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pgvector/pgvector",
+      "checked": "2026-12-07"
+    }
+  },
+  {
+    "id": "milvus",
+    "name": "Milvus",
+    "url": "https://github.com/milvus-io/milvus",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Scalable nearest-neighbor search",
+    "focus_ar": "بحث قابل للتوسع عن أقرب المتجهات",
+    "description_ar": "أدر مجموعات المتجهات ونفّذ البحث التقريبي عن أقرب الجيران في خدمة قابلة للتوسع.",
+    "description_en": "Manage vector collections and run approximate nearest-neighbor searches in a scalable service.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/milvus-io/milvus",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "faiss",
+    "name": "Faiss",
+    "url": "https://github.com/facebookresearch/faiss",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Dense-vector indexing",
+    "focus_ar": "فهرسة المتجهات الكثيفة",
+    "description_ar": "ابنِ فهرسًا للعثور على متجهات كثيفة متشابهة أو تجميعها داخل تطبيق.",
+    "description_en": "Build an index for finding similar dense vectors or clustering them in an application.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/facebookresearch/faiss",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "transformers-python",
+    "name": "Hugging Face Transformers",
+    "url": "https://github.com/huggingface/transformers",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Python model integration",
+    "focus_ar": "دمج النماذج في Python",
+    "description_ar": "حمّل عائلات نماذج للنص والرؤية والصوت وهيئها في Python. توجد حزمة Transformers.js في مدخل مستقل.",
+    "description_en": "Load and adapt model families for text, vision and audio in Python. Transformers.js is a separate Atlas entry for JavaScript.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/huggingface/transformers",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "diffusers",
+    "name": "Diffusers",
+    "url": "https://github.com/huggingface/diffusers",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Diffusion model pipelines",
+    "focus_ar": "مسارات نماذج الانتشار",
+    "description_ar": "كوّن مسارات تشغيل نماذج الانتشار في Python لمهام مثل توليد الصور. تعتمد الإمكانات وشروط الاستخدام على النموذج.",
+    "description_en": "Compose Python diffusion pipelines for tasks such as image generation. The checkpoint determines output capability and usage terms.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/huggingface/diffusers",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "accelerate",
+    "name": "Accelerate",
+    "url": "https://github.com/huggingface/accelerate",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Running distributed PyTorch jobs",
+    "focus_ar": "تشغيل مهام PyTorch الموزعة",
+    "description_ar": "اضبط تشغيل تدريب PyTorch على العتاد المدعوم وفي بيئات حوسبة موزعة.",
+    "description_en": "Configure PyTorch training runs for supported hardware and distributed environments.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/huggingface/accelerate",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "trl",
+    "name": "TRL",
+    "url": "https://github.com/huggingface/trl",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Language-model post-training",
+    "focus_ar": "التدريب اللاحق للنماذج اللغوية",
+    "description_ar": "استخدم مكونات التدريب اللاحق لنماذج Transformers اللغوية، بما فيها مسارات التعلم المعزز.",
+    "description_en": "Use post-training packages for transformer language models, including reinforcement learning workflows.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/huggingface/trl",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "unsloth",
+    "name": "Unsloth",
+    "url": "https://github.com/unslothai/unsloth",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Local model training and inference",
+    "focus_ar": "تدريب النماذج وتشغيلها محليًا",
+    "description_ar": "درّب عائلات النماذج المدعومة أو شغّلها بأدوات Unsloth المحلية. اختر الأوزان وراجع متطلبات الجهاز لكل نموذج.",
+    "description_en": "Train or run supported model families using Unsloth's local tooling. Select weights and check device requirements for each model.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/unslothai/unsloth",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "crewai",
+    "name": "CrewAI",
+    "url": "https://github.com/crewAIInc/crewAI",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Orchestration of role-based assistants",
+    "focus_ar": "تنسيق المساعدات ذات الأدوار",
+    "description_ar": "نسّق مساعدات ذات أدوار ومهام محددة داخل تطبيق Python مضبوط.",
+    "description_en": "Coordinate assistants with assigned roles and tasks in a configured Python application.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/crewAIInc/crewAI",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "pydantic-ai",
+    "name": "Pydantic AI",
+    "url": "https://github.com/pydantic/pydantic-ai",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Typed Python model applications",
+    "focus_ar": "تطبيقات نماذج بأنواع بيانات محددة",
+    "description_ar": "ابنِ تكاملات نماذج Python بمدخلات ومخرجات محددة الأنواع مع المزودين المدعومين.",
+    "description_en": "Build Python model integrations with typed inputs and outputs across supported providers.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pydantic/pydantic-ai",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "smolagents",
+    "name": "smolagents",
+    "url": "https://github.com/huggingface/smolagents",
+    "category": "Code",
+    "category_ar": "البرمجة",
+    "focus": "Lightweight Python assistant framework",
+    "focus_ar": "إطار Python خفيف للمساعدات",
+    "description_ar": "أنشئ مساعدات تستخدم النماذج بمكتبة Python صغيرة ومجموعة أدوات تضبطها بوضوح.",
+    "description_en": "Implement model-driven assistants using a small Python library and an explicitly configured tool set.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/huggingface/smolagents",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "pyannote-audio",
+    "name": "pyannote.audio",
+    "url": "https://github.com/pyannote/pyannote-audio",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speaker diarization",
+    "focus_ar": "تمييز المتحدثين في التسجيلات",
+    "description_ar": "ابنِ مسارًا يحدد تبدّل المتحدثين وتداخل الكلام. قد تخضع النماذج لشروط وصول مستقلة.",
+    "description_en": "Build a speaker diarization pipeline that identifies speaker changes and overlapping speech. Model access can have separate terms.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/pyannote/pyannote-audio",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "speechbrain",
+    "name": "SpeechBrain",
+    "url": "https://github.com/speechbrain/speechbrain",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech-model research and training",
+    "focus_ar": "تجارب وتدريب نماذج الكلام",
+    "description_ar": "استخدم حزمة قائمة على PyTorch لتطوير نماذج معالجة الكلام وتقييمها.",
+    "description_en": "Use a PyTorch toolkit for developing and evaluating speech processing models.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/speechbrain/speechbrain",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "faster-whisper",
+    "name": "faster-whisper",
+    "url": "https://github.com/SYSTRAN/faster-whisper",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "CTranslate2 speech transcription",
+    "focus_ar": "تفريغ الكلام باستخدام CTranslate2",
+    "description_ar": "نفّذ تفريغ Whisper للتسجيلات باستخدام محرك الاستدلال CTranslate2 في Python.",
+    "description_en": "Run Whisper transcription with the CTranslate2 inference backend in Python.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/SYSTRAN/faster-whisper",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "whisperx",
+    "name": "WhisperX",
+    "url": "https://github.com/m-bain/whisperX",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Word-aligned transcripts",
+    "focus_ar": "تفريغ بتوقيت على مستوى الكلمات",
+    "description_ar": "طابق الكلمات المفرغة مع توقيتها، مع خيار تمييز المتحدثين باستخدام نموذج تضبطه.",
+    "description_en": "Align transcript words with timestamps and optionally distinguish speakers using a configured diarization model.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/m-bain/whisperX",
+      "checked": "2026-12-07",
+      "code_license": "BSD-2-Clause"
+    }
+  },
+  {
+    "id": "audio-separator",
+    "name": "Audio Separator",
+    "url": "https://github.com/nomadkaraoke/python-audio-separator",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Audio stem separation",
+    "focus_ar": "فصل مكونات الصوت",
+    "description_ar": "افصل عناصر مثل الغناء والمصاحبة الموسيقية في تسجيل مصرح باستخدامه بواسطة النماذج المدعومة.",
+    "description_en": "Use supported source-separation models to isolate elements such as vocals and accompaniment in authorized audio.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/nomadkaraoke/python-audio-separator",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "silero-vad",
+    "name": "Silero VAD",
+    "url": "https://github.com/snakers4/silero-vad",
+    "category": "Audio",
+    "category_ar": "الصوت",
+    "focus": "Speech activity detection",
+    "focus_ar": "اكتشاف مواضع الكلام",
+    "description_ar": "حدّد مقاطع الكلام قبل التفريغ أو المعالجة الصوتية الأخرى.",
+    "description_en": "Find segments that contain speech before transcription or other audio processing.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/snakers4/silero-vad",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "upscayl",
+    "name": "Upscayl",
+    "url": "https://github.com/upscayl/upscayl",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Desktop AI image upscaling",
+    "focus_ar": "تكبير الصور على سطح المكتب",
+    "description_ar": "كبّر صورة من واجهة رسومية على Linux أو Windows أو macOS. راجع متطلبات الجهاز قبل التثبيت.",
+    "description_en": "Upscale an image with a desktop graphical interface for Linux, Windows or macOS. Check the system requirements before installing.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/upscayl/upscayl",
+      "checked": "2026-12-07",
+      "code_license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "real-esrgan",
+    "name": "Real-ESRGAN",
+    "url": "https://github.com/xinntao/Real-ESRGAN",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Image restoration and upscaling models",
+    "focus_ar": "نماذج ترميم الصور وتكبيرها",
+    "description_ar": "استخدم كود النموذج وأوزانه لتجارب ترميم الصور، بما فيها المشاريع التي تعمل دون واجهة رسومية.",
+    "description_en": "Use model code and checkpoints for image restoration experiments, including projects without a desktop GUI.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/xinntao/Real-ESRGAN",
+      "checked": "2026-12-07",
+      "code_license": "BSD-3-Clause"
+    }
+  },
+  {
+    "id": "chainner",
+    "name": "chaiNNer",
+    "url": "https://github.com/chaiNNer-org/chaiNNer",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Node-based image processing",
+    "focus_ar": "معالجة الصور بمحرر عقد",
+    "description_ar": "ابنِ سلسلة معالجة صور قابلة لإعادة الاستخدام بربط العمليات، بما فيها نماذج التكبير المدعومة.",
+    "description_en": "Build a reusable image-processing chain by connecting operations including supported AI upscaling models.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/chaiNNer-org/chaiNNer",
+      "checked": "2026-12-07",
+      "code_license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "sam2",
+    "name": "Segment Anything Model 2",
+    "url": "https://github.com/facebookresearch/sam2",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Image and video segmentation",
+    "focus_ar": "تقسيم عناصر الصور والفيديو",
+    "description_ar": "استخدم تنفيذ Meta ودفاتر الأمثلة لإنتاج أقنعة تقسيم للصور أو الفيديو.",
+    "description_en": "Use Meta's model implementation and notebooks to generate segmentation masks for images or video.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/facebookresearch/sam2",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "ultralytics",
+    "name": "Ultralytics YOLO",
+    "url": "https://github.com/ultralytics/ultralytics",
+    "category": "Images",
+    "category_ar": "الصور",
+    "focus": "Object detection and tracking",
+    "focus_ar": "كشف الكائنات وتتبعها",
+    "description_ar": "درّب نماذج YOLO المدعومة أو شغّلها لمهام مثل اكتشاف الكائنات وتقسيم الصور. راجع ترخيص النموذج وشروط التوزيع.",
+    "description_en": "Train or run supported YOLO models for vision tasks such as object detection and segmentation. Verify model and distribution terms.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/ultralytics/ultralytics",
+      "checked": "2026-12-07",
+      "code_license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "cvat",
+    "name": "CVAT",
+    "url": "https://github.com/cvat-ai/cvat",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Computer vision annotation",
+    "focus_ar": "وسم بيانات الرؤية الحاسوبية",
+    "description_ar": "وسم مجموعات البيانات المرئية وراجع النتائج، مع مساعدة آلية حين يدعمها إعداد الوسم.",
+    "description_en": "Annotate visual datasets and review results, with AI assistance on supported annotation setups.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/cvat-ai/cvat",
+      "checked": "2026-12-07",
+      "code_license": "MIT"
+    }
+  },
+  {
+    "id": "label-studio",
+    "name": "Label Studio",
+    "url": "https://github.com/HumanSignal/label-studio",
+    "category": "Data",
+    "category_ar": "البيانات",
+    "focus": "Multi-format data labeling",
+    "focus_ar": "وسم بيانات متعددة الصيغ",
+    "description_ar": "أنشئ مهام وسم لأنواع مختلفة من البيانات وصدّر الأمثلة الموسومة بالصيغ المدعومة.",
+    "description_en": "Create annotation tasks for different data types and export labeled examples in supported formats.",
+    "pricing": "unknown",
+    "verification": {
+      "source": "https://github.com/HumanSignal/label-studio",
+      "checked": "2026-12-07",
+      "code_license": "Apache-2.0"
+    }
   }
 ]

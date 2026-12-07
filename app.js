@@ -21,14 +21,16 @@ let snapshotIds = new Set();
 let previewIds = new Set();
 let previewCredits = {};
 let officialIcons = {};
+let localIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-5', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-6', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
     previewCredits = manifest.credits || {};
     officialIcons = manifest.logos || {};
+    localIcons = manifest.localLogos || {};
     previewIds = new Set(manifest.tools.filter(id => typeof id === 'string' && Object.hasOwn(previewCredits, id)));
   } catch { /* Covers and neutral marks remain available offline. */ }
 }
@@ -79,11 +81,14 @@ function brandImage(tool) {
   badge.translate = false;
   badge.setAttribute('aria-hidden', 'true');
   const known = Object.hasOwn(officialIcons, tool.id) && visualHttps(officialIcons[tool.id]);
+  const local = Object.hasOwn(localIcons, tool.id) &&
+    new URL('assets/logos/' + encodeURIComponent(tool.id) + '.webp', document.baseURI).href;
   const site = visualHttps(tool.url);
   const url = site ? new URL(site) : null;
-  // Keep the pre-audit favicon lookup for products without a reviewed icon.
-  const directoryIcon = url && 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(url.hostname);
-  const candidates = [...new Set([known, directoryIcon, url?.origin && url.origin + '/favicon.ico'].filter(Boolean))];
+  // A repository host's favicon identifies the host rather than the listed project.
+  const publisher = url?.hostname !== 'github.com' ? url : null;
+  const directoryIcon = publisher && 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(publisher.hostname);
+  const candidates = [...new Set([local, known, directoryIcon, publisher?.origin && publisher.origin + '/favicon.ico'].filter(Boolean))];
   if (!candidates.length) return badge;
   const image = el('img');
   image.alt = '';
