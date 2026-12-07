@@ -318,5 +318,6 @@ const atlasExperience = (() => {
     return section;
   }
 
+  document.addEventListener('atlas-workspace-change', () => { if (personalizationOn()) home(); });
   return { home, remember, plan, renderPlan, trial, editableSteps };
 })();

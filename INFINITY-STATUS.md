@@ -18,9 +18,9 @@ Status reflects evidence available in this repository and verified browser runs.
 | 03 AI Core | Partial. One lexical/hybrid path and documented constraints across Search, Advisor and Agent. Browser diagnostic uses the existing 50-query corpus | Expand tricky-query coverage, evaluate WebGPU and benchmark memory |
 | 04 Local AI Lab | Partial. Browser inference with downloaded weights for E5, FLAN-T5, ResNet-18 and Whisper Tiny English. Added image classification and English speech transcription, verified alongside the five existing text tasks | OCR, more languages, keyword extraction, evaluation across devices |
 | 05 Agent | Partial. V7 commands and confirmed favorites, V7 browser smoke | Optional history and import/export |
-| 06 Workflows | Partial. JSON drafts, real mouse reorder, prerequisites and private inputs/outputs validated | Conditional/optional nodes, full diagram and touch reorder verification |
+| 06 Workflows | Partial. JSON drafts, browser mouse reorder, prerequisites and private inputs/outputs validated. Interactive dependency map opens the selected step | Conditional/optional nodes and touch reorder verification |
 | 07 Mission Control | Partial. Mission creates connected tasks; three-state Kanban and timeline verify dependencies | Schedule planning and progress reports |
-| 08 Workspace | Partial. Searched/grouped local projects; private notes, linked tasks, progress, import/export and board | IndexedDB migration and isolated sync |
+| 08 Workspace | Partial. Workflow projects migrate to IndexedDB and keep working offline. Tested saved drafts, stale-tab conflict, dependency map and private share boundary | Studio storage convergence and isolated account sync |
 | 09 Universe 3D | Partial. Mouse/touch pan/rotation, category filter, related node overlay and accessible tool list | Automatic tour and publisher-documented integrations |
 | 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 84 entries | Verified integrations, hardware and privacy |
 | 11 Directory expansion | Partial. 202 tools, including 84 additions with official project evidence and Arabic and English profiles | Verify the remaining 98 entries and expand documented pricing where available |
@@ -37,7 +37,7 @@ Status reflects evidence available in this repository and verified browser runs.
 | 22 UI/UX | Partial. Grouped Explore and motion menus, clearer hero links and updated bilingual navigation | Full usability review |
 | 23 Cinematic | Partial. V5 Canvas stars retained. Four motion presets and system preference override tested | Longer frame pacing measurements on devices |
 | 24 Mobile | Partial. Chromium tests at 320 and 390 px cover RTL navigation, project menus and map | Physical devices and broader coverage |
-| 25 PWA | Partial. PR #22 offline reload tested | Deeper offline support and update fixtures |
+| 25 PWA | Partial. Homepage offline reload and IndexedDB workflow edit in Chromium | Offline navigation and cross-browser update fixtures |
 | 26 Localization | Partial. Current bilingual interface and language URLs | Unified translation dictionary |
 | 27 Security | Partial. Local import validation, scoped cache and existing RLS review | Staging auth and isolation, dependency review |
 | 28 Performance | Partial. Lazy module and explicit model download | New Lighthouse and memory measurements |
@@ -46,6 +46,6 @@ Status reflects evidence available in this repository and verified browser runs.
 | 31 Testing | Partial. CI Node tests and reusable browser fixtures for Academy, prompts, workflow, map and search | More browser engines and production account fixtures |
 | 32 Accessibility | Partial. Labeled inputs, accessible map list, skip link, keyboard-accessible disclosure menus and tested motion preferences | WCAG audit |
 | 33 Documentation | Partial. Existing README, status and visual inventory, this matrix | Full architecture and operations runbook |
-| 34 Execution | Partial. PRs #22, #23 and #25–#29 published in verified slices | Continue with catalog sources, verified media and inference |
+| 34 Execution | Partial. PRs #22, #23 and #25–#32 published in verified slices | Continue the remaining checkpoints below |
 | 35 Zero cost | Maintained for implemented slices | Verify future model and provider limits |
 | 36 Delivery | Partial. V10 delivered incrementally | Close remaining axes with evidence |

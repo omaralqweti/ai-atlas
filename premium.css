@@ -1029,3 +1029,9 @@ body.light #grid .logo { color: #54697b; }
 .atlas-prompt-editors textarea { width: 100%; margin-block: .5rem; min-height: 8rem; resize: vertical; }
 .atlas-prompt-library section { padding: .85rem; }
 .atlas-prompt-library [hidden] { display: none; }
+.workflow-dependencies, .workflow-dependencies ol {
+  list-style: none; padding-inline-start: .8rem; margin-block: .4rem;
+}
+.workflow-dependencies ol { border-inline-start: 2px solid var(--accent); margin-inline-start: .55rem; }
+.workflow-dependencies li { margin-block: .35rem; overflow-wrap: anywhere; }
+.workflow-dependencies button { text-align: start; max-width: 100%; }
