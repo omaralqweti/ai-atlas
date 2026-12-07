@@ -373,13 +373,15 @@ export function agent() {
 }
 
 export async function localLab() {
-  const { models, labTasks, modelCache, sentenceList, localAudioSamples } = await import('./atlas-models.js?v=11.5');
+  const { models, labTasks, modelCache, topicLabels, sentenceList, localAudioSamples } = await import('./atlas-models.js?v=11.7');
   const form = el('form');
   form.className = 'v6-fields';
   const operation = field(form, el('select'), t('المهمة', 'Task'));
   for (const [key, [, arabic, english]] of Object.entries(labTasks)) operation.add(new Option(t(arabic, english), key));
   const a = field(form, el('textarea'), t('النص الأول', 'First text'));
   const b = field(form, el('textarea'), t('النص الثاني', 'Second text'));
+  const topics = field(form, el('textarea'), t('الفئات المرشّحة', 'Candidate topics'));
+  topics.maxLength = 500;
   const file = field(form, el('input'), t('ملف محلي', 'Local file'));
   file.type = 'file';
   a.maxLength = b.maxLength = 1000;
@@ -485,6 +487,9 @@ export async function localLab() {
     a.required = !kind;
     a.parentElement.hidden = !!kind;
     a.parentElement.style.display = kind ? 'none' : '';
+    topics.required = operation.value === 'topic';
+    topics.parentElement.hidden = !topics.required;
+    topics.parentElement.style.display = topics.required ? '' : 'none';
     b.required = similarity;
     b.parentElement.hidden = !similarity;
     b.parentElement.style.display = similarity ? '' : 'none';
@@ -499,6 +504,7 @@ export async function localLab() {
       `Model weights: ${(model.bytes / 1e6).toFixed(1)} MB plus configuration and WASM. Running approves download. Input stays in your browser.`);
     if (kind === 'image') help.textContent += t(' اختر JPEG أو PNG أو WebP حتى 10 ميغابايت. الأسماء من ImageNet بالإنجليزية.', ' Choose a JPEG, PNG or WebP up to 10 MB. Labels are in English from ImageNet.');
     if (kind === 'audio') help.textContent += t(' اختر تسجيلًا إنجليزيًا حتى 30 ثانية و10 ميغابايت. راجع دقة التفريغ.', ' Choose English audio up to 30 seconds and 10 MB. Review the transcript for errors.');
+    if (topics.required) help.textContent += t(' أدخل من فئتين إلى ثماني فئات تفصل بينها فواصل أو أسطر. يعرض النموذج أقرب فئة في المعنى.', ' Enter two to eight topics separated by commas or lines. The model returns the closest semantic match.');
     if (operation.value === 'summary') help.textContent += t(' أدخل جملتين على الأقل. يختار النموذج جملًا أصلية من النص.', ' Provide at least two sentences. The model selects original sentences.');
     if (operation.value === 'generation') help.textContent += t(' جرّب تعليمات إنجليزية قصيرة وراجع الناتج.', ' Try a short English instruction and review the output.');
     result.textContent = status.textContent = device.textContent = '';
@@ -517,7 +523,12 @@ export async function localLab() {
     const task = operation.value;
     const kind = labTasks[task][3];
     const chosen = file.files[0];
-    const texts = [a.value.trim(), b.value.trim()];
+    const texts = [a.value.trim(), task === 'topic' ? topics.value : b.value.trim()];
+    if (task === 'topic' && !topicLabels(texts[1]).length) {
+      status.textContent = t('أدخل من فئتين إلى ثماني فئات مختلفة، حتى 60 حرفًا لكل فئة.', 'Enter two to eight distinct topics, up to 60 characters each.');
+      topics.focus();
+      return;
+    }
     if (!kind && (!texts[0] || (task === 'similarity' && !texts[1]))) return;
     if (kind && (!chosen?.size || chosen.size > 10_000_000)) {
       status.textContent = t('اختر ملفًا صالحًا حتى 10 ميغابايت.', 'Choose a valid file up to 10 MB.');
@@ -562,7 +573,7 @@ export async function localLab() {
       refreshCache();
     };
     try {
-      worker ??= new Worker(new URL('./search-worker.js?v=11.5', import.meta.url), { type: 'module' });
+      worker ??= new Worker(new URL('./search-worker.js?v=11.7', import.meta.url), { type: 'module' });
       loadedModel = currentModel();
     }
     catch { failed(); return; }
