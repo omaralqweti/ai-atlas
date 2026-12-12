@@ -1511,6 +1511,10 @@ const cloudDirectoryReady = initSupabase();
       labels();
       if (chosen.size >= 2) openComparison();
     } else if (requested) {
+      if (['en', 'ar'].includes(params.get('lang'))) {
+        ar = params.get('lang') === 'ar';
+        labels();
+      }
       const selected = tools.find(tool => tool.id === requested);
       if (selected) details(selected);
     } else if (params.get('advisor') === '1') {
