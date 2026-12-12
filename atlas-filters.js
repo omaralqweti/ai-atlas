@@ -19,6 +19,10 @@ const atlasFilters = (() => {
       language: ['دعم العربية للحسابات الشخصية', 'Arabic support for personal accounts'],
       source: 'https://support.microsoft.com/en-us/microsoft-365-copilot/supported-languages-for-microsoft-365-copilot'
     },
+    replit: {
+      platforms: ['web'],
+      source: 'https://docs.replit.com/getting-started/intro-replit'
+    },
     deepl: {
       platforms: ['web'],
       language: ['ترجمة النصوص', 'Text translation'],

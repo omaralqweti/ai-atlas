@@ -61,6 +61,14 @@ async function main() {
       return summary;
     },{});
     console.log(JSON.stringify(metrics));
+    assert.ok(diagnostic.filter(row => row.top5).length >= 47, 'Keep the expected category in the top five for at least 47 queries');
+    const extra = await page.evaluate(() => [
+      rankAdvisor('prototype a website in the browser', '', false).map(row => row.tool.id),
+      rankAdvisor('أريد تعليق صوتي لمقطع قصير', '', false)[0]?.tool.category,
+      rankAdvisor('لخص المستند', '', false)[0]?.tool.category
+    ]);
+    assert.ok(extra[0].includes('replit'));
+    assert.deepEqual(extra.slice(1), ['Audio', 'Chat']);
     if (process.env.ATLAS_TEST_SEMANTIC === '1') {
       const worker = page.waitForEvent('worker');
       await page.locator('#atlas-semantic-toggle').click();

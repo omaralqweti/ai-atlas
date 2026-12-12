@@ -1575,17 +1575,17 @@ let atlasScoreV3;
   const normalize = atlasNormalizeV3;
 
   const intents = {
-    Video: 'فيديو|فديو|مونتاج|منتاج|مقاطع|مقطع|فلم|ريلز|تحريك|video|editing video|reels',
-    Images: 'صور|صوره|رسم|خلفيات|بوست|تصوير|image|photo|picture',
-    Code: 'برمجه|اكواد|كود|موقع|تطبيق|تطوير|website|coding|programming|html|javascript',
-    Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|سلايدات|شرائح|design|logo|presentation|slides',
-    Audio: 'صوت|اصوات|تعليق صوتي|بودكاست|موسيقى|audio|voice|music|podcast',
-    Writing: 'كتابه|مقال|رساله|اعاده صياغه|تدقيق|writing|essay|grammar',
-    Learning: 'دراسه|مذاكره|اختبار|واجب|شرح درس|رياضيات|study|learning|homework|exam',
+    Video: 'فيديو|فديو|مونتاج|منتاج|مقاطع|مقطع|فلم|ريلز|تحريك|video|editing video|reels|animate|video clip|تحريك صوره',
+    Images: 'صور|صوره|رسم|خلفيات|بوست|تصوير|image|photo|picture|illustration',
+    Code: 'برمجه|اكواد|كود|موقع|تطبيق|تطوير|website|coding|programming|html|javascript|typescript|جافاسكربت|جافاسكريبت|debug|autocomplete',
+    Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|سلايدات|شرائح|design|logo|presentation|slides|سلايد|برزنتيشن',
+    Audio: 'صوت|اصوات|تعليق صوتي|بودكاست|موسيقى|audio|voice|music|podcast|speech|narration|تسجيل صوتي',
+    Writing: 'كتابه|مقال|رساله|اعاده صياغه|تدقيق|writing|essay|grammar|proofread|rewrite|تدقيق لغوي',
+    Learning: 'دراسه|مذاكره|اختبار|واجب|شرح درس|رياضيات|study|learning|homework|exam|translation|ترجمه|اذاكر|اراجع الدرس|مفردات|بطاقات مراجعه|flashcard|vocabulary|quizzes',
     Research: 'بحث علمي|ابحاث|مصادر|دراسات|مراجع|research|papers|sources',
-    Data: 'بيانات|جداول|اكسل|احصاء|excel|spreadsheet|analytics',
+    Data: 'بيانات|جداول|اكسل|احصاء|excel|spreadsheet|analytics|جدول|رسم بياني|csv|chart|dashboard',
     Productivity: 'تنظيم|مهام|اداره مشاريع|اتمته|productivity|automation|tasks',
-    Chat: 'محادثه|دردشه|اسئله|مساعد شخصي|سوالف|شات|chat|assistant|chatbot'
+    Chat: 'محادثه|دردشه|اسئله|مساعد شخصي|سوالف|شات|chat|assistant|chatbot|تلخيص|لخص|summariz|summaris'
   };
 
   const groups = Object.entries(intents).map(
@@ -1602,7 +1602,7 @@ let atlasScoreV3;
     'في من على عن الى لي ما بدون مجانا مجاني ' +
     'ادفع فلوس دفع يكون تكون انا عندي ' +
     'i want need a an the for to me my best ' +
-    'free without paying make create tool'
+    'free without paying make create tool and with this from into in on of for about its by that'
   ).split(' '));
 
   let previousQuery;
@@ -1623,6 +1623,10 @@ let atlasScoreV3;
     ).map(([category]) => category);
 
     const requirements = directoryRequirements(query);
+    // Avoid treating a request for a data chart as an illustration.
+    if (text.includes('رسم بياني') && categories.includes('Images')) {
+      categories.splice(categories.indexOf('Images'), 1);
+    }
 
     previousQuery = query;
     previousIntent = { text, words, categories, requirements };
@@ -1667,6 +1671,7 @@ let atlasScoreV3;
       if (/image.to.video|تحريك الصور/.test(info)) points += 25;
     }
 
+    if (tool.category === 'Audio' && /تعليق صوتي|voiceover|voice over|narration/.test(intent.text)) points += 12;
     if (intent.categories.includes(tool.category)) {
       points += 35;
     }
