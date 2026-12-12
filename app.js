@@ -1414,6 +1414,16 @@ async function load() {
         loadPreviewManifest()
       ]);
       clearTimeout(skeletonTimer);
+      // Yield a paint to the hero before constructing the first directory grid.
+      if (matchMedia('(max-width: 760px)').matches && !document.hidden) {
+        await new Promise(resolve => {
+          const timeout = setTimeout(resolve, 160);
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            clearTimeout(timeout);
+            resolve();
+          }));
+        });
+      }
       snapshotIds = new Set(localTools.map(tool => tool.id));
       tools = localTools;
       labels();

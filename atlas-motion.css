@@ -144,3 +144,21 @@ body.light .atlas-nebula { background: radial-gradient(ellipse at 22% 70%, #0090
 [data-motion-paused] *, [data-motion-paused] *::before, [data-motion-paused] *::after { animation-play-state: paused !important; }
 [data-motion="minimal"] #grid .card:hover { transform: none; }
 @media (prefers-reduced-motion: reduce) { .atlas-starfield { visibility: hidden; } }
+
+@media (hover: none), (pointer: coarse) {
+  html[data-motion="balanced"] .atlas-starfield { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion="balanced"] .atlas-hero[data-visible] .atlas-stars::before {
+      animation: atlas-drift 18s ease-in-out infinite alternate;
+    }
+    html[data-motion="balanced"] .atlas-hero[data-visible] .atlas-stars::after {
+      display: block;
+      animation: atlas-drift 28s ease-in-out infinite alternate-reverse;
+    }
+    html[data-motion="balanced"] .atlas-mark,
+    html[data-motion="balanced"] .atlas-hero .hero-graphic::after {
+      animation-name: atlas-pulse;
+    }
+  }
+}
+@keyframes atlas-pulse { 50% { opacity: .72; } }

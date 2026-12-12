@@ -22,6 +22,8 @@
   let px = 0, py = 0, targetX = 0, targetY = 0;
   const enabled = () => !system.matches && mode !== 'off' && !document.hidden;
   const immersive = () => enabled() && mode !== 'minimal';
+  // Touch devices in balanced mode animate two composited layers instead of repainting a canvas.
+  const canvasActive = () => immersive() && (fine.matches || mode === 'cinematic');
 
   function play(node, frames, duration) {
     if (!enabled() || !node?.animate) return;
@@ -87,7 +89,7 @@
 
   function tick(now) {
     frame = 0;
-    if (!immersive() || !visible || !size.width || !size.height) return;
+    if (!canvasActive() || !visible || !size.width || !size.height) return;
     const interval = fine.matches ? 15 : mode === 'cinematic' ? 30 : 50;
     if (!previous || now - previous >= interval) {
       const dt = previous ? Math.min(.1, (now - previous) / 1000) : 0;
@@ -105,7 +107,7 @@
     if (root.dataset.motion !== effective) root.dataset.motion = effective;
     root.toggleAttribute('data-motion-paused', document.hidden);
     if (!enabled()) for (const animation of running) animation.cancel();
-    if (ctx && immersive() && visible && sceneReady) {
+    if (ctx && canvasActive() && visible && sceneReady) {
       resize();
       if (stars.length) frame = requestAnimationFrame(tick);
     }
@@ -169,7 +171,7 @@
     const startScene = () => {
       sceneReady = true;
       if ('ResizeObserver' in window) new ResizeObserver(() => {
-        if (immersive() && visible) resize();
+        if (canvasActive() && visible) resize();
       }).observe(canvas);
       sync();
     };
