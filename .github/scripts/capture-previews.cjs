@@ -131,7 +131,7 @@ async function capture(browser, rule) {
       const request = route.request();
       const allowed = ['GET','HEAD'].includes(request.method()) &&
         new URL(request.url()).origin === new URL(rule.page).origin;
-      return allowed ? route.continue() : route.abort();
+      return allowed ? route.fallback() : route.abort();
     });
     const response = await page.goto(rule.page, {waitUntil:'domcontentloaded',timeout:NAVIGATION_TIMEOUT});
     if (!response || response.status() !== 200 || page.url() !== rule.page) throw new Error('redirect or access restriction');
@@ -169,52 +169,53 @@ async function remember(seen, id, bytes) {
 }
 async function main() {
   const tools = JSON.parse(await fs.readFile(path.join(ROOT, 'tools.json'), 'utf8'));
-  {
-    const seen = new Map();
-    const manifest = JSON.parse(await fs.readFile(path.join(OUTPUT, 'manifest.json'), 'utf8'));
-    const known = new Set(tools.map(tool => tool.id));
-    const ids = new Set(manifest.tools);
-    const isHttps = value => typeof value === 'string' && /^https:\/\/[^/]+/.test(value);
-    if (manifest.version !== 3 || ids.size !== manifest.tools.length || !manifest.credits || !manifest.logos ||
-        Object.keys(manifest.credits).length !== ids.size) throw new Error('Invalid visual manifest');
-    for (const [id, url] of Object.entries(manifest.logos)) {
-      if (!known.has(id) || !isHttps(url)) throw new Error('Invalid official icon: ' + id);
-    }
-    for (const [id, hash] of Object.entries(manifest.localLogos || {})) {
-      if (!/^[a-z0-9-]+$/.test(id) || !Object.hasOwn(manifest.logos, id)) throw new Error('No logo source: ' + id);
-      const buffer = await fs.readFile(path.join(ROOT, 'assets', 'logos', id + '.webp'));
-      const metadata = await sharp(buffer).metadata();
-      if (metadata.format !== 'webp' || metadata.width !== 128 || metadata.height !== 128 ||
-          createHash('sha256').update(buffer).digest('hex') !== hash) throw new Error('Invalid local logo: ' + id);
-    }
-    for (const [id, hash] of Object.entries(manifest.vectorLogos || {})) {
-      if (!known.has(id) || !Object.hasOwn(manifest.logos,id) || Object.hasOwn(manifest.localLogos,id)) throw new Error('Invalid SVG mapping: ' + id);
-      const bytes = await fs.readFile(path.join(ROOT,'assets/logos',id + '.svg'));
-      if (bytes.length > 100000 || createHash('sha256').update(bytes).digest('hex') !== hash ||
-          /<script|<foreignObject|<!ENTITY|\bon\w+\s*=|href=["'](?!#|data:image\/(?:png|jpeg);base64,)/i.test(bytes.toString()) ||
-          (await sharp(bytes).metadata()).format !== 'svg') throw new Error('Invalid SVG: ' + id);
-    }
-    for (const filename of await fs.readdir(OUTPUT)) {
-      if (filename.endsWith('.webp') && !ids.has(filename.slice(0, -5))) throw new Error('Unlisted public image: ' + filename);
-    }
-    const rejected = [];
-    for (const id of ids) {
-      if (!known.has(id) || !/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid preview ID: ' + id);
-      const credit = manifest.credits[id];
-      if (!credit?.author || !credit.license || !isHttps(credit.source) || !isHttps(credit.licenseUrl) ||
-          !/^\d{4}-\d{2}-\d{2}$/.test(credit.date)) throw new Error('Missing source or license: ' + id);
-      const file = path.join(OUTPUT, id + '.webp');
-      const bytes = await fs.readFile(file);
-      await remember(seen,id,bytes);
-      const checksum = createHash('sha256').update(bytes).digest('hex');
-      if (checksum !== credit.sha256) throw new Error('Preview differs from reviewed asset: ' + id);
-      const { valid, reasons, metrics } = await inspectImage(file);
-      if (!valid || bytes.length > 240*1024 || (await sharp(bytes).metadata()).format !== 'webp' || metrics.width !== 1024 || metrics.height !== 576) rejected.push(id + ': ' + reasons.join(', '));
-    }
-    console.log(`Preview audit: ${ids.size - rejected.length}/${ids.size} passed. ${tools.length - ids.size} covers; ${Object.keys(manifest.logos).length} official icons.`);
-    if (rejected.length) throw new Error(rejected.join('\n'));
-    return;
+  const seen = new Map();
+  const manifest = JSON.parse(await fs.readFile(path.join(OUTPUT, 'manifest.json'), 'utf8'));
+  const known = new Set(tools.map(tool => tool.id));
+  const ids = new Set(manifest.tools);
+  const isHttps = value => {
+    if (typeof value !== 'string' || !URL.canParse(value)) return false;
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password;
+  };
+  if (manifest.version !== 3 || ids.size !== manifest.tools.length || !manifest.credits || !manifest.logos ||
+      Object.keys(manifest.credits).length !== ids.size) throw new Error('Invalid visual manifest');
+  for (const [id, url] of Object.entries(manifest.logos)) {
+    if (!known.has(id) || !isHttps(url)) throw new Error('Invalid official icon: ' + id);
   }
+  for (const [id, hash] of Object.entries(manifest.localLogos || {})) {
+    if (!/^[a-z0-9-]+$/.test(id) || !Object.hasOwn(manifest.logos, id)) throw new Error('No logo source: ' + id);
+    const buffer = await fs.readFile(path.join(ROOT, 'assets', 'logos', id + '.webp'));
+    const metadata = await sharp(buffer).metadata();
+    if (metadata.format !== 'webp' || metadata.width !== 128 || metadata.height !== 128 ||
+        createHash('sha256').update(buffer).digest('hex') !== hash) throw new Error('Invalid local logo: ' + id);
+  }
+  for (const [id, hash] of Object.entries(manifest.vectorLogos || {})) {
+    if (!known.has(id) || !Object.hasOwn(manifest.logos,id) || Object.hasOwn(manifest.localLogos,id)) throw new Error('Invalid SVG mapping: ' + id);
+    const bytes = await fs.readFile(path.join(ROOT,'assets/logos',id + '.svg'));
+    if (bytes.length > 100000 || createHash('sha256').update(bytes).digest('hex') !== hash ||
+        /<script|<foreignObject|<!ENTITY|\bon\w+\s*=|href=["'](?!#|data:image\/(?:png|jpeg);base64,)/i.test(bytes.toString()) ||
+        (await sharp(bytes).metadata()).format !== 'svg') throw new Error('Invalid SVG: ' + id);
+  }
+  for (const filename of await fs.readdir(OUTPUT)) {
+    if (filename.endsWith('.webp') && !ids.has(filename.slice(0, -5))) throw new Error('Unlisted public image: ' + filename);
+  }
+  const rejected = [];
+  for (const id of ids) {
+    if (!known.has(id) || !/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid preview ID: ' + id);
+    const credit = manifest.credits[id];
+    if (!credit?.author || !credit.license || !isHttps(credit.source) || !isHttps(credit.licenseUrl) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(credit.date)) throw new Error('Missing source or license: ' + id);
+    const file = path.join(OUTPUT, id + '.webp');
+    const bytes = await fs.readFile(file);
+    await remember(seen,id,bytes);
+    const checksum = createHash('sha256').update(bytes).digest('hex');
+    if (checksum !== credit.sha256) throw new Error('Preview differs from reviewed asset: ' + id);
+    const { valid, reasons, metrics } = await inspectImage(file);
+    if (!valid || bytes.length > 240*1024 || (await sharp(bytes).metadata()).format !== 'webp' || metrics.width !== 1024 || metrics.height !== 576) rejected.push(id + ': ' + reasons.join(', '));
+  }
+  console.log(`Preview audit: ${ids.size - rejected.length}/${ids.size} passed. ${tools.length - ids.size} covers; ${Object.keys(manifest.logos).length} official icons.`);
+  if (rejected.length) throw new Error(rejected.join('\n'));
 }
 module.exports = {inspectImage, normalize, remember, capture, audit:main};
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });

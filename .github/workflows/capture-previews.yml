@@ -1,23 +1,54 @@
 name: AI Atlas - Visual Asset Audit
 
 on:
+  pull_request:
+    paths:
+      - '.github/scripts/*visual*.cjs'
+      - '.github/scripts/capture-previews.cjs'
+      - '.github/visual-sources.json'
+      - '.github/workflows/capture-previews.yml'
+      - 'assets/previews/**'
+      - 'assets/logos/**'
   workflow_dispatch:
   schedule:
-    - cron: '0 2 * * 6'
+    - cron: '17 2 * * 6'
 
 permissions:
   contents: read
 
+concurrency:
+  group: visual-asset-review-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify approved visual assets
+      - name: Install image checks
         run: |
-          npm install --no-save --package-lock=false sharp@0.34.5
-          node .github/scripts/capture-previews.cjs --audit
+          npm install --no-save --package-lock=false sharp@0.34.5 playwright@1.56.1
+          if node -e "process.exit(Object.values(require('./.github/visual-sources.json')).some(r => r.page) ? 0 : 1)"; then
+            npx playwright install --with-deps chromium
+          fi
+      - name: Inventory all tools and review at most five sources
+        id: review
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            node .github/scripts/review-visuals.cjs --pilot
+          else
+            node .github/scripts/review-visuals.cjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.review.outputs.folder != ''
+        with:
+          name: visual-review
+          path: ${{ steps.review.outputs.folder }}
+          retention-days: 7
+          if-no-files-found: error
