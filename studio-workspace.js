@@ -107,6 +107,7 @@ const studioWorkspace = (() => {
       el('p', received.title), list, receive, feedback);
   }
 
+  let refreshCollections = () => {};
   function renderPrompts() {
     const root = $('prompt-workspace');
     if (!root) return;
@@ -129,6 +130,25 @@ const studioWorkspace = (() => {
     status.setAttribute('role', 'status');
     const list = el('div');
     list.className = 'studio-prompt-saved';
+    const collection = el('select');
+    collection.id = 'prompt-collection';
+    collection.setAttribute('aria-label', tr('مجموعة المشروع', 'Project collection'));
+    const names = new Map();
+    refreshCollections = () => {
+      if (key !== storageKey('prompts')) return;
+      const selected = collection.value;
+      names.clear();
+      collection.replaceChildren(new Option(tr('كل البرومبتات', 'All prompts'), ''));
+      for (const project of projects) {
+        if (!project.id) continue;
+        const id = String(project.id);
+        names.set(id, project.goal);
+        collection.add(new Option(project.goal, id));
+      }
+      if (names.has(selected)) collection.value = selected;
+      update();
+    };
+    collection.onchange = update;
     function records() {
       const saved = read(key, []);
       return Array.isArray(saved) ? saved.filter(item => item && typeof item.text === 'string' &&
@@ -138,8 +158,10 @@ const studioWorkspace = (() => {
       list.replaceChildren();
       const needle = search.value.trim().toLowerCase();
       for (const item of records().filter(entry => (entry.title + ' ' + entry.text).toLowerCase().includes(needle))) {
+        if (collection.value && item.project !== collection.value) continue;
         const row = el('div');
         row.className = 'bar';
+        if (names.has(item.project)) row.append(el('small', names.get(item.project)));
         row.append(btn(item.title, () => {
           $('prompt').value = item.text;
           $('prompt').focus();
@@ -154,7 +176,8 @@ const studioWorkspace = (() => {
     search.oninput = update;
     root.append(el('h3', tr('قوالب ومكتبة محلية', 'Templates and local library')),
       el('p', tr('احفظ البرومبتات على هذا المتصفح للرجوع إليها.', 'Keep prompts in this browser for later.')),
-      category, goal, btn(tr('استخدم القالب', 'Use template'), () => {
+      el('label', tr('اختر مشروعًا لحفظ برومبتاته وعرضها', 'Choose a project to save and view its prompts')),
+      collection, category, goal, btn(tr('استخدم القالب', 'Use template'), () => {
         if (!goal.value.trim()) { goal.focus(); return; }
         $('prompt').value = tr(...templates[category.value]).replace('{goal}', () => goal.value.trim());
         $('prompt').focus();
@@ -163,7 +186,7 @@ const studioWorkspace = (() => {
         const value = $('prompt').value.trim().slice(0, 5000);
         if (!value) { $('prompt').focus(); return; }
         const saved = records();
-        if (saved.some(item => item.text === value)) {
+        if (saved.some(item => item.text === value && (names.has(item.project) ? item.project : '') === collection.value)) {
           status.textContent = tr('هذا البرومبت موجود بالفعل.', 'This prompt is already saved.');
           return;
         }
@@ -171,13 +194,14 @@ const studioWorkspace = (() => {
           status.textContent = tr('المكتبة ممتلئة. احذف برومبتًا قبل حفظ آخر.', 'The library is full. Remove an existing prompt before saving another.');
           return;
         }
-        const item = { id: crypto.randomUUID(), title: goal.value.trim() || value.slice(0, 65), text: value };
+        const item = { id: crypto.randomUUID(), project: collection.value, title: goal.value.trim() || value.slice(0, 65), text: value };
         status.textContent = write(key, [item, ...saved])
           ? tr('تم حفظ البرومبت.', 'Prompt saved.')
           : tr('تعذّر حفظ البرومبت.', 'Could not save prompt.');
         update();
       }), search, list, status);
-    update();
+    root.querySelector('label').htmlFor = collection.id;
+    refreshCollections();
   }
 
   function filters() {
@@ -233,5 +257,5 @@ const studioWorkspace = (() => {
     return list;
   }
 
-  return { notes, renderInbox, renderPrompts, filters, matches, toolLinks, deadlineText };
+  return { notes, renderInbox, renderPrompts, refreshCollections: () => refreshCollections(), filters, matches, toolLinks, deadlineText };
 })();

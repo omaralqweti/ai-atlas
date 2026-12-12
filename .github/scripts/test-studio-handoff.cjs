@@ -16,7 +16,10 @@ async function main() {
     for (const lang of ['ar', 'en']) {
       const page = await browser.newPage();
       await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
-      await page.addInitScript(value => localStorage.setItem('lang', value), lang);
+      await page.context().addInitScript(value => {
+        localStorage.setItem('lang', value);
+        localStorage.setItem('atlas-studio-language', value);
+      }, lang);
       await page.goto(base);
       await page.locator('#atlas-nav-menu summary').click();
       await page.locator('#atlas-workflows').click();
@@ -58,6 +61,26 @@ async function main() {
         assert.equal(project.done[0], true);
         assert.equal(await studio.evaluate(k => localStorage.getItem(k), key), null);
         assert.equal(await studio.evaluate(() => localStorage.getItem('atlas-studio-inbox-v1')), 'untouched');
+        const collection = studio.locator('#prompt-collection');
+        await collection.selectOption(project.id);
+        await studio.locator('#prompt').fill('Plan the next milestone');
+        const save = studio.getByRole('button', {name: lang === 'ar' ? 'احفظ البرومبت محليًا' : 'Save prompt locally'});
+        await save.click();
+        await save.click();
+        const rows = studio.locator('.studio-prompt-saved .bar');
+        assert.equal(await rows.count(), 1);
+        await collection.selectOption('');
+        await studio.locator('#prompt').fill('Independent note');
+        await save.click();
+        assert.equal(await rows.count(), 2);
+        await studio.reload();
+        await collection.selectOption(project.id);
+        assert.equal(await rows.count(), 1);
+        await rows.locator('button').first().click();
+        assert.equal(await studio.locator('#prompt').inputValue(), 'Plan the next milestone');
+        await rows.locator('button').last().click();
+        await collection.selectOption('');
+        assert.equal(await rows.count(), 1);
         await studio.close();
         console.log(lang, 'Studio handoff passed');
       }
