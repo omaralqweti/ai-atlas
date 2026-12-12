@@ -23,8 +23,8 @@ async function main() {
     assert.ok(released.length >= 417);
     assert.ok(released.filter(tool => tool.verification?.source && tool.verification.checked).length >= 415);
     const manifest = await (await page.request.get(new URL('assets/previews/manifest.json',base).href)).json();
-    assert.ok(manifest.tools.length >= 29);
-    assert.ok(Object.keys(manifest.logos).length >= 130);
+    assert.ok(manifest.tools.length >= 38);
+    assert.ok(Object.keys(manifest.logos).length >= 144);
     for (const id of manifest.tools) {
       const { name } = released.find(tool => tool.id === id);
       await page.locator('#search').fill(name);

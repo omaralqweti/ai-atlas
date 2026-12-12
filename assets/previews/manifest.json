@@ -8,11 +8,15 @@
     "chatgpt",
     "cline",
     "continue",
+    "crewai",
+    "cvat",
     "deepseek",
     "doccano",
     "gemini",
     "github-copilot",
     "google-translate",
+    "goose",
+    "gpt4all",
     "h2o-ai",
     "huggingchat",
     "interpretml",
@@ -22,14 +26,19 @@
     "langflow",
     "languagetool",
     "librechat",
+    "litellm",
     "mlflow",
     "nextchat",
     "opencode",
+    "openhands",
     "perplexity",
     "pydantic-ai",
     "ray",
     "responsible-ai-toolbox",
-    "tableau"
+    "streamlit",
+    "tableau",
+    "trulens",
+    "zenml"
   ],
   "credits": {
     "chatgpt": {
@@ -263,6 +272,78 @@
       "licenseUrl": "https://github.com/microsoft/responsible-ai-toolbox/blob/2e9150f8a69966dd6aba07f6439666f212b08c78/LICENSE",
       "date": "2026-12-12",
       "sha256": "e76ef82ce313131d542cacfa233a673696fd0ece1e62b29a9cefb90902f767f9"
+    },
+    "streamlit": {
+      "source": "https://github.com/streamlit/streamlit/blob/3907004e8379d161d512ecd01837b21b2a5a3749/e2e_playwright/__snapshots__/linux/hello_app_test/hello_app-animation_demo_page%5Bchromium%5D.png",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/streamlit/streamlit/blob/3907004e8379d161d512ecd01837b21b2a5a3749/LICENSE",
+      "author": "streamlit/streamlit contributors",
+      "date": "2026-12-12",
+      "sha256": "3991e08e407cf4703d0b15130f943c62e5adc4897a490ebe110d26146a310e30"
+    },
+    "zenml": {
+      "source": "https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/docs/book/.gitbook/assets/dashboard-timeline-view.png",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/LICENSE",
+      "author": "zenml-io/zenml contributors",
+      "date": "2026-12-12",
+      "sha256": "9ad886b72c589de643247c2c22914dcbabdc171acc1f5630b8ecdb478cf469ba"
+    },
+    "cvat": {
+      "source": "https://github.com/cvat-ai/cvat/blob/73c5102cb6aebbf5d06afef13ecc9239cb504178/site/content/en/images/create_video_task.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/cvat-ai/cvat/blob/73c5102cb6aebbf5d06afef13ecc9239cb504178/LICENSE",
+      "author": "Copyright (C) 2018-2022 Intel Corporation Copyright (C) 2022-2025 CVAT.ai Corporation",
+      "date": "2026-12-12",
+      "sha256": "9d4f6121121830acd7b56d21152462dfd6435598fd7bcdf960cb7bb5559f71eb"
+    },
+    "openhands": {
+      "source": "https://github.com/OpenHands/OpenHands/blob/4efdeeda1c393707618f885518564af1b78558c9/.agents/skills/verify-openhands/references/backfills/evidence/2026-10-16-settings-keyboard.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/OpenHands/OpenHands/blob/4efdeeda1c393707618f885518564af1b78558c9/LICENSE",
+      "author": "Copyright © 2025 OpenHands contributors",
+      "date": "2026-12-12",
+      "sha256": "5161ccafe976c4404b5ec9b5f2cd8b871a036ad5a467491baba3e051928ed2d0"
+    },
+    "trulens": {
+      "source": "https://github.com/truera/trulens/blob/4440f98dffa1b58ee6cf3c20fbee1ffc6be66ea7/docs/blog/assets/trulens_1_1_dashboard_updates/compare_app.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/truera/trulens/blob/4440f98dffa1b58ee6cf3c20fbee1ffc6be66ea7/LICENSE",
+      "author": "Copyright (c) 2023 Truera, Inc.",
+      "date": "2026-12-12",
+      "sha256": "5175ecf766f9f4a544aaec9a9a26bc560a4ee9b51e35376404abee585eae38ce"
+    },
+    "goose": {
+      "source": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/documentation/docs/assets/guides/ui-session-interface.png",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/LICENSE",
+      "author": "Copyright 2024 Block, Inc.",
+      "date": "2026-12-12",
+      "sha256": "0dfacbf3d78883912251ac0343737e3e50e6c795b70325f99f95ceb6bc0079f8"
+    },
+    "litellm": {
+      "source": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/litellm/ui/litellm-dashboard/public/assets/audit-logs-preview.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/LICENSE",
+      "author": "Copyright (c) 2023 Berri AI",
+      "date": "2026-12-12",
+      "sha256": "54d5e3dfaf0a056172462052d9f5e18dea21dba3832d26308d4fdfb9afd58133"
+    },
+    "gpt4all": {
+      "source": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-bindings/python/docs/assets/chat_window.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/LICENSE.txt",
+      "author": "Copyright (c) 2023 Nomic, Inc.",
+      "date": "2026-12-12",
+      "sha256": "06aa1bc48a5563845d37e0a5aff7741349d1f5cbc7aea274e4aeb8893d04aca1"
+    },
+    "crewai": {
+      "source": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/docs/images/enterprise/crew-studio-interface.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/LICENSE",
+      "author": "Copyright (c) 2025 crewAI, Inc.",
+      "date": "2026-12-12",
+      "sha256": "e700cf2195319ed7557e0a29ff65b48068b075cd8d3ccbe51a5638c7f0c60efa"
     }
   },
   "logos": {
@@ -395,10 +476,40 @@
     "tabby": "https://raw.githubusercontent.com/TabbyML/tabby/21b29048d7bcf6b94f9f482f2d0fd05efadfd19f/ee/tabby-ui/public/favicon.ico",
     "tableau": "https://www.tableau.com/c/public/exp/app/favicon.ico",
     "veed": "https://www.veed.io/favicon.ico",
-    "zapier": "https://zapier.com/favicon.ico"
+    "zapier": "https://zapier.com/favicon.ico",
+    "anythingllm": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/53ac2230e3c7d90cc66c7cb31a61bab70862bda9/frontend/public/favicon.png",
+    "chroma": "https://raw.githubusercontent.com/chroma-core/chroma/de23e66316caa9edbc571427c9d9e617a8abf458/docs/mintlify/images/favicon.svg",
+    "cline": "https://raw.githubusercontent.com/cline/cline/e75f316da78292d15add2865b89eec8503f24b55/assets/icons/icon.png",
+    "crewai": "https://raw.githubusercontent.com/crewAIInc/crewAI/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/docs/images/favicon.svg",
+    "doccano": "https://raw.githubusercontent.com/doccano/doccano/36aa6abaf41f257de4e2c5ccee837f2795eaf3a4/frontend/assets/icon.png",
+    "docling": "https://raw.githubusercontent.com/docling-project/docling/8020a63ab69d73335a8f2d50ff5a58f24eca3fb4/docs/assets/logo.svg",
+    "dspy": "https://raw.githubusercontent.com/stanfordnlp/dspy/c0595cfe8fe1e0f7ee8ea6730f6a2735b36e914a/docs/docs/static/dspy-logo.svg",
+    "interpretml": "https://raw.githubusercontent.com/interpretml/interpret/973ce933b16a6d5a87e731f11d4d0d7b8e273a7c/docs/interpret/logo.png",
+    "kedro": "https://raw.githubusercontent.com/kedro-org/kedro/9c2e178217cf572653dcb9ac0b7b54d944e6ff2a/docs/assets/kedro_logo.svg",
+    "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/litellm/proxy/logo.png",
+    "mlflow": "https://raw.githubusercontent.com/mlflow/mlflow/08dc5f5733c3e95259e9c7334675b224444676d1/assets/logo.svg",
+    "opencv": "https://raw.githubusercontent.com/opencv/opencv/4071f770472f2157f69f6f67fc3b27c5389c8647/doc/opencv-logo.png",
+    "prompt-flow": "https://raw.githubusercontent.com/microsoft/promptflow/33a68c9d3cf349d7fdfad1f41969af27543c0406/scripts/docs/_static/logo.svg",
+    "qdrant": "https://raw.githubusercontent.com/qdrant/qdrant/9195906acdca6701c8cff9e348e3779ba7be4a9e/docs/logo.svg"
   },
   "localLogos": {
     "librechat": "a271e00f2745cbb79e39a5940eef5785f845e375a4973d176193ffc42ba82176",
-    "chatbox-ce": "ab9e6fb29c381029e1c3651428091cf6c94bb469d731e418cb0ae502d67a6a11"
+    "chatbox-ce": "ab9e6fb29c381029e1c3651428091cf6c94bb469d731e418cb0ae502d67a6a11",
+    "anythingllm": "f07b20dc967caaaf5fa8638718caeaf5739fa33ff5e967329c8141b07f307ec1",
+    "cline": "59a0fc72adf1d76421903e65b84cd7a1164d12e0b8b561be93846983fd98ff93",
+    "doccano": "34c9f0491d7856f7ee04a4cb2a6b0c3328e1eb9543c1e370e3ee4219c37213f8",
+    "interpretml": "a0d103eb4c5f748b66cb9c7b703046d01cbb3128aacf1ff17d8bf50c2fee4d98",
+    "litellm": "398dd121be82aeaf5d3e1928f31321ea23f8b2b825d362282833c4a135363157",
+    "opencv": "f4e3308a6e7bd3537f11bdffb2ae1c7844f401bbc7aefeb0fdf74401f9884a7b"
+  },
+  "vectorLogos": {
+    "chroma": "dcbd0b1c44052cf5caaa3db9182bd7e8e70afeb7f82709b329371f4beff99cf6",
+    "crewai": "962527d1fb2186e0cde55d3fa81b9df3e7a4821220d97877b5c0264b13a8c4da",
+    "docling": "91b8ecbf53d74c663d28ca059881dcf41bb602207d3ea8c0c01dcd3edad84743",
+    "dspy": "edb6461ee5472332085cbe038be19bfd5001bb8b581a7bd419a3477a8d1df017",
+    "kedro": "c14858f0650ade87cb9eb3e785741d4a0af4b9ea283b3fb2d0745567600f5adb",
+    "mlflow": "8494648cf62130c8a3f28819c4f2e12e4328de70b64b35e0da205a09c367e6f7",
+    "prompt-flow": "5dd82ff519027c0056a8564bb9f6cc88d680bc6bc997eb39e36043a075887dc9",
+    "qdrant": "fc8dab429966cc2fbc396b7801945424a910983e9e9aef3c89e5f30ecbfbb181"
   }
 }

@@ -1,0 +1,66 @@
+{
+  "streamlit": {
+    "source": "https://github.com/streamlit/streamlit/blob/3907004e8379d161d512ecd01837b21b2a5a3749/e2e_playwright/__snapshots__/linux/hello_app_test/hello_app-animation_demo_page%5Bchromium%5D.png",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/streamlit/streamlit/blob/3907004e8379d161d512ecd01837b21b2a5a3749/LICENSE",
+    "author": "streamlit/streamlit contributors",
+    "sha256": "0b9797365aa1bee97d00fae5ed3310dcd8ed266d56e67753c48c8b83012d5180"
+  },
+  "zenml": {
+    "source": "https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/docs/book/.gitbook/assets/dashboard-timeline-view.png",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/LICENSE",
+    "author": "zenml-io/zenml contributors",
+    "sha256": "4eec6bb6bd3dfc374ec768c52cfd6b2406715d8ae2932def90489ce70c2b3e6f"
+  },
+  "cvat": {
+    "source": "https://github.com/cvat-ai/cvat/blob/73c5102cb6aebbf5d06afef13ecc9239cb504178/site/content/en/images/create_video_task.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/cvat-ai/cvat/blob/73c5102cb6aebbf5d06afef13ecc9239cb504178/LICENSE",
+    "author": "Copyright (C) 2018-2022 Intel Corporation Copyright (C) 2022-2025 CVAT.ai Corporation",
+    "sha256": "0c56bf1f7f609aea740af9417b2a260c80335cdefd66a58f0c2af454f558aa88"
+  },
+  "openhands": {
+    "source": "https://github.com/OpenHands/OpenHands/blob/4efdeeda1c393707618f885518564af1b78558c9/.agents/skills/verify-openhands/references/backfills/evidence/2026-10-16-settings-keyboard.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/OpenHands/OpenHands/blob/4efdeeda1c393707618f885518564af1b78558c9/LICENSE",
+    "author": "Copyright © 2025 OpenHands contributors",
+    "sha256": "4493e40c779164309ab7e77134cfcf8b999280ab16a7c42994fab085e5d320da"
+  },
+  "trulens": {
+    "source": "https://github.com/truera/trulens/blob/4440f98dffa1b58ee6cf3c20fbee1ffc6be66ea7/docs/blog/assets/trulens_1_1_dashboard_updates/compare_app.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/truera/trulens/blob/4440f98dffa1b58ee6cf3c20fbee1ffc6be66ea7/LICENSE",
+    "author": "Copyright (c) 2023 Truera, Inc.",
+    "sha256": "02bec189c6545689ed0fd7fa3a10be805b0c6e5eb0010eb79896c2c6d0ecf4f8",
+    "lfs": true
+  },
+  "goose": {
+    "source": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/documentation/docs/assets/guides/ui-session-interface.png",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/LICENSE",
+    "author": "Copyright 2024 Block, Inc.",
+    "sha256": "5fc6025e7b6039a5e09766f032c5e04936a2075607f36663ab60e6b90c5df140"
+  },
+  "litellm": {
+    "source": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/litellm/ui/litellm-dashboard/public/assets/audit-logs-preview.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/LICENSE",
+    "author": "Copyright (c) 2023 Berri AI",
+    "sha256": "9427070edb040a6d0648a0ea6c8769303bfd57be5f7150a1d0e36bc822326614"
+  },
+  "gpt4all": {
+    "source": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-bindings/python/docs/assets/chat_window.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/LICENSE.txt",
+    "author": "Copyright (c) 2023 Nomic, Inc.",
+    "sha256": "a9c836e502ef2c1e78cd891ffa26a86cdd11c91648d5850c4fd012a46e718505"
+  },
+  "crewai": {
+    "source": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/docs/images/enterprise/crew-studio-interface.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/LICENSE",
+    "author": "Copyright (c) 2025 crewAI, Inc.",
+    "sha256": "01f80900cbe43bb1c9025d0dd87118fcb173ab22286eb13e577420930c41cf87"
+  }
+}
