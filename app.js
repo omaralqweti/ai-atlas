@@ -934,6 +934,9 @@ function openComparison() {
       const language = atlasFilters.get(tool)?.language;
       return language ? t(...language) : unknown;
     })],
+    [t('المنصات الموثقة', 'Documented platforms'), ...selected.map(tool => atlasFilters.platformNames(tool) || unknown)],
+    [t('رخصة الكود', 'Code license'), ...selected.map(tool => tool.verification?.code_license || unknown)],
+    [t('مراجعة مصدر الأداة', 'Project source reviewed'), ...selected.map(tool => tool.verification?.checked || unknown)],
     [t('الخطط والأسعار', 'Plans and pricing'), ...selected.map(priceSummary)],
     [t('القيود الموثقة', 'Verified limits'), ...selected.map(tool => {
       const price = verifiedPrice(tool);
@@ -955,6 +958,7 @@ function openComparison() {
     const cell = el('th', label);
     cell.scope = 'row';
     row.append(cell, ...values.map(value => el('td', value)));
+    if (values.every(value => value === values[0])) row.dataset.identical = 'true';
   }
   const sources = body.insertRow();
   const label = el('th', t('المصادر', 'Sources'));
@@ -970,12 +974,17 @@ function openComparison() {
     }
     cell.append(official);
     const facts = atlasFilters.get(tool);
-    if (facts?.language) {
-      const language = el('a', t('توثيق اللغات', 'Language support source'));
-      language.href = facts.source;
-      language.target = '_blank';
-      language.rel = 'noopener noreferrer';
-      cell.append(document.createTextNode(' · '), language);
+    for (const [name, url] of [
+      [t('توثيق الدعم', 'Support documentation'), facts?.source],
+      [t('دعم الهاتف', 'Mobile availability'), facts?.mobile],
+      [t('مصدر المشروع', 'Project source'), tool.verification?.source]
+    ]) {
+      if (!url || url === official.href) continue;
+      const source = el('a', name);
+      source.href = url;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      cell.append(document.createTextNode(' · '), source);
     }
   }
 
@@ -985,6 +994,12 @@ function openComparison() {
   frame.setAttribute('role', 'region');
   frame.setAttribute('aria-label', t('جدول المقارنة', 'Comparison table'));
   frame.append(table);
+  const differences = button(t('اعرض الفروق فقط', 'Show differences only'), () => {
+    const enabled = differences.getAttribute('aria-pressed') !== 'true';
+    differences.setAttribute('aria-pressed', String(enabled));
+    for (const row of body.querySelectorAll('[data-identical]')) row.hidden = enabled;
+  });
+  differences.setAttribute('aria-pressed', 'false');
   const address = new URL('./', location.href);
   address.search = 'c=' + selected.map(tool => encodeURIComponent(tool.id)).join(',') + '&lang=' + (ar ? 'ar' : 'en');
   const share = el('input');
@@ -1005,7 +1020,11 @@ function openComparison() {
   });
   const exportButton = button(t('تصدير المقارنة', 'Export comparison'), () => {
     const artifact = new Blob([JSON.stringify({
-      tools: selected.map(({ id, name, url }) => ({ id, name, url })),
+      tools: selected.map(tool => ({
+        id:tool.id, name:tool.name, url:tool.url,
+        sources:[...new Set([tool.verification?.source, verifiedPrice(tool)?.[1],
+          atlasFilters.get(tool)?.source, atlasFilters.get(tool)?.mobile].filter(Boolean))]
+      })),
       rows
     }, null, 2)], { type: 'application/json' });
     const objectUrl = URL.createObjectURL(artifact);
@@ -1015,7 +1034,7 @@ function openComparison() {
     download.click();
     setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   });
-  show(el('h2', t('المقارنة', 'Comparison')), frame, share, copy, exportButton, status);
+  show(el('h2', t('المقارنة', 'Comparison')), differences, frame, share, copy, exportButton, status);
 }
 
 $('compare').onclick = openComparison;

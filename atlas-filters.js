@@ -91,5 +91,8 @@ const atlasFilters = (() => {
     }
     return target;
   }
-  return { state, accepts, labelFields, describe, get };
+  function platformNames(tool) {
+    return get(tool)?.platforms.map(key => t(...platforms[key])).join(' · ') || '';
+  }
+  return { state, accepts, labelFields, describe, get, platformNames };
 })();
