@@ -1060,3 +1060,8 @@ body.light #grid .logo { color: #54697b; }
 @supports (content-visibility: auto) {
   #grid article { content-visibility: auto; contain-intrinsic-block-size: auto 420px; }
 }
+
+/* A neutral field keeps transparent publisher marks legible in both themes. */
+.atlas-tool-cover .logo.has-image, .tool-header .logo.has-image { background: #fff; }
+.tool-header .logo.has-image.wide-logo { width: 68px; height: 44px; }
+.tool-header .logo.has-image.wide-logo img { width: 60px; height: 36px; object-fit: contain; }

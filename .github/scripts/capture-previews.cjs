@@ -187,6 +187,13 @@ async function main() {
       if (metadata.format !== 'webp' || metadata.width !== 128 || metadata.height !== 128 ||
           createHash('sha256').update(buffer).digest('hex') !== hash) throw new Error('Invalid local logo: ' + id);
     }
+    for (const [id, hash] of Object.entries(manifest.vectorLogos || {})) {
+      if (!known.has(id) || !Object.hasOwn(manifest.logos,id) || Object.hasOwn(manifest.localLogos,id)) throw new Error('Invalid SVG mapping: ' + id);
+      const bytes = await fs.readFile(path.join(ROOT,'assets/logos',id + '.svg'));
+      if (bytes.length > 100000 || createHash('sha256').update(bytes).digest('hex') !== hash ||
+          /<script|<foreignObject|<!ENTITY|\bon\w+\s*=|href=["'](?!#|data:image\/(?:png|jpeg);base64,)/i.test(bytes.toString()) ||
+          (await sharp(bytes).metadata()).format !== 'svg') throw new Error('Invalid SVG: ' + id);
+    }
     for (const filename of await fs.readdir(OUTPUT)) {
       if (filename.endsWith('.webp') && !ids.has(filename.slice(0, -5))) throw new Error('Unlisted public image: ' + filename);
     }

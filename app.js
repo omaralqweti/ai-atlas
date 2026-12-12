@@ -22,16 +22,27 @@ let previewIds = new Set();
 let previewCredits = {};
 let officialIcons = {};
 let localIcons = {};
+let vectorIcons = {};
+function attachPreview(image, id, unavailable) {
+  const path = 'assets/previews/' + encodeURIComponent(id) + '.webp';
+  // A transient failure belongs to this element, never to the approved manifest.
+  image.onerror = () => {
+    image.onerror = unavailable;
+    image.src = path;
+  };
+  image.src = path + '?v=' + previewCredits[id].sha256.slice(0, 16);
+}
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-9', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-11', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
     previewCredits = manifest.credits || {};
     officialIcons = manifest.logos || {};
     localIcons = manifest.localLogos || {};
-    previewIds = new Set(manifest.tools.filter(id => typeof id === 'string' && Object.hasOwn(previewCredits, id)));
+    vectorIcons = manifest.vectorLogos || {};
+    previewIds = new Set(manifest.tools.filter(id => typeof id === 'string' && Object.hasOwn(previewCredits, id) && /^[a-f0-9]{64}$/.test(previewCredits[id]?.sha256)));
   } catch { /* Covers and neutral marks remain available offline. */ }
 }
 
@@ -83,8 +94,11 @@ function brandImage(tool) {
   badge.translate = false;
   badge.setAttribute('aria-hidden', 'true');
   const known = Object.hasOwn(officialIcons, tool.id) && visualHttps(officialIcons[tool.id]);
-  const local = Object.hasOwn(localIcons, tool.id) &&
-    new URL('assets/logos/' + encodeURIComponent(tool.id) + '.webp', document.baseURI).href;
+  const vector = Object.hasOwn(vectorIcons, tool.id);
+  const icons = vector ? vectorIcons : localIcons;
+  const local = Object.hasOwn(icons, tool.id) &&
+    new URL('assets/logos/' + encodeURIComponent(tool.id) + (vector ? '.svg' : '.webp') +
+      '?v=' + icons[tool.id].slice(0,16), document.baseURI).href;
   const site = visualHttps(tool.url);
   const url = site ? new URL(site) : null;
   // A repository host's favicon identifies the host rather than the listed project.
@@ -110,6 +124,7 @@ function brandImage(tool) {
     else {
       if (badge.firstChild?.nodeType === Node.TEXT_NODE) badge.firstChild.remove();
       badge.classList.add('has-image');
+      if (image.naturalWidth > 2 * image.naturalHeight) badge.classList.add('wide-logo');
     }
   };
   image.onerror = next;
@@ -214,10 +229,6 @@ function details(tool) {
     image.alt = t('معاينة المنتج ', 'Product preview for ') + tool.name;
     image.loading = 'lazy';
     image.decoding = 'async';
-    image.src = new URL(
-      `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-5`,
-      document.baseURI
-    ).href;
     const zoom = button(t('تكبير الواجهة ⤢', 'Enlarge preview ⤢'), () => {
       const enlarged = frame.classList.toggle('is-zoomed');
       zoom.setAttribute('aria-pressed', String(enlarged));
@@ -227,10 +238,6 @@ function details(tool) {
     });
     zoom.className = 'tool-detail-preview-zoom';
     zoom.setAttribute('aria-pressed', 'false');
-    image.onerror = () => {
-      previewIds.delete(tool.id);
-      frame.remove();
-    };
     frame.append(image, zoom);
     const credit = previewCredits[tool.id];
     const attribution = el('small');
@@ -241,7 +248,7 @@ function details(tool) {
     license.href = visualHttps(credit.licenseUrl);
     attribution.append(source, document.createTextNode(' · ' + credit.author + ' · ' + credit.date + ' · '),
       license, document.createTextNode(t(' · تغيير الحجم والتحويل إلى WebP', ' · Resized and converted to WebP')));
-    image.addEventListener('error', () => attribution.remove(), { once: true });
+    attachPreview(image, tool.id, () => { frame.remove(); attribution.remove(); });
     detail.append(frame, attribution);
   }
   const profile = featuredTools[tool.id];
@@ -475,11 +482,7 @@ function createToolCard(tool) {
     preview.decoding = 'async';
     preview.width = 1024;
     preview.height = 576;
-    preview.onerror = () => {
-      previewIds.delete(tool.id);
-      preview.replaceWith(atlasCoverArt(tool));
-    };
-    preview.src = `assets/previews/${encodeURIComponent(tool.id)}.webp?v=visual-5`;
+    attachPreview(preview, tool.id, () => preview.replaceWith(atlasCoverArt(tool)));
     cover.append(preview);
   } else {
     cover.append(atlasCoverArt(tool));
