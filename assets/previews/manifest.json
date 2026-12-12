@@ -2,9 +2,11 @@
   "version": 3,
   "tools": [
     "aider",
+    "argilla",
     "buzz",
     "chainner",
     "chatgpt",
+    "cline",
     "continue",
     "deepseek",
     "doccano",
@@ -13,12 +15,20 @@
     "google-translate",
     "h2o-ai",
     "huggingchat",
+    "interpretml",
     "invoke-ai",
+    "kubeflow-pipelines",
     "label-studio",
+    "langflow",
     "languagetool",
     "librechat",
     "mlflow",
+    "nextchat",
+    "opencode",
     "perplexity",
+    "pydantic-ai",
+    "ray",
+    "responsible-ai-toolbox",
     "tableau"
   ],
   "credits": {
@@ -173,6 +183,86 @@
       "licenseUrl": "https://github.com/HumanSignal/label-studio/blob/1f8d9d129fa58724750ae7b5d008650875f3c8d2/LICENSE",
       "date": "2026-12-07",
       "sha256": "051181e20555abd19f5e060e0daba5aa357ded89fc2ce2340b746e27ca99f8e8"
+    },
+    "argilla": {
+      "source": "https://github.com/argilla-io/argilla/blob/5338519accb13ae422f8bf9c0642651c249c49af/argilla-frontend/e2e/annotation-mode-page/__screenshots__/chromium/Annotate-page-can-drag-and-drop-ranking-question-1.png",
+      "author": "Argilla contributors",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/argilla-io/argilla/blob/5338519accb13ae422f8bf9c0642651c249c49af/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "72eb76cf34150a6a25899528f08a62fe994e784daff88b1b10df28d124c60751"
+    },
+    "cline": {
+      "source": "https://github.com/cline/cline/blob/e75f316da78292d15add2865b89eec8503f24b55/docs/assets/local-models/desktop-local-models-overview.png",
+      "author": "Cline contributors · Copyright 2026 Cline Bot Inc.",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/cline/cline/blob/e75f316da78292d15add2865b89eec8503f24b55/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "007404e15ea5020f9b78cf2d9ebf1ef2d1110e9ed14e9aad7aad8444a6982cf4"
+    },
+    "interpretml": {
+      "source": "https://github.com/interpretml/interpret/blob/973ce933b16a6d5a87e731f11d4d0d7b8e273a7c/docs/readme/dashboard.png",
+      "author": "InterpretML contributors · Copyright (c) 2023 The InterpretML Contributors",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/interpretml/interpret/blob/973ce933b16a6d5a87e731f11d4d0d7b8e273a7c/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "2ce4274951c4422a0783d14999b9ce202b79def2a102ca9666ae59f20e933a6f"
+    },
+    "kubeflow-pipelines": {
+      "source": "https://github.com/kubeflow/pipelines/blob/b1a5ba6c0207c4a186175dc42a89257f7ab79786/docs/images/pipelines-ui.png",
+      "author": "Kubeflow Pipelines contributors",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/kubeflow/pipelines/blob/b1a5ba6c0207c4a186175dc42a89257f7ab79786/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "9fd592b35aa54f1e088fcda8ba666665d3dfc14677ef267421ffe74032079405"
+    },
+    "nextchat": {
+      "source": "https://github.com/ChatGPTNextWeb/NextChat/blob/1d3dc331512929a4b1d3e82354e72acce33b5c7a/docs/images/settings.png",
+      "author": "NextChat contributors · Copyright (c) 2023-2025 NextChat",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/ChatGPTNextWeb/NextChat/blob/1d3dc331512929a4b1d3e82354e72acce33b5c7a/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "390d607082ae5e53ec53ec3a2865903724bbd25963178036c166ad0ee286aec6"
+    },
+    "opencode": {
+      "source": "https://github.com/anomalyco/opencode/blob/9ec316cd44fa4a4658c4556f35918c473566c125/services/site/public/brand/screenshots/opencode-desktop.png",
+      "author": "OpenCode contributors · Copyright (c) 2025 opencode",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/anomalyco/opencode/blob/9ec316cd44fa4a4658c4556f35918c473566c125/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "72f8cd96c2734a761aecee9a1959af7db619eb41306d9eac95cb11e1856fab7c"
+    },
+    "pydantic-ai": {
+      "source": "https://github.com/pydantic/pydantic-ai/blob/59aacf86c534c86e7b11979978acd668c672761f/docs/img/web-chat-ui.png",
+      "author": "Pydantic AI contributors · Copyright (c) Pydantic Services Inc. 2024 to present",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/pydantic/pydantic-ai/blob/59aacf86c534c86e7b11979978acd668c672761f/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "975cd3b978eda8964025505948850e923becd4f8f162425f0c4d28ae2a421242"
+    },
+    "ray": {
+      "source": "https://github.com/ray-project/ray/blob/3ddba247d74521a17b79fb740a31d6a1984a81cc/doc/source/core/images/dashboard.png",
+      "author": "Ray contributors · Copyright 2023 Ray Authors",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/ray-project/ray/blob/3ddba247d74521a17b79fb740a31d6a1984a81cc/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "f0dcf53f329ee4ec4ee50a8839169d36c89fd1b49e029db39fc8b45bbc39c216"
+    },
+    "langflow": {
+      "source": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/docs/static/img/playground-with-agent.png",
+      "author": "Langflow contributors · Copyright (c) 2024 Langflow",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "d8f9bf60e39a93190ca9807c584e8171c3f03883973af2566963cee650c9db49"
+    },
+    "responsible-ai-toolbox": {
+      "source": "https://github.com/microsoft/responsible-ai-toolbox/blob/2e9150f8a69966dd6aba07f6439666f212b08c78/notebooks/responsibleaidashboard/tabular/img/classification-assessment-1.png",
+      "author": "responsible-ai-toolbox contributors · Copyright (c) Microsoft Corporation.",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/microsoft/responsible-ai-toolbox/blob/2e9150f8a69966dd6aba07f6439666f212b08c78/LICENSE",
+      "date": "2026-12-12",
+      "sha256": "e76ef82ce313131d542cacfa233a673696fd0ece1e62b29a9cefb90902f767f9"
     }
   },
   "logos": {

@@ -24,7 +24,7 @@ let officialIcons = {};
 let localIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-7', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-8', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
