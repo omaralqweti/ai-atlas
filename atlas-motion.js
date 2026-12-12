@@ -18,6 +18,7 @@
   let stars = [];
   let frame = 0, previous = 0, elapsed = 0, nextMeteor = 3.5;
   let visible = true, meteor;
+  let sceneReady = false;
   let px = 0, py = 0, targetX = 0, targetY = 0;
   const enabled = () => !system.matches && mode !== 'off' && !document.hidden;
   const immersive = () => enabled() && mode !== 'minimal';
@@ -33,7 +34,8 @@
     if (!ctx) return;
     const { width, height } = canvas.getBoundingClientRect();
     if (!width || !height) return;
-    const ratio = Math.min(devicePixelRatio || 1, fine.matches ? 1.5 : 1.25);
+    if (stars.length && size.width === width && size.height === height) return;
+    const ratio = Math.min(devicePixelRatio || 1, fine.matches ? 1.5 : mode === 'cinematic' ? 1.25 : 1);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -86,9 +88,9 @@
   function tick(now) {
     frame = 0;
     if (!immersive() || !visible || !size.width || !size.height) return;
-    const interval = fine.matches ? 15 : 30;
+    const interval = fine.matches ? 15 : mode === 'cinematic' ? 30 : 50;
     if (!previous || now - previous >= interval) {
-      const dt = previous ? Math.min(.05, (now - previous) / 1000) : 0;
+      const dt = previous ? Math.min(.1, (now - previous) / 1000) : 0;
       elapsed += dt;
       draw(dt);
       previous = now;
@@ -99,17 +101,19 @@
   function sync() {
     cancelAnimationFrame(frame);
     frame = previous = 0;
-    root.dataset.motion = system.matches ? 'off' : mode;
+    const effective = system.matches ? 'off' : mode;
+    if (root.dataset.motion !== effective) root.dataset.motion = effective;
     root.toggleAttribute('data-motion-paused', document.hidden);
     if (!enabled()) for (const animation of running) animation.cancel();
-    if (ctx && immersive() && visible) {
-      if (!stars.length) resize();
+    if (ctx && immersive() && visible && sceneReady) {
+      resize();
       if (stars.length) frame = requestAnimationFrame(tick);
     }
     if (menu) {
       const labels = root.lang === 'ar' ? ['سينمائي', 'متوازن', 'بسيط', 'إيقاف'] : ['Cinematic', 'Balanced', 'Minimal', 'Off'];
-      const effective = system.matches ? 'off' : mode;
-      menu.querySelector('#atlas-motion-current').textContent = labels[modes.indexOf(effective)];
+      const current = menu.querySelector('#atlas-motion-current');
+      const label = labels[modes.indexOf(effective)];
+      if (current.textContent !== label) current.textContent = label;
       menu.querySelector('#atlas-motion-system').hidden = !system.matches;
       for (const choice of choices) {
         choice.disabled = system.matches;
@@ -161,7 +165,22 @@
     const observer = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(observe)));
     for (const target of document.querySelectorAll('#grid, #content, .workspace')) observer.observe(target, { childList: true, subtree: true });
   }
-  if (canvas && 'ResizeObserver' in window) new ResizeObserver(() => { if (immersive()) { resize(); if (!frame) sync(); } }).observe(canvas);
+  if (canvas) {
+    const startScene = () => {
+      sceneReady = true;
+      if ('ResizeObserver' in window) new ResizeObserver(() => {
+        if (immersive() && visible) resize();
+      }).observe(canvas);
+      sync();
+    };
+    // Keep the CSS star layer visible while the page paints and becomes interactive.
+    const schedule = () => {
+      if ('requestIdleCallback' in window) requestIdleCallback(startScene, {timeout: 1200});
+      else requestAnimationFrame(startScene);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, {once:true});
+  }
 
   hero?.addEventListener('pointermove', event => {
     if (!immersive() || !fine.matches || event.pointerType === 'touch') return;

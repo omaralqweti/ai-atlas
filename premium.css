@@ -1056,3 +1056,7 @@ body.light #grid .logo { color: #54697b; }
   .atlas-hero .hero-graphic { width: min(85%, 280px) }
   .atlas-hero .hero-copy > :is(.atlas-hero-studio,.atlas-hero-agent,.primary) { font-size: .93rem }
 }
+
+@supports (content-visibility: auto) {
+  #grid article { content-visibility: auto; contain-intrinsic-block-size: auto 420px; }
+}
