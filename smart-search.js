@@ -3,7 +3,7 @@
   'use strict';
 
   const search = $('search');
-  const workerUrl = new URL('./search-worker.js?v=11.7', document.currentScript.src);
+  const workerUrl = new URL('./search-worker.js?v=11.8', document.currentScript.src);
   const suggestions = document.createElement('datalist');
   suggestions.id = 'atlas-search-suggestions';
   search.after(suggestions);

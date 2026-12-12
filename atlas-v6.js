@@ -531,7 +531,7 @@ export function agent() {
 }
 
 export async function localLab() {
-  const { models, labTasks, modelCache, topicLabels, sentenceList, localAudioSamples } = await import('./atlas-models.js?v=11.7');
+  const { models, labTasks, modelCache, keywordCandidates, topicLabels, sentenceList, localAudioSamples } = await import('./atlas-models.js?v=11.8');
   const form = el('form');
   form.className = 'v6-fields';
   const operation = field(form, el('select'), t('المهمة', 'Task'));
@@ -663,6 +663,7 @@ export async function localLab() {
     if (kind === 'image') help.textContent += t(' اختر JPEG أو PNG أو WebP حتى 10 ميغابايت. الأسماء من ImageNet بالإنجليزية.', ' Choose a JPEG, PNG or WebP up to 10 MB. Labels are in English from ImageNet.');
     if (kind === 'audio') help.textContent += t(' اختر تسجيلًا إنجليزيًا حتى 30 ثانية و10 ميغابايت. راجع دقة التفريغ.', ' Choose English audio up to 30 seconds and 10 MB. Review the transcript for errors.');
     if (topics.required) help.textContent += t(' أدخل من فئتين إلى ثماني فئات تفصل بينها فواصل أو أسطر. يعرض النموذج أقرب فئة في المعنى.', ' Enter two to eight topics separated by commas or lines. The model returns the closest semantic match.');
+    if (operation.value === 'keywords') help.textContent += t(' يرتّب النموذج حتى 24 كلمة مرشحة من النص ويعرض أقرب خمس كلمات لمعناه.', ' Ranks up to 24 candidate words from the text and returns up to five by semantic similarity.');
     if (operation.value === 'summary') help.textContent += t(' أدخل جملتين على الأقل. يختار النموذج جملًا أصلية من النص.', ' Provide at least two sentences. The model selects original sentences.');
     if (operation.value === 'generation') help.textContent += t(' جرّب تعليمات إنجليزية قصيرة وراجع الناتج.', ' Try a short English instruction and review the output.');
     result.textContent = status.textContent = device.textContent = '';
@@ -682,6 +683,10 @@ export async function localLab() {
     const kind = labTasks[task][3];
     const chosen = file.files[0];
     const texts = [a.value.trim(), task === 'topic' ? topics.value : b.value.trim()];
+    if (task === 'keywords' && !keywordCandidates(texts[0]).length) {
+      status.textContent = t('أدخل نصًا يحتوي على كلمات دالّة من ثلاثة أحرف أو أكثر.', 'Include meaningful words of three or more letters.');
+      return;
+    }
     if (task === 'topic' && !topicLabels(texts[1]).length) {
       status.textContent = t('أدخل من فئتين إلى ثماني فئات مختلفة، حتى 60 حرفًا لكل فئة.', 'Enter two to eight distinct topics, up to 60 characters each.');
       topics.focus();
@@ -731,7 +736,7 @@ export async function localLab() {
       refreshCache();
     };
     try {
-      worker ??= new Worker(new URL('./search-worker.js?v=11.7', import.meta.url), { type: 'module' });
+      worker ??= new Worker(new URL('./search-worker.js?v=11.8', import.meta.url), { type: 'module' });
       loadedModel = currentModel();
     }
     catch { failed(); return; }

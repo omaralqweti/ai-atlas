@@ -24,7 +24,7 @@ let officialIcons = {};
 let localIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-6', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-7', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
@@ -1151,7 +1151,7 @@ $('recommend').onclick = () => {
 let v6Features;
 async function openV6(feature) {
   try {
-    v6Features ??= import('./atlas-v6.js?v=11.7');
+    v6Features ??= import('./atlas-v6.js?v=11.8');
     await (await v6Features)[feature]();
   } catch {
     v6Features = null;

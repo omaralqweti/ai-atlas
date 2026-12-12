@@ -1,4 +1,4 @@
-import { models, labTasks, audioRate, maxAudioSeconds, cosine, topicLabels, sentenceList, summarize } from './atlas-models.js?v=11.7';
+import { models, labTasks, audioRate, maxAudioSeconds, cosine, keywordCandidates, topicLabels, sentenceList, summarize } from './atlas-models.js?v=11.8';
 
 const pipelines = new Map();
 let runtime;
@@ -74,6 +74,20 @@ async function lab(data) {
   if (operation === 'similarity') {
     const [a,b] = await embed([first, second].map(text => 'query: ' + text), progress);
     return { similarity: cosine(a,b) };
+  }
+  if (operation === 'keywords') {
+    const words = keywordCandidates(first);
+    if (!words.length) throw new Error('No keyword candidates');
+    // Embed the long document separately so candidate batches do not pad to its length.
+    const [document] = await embed(['query: ' + first], progress);
+    const scores = [];
+    for (let i = 0; i < words.length; i += 8) {
+      const batch = words.slice(i, i + 8);
+      const vectors = await embed(batch.map(word => 'passage: ' + word), progress);
+      batch.forEach((word, index) => scores.push({word, score:cosine(document, vectors[index])}));
+    }
+    scores.sort((a, b) => b.score - a.score);
+    return {text:scores.slice(0, 5).map(item => item.word).join(' · ')};
   }
   if (operation === 'topic') {
     const labels = topicLabels(second);

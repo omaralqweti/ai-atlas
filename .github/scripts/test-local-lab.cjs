@@ -90,6 +90,10 @@ async function main() {
     await dialog.getByRole('button', {name:'Approve and run model'}).click();
     assert.equal(await finished(), 'football and sport');
     const passage = 'A new public library opened near the school. The library offers computer classes to residents. It has a reading room.';
+    const keywords = (await run('keywords', passage)).split(' · ');
+    assert.equal(new Set(keywords).size, 5);
+    assert.ok(keywords.every(word => passage.includes(word)));
+    assert.ok(keywords.includes('library'));
     const summary = await run('summary', passage);
     assert.ok(passage.includes(summary) && summary.length < passage.length);
     const french = await run('translation', 'The library is open.');
