@@ -1035,3 +1035,24 @@ body.light #grid .logo { color: #54697b; }
 .workflow-dependencies ol { border-inline-start: 2px solid var(--accent); margin-inline-start: .55rem; }
 .workflow-dependencies li { margin-block: .35rem; overflow-wrap: anywhere; }
 .workflow-dependencies button { text-align: start; max-width: 100%; }
+
+.header-actions :is(#theme,#lang,#atlas-v6-command,.atlas-motion-menu summary) {
+  min-width: 44px; min-height: 44px; justify-content: center;
+}
+.atlas-hero .hero-copy { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem }
+.hero-copy > :is(h1,p,.atlas-search,.atlas-semantic-toggle) { grid-column: 1/-1 }
+.atlas-hero .hero-copy > p { margin-block: .4rem .7rem }
+.atlas-hero .hero-copy > :is(.atlas-hero-studio,.atlas-hero-agent,.primary) {
+  display: flex; justify-content: center; align-items: center; text-align: center;
+  margin: 0; min-height: 46px; padding: .6rem .45rem; line-height: 1.45;
+}
+.atlas-hero .hero-copy .atlas-semantic-toggle { margin: 0; font-size: .84rem; line-height: 1.5 }
+@media (max-width: 480px) {
+  .site-header .atlas-brand { justify-self: start }
+  .site-header .header-actions { align-items: center; gap: .25rem }
+  .atlas-hero .hero-copy { gap: .45rem }
+  .atlas-hero h1 { font-size: clamp(1.65rem,7vw,2rem); line-height: 1.32 }
+  .atlas-hero .hero-copy > p { font-size: .95rem; margin-block: .15rem .4rem }
+  .atlas-hero .hero-graphic { width: min(85%, 280px) }
+  .atlas-hero .hero-copy > :is(.atlas-hero-studio,.atlas-hero-agent,.primary) { font-size: .93rem }
+}
