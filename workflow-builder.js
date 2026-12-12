@@ -20,11 +20,25 @@ const workflowLogic = (() => {
       !(lane !== 'done' && steps.some(item => item.dependsOn === step.id && item.status !== 'todo'));
   }
 
+  function schedule(steps, today) {
+    const open = steps.filter(step => !step.done);
+    const blocked = open.filter(step => !canTransition(steps, step, 'doing'));
+    const ready = open.filter(step => !blocked.includes(step))
+      .sort((a,b) => (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31'));
+    return {
+      overdue: open.filter(step => step.due && step.due < today).length,
+      today: open.filter(step => step.due === today).length,
+      undated: open.filter(step => !step.due).length,
+      blocked: blocked.length,
+      next: ready[0]?.title || ''
+    };
+  }
+
   function publicPlan(plan) {
     return { title: plan.title, steps: plan.steps.map(({ id, title, category, tool, done, due, status, dependsOn }) =>
       ({ id, title, category, tool, done, due, status, dependsOn })) };
   }
-  return { lanes, allowsDependency, canTransition, publicPlan };
+  return { lanes, allowsDependency, canTransition, publicPlan, schedule };
 })();
 
 const flowBuilder = (() => {
@@ -196,6 +210,22 @@ const flowBuilder = (() => {
     toggleBoard.setAttribute('aria-expanded', 'false');
     const timeline = el('ol');
     timeline.hidden = true;
+    const report = el('p');
+    report.className = 'workflow-report';
+    report.hidden = true;
+    function scheduleReport() {
+      const now = new Date();
+      const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      const data = workflowLogic.schedule(plan.steps, today);
+      const items = [
+        t('متأخرة', 'Overdue') + ' ' + data.overdue,
+        t('موعدها اليوم', 'Due today') + ' ' + data.today,
+        t('بلا موعد', 'Unscheduled') + ' ' + data.undated,
+        t('تنتظر متطلبًا', 'Blocked') + ' ' + data.blocked
+      ];
+      if (data.next) items.push(t('الخطوة المتاحة التالية — ', 'Next available step — ') + data.next);
+      return items.join(' · ');
+    }
     const toggleTimeline = button(t('الجدول الزمني', 'Timeline'), () => {
       timeline.hidden = !timeline.hidden;
       toggleTimeline.setAttribute('aria-expanded', String(!timeline.hidden));
@@ -203,7 +233,9 @@ const flowBuilder = (() => {
     });
     toggleTimeline.setAttribute('aria-expanded', 'false');
     function drawTimeline() {
+      report.hidden = timeline.hidden;
       if (timeline.hidden) return;
+      report.textContent = scheduleReport();
       const scheduled = plan.steps.filter(step => step.due).sort((a,b) => a.due.localeCompare(b.due));
       timeline.replaceChildren();
       for (const step of scheduled) {
@@ -586,7 +618,7 @@ const flowBuilder = (() => {
     function exportPlan(markdown) {
       if (!ready()) return;
       const text = markdown
-        ? ['# ' + plan.title, '', ...plan.steps.map(step => '- [' + (step.done ? 'x' : ' ') +
+        ? ['# ' + plan.title, '', scheduleReport(), '', ...plan.steps.map(step => '- [' + (step.done ? 'x' : ' ') +
           '] ' + step.title + (step.tool ? ' (' + step.tool + ')' : '') + (step.due ? ' · ' + step.due : '')), '', plan.notes || ''].join('\n')
         : JSON.stringify(plan, null, 2);
       const address = URL.createObjectURL(new Blob([text], { type: markdown ? 'text/markdown' : 'application/json' }));
@@ -661,7 +693,7 @@ const flowBuilder = (() => {
         retry.hidden = false;
       }).finally(controlsReady);
     }
-    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, showMap, timeline, map, board, steps, add, save, studio, remove, share, shareField, download, markdown, importFile, retry, status);
+    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, showMap, report, timeline, map, board, steps, add, save, studio, remove, share, shareField, download, markdown, importFile, retry, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),

@@ -61,10 +61,13 @@ async function main() {
     await dialog.getByLabel('Step due date 2').fill('2026-12-24');
     await dialog.getByRole('button',{name:'Timeline'}).click();
     assert.deepEqual(await dialog.locator('time').allTextContents(), ['2026-12-24','2026-12-30']);
+    const report = dialog.locator('.workflow-report');
+    assert.match(await report.innerText(), /Blocked 1 · Next available step — Research sources/);
     await dialog.getByRole('button',{name:'Task board'}).click();
     await dialog.getByLabel('Status for Write the script').selectOption('doing');
     assert.equal(await dialog.getByLabel('Status for Write the script').inputValue(), 'todo');
     await dialog.getByLabel('Status for Research sources').selectOption('done');
+    assert.match(await report.innerText(), /Blocked 0 · Next available step — Write the script/);
     await dialog.getByLabel('Status for Write the script').selectOption('doing');
     assert.equal(await dialog.getByLabel('Status for Write the script').inputValue(), 'doing');
 
