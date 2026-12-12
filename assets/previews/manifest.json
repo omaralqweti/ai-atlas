@@ -8,6 +8,7 @@
     "chatgpt",
     "cline",
     "continue",
+    "cvat",
     "deepseek",
     "doccano",
     "gemini",
@@ -25,11 +26,15 @@
     "mlflow",
     "nextchat",
     "opencode",
+    "openhands",
     "perplexity",
     "pydantic-ai",
     "ray",
     "responsible-ai-toolbox",
-    "tableau"
+    "streamlit",
+    "tableau",
+    "trulens",
+    "zenml"
   ],
   "credits": {
     "chatgpt": {
@@ -263,6 +268,46 @@
       "licenseUrl": "https://github.com/microsoft/responsible-ai-toolbox/blob/2e9150f8a69966dd6aba07f6439666f212b08c78/LICENSE",
       "date": "2026-12-12",
       "sha256": "e76ef82ce313131d542cacfa233a673696fd0ece1e62b29a9cefb90902f767f9"
+    },
+    "streamlit": {
+      "source": "https://github.com/streamlit/streamlit/blob/3907004e8379d161d512ecd01837b21b2a5a3749/e2e_playwright/__snapshots__/linux/hello_app_test/hello_app-animation_demo_page%5Bchromium%5D.png",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/streamlit/streamlit/blob/3907004e8379d161d512ecd01837b21b2a5a3749/LICENSE",
+      "author": "streamlit/streamlit contributors",
+      "date": "2026-12-12",
+      "sha256": "3991e08e407cf4703d0b15130f943c62e5adc4897a490ebe110d26146a310e30"
+    },
+    "zenml": {
+      "source": "https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/docs/book/.gitbook/assets/dashboard-timeline-view.png",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/LICENSE",
+      "author": "zenml-io/zenml contributors",
+      "date": "2026-12-12",
+      "sha256": "9ad886b72c589de643247c2c22914dcbabdc171acc1f5630b8ecdb478cf469ba"
+    },
+    "cvat": {
+      "source": "https://github.com/cvat-ai/cvat/blob/73c5102cb6aebbf5d06afef13ecc9239cb504178/site/content/en/images/create_video_task.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/cvat-ai/cvat/blob/73c5102cb6aebbf5d06afef13ecc9239cb504178/LICENSE",
+      "author": "Copyright (C) 2018-2022 Intel Corporation Copyright (C) 2022-2025 CVAT.ai Corporation",
+      "date": "2026-12-12",
+      "sha256": "9d4f6121121830acd7b56d21152462dfd6435598fd7bcdf960cb7bb5559f71eb"
+    },
+    "openhands": {
+      "source": "https://github.com/OpenHands/OpenHands/blob/4efdeeda1c393707618f885518564af1b78558c9/.agents/skills/verify-openhands/references/backfills/evidence/2026-10-16-settings-keyboard.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/OpenHands/OpenHands/blob/4efdeeda1c393707618f885518564af1b78558c9/LICENSE",
+      "author": "Copyright © 2025 OpenHands contributors",
+      "date": "2026-12-12",
+      "sha256": "5161ccafe976c4404b5ec9b5f2cd8b871a036ad5a467491baba3e051928ed2d0"
+    },
+    "trulens": {
+      "source": "https://github.com/truera/trulens/blob/4440f98dffa1b58ee6cf3c20fbee1ffc6be66ea7/docs/blog/assets/trulens_1_1_dashboard_updates/compare_app.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/truera/trulens/blob/4440f98dffa1b58ee6cf3c20fbee1ffc6be66ea7/LICENSE",
+      "author": "Copyright (c) 2023 Truera, Inc.",
+      "date": "2026-12-12",
+      "sha256": "5175ecf766f9f4a544aaec9a9a26bc560a4ee9b51e35376404abee585eae38ce"
     }
   },
   "logos": {

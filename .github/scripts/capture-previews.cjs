@@ -4,32 +4,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
 const { createHash } = require('node:crypto');
-const { mkdtempSync } = require('node:fs');
-const { tmpdir } = require('node:os');
-
 const ROOT = path.resolve(__dirname, '../..');
-const AUDIT = process.argv.includes('--audit');
-const OUTPUT = AUDIT ? path.join(ROOT, 'assets/previews') : mkdtempSync(path.join(tmpdir(), 'atlas-preview-candidates-'));
-const CONCURRENCY = 3;
-// Public product-page candidates; review screenshots and reuse permissions before publication.
-const ALTERNATIVE_SOURCES = {
-  'chatgpt': ['https://openai.com/chatgpt/overview/'],
-  'claude': ['https://www.anthropic.com/claude'],
-  'deepseek': ['https://www.deepseek.com/'],
-  'canva': ['https://www.canva.com/ai-image-generator/'],
-  'midjourney': ['https://www.midjourney.com/'],
-  'microsoft-copilot': ['https://www.microsoft.com/en-us/microsoft-copilot/']
-};
-// Alternative captures are staged outside the live manifest for manual review.
-// Visually rejected published captures; require a successful manual review before re-enabling.
-const VISUAL_HOLD = new Set(["dataiku", "huggingchat", "krea", "make", "semantic-scholar"]);
-const REVIEW = path.join(ROOT, 'assets/previews/review');
-
-// One-time repair list. Names are normalized to match catalogue names or IDs.
-const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-const REPAIR = new Set(['Pitch','ProWritingAid','Make','MagicSchool','Krisp','Semantic Scholar','Khan Academy','Fireflies'].map(normalize));
-const REVISION = 'directory-2.2';
-const STATE = path.join(OUTPUT, 'repair-state.json');
+const OUTPUT = path.join(ROOT, 'assets/previews');
 const NAVIGATION_TIMEOUT = 25_000;
 const AUTH_SEGMENTS = new Set(['login', 'log-in', 'signin', 'sign-in', 'auth', 'verify', 'verification', 'account', 'challenge', 'security']);
 const AUTH_TITLE = /sign[ -]?in|log[ -]?in|login|create account|verify your account|two[ -]?factor|one[ -]?time code/i;
@@ -73,13 +49,15 @@ async function inspectImage(file) {
     }
     const lapMean = lapSum / lapCount;
     const sharpness = Math.max(0, lapSquares / lapCount - lapMean * lapMean);
-    const bytes = (await fs.stat(file)).size;
+    const bytes = Buffer.isBuffer(file) ? file.length : (await fs.stat(file)).size;
     const reasons = [];
     if (deviation < 1.6 || colors.size < 5) reasons.push('nearly uniform image');
     if (deviation < 9 && whiteRatio > 0.965 && colors.size < 45) reasons.push('almost blank white page');
     if (deviation < 18 && blackRatio > 0.94 && colors.size < 70 && bytes < 18_000) reasons.push('mostly empty dark loading page');
     if (sharpness < 50 && deviation < 30) reasons.push('too few crisp interface edges');
     if (bytes < 2_500 && deviation < 5) reasons.push('suspiciously small image');
+    if (metadata.width / metadata.height < .8 || metadata.width / metadata.height > 3.5) reasons.push('unsupported aspect ratio');
+    if (bytes > 12 * 1024 * 1024) reasons.push('oversize source');
     if (metadata.width < 800 || metadata.height < 450) reasons.push('preview resolution below 800x450');
     return {
       valid: reasons.length === 0,
@@ -92,13 +70,13 @@ async function inspectImage(file) {
 }
 
 async function pageIsAllowed(page, response) {
-  if (!response || response.status() >= 400) return false;
+  if (!response || response.status() !== 200) return false;
   const current = new URL(page.url());
   if (current.pathname.split('/').some(segment => AUTH_SEGMENTS.has(segment.toLowerCase()))) return false;
   const title = await page.title().catch(() => '');
   if (ERROR_TITLE.test(title.trim()) || AUTH_TITLE.test(title.trim())) return false;
   const body = await page.locator('body').innerText({ timeout: 3_000 }).catch(() => '');
-  if (body.trim().length < 80 || BLOCKED_PAGE.test(body.slice(0, 20_000))) return false;
+  if (body.trim().length < 80 || ERROR_TITLE.test(body.trim()) || AUTH_TITLE.test(body.trim().split('\n')[0]) || BLOCKED_PAGE.test(body.slice(0, 20_000))) return false;
   if (await page.locator('input[type="password"]:visible').count().catch(() => 0)) return false;
   return true;
 }
@@ -144,63 +122,55 @@ async function dismissConsent(page) {
   }
 }
 
-async function capture(browser, tool, sourceUrl = tool.url, destination = OUTPUT) {
-  let page;
-  const target = path.join(destination, tool.id + '.webp');
-  const temporary = path.join(OUTPUT, '.' + tool.id + '.check.png');
-  const candidate = path.join(OUTPUT, '.' + tool.id + '.candidate.webp');
+
+async function capture(browser, rule) {
+  const page = await browser.newPage({ viewport: {width:1440,height:900}, locale:'en-US',
+    serviceWorkers:'block', acceptDownloads:false, reducedMotion:'reduce' });
   try {
-    const source = new URL(sourceUrl);
-    if (source.protocol !== 'https:') return { id: tool.id, status: 'skipped', reason: 'non-https URL' };
-    page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: 'en-US', colorScheme: 'light' });
-    page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
-    const response = await page.goto(source.href, { waitUntil: 'domcontentloaded' });
+    await page.route('**/*', route => {
+      const request = route.request();
+      const allowed = ['GET','HEAD'].includes(request.method()) &&
+        new URL(request.url()).origin === new URL(rule.page).origin;
+      return allowed ? route.continue() : route.abort();
+    });
+    const response = await page.goto(rule.page, {waitUntil:'domcontentloaded',timeout:NAVIGATION_TIMEOUT});
+    if (!response || response.status() !== 200 || page.url() !== rule.page) throw new Error('redirect or access restriction');
     await waitForRenderedContent(page);
     await dismissConsent(page);
-    await waitForRenderedContent(page);
-    if (!(await pageIsAllowed(page, response))) return { id: tool.id, status: 'skipped', reason: 'login, challenge, error, or incomplete page' };
-
-    await page.screenshot({ path: temporary, type: 'png', animations: 'disabled', timeout: 15_000 });
-    const imageCheck = await inspectImage(temporary);
-    if (!imageCheck.valid) return { id: tool.id, status: 'skipped', reason: 'captured page failed quality check: ' + imageCheck.reasons.join(', ') };
-
-    await sharp(temporary).resize(1280, 720, { fit: 'cover', position: 'top' }).webp({ quality: 80, effort: 4 }).toFile(candidate);
-    const outputCheck = await inspectImage(candidate);
-    if (!outputCheck.valid) {
-      return { id: tool.id, status: 'skipped', reason: 'compressed image failed quality check' };
-    }
-    await fs.rename(candidate, target);
-    return { id: tool.id, status: 'saved' };
-  } catch (error) {
-    return { id: tool.id, status: 'skipped', reason: String(error.message || error).slice(0, 120) };
-  } finally {
-    await fs.rm(temporary, { force: true }).catch(() => {});
-    await fs.rm(candidate, { force: true }).catch(() => {});
-    if (page) await page.close().catch(() => {});
-  }
+    if (!await pageIsAllowed(page,response)) throw new Error('login, error or incomplete UI');
+    const surface = page.locator(rule.selector);
+    await surface.waitFor({state:'visible',timeout:5000});
+    if (!await surface.locator('button,textarea,input,canvas,[role=grid]').count()) throw new Error('no UI controls');
+    return await surface.screenshot({animations:'disabled',timeout:10000});
+  } finally { await page.close(); }
 }
 
-async function captureWithAlternatives(browser, tool) {
-  const primary = await capture(browser, tool);
-  if (primary.status === 'saved') return primary;
-  for (const url of ALTERNATIVE_SOURCES[tool.id] || []) {
-    if (url.replace(/\/$/, '') === tool.url.replace(/\/$/, '')) continue;
-    await fs.mkdir(REVIEW, { recursive: true });
-    const staged = path.join(REVIEW, tool.id + '.webp');
-    if ((await inspectImage(staged)).valid) return { id: tool.id, status: 'review', reason: 'existing candidate awaiting review' };
-    const result = await capture(browser, tool, url, REVIEW);
-    if (result.status === 'saved') {
-      await fs.writeFile(path.join(REVIEW, tool.id + '.json'), JSON.stringify({ source: url, status: 'pending-review' }, null, 2) + '\n');
-      return { id: tool.id, status: 'review', reason: url };
-    }
-    console.log('Alternative unavailable:', tool.id, url, result.reason);
-  }
-  return primary;
+async function normalize(bytes) {
+  const source = await inspectImage(bytes);
+  if (!source.valid) throw new Error(source.reasons.join(', ') || 'invalid image');
+  const webp = await sharp(bytes,{limitInputPixels:40000000}).resize(1024,576,{
+    fit:'contain',background:'#101c30',withoutEnlargement:true
+  }).webp({quality:89,effort:4}).toBuffer();
+  const result = await inspectImage(webp);
+  if (!result.valid || webp.length > 240*1024) throw new Error(result.reasons.join(', ') || 'oversize WebP');
+  return webp;
 }
 
+// Compare both the exact content and a small luminance map (including re-encodes).
+async function remember(seen, id, bytes) {
+  const pixels = await sharp(bytes).resize(32,18,{fit:'fill'}).greyscale().raw().toBuffer();
+  for (const [other, reference] of seen) {
+    if (id === other) continue;
+    let sum = 0;
+    for (let i=0;i<pixels.length;i++) sum += Math.abs(pixels[i]-reference[i]);
+    if (sum/pixels.length < 1.5) throw new Error(id + ' duplicates ' + other);
+  }
+  seen.set(id,pixels);
+}
 async function main() {
   const tools = JSON.parse(await fs.readFile(path.join(ROOT, 'tools.json'), 'utf8'));
-  if (AUDIT) {
+  {
+    const seen = new Map();
     const manifest = JSON.parse(await fs.readFile(path.join(OUTPUT, 'manifest.json'), 'utf8'));
     const known = new Set(tools.map(tool => tool.id));
     const ids = new Set(manifest.tools);
@@ -228,87 +198,16 @@ async function main() {
           !/^\d{4}-\d{2}-\d{2}$/.test(credit.date)) throw new Error('Missing source or license: ' + id);
       const file = path.join(OUTPUT, id + '.webp');
       const bytes = await fs.readFile(file);
+      await remember(seen,id,bytes);
       const checksum = createHash('sha256').update(bytes).digest('hex');
       if (checksum !== credit.sha256) throw new Error('Preview differs from reviewed asset: ' + id);
       const { valid, reasons, metrics } = await inspectImage(file);
-      if (!valid || metrics.width !== 1024 || metrics.height !== 576) rejected.push(id + ': ' + reasons.join(', '));
+      if (!valid || bytes.length > 240*1024 || (await sharp(bytes).metadata()).format !== 'webp' || metrics.width !== 1024 || metrics.height !== 576) rejected.push(id + ': ' + reasons.join(', '));
     }
     console.log(`Preview audit: ${ids.size - rejected.length}/${ids.size} passed. ${tools.length - ids.size} covers; ${Object.keys(manifest.logos).length} official icons.`);
     if (rejected.length) throw new Error(rejected.join('\n'));
     return;
   }
-  console.log('Capturing review candidates in ' + OUTPUT);
-  const { chromium } = require('playwright');
-  await fs.mkdir(OUTPUT, { recursive: true });
-
-  const existing = await fs.readdir(OUTPUT);
-  const quality = new Map();
-  const invalid = new Set();
-  for (const name of existing.filter(file => /^[a-z0-9-]+\.webp$/i.test(file))) {
-    const id = name.slice(0, -5);
-    const result = await inspectImage(path.join(OUTPUT, name));
-    quality.set(id, result);
-    if (!result.valid) {
-      invalid.add(id);
-      console.log('Invalid preview:', id, '-', result.reasons.join(', '), JSON.stringify(result.metrics || {}));
-    }
-  }
-
-  const toolIds = new Set(tools.map(tool => tool.id));
-  for (const id of invalid) await fs.rm(path.join(OUTPUT, id + '.webp'), { force: true });
-  let state = {};
-  try { state = JSON.parse(await fs.readFile(STATE, 'utf8')); } catch {}
-  const repairDone = new Set(state.revision === REVISION ? state.attempted || [] : []);
-  const forced = tools.filter(tool => !repairDone.has(tool.id) && (REPAIR.has(normalize(tool.name)) || REPAIR.has(normalize(tool.id))));
-  const forcedIds = new Set(forced.map(tool => tool.id));
-  const targets = tools.filter(tool => /^[a-z0-9-]+$/i.test(tool.id) && !VISUAL_HOLD.has(tool.id) && (forcedIds.has(tool.id) || invalid.has(tool.id) || !quality.get(tool.id)?.valid));
-  console.log(`Quality audit: ${quality.size - invalid.size} valid existing, ${invalid.size} invalid removed, ${targets.length - invalid.size} missing; capturing ${targets.length} including ${forced.length} targeted repairs.`);
-
-  const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
-  let saved = 0;
-  let skipped = 0;
-  let pendingReview = 0;
-  try {
-    for (let offset = 0; offset < targets.length; offset += CONCURRENCY) {
-      const results = await Promise.all(targets.slice(offset, offset + CONCURRENCY).map(tool => captureWithAlternatives(browser, tool)));
-      for (const result of results) {
-        if (forcedIds.has(result.id)) repairDone.add(result.id);
-        if (result.status === 'saved') {
-          saved++;
-          console.log('Saved valid preview:', result.id);
-        } else if (result.status === 'review') {
-          pendingReview++;
-          console.log('Candidate awaiting review:', result.id, result.reason);
-        } else {
-          skipped++;
-          console.log('Skipped preview:', result.id, '-', result.reason);
-        }
-      }
-    }
-  } finally {
-    await browser.close();
-  }
-
-  await fs.writeFile(STATE, JSON.stringify({ revision: REVISION, attempted: [...repairDone].sort() }) + '\n');
-  const validIds = [];
-  for (const tool of tools) {
-    if (VISUAL_HOLD.has(tool.id)) continue;
-    const file = path.join(OUTPUT, tool.id + '.webp');
-    try {
-      if ((await inspectImage(file)).valid) validIds.push(tool.id);
-      else await fs.rm(file, { force: true });
-    } catch {}
-  }
-  // Drop old files for removed catalogue entries so the manifest represents
-  // exactly the current catalogue and only images that passed the checks.
-  for (const name of await fs.readdir(OUTPUT)) {
-    if (/^[a-z0-9-]+\.webp$/i.test(name) && !toolIds.has(name.slice(0, -5))) await fs.rm(path.join(OUTPUT, name), { force: true });
-  }
-  await fs.writeFile(path.join(OUTPUT, 'manifest.json'), JSON.stringify({ version: 2, tools: validIds.sort() }) + '\n', 'utf8');
-  console.log(`Preview quality complete: ${validIds.length} valid previews, ${saved} captured, ${invalid.size} invalid replaced, ${skipped} unavailable, ${pendingReview} pending review, ${tools.length - validIds.length} tools using branded fallback.`);
 }
-
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+module.exports = {inspectImage, normalize, remember, capture, audit:main};
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
