@@ -25,16 +25,19 @@ const studioWorkspace = (() => {
   }
 
   function draft() {
-    if (location.hash !== '#advisor') return null;
-    const value = read(inbox, null);
+    const workflow = location.hash === '#workflow';
+    if (!workflow && location.hash !== '#advisor') return null;
+    const key = workflow ? 'atlas-workflow-inbox-v1' : inbox;
+    const value = read(key, null);
     if (!value || typeof value.title !== 'string' || !value.title.trim() || !Array.isArray(value.steps)) return null;
     const steps = value.steps.slice(0,12).filter(step => step && typeof step.title === 'string' && step.title.trim())
       .map(step => ({
+        done: workflow && step.done === true,
         title: step.title.trim().slice(0, 160),
         tool: typeof step.tool === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(step.tool) ? step.tool.slice(0, 80) : ''
       }));
     if (!steps.length) return null;
-    return { title: value.title.trim().slice(0, 200), category: value.category, steps };
+    return { key, workflow, snapshot: JSON.stringify(value), title: value.title.trim().slice(0, 200), category: value.category, steps };
   }
 
   function notes(project) {
@@ -76,11 +79,15 @@ const studioWorkspace = (() => {
           'Sign out to save this as a local project, or keep the plan here for later.');
         return;
       }
+      if (JSON.stringify(read(received.key, null)) !== received.snapshot) {
+        feedback.textContent = tr('تغيّرت المسودة. أعد تحميل الصفحة.', 'Draft changed. Reload the page.');
+        return;
+      }
       const current = read('atlas-studio-v1', []);
       const field = Object.hasOwn(fields, received.category) ? received.category : 'Writing';
       const project = {
         id: crypto.randomUUID(), goal: received.title, field,
-        steps: received.steps.map(step => step.title), done: received.steps.map(() => false),
+        steps: received.steps.map(step => step.title), done: received.steps.map(step => step.done),
         tools: [...new Set(received.steps.map(step => step.tool).filter(Boolean))],
         updated: new Date().toISOString()
       };
@@ -91,15 +98,16 @@ const studioWorkspace = (() => {
       }
       projects = updated.filter(item => item && typeof item.goal === 'string' && Object.hasOwn(fields, item.field) &&
         Array.isArray(item.steps) && Array.isArray(item.done));
-      try { localStorage.removeItem(inbox); } catch {}
+      try { localStorage.removeItem(received.key); } catch {}
       history.replaceState(null, '', location.pathname + location.search);
       renderProjects();
       $('projects').scrollIntoView({ block: 'start' });
     });
-    panel.append(el('h2', tr('مسار من مستشار أطلس', 'Plan from Atlas Advisor')),
+    panel.append(el('h2', received.workflow ? tr('نسخة من محرر المسارات', 'Workflow editor copy') : tr('مسار من مستشار أطلس', 'Plan from Atlas Advisor')),
       el('p', received.title), list, receive, feedback);
   }
 
+  let refreshCollections = () => {};
   function renderPrompts() {
     const root = $('prompt-workspace');
     if (!root) return;
@@ -122,6 +130,25 @@ const studioWorkspace = (() => {
     status.setAttribute('role', 'status');
     const list = el('div');
     list.className = 'studio-prompt-saved';
+    const collection = el('select');
+    collection.id = 'prompt-collection';
+    collection.setAttribute('aria-label', tr('مجموعة المشروع', 'Project collection'));
+    const names = new Map();
+    refreshCollections = () => {
+      if (key !== storageKey('prompts')) return;
+      const selected = collection.value;
+      names.clear();
+      collection.replaceChildren(new Option(tr('كل البرومبتات', 'All prompts'), ''));
+      for (const project of projects) {
+        if (!project.id) continue;
+        const id = String(project.id);
+        names.set(id, project.goal);
+        collection.add(new Option(project.goal, id));
+      }
+      if (names.has(selected)) collection.value = selected;
+      update();
+    };
+    collection.onchange = update;
     function records() {
       const saved = read(key, []);
       return Array.isArray(saved) ? saved.filter(item => item && typeof item.text === 'string' &&
@@ -131,8 +158,10 @@ const studioWorkspace = (() => {
       list.replaceChildren();
       const needle = search.value.trim().toLowerCase();
       for (const item of records().filter(entry => (entry.title + ' ' + entry.text).toLowerCase().includes(needle))) {
+        if (collection.value && item.project !== collection.value) continue;
         const row = el('div');
         row.className = 'bar';
+        if (names.has(item.project)) row.append(el('small', names.get(item.project)));
         row.append(btn(item.title, () => {
           $('prompt').value = item.text;
           $('prompt').focus();
@@ -147,7 +176,8 @@ const studioWorkspace = (() => {
     search.oninput = update;
     root.append(el('h3', tr('قوالب ومكتبة محلية', 'Templates and local library')),
       el('p', tr('احفظ البرومبتات على هذا المتصفح للرجوع إليها.', 'Keep prompts in this browser for later.')),
-      category, goal, btn(tr('استخدم القالب', 'Use template'), () => {
+      el('label', tr('اختر مشروعًا لحفظ برومبتاته وعرضها', 'Choose a project to save and view its prompts')),
+      collection, category, goal, btn(tr('استخدم القالب', 'Use template'), () => {
         if (!goal.value.trim()) { goal.focus(); return; }
         $('prompt').value = tr(...templates[category.value]).replace('{goal}', () => goal.value.trim());
         $('prompt').focus();
@@ -156,7 +186,7 @@ const studioWorkspace = (() => {
         const value = $('prompt').value.trim().slice(0, 5000);
         if (!value) { $('prompt').focus(); return; }
         const saved = records();
-        if (saved.some(item => item.text === value)) {
+        if (saved.some(item => item.text === value && (names.has(item.project) ? item.project : '') === collection.value)) {
           status.textContent = tr('هذا البرومبت موجود بالفعل.', 'This prompt is already saved.');
           return;
         }
@@ -164,13 +194,14 @@ const studioWorkspace = (() => {
           status.textContent = tr('المكتبة ممتلئة. احذف برومبتًا قبل حفظ آخر.', 'The library is full. Remove an existing prompt before saving another.');
           return;
         }
-        const item = { id: crypto.randomUUID(), title: goal.value.trim() || value.slice(0, 65), text: value };
+        const item = { id: crypto.randomUUID(), project: collection.value, title: goal.value.trim() || value.slice(0, 65), text: value };
         status.textContent = write(key, [item, ...saved])
           ? tr('تم حفظ البرومبت.', 'Prompt saved.')
           : tr('تعذّر حفظ البرومبت.', 'Could not save prompt.');
         update();
       }), search, list, status);
-    update();
+    root.querySelector('label').htmlFor = collection.id;
+    refreshCollections();
   }
 
   function filters() {
@@ -226,5 +257,5 @@ const studioWorkspace = (() => {
     return list;
   }
 
-  return { notes, renderInbox, renderPrompts, filters, matches, toolLinks, deadlineText };
+  return { notes, renderInbox, renderPrompts, refreshCollections: () => refreshCollections(), filters, matches, toolLinks, deadlineText };
 })();

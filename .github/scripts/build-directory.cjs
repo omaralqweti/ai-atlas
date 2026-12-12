@@ -133,7 +133,7 @@ function page(lang, address, alternate, title, description, content, structuredD
 ${metadata(title + ' | AI Atlas', description, address, lang)}
 <link rel="alternate" hreflang="${lang}" href="${origin + address}">
 <link rel="alternate" hreflang="${other}" href="${origin + alternate}">
-<link rel="stylesheet" href="../../../directory.css?v=3">
+<link rel="stylesheet" href="../../../directory.css?v=4">
 ${jsonLd(structuredData)}
 </head>
 <body><header><nav>${anchor('../../../', 'AI Atlas')} ${anchor('../../../' + alternate, ar ? 'English' : 'العربية')}</nav></header>
@@ -151,7 +151,9 @@ for (const lang of languages) {
     const ordered = [...group].sort((a, b) => a.name.localeCompare(b.name, 'en'));
     generated.set(address + 'index.html', page(lang, address, categoryPage(other, category), title,
       ar ? 'دليل أدوات ' + title + ' في AI Atlas' : 'Browse AI Atlas tools for ' + title,
-      '<h1>' + encode(title) + '</h1>' + list(ordered.map(tool => anchor('../../tools/' + tool.id + '/', tool.name))),
+      '<h1>' + encode(title) + '</h1><ul class="directory-list">' +
+      ordered.map(tool => '<li><a href="../../tools/' + tool.id + '/"><bdi>' + encode(tool.name) +
+        '</bdi><small>' + encode(ar ? tool.focus_ar || tool.category_ar : tool.focus) + '</small></a></li>').join('') + '</ul>',
       { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, inLanguage: lang, url: origin + address }));
 
     for (const tool of group) {
@@ -163,14 +165,20 @@ for (const lang of languages) {
       const priceText = pricing ? (ar
         ? `${pricing[3] ? 'خطة مجانية · ' : ''}${pricing[2]} بسعر ${pricing[0]} دولار شهريًا`
         : `${pricing[3] ? 'Free plan · ' : ''}${pricing[2]} at USD ${pricing[0]}/month`) : '';
+      const credit = previews.credits[tool.id];
+      const screenshot = credit ? `<figure>
+<a href="../../../assets/previews/${tool.id}.webp"><img width="1024" height="576" src="../../../assets/previews/${tool.id}.webp" alt="${encode(ar ? 'واجهة ' + tool.name : tool.name + ' interface')}"></a>
+<figcaption>${anchor(credit.source, ar ? 'مصدر الصورة' : 'Image source')} · ${encode(credit.author)} · ${anchor(credit.licenseUrl, credit.license)}</figcaption></figure>` : '';
       const content = `
 <p>${anchor('../../categories/' + category + '/', title)}</p>
-<h1>${encode(tool.name)}</h1>
+<h1><bdi>${encode(tool.name)}</bdi></h1>
 <p>${encode(description)}</p>${tool.verification ? '\n<p>' + anchor(tool.verification.source, ar ? 'وثائق المشروع الرسمية' : 'Official project documentation') +
   ' · ' + (ar ? 'رُوجع المصدر في ' : 'Source reviewed on ') + '<time datetime="' + encode(tool.verification.checked) + '">' +
   encode(tool.verification.checked) + '</time>' + (tool.verification.code_license ? ' · ' +
   (ar ? 'رخصة الكود: ' : 'Code license: ') + encode(tool.verification.code_license) : '') + '</p>' : ''}
-<section><h2>${ar ? 'الاستخدام الأساسي' : 'Primary use'}</h2><p>${encode(ar ? title + ' · ' + tool.description_ar : tool.focus)}</p></section>
+<p class="profile-actions">${anchor(tool.url, ar ? 'افتح الموقع الرسمي' : 'Open official site')} ${anchor('../../../?tool=' + tool.id + '&lang=' + lang, ar ? 'التفاصيل في دليل أطلس' : 'Details in the Atlas directory')}</p>
+${screenshot}
+<section><h2>${ar ? 'الاستخدام الأساسي' : 'Primary use'}</h2><p>${encode(ar ? tool.focus_ar || title : tool.focus)}</p></section>
 <section><h2>${ar ? 'الخطط والأسعار' : 'Plans and pricing'}</h2>${pricing
   ? '<p>' + encode(priceText) + '</p>' + (pricing[5] ? '<p>' + encode(pricing[ar ? 5 : 6]) + '</p>' : '') +
     '<p>' + anchor(pricing[1], ar ? 'مصدر الأسعار الرسمي' : 'Official pricing source') +
@@ -181,11 +189,15 @@ for (const lang of languages) {
 <li>${ar ? 'ابدأ بمهمة قصيرة مرتبطة باستخدام الأداة الأساسي.' : 'Start with a short task that fits the primary use.'}</li>
 <li>${ar ? 'راجع النتيجة وحدود الخطة قبل متابعة مشروعك.' : 'Review the result and plan limits before continuing your project.'}</li>
 </ol></section>
-${trialExamples[tool.category] ? '<section><h2>' + (ar ? 'اختبار عملي سريع' : 'Quick practical trial') + '</h2><p>' +
+${tool.verification && tool.url.startsWith('https://github.com/') ? '<section><h2>' +
+  (ar ? 'اختبار عملي سريع' : 'Quick practical trial') + '</h2><p>' +
+  (ar ? 'تحقّق من متطلبات التشغيل في وثائق المشروع. شغّل أصغر مثال منشور ببيانات تجريبية وقارن الناتج بالمثال قبل استخدام ملفاتك.' :
+    'Check the documented requirements. Run the smallest published example on sample data and compare its output with the reference before using your files.') +
+  '</p></section>' : trialExamples[tool.category] ? '<section><h2>' + (ar ? 'اختبار عملي سريع' : 'Quick practical trial') + '</h2><p>' +
   encode(trialExamples[tool.category][ar ? 0 : 1]) + '</p></section>' : ''}
 ${related.length ? '<section><h2>' + (ar ? 'أدوات مشابهة' : 'Similar tools') + '</h2>' +
   list(related.map(candidate => anchor('../' + candidate.id + '/', candidate.name))) + '</section>' : ''}
-<p>${anchor('../../../?tool=' + tool.id, ar ? 'التفاصيل في دليل أطلس' : 'Details in the Atlas directory')}</p>`;
+`;
       generated.set(address + 'index.html', page(lang, address, profile(other, tool.id), tool.name,
         description, content, { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.name,
           url: origin + address, sameAs: tool.url, description, applicationCategory: tool.category, inLanguage: lang }));

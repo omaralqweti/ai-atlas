@@ -25,6 +25,8 @@ export const models = Object.freeze({
 
 export const labTasks = Object.freeze({
   similarity: ['e5', 'تشابه نصين', 'Text similarity'],
+  topic: ['e5', 'تصنيف الموضوع بفئات تختارها', 'Classify text with your own topics'],
+  keywords: ['e5', 'استخراج الكلمات المفتاحية', 'Extract keywords'],
   summary: ['e5', 'تلخيص استخراجي', 'Extractive summary'],
   translation: ['flan', 'ترجمة من الإنجليزية إلى الفرنسية', 'English to French translation'],
   sentiment: ['flan', 'تصنيف المشاعر بالإنجليزية', 'English sentiment classification'],
@@ -49,6 +51,26 @@ export async function localAudioSamples(file) {
     for (let i = 0; i < mono.length; i++) mono[i] += samples[i] / audio.numberOfChannels;
   }
   return mono;
+}
+
+const stopWords = new Set(('the and for with from this that these those have has will was were are into about their they its our your ' +
+  'على الى إلى عن هذا هذه التي الذي تلك ذلك حيث كان كانت وقد وفي بين كما عند بعد قبل خلال غير وهو وهي لها فيها من').split(' '));
+
+export function keywordCandidates(text) {
+  const counts = new Map();
+  for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
+    const key = word.toLowerCase().normalize('NFC');
+    if (key.length < 3 || key.length > 48 || stopWords.has(key)) continue;
+    if (!counts.has(key)) counts.set(key, {word, count:0});
+    counts.get(key).count++;
+  }
+  return [...counts.values()].sort((a, b) => b.count - a.count).slice(0, 24).map(entry => entry.word);
+}
+
+export function topicLabels(text) {
+  if (typeof text !== 'string' || text.length > 500) return [];
+  const labels = [...new Set(text.split(/[,،\n]/u).map(part => part.trim()).filter(Boolean))];
+  return labels.length >= 2 && labels.length <= 8 && labels.every(label => label.length <= 60) ? labels : [];
 }
 
 export function sentenceList(text) {

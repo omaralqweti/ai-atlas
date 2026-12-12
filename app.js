@@ -24,7 +24,7 @@ let officialIcons = {};
 let localIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-6', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-9', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
@@ -76,7 +76,9 @@ const examples = {
 const focus = tool => ar ? tool.focus_ar || toolFocus.get(tool.focus) || tool.focus : tool.focus;
 
 function brandImage(tool) {
-  const badge = el('span', '◈');
+  const words = tool.name.match(/[\p{L}\p{N}]+/gu) || [];
+  const initials = words.slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase();
+  const badge = el('span', initials || '◈');
   badge.className = 'logo';
   badge.translate = false;
   badge.setAttribute('aria-hidden', 'true');
@@ -88,7 +90,7 @@ function brandImage(tool) {
   // A repository host's favicon identifies the host rather than the listed project.
   const publisher = url?.hostname !== 'github.com' ? url : null;
   const directoryIcon = publisher && 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(publisher.hostname);
-  const candidates = [...new Set([local, known, directoryIcon, publisher?.origin && publisher.origin + '/favicon.ico'].filter(Boolean))];
+  const candidates = [...new Set([local, known, publisher?.origin && publisher.origin + '/favicon.ico', directoryIcon].filter(Boolean))];
   if (!candidates.length) return badge;
   const image = el('img');
   image.alt = '';
@@ -105,7 +107,10 @@ function brandImage(tool) {
   };
   image.onload = () => {
     if (candidates[index] === directoryIcon && image.naturalWidth <= 16) next();
-    else badge.classList.add('has-image');
+    else {
+      if (badge.firstChild?.nodeType === Node.TEXT_NODE) badge.firstChild.remove();
+      badge.classList.add('has-image');
+    }
   };
   image.onerror = next;
   image.src = candidates[index];
@@ -714,21 +719,38 @@ const atlasFlows = [
 function openAtlasWorkflows() {
   const picker = el('select');
   picker.setAttribute('aria-label',t('اختر مسار عمل','Choose a workflow'));
-  for(const row of atlasFlows)picker.add(new Option(t(row[1],row[2]),row[0]));
+  const flows = new Map(atlasFlows.map(([id, arabic, english, arSteps, enSteps, ids]) => {
+    const parts = t(arSteps, enSteps).split(' | ');
+    const steps = [];
+    for (let i = 0; i < parts.length; i += 2) steps.push({name:parts[i], instruction:parts[i + 1]});
+    return [id, {id, title:t(arabic, english), category:{study:'Learning', slides:'Design', site:'Code'}[id], steps, ids:ids.split(' ')}];
+  }));
+  for (const flow of flows.values()) picker.add(new Option(flow.title, flow.id));
+  const libraryStatus = el('p');
+  libraryStatus.setAttribute('role', 'status');
+  import('./atlas-workflow-library.js?v=1').then(({workflowLibrary}) => {
+    for (const recipe of workflowLibrary) {
+      const title = t(...recipe.title);
+      flows.set(recipe.id, {id:recipe.id, title, category:recipe.category, ids:[],
+        steps:recipe.steps.map(pair => ({name:t(...pair)}))});
+      picker.add(new Option(title, recipe.id));
+    }
+  }).catch(() => {
+    libraryStatus.textContent = t('تعذّر تحميل المسارات الإضافية.', 'Additional workflows could not load.');
+  });
   const body = el('div');
   body.className = 'profile-grid';
   picker.onchange = () => {
-    const row=atlasFlows.find(flow=>flow[0]===picker.value);
-    const parts=t(row[3],row[4]).split(' | ');
+    const flow = flows.get(picker.value);
     const indicators=[];
     const progress=el('p');
     progress.setAttribute('role','status');
     const update=()=>{progress.textContent=indicators.filter(input=>input.checked).length+' / '+indicators.length+' '+t('خطوات مكتملة','steps completed')};
     body.replaceChildren();
-    for(let i=0;i<parts.length;i+=2){
+    for (const [i, step] of flow.steps.entries()) {
       const item=el('section');
       item.className='profile-section';
-      const key='atlas-flow:'+row[0]+':'+i;
+      const key='atlas-flow:'+flow.id+':'+(i * 2);
       const check=el('input');
       check.type='checkbox';
       check.checked=preferences.get(key)==='1';
@@ -736,22 +758,31 @@ function openAtlasWorkflows() {
       indicators.push(check);
       const caption=el('label');
       caption.append(check,document.createTextNode(t(' اكتملت الخطوة',' Step complete')));
-      item.append(el('h3',(i/2+1)+'. '+parts[i]),el('p',parts[i+1]),caption);
+      item.append(el('h3',(i+1)+'. '+step.name));
+      if (step.instruction) item.append(el('p',step.instruction));
+      item.append(caption);
       body.append(item);
     }
     const resources=el('section');
     resources.className='profile-section';
     resources.append(el('h3',t('أدوات مقترحة','Suggested tools')));
-    for(const id of row[5].split(' ')){
+    for(const id of flow.ids){
       const tool=tools.find(candidate=>candidate.id===id);
       if(tool)resources.append(button(tool.name,()=>details(tool)));
     }
-    body.append(resources,progress);
+    const edit = button(t('استخدم المسار في مشروع', 'Use workflow in a project'), () => flowBuilder.open({
+      title: flow.title, steps: flow.steps.map((step, i) => ({
+        id: flow.id + '-' + (i + 1), title:step.name, input:step.instruction || '',
+        category:flow.category, done:indicators[i].checked
+      }))
+    }));
+    if (resources.children.length > 1) body.append(resources);
+    body.append(progress,edit);
     update();
   };
   picker.onchange();
   show(el('h2',t('مسارات عمل أطلس','Atlas Workflows')),
-    button(t('افتح محرر سير العمل', 'Open workflow builder'), () => flowBuilder.open()), picker, body);
+    button(t('افتح محرر سير العمل', 'Open workflow builder'), () => flowBuilder.open()), picker, libraryStatus, body);
 }
 const workflowNav=$('atlas-workflows');
 if(workflowNav)workflowNav.onclick=openAtlasWorkflows;
@@ -908,6 +939,9 @@ function openComparison() {
       const language = atlasFilters.get(tool)?.language;
       return language ? t(...language) : unknown;
     })],
+    [t('المنصات الموثقة', 'Documented platforms'), ...selected.map(tool => atlasFilters.platformNames(tool) || unknown)],
+    [t('رخصة الكود', 'Code license'), ...selected.map(tool => tool.verification?.code_license || unknown)],
+    [t('مراجعة مصدر الأداة', 'Project source reviewed'), ...selected.map(tool => tool.verification?.checked || unknown)],
     [t('الخطط والأسعار', 'Plans and pricing'), ...selected.map(priceSummary)],
     [t('القيود الموثقة', 'Verified limits'), ...selected.map(tool => {
       const price = verifiedPrice(tool);
@@ -929,6 +963,7 @@ function openComparison() {
     const cell = el('th', label);
     cell.scope = 'row';
     row.append(cell, ...values.map(value => el('td', value)));
+    if (values.every(value => value === values[0])) row.dataset.identical = 'true';
   }
   const sources = body.insertRow();
   const label = el('th', t('المصادر', 'Sources'));
@@ -944,12 +979,17 @@ function openComparison() {
     }
     cell.append(official);
     const facts = atlasFilters.get(tool);
-    if (facts?.language) {
-      const language = el('a', t('توثيق اللغات', 'Language support source'));
-      language.href = facts.source;
-      language.target = '_blank';
-      language.rel = 'noopener noreferrer';
-      cell.append(document.createTextNode(' · '), language);
+    for (const [name, url] of [
+      [t('توثيق الدعم', 'Support documentation'), facts?.source],
+      [t('دعم الهاتف', 'Mobile availability'), facts?.mobile],
+      [t('مصدر المشروع', 'Project source'), tool.verification?.source]
+    ]) {
+      if (!url || url === official.href) continue;
+      const source = el('a', name);
+      source.href = url;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      cell.append(document.createTextNode(' · '), source);
     }
   }
 
@@ -959,6 +999,12 @@ function openComparison() {
   frame.setAttribute('role', 'region');
   frame.setAttribute('aria-label', t('جدول المقارنة', 'Comparison table'));
   frame.append(table);
+  const differences = button(t('اعرض الفروق فقط', 'Show differences only'), () => {
+    const enabled = differences.getAttribute('aria-pressed') !== 'true';
+    differences.setAttribute('aria-pressed', String(enabled));
+    for (const row of body.querySelectorAll('[data-identical]')) row.hidden = enabled;
+  });
+  differences.setAttribute('aria-pressed', 'false');
   const address = new URL('./', location.href);
   address.search = 'c=' + selected.map(tool => encodeURIComponent(tool.id)).join(',') + '&lang=' + (ar ? 'ar' : 'en');
   const share = el('input');
@@ -979,7 +1025,11 @@ function openComparison() {
   });
   const exportButton = button(t('تصدير المقارنة', 'Export comparison'), () => {
     const artifact = new Blob([JSON.stringify({
-      tools: selected.map(({ id, name, url }) => ({ id, name, url })),
+      tools: selected.map(tool => ({
+        id:tool.id, name:tool.name, url:tool.url,
+        sources:[...new Set([tool.verification?.source, verifiedPrice(tool)?.[1],
+          atlasFilters.get(tool)?.source, atlasFilters.get(tool)?.mobile].filter(Boolean))]
+      })),
       rows
     }, null, 2)], { type: 'application/json' });
     const objectUrl = URL.createObjectURL(artifact);
@@ -989,7 +1039,7 @@ function openComparison() {
     download.click();
     setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   });
-  show(el('h2', t('المقارنة', 'Comparison')), frame, share, copy, exportButton, status);
+  show(el('h2', t('المقارنة', 'Comparison')), differences, frame, share, copy, exportButton, status);
 }
 
 $('compare').onclick = openComparison;
@@ -1106,7 +1156,7 @@ $('recommend').onclick = () => {
 let v6Features;
 async function openV6(feature) {
   try {
-    v6Features ??= import('./atlas-v6.js?v=11.5');
+    v6Features ??= import('./atlas-v6.js?v=11.8');
     await (await v6Features)[feature]();
   } catch {
     v6Features = null;
@@ -1327,7 +1377,7 @@ $('account').onclick = async () => {
       signOut.disabled = false;
     }
   });
-  const studio = el('a', 'Atlas Studio');
+  const studio = el('a', t('استوديو أطلس', 'Atlas Studio'));
   studio.href = './studio-v3.html';
   const saved = button(t('المفضلة', 'Favorites'), () => {
     if (!onlyFav) $('fav').click();
@@ -1369,6 +1419,16 @@ async function load() {
         loadPreviewManifest()
       ]);
       clearTimeout(skeletonTimer);
+      // Yield a paint to the hero before constructing the first directory grid.
+      if (matchMedia('(max-width: 760px)').matches && !document.hidden) {
+        await new Promise(resolve => {
+          const timeout = setTimeout(resolve, 160);
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            clearTimeout(timeout);
+            resolve();
+          }));
+        });
+      }
       snapshotIds = new Set(localTools.map(tool => tool.id));
       tools = localTools;
       labels();
@@ -1425,7 +1485,10 @@ function initSupabase() {
   if (!config?.url || !config.anonKey) return Promise.resolve();
   return new Promise(resolve => {
     const script = el('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+    script.integrity = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
+    script.crossOrigin = 'anonymous';
+    script.referrerPolicy = 'no-referrer';
     const timer = setTimeout(() => {
       script.remove();
       resolve();
@@ -1485,6 +1548,10 @@ const cloudDirectoryReady = initSupabase();
       labels();
       if (chosen.size >= 2) openComparison();
     } else if (requested) {
+      if (['en', 'ar'].includes(params.get('lang'))) {
+        ar = params.get('lang') === 'ar';
+        labels();
+      }
       const selected = tools.find(tool => tool.id === requested);
       if (selected) details(selected);
     } else if (params.get('advisor') === '1') {
@@ -1519,29 +1586,22 @@ function atlasNormalizeV3(value) {
     .trim();
 }
 
-function atlasDistanceV3(a, b) {
-  const row = Array.from(
-    {length: b.length + 1}, (_, i) => i
-  );
-
-  for (let i = 1; i <= a.length; i++) {
-    let previous = row[0];
-    row[0] = i;
-
-    for (let j = 1; j <= b.length; j++) {
-      const old = row[j];
-
-      row[j] = Math.min(
-        row[j] + 1,
-        row[j - 1] + 1,
-        previous + (a[i - 1] === b[j - 1] ? 0 : 1)
-      );
-
-      previous = old;
+// Search only accepts a single substitution, insertion or deletion.
+function withinOneEdit(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edited = false;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+      continue;
     }
+    if (edited) return false;
+    edited = true;
+    if (a.length >= b.length) i++;
+    if (b.length >= a.length) j++;
   }
-
-  return row[b.length];
+  return true;
 }
 
 let atlasScoreV3;
@@ -1552,17 +1612,17 @@ let atlasScoreV3;
   const normalize = atlasNormalizeV3;
 
   const intents = {
-    Video: 'فيديو|فديو|مونتاج|منتاج|مقاطع|مقطع|فلم|ريلز|تحريك|video|editing video|reels',
-    Images: 'صور|صوره|رسم|خلفيات|بوست|تصوير|image|photo|picture',
-    Code: 'برمجه|اكواد|كود|موقع|تطبيق|تطوير|website|coding|programming|html|javascript',
-    Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|سلايدات|شرائح|design|logo|presentation|slides',
-    Audio: 'صوت|اصوات|تعليق صوتي|بودكاست|موسيقى|audio|voice|music|podcast',
-    Writing: 'كتابه|مقال|رساله|اعاده صياغه|تدقيق|writing|essay|grammar',
-    Learning: 'دراسه|مذاكره|اختبار|واجب|شرح درس|رياضيات|study|learning|homework|exam',
+    Video: 'فيديو|فديو|مونتاج|منتاج|مقاطع|مقطع|فلم|ريلز|تحريك|video|editing video|reels|animate|video clip|تحريك صوره',
+    Images: 'صور|صوره|رسم|خلفيات|بوست|تصوير|image|photo|picture|illustration',
+    Code: 'برمجه|اكواد|كود|موقع|تطبيق|تطوير|website|coding|programming|html|javascript|typescript|جافاسكربت|جافاسكريبت|debug|autocomplete',
+    Design: 'تصميم|شعار|لوجو|بوستر|عرض تقديمي|بوربوينت|سلايدات|شرائح|design|logo|presentation|slides|سلايد|برزنتيشن',
+    Audio: 'صوت|اصوات|تعليق صوتي|بودكاست|موسيقى|audio|voice|music|podcast|speech|narration|تسجيل صوتي',
+    Writing: 'كتابه|مقال|رساله|اعاده صياغه|تدقيق|writing|essay|grammar|proofread|rewrite|تدقيق لغوي',
+    Learning: 'دراسه|مذاكره|اختبار|واجب|شرح درس|رياضيات|study|learning|homework|exam|translation|ترجمه|اذاكر|اراجع الدرس|مفردات|بطاقات مراجعه|flashcard|vocabulary|quizzes',
     Research: 'بحث علمي|ابحاث|مصادر|دراسات|مراجع|research|papers|sources',
-    Data: 'بيانات|جداول|اكسل|احصاء|excel|spreadsheet|analytics',
+    Data: 'بيانات|جداول|اكسل|احصاء|excel|spreadsheet|analytics|جدول|رسم بياني|csv|chart|dashboard',
     Productivity: 'تنظيم|مهام|اداره مشاريع|اتمته|productivity|automation|tasks',
-    Chat: 'محادثه|دردشه|اسئله|مساعد شخصي|سوالف|شات|chat|assistant|chatbot'
+    Chat: 'محادثه|دردشه|اسئله|مساعد شخصي|سوالف|شات|chat|assistant|chatbot|تلخيص|لخص|summariz|summaris'
   };
 
   const groups = Object.entries(intents).map(
@@ -1579,7 +1639,7 @@ let atlasScoreV3;
     'في من على عن الى لي ما بدون مجانا مجاني ' +
     'ادفع فلوس دفع يكون تكون انا عندي ' +
     'i want need a an the for to me my best ' +
-    'free without paying make create tool'
+    'free without paying make create tool and with this from into in on of for about its by that'
   ).split(' '));
 
   let previousQuery;
@@ -1600,6 +1660,10 @@ let atlasScoreV3;
     ).map(([category]) => category);
 
     const requirements = directoryRequirements(query);
+    // Avoid treating a request for a data chart as an illustration.
+    if (text.includes('رسم بياني') && categories.includes('Images')) {
+      categories.splice(categories.indexOf('Images'), 1);
+    }
 
     previousQuery = query;
     previousIntent = { text, words, categories, requirements };
@@ -1644,6 +1708,7 @@ let atlasScoreV3;
       if (/image.to.video|تحريك الصور/.test(info)) points += 25;
     }
 
+    if (tool.category === 'Audio' && /تعليق صوتي|voiceover|voice over|narration/.test(intent.text)) points += 12;
     if (intent.categories.includes(tool.category)) {
       points += 35;
     }
@@ -1657,10 +1722,7 @@ let atlasScoreV3;
         matches.push(word);
       } else if (
         word.length >= 4 &&
-        tokens.some(token =>
-          Math.abs(token.length - word.length) <= 1 &&
-          atlasDistanceV3(token, word) <= 1
-        )
+        tokens.some(token => withinOneEdit(token, word))
       ) {
         points += 5;
         matches.push(word);

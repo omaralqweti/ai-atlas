@@ -15,21 +15,28 @@ const atlasIntelligence = (() => {
     };
     const merged = new Map();
     const urls = new Set();
-    for (const row of remote) {
+    for (let row of remote) {
       const key = urlKey(row?.url);
       if (!row || typeof row.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.id) ||
           typeof row.name !== 'string' || !row.name.trim() || !key || merged.has(row.id)) continue;
       const release = published.get(row.id);
+      // Apply reviewed corrections only to the exact prior listing. A later live edit wins.
+      const prior = release?.prior_listing;
+      if (prior && fields.slice(0, 6).every(field => (prior[field] ?? release[field]) === row[field])) {
+        row = { ...row, url: release.url, focus: release.focus, description_ar: release.description_ar };
+      }
       const same = release && fields.slice(0, 6).every(field => release[field] === row[field]);
       const old = cached.get(row.id);
       const extras = same ? release.verification : undefined;
       const unchanged = old && old.verification === extras && fields.every(field => old[field] === row[field]);
       merged.set(row.id, unchanged ? old : { ...row, verification: extras, focus_ar: same ? release.focus_ar : undefined,
         description_en: same ? release.description_en : undefined });
-      urls.add(key);
+      urls.add(urlKey(row.url));
     }
     if (!merged.size) return snapshot;
     for (const tool of published.values()) {
+      // Evidence does not authorize restoring a listing removed by its live owner.
+      if (tool.live_managed) continue;
       if (!merged.has(tool.id) && !urls.has(urlKey(tool.url))) merged.set(tool.id, tool);
     }
     return [...merged.values()];

@@ -20,11 +20,25 @@ const workflowLogic = (() => {
       !(lane !== 'done' && steps.some(item => item.dependsOn === step.id && item.status !== 'todo'));
   }
 
+  function schedule(steps, today) {
+    const open = steps.filter(step => !step.done);
+    const blocked = open.filter(step => !canTransition(steps, step, 'doing'));
+    const ready = open.filter(step => !blocked.includes(step))
+      .sort((a,b) => (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31'));
+    return {
+      overdue: open.filter(step => step.due && step.due < today).length,
+      today: open.filter(step => step.due === today).length,
+      undated: open.filter(step => !step.due).length,
+      blocked: blocked.length,
+      next: ready[0]?.title || ''
+    };
+  }
+
   function publicPlan(plan) {
     return { title: plan.title, steps: plan.steps.map(({ id, title, category, tool, done, due, status, dependsOn }) =>
       ({ id, title, category, tool, done, due, status, dependsOn })) };
   }
-  return { lanes, allowsDependency, canTransition, publicPlan };
+  return { lanes, allowsDependency, canTransition, publicPlan, schedule };
 })();
 
 const flowBuilder = (() => {
@@ -196,6 +210,22 @@ const flowBuilder = (() => {
     toggleBoard.setAttribute('aria-expanded', 'false');
     const timeline = el('ol');
     timeline.hidden = true;
+    const report = el('p');
+    report.className = 'workflow-report';
+    report.hidden = true;
+    function scheduleReport() {
+      const now = new Date();
+      const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      const data = workflowLogic.schedule(plan.steps, today);
+      const items = [
+        t('متأخرة', 'Overdue') + ' ' + data.overdue,
+        t('موعدها اليوم', 'Due today') + ' ' + data.today,
+        t('بلا موعد', 'Unscheduled') + ' ' + data.undated,
+        t('تنتظر متطلبًا', 'Blocked') + ' ' + data.blocked
+      ];
+      if (data.next) items.push(t('الخطوة المتاحة التالية — ', 'Next available step — ') + data.next);
+      return items.join(' · ');
+    }
     const toggleTimeline = button(t('الجدول الزمني', 'Timeline'), () => {
       timeline.hidden = !timeline.hidden;
       toggleTimeline.setAttribute('aria-expanded', String(!timeline.hidden));
@@ -203,7 +233,9 @@ const flowBuilder = (() => {
     });
     toggleTimeline.setAttribute('aria-expanded', 'false');
     function drawTimeline() {
+      report.hidden = timeline.hidden;
       if (timeline.hidden) return;
+      report.textContent = scheduleReport();
       const scheduled = plan.steps.filter(step => step.due).sort((a,b) => a.due.localeCompare(b.due));
       timeline.replaceChildren();
       for (const step of scheduled) {
@@ -398,10 +430,38 @@ const flowBuilder = (() => {
         handle.className = 'workflow-drag-handle';
         handle.title = t('اسحب لترتيب الخطوة', 'Drag to reorder the step');
         handle.setAttribute('aria-hidden', 'true');
-        let pointer, hovered, startY;
+        let pointer, hovered, startY, lastX, lastY, frame, dragging;
+        const dialog = steps.closest('dialog') || $('modal');
         function reset() {
+          cancelAnimationFrame(frame);
+          frame = undefined;
           hovered?.removeAttribute('data-workflow-drop');
           hovered = pointer = undefined;
+          dragging = false;
+        }
+        function targetAt(x, y) {
+          const node = document.elementFromPoint(x, y)?.closest('[data-step-index]');
+          return node?.parentElement === steps && node !== row ? node : undefined;
+        }
+        function updateTarget() {
+          frame = undefined;
+          if (!handle.isConnected || !dialog.open) return reset();
+          const target = targetAt(lastX, lastY);
+          if (target !== hovered) {
+            hovered?.removeAttribute('data-workflow-drop');
+            hovered = target;
+            hovered?.setAttribute('data-workflow-drop', '');
+          }
+          const box = dialog.getBoundingClientRect();
+          if (lastX < box.left || lastX > box.right || lastY < box.top || lastY > box.bottom) return;
+          const edge = 56;
+          const top = lastY - box.top;
+          const bottom = box.bottom - lastY;
+          const delta = top < edge ? -Math.ceil((edge - top) / 3) :
+            bottom < edge ? Math.ceil((edge - bottom) / 3) : 0;
+          const previous = dialog.scrollTop;
+          if (delta) dialog.scrollTop += delta;
+          if (dialog.scrollTop !== previous) frame = requestAnimationFrame(updateTarget);
         }
         handle.onpointerdown = event => {
           if (!event.isPrimary || event.button !== 0) return;
@@ -411,17 +471,18 @@ const flowBuilder = (() => {
           handle.setPointerCapture(pointer);
         };
         handle.onpointermove = event => {
-          if (event.pointerId !== pointer || Math.abs(event.clientY - startY) < 8) return;
-          const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-step-index]');
-          hovered?.removeAttribute('data-workflow-drop');
-          hovered = target?.parentElement === steps && target !== row ? target : undefined;
-          hovered?.setAttribute('data-workflow-drop', '');
+          if (event.pointerId !== pointer) return;
+          dragging ||= Math.abs(event.clientY - startY) >= 8;
+          if (!dragging) return;
+          lastX = event.clientX;
+          lastY = event.clientY;
+          if (frame === undefined) frame = requestAnimationFrame(updateTarget);
         };
         handle.onpointerup = event => {
           if (event.pointerId !== pointer) return;
-          const destination = hovered ? Number(hovered.dataset.stepIndex) : index;
+          const target = dragging && targetAt(event.clientX, event.clientY);
           reset();
-          moveTo(destination);
+          if (target) moveTo(Number(target.dataset.stepIndex));
         };
         handle.onpointercancel = handle.onlostpointercapture = reset;
         row.append(handle, name, category, toolPicker, due, dependency, done, details);
@@ -557,7 +618,7 @@ const flowBuilder = (() => {
     function exportPlan(markdown) {
       if (!ready()) return;
       const text = markdown
-        ? ['# ' + plan.title, '', ...plan.steps.map(step => '- [' + (step.done ? 'x' : ' ') +
+        ? ['# ' + plan.title, '', scheduleReport(), '', ...plan.steps.map(step => '- [' + (step.done ? 'x' : ' ') +
           '] ' + step.title + (step.tool ? ' (' + step.tool + ')' : '') + (step.due ? ' · ' + step.due : '')), '', plan.notes || ''].join('\n')
         : JSON.stringify(plan, null, 2);
       const address = URL.createObjectURL(new Blob([text], { type: markdown ? 'text/markdown' : 'application/json' }));
@@ -567,6 +628,29 @@ const flowBuilder = (() => {
       file.click();
       setTimeout(() => URL.revokeObjectURL(address), 1000);
     }
+    const studio = button(t('نسخ إلى الاستوديو', 'Copy to Studio'), () => {
+      if (!plan.title.trim() || !plan.steps.length || plan.steps.some(step => !step.title.trim())) {
+        status.textContent = t('أضف عنوانًا للمشروع ولكل خطوة.', 'Add a project title and name each step.');
+        return;
+      }
+      const key = 'atlas-workflow-inbox-v1';
+      try {
+        if (localStorage.getItem(key) && !confirm(t('استبدال نسخة المسار غير المحفوظة في الاستوديو؟',
+          'Replace the unsaved workflow copy in Studio?'))) return;
+        const steps = plan.steps.map(({title, tool, done}) => ({title, tool, done}));
+        localStorage.setItem(key, JSON.stringify({title: plan.title, category: plan.steps[0].category, steps}));
+      } catch {
+        status.textContent = t('تعذّر نسخ المسار محليًا.', 'Could not copy the workflow locally.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.href = './studio-v3.html#workflow';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = t('فتح النسخة في الاستوديو', 'Open copy in Studio');
+      status.replaceChildren(t('نُسخت العناوين والأدوات وحالة الإنجاز فقط. ', 'Copied titles, tools and completion only. '), link);
+      link.click();
+    });
     const download = button(t('تصدير JSON', 'Export JSON'), () => exportPlan(false));
     const markdown = button(t('تصدير Markdown', 'Export Markdown'), () => exportPlan(true));
     const importFile = el('input');
@@ -609,7 +693,7 @@ const flowBuilder = (() => {
         retry.hidden = false;
       }).finally(controlsReady);
     }
-    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, showMap, timeline, map, board, steps, add, save, remove, share, shareField, download, markdown, importFile, retry, status);
+    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, showMap, report, timeline, map, board, steps, add, save, studio, remove, share, shareField, download, markdown, importFile, retry, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),

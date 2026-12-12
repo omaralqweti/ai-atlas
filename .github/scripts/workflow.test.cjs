@@ -31,3 +31,17 @@ test('workflow share keeps task relationships but excludes private fields', () =
   assert.equal(plan.steps[0].due, '2026-12-31');
   assert.ok(!JSON.stringify(plan).includes('private'));
 });
+
+test('schedule counts unfinished deadlines and recommends a reachable task without reordering', () => {
+  const steps = [
+    {id:'later', title:'Later', due:'2027-01-03'},
+    {id:'blocked', status:'todo', title:'Blocked', due:'2026-12-31', dependsOn:'later'},
+    {id:'today', title:'Now', due:'2027-01-01'},
+    {id:'closed', done:true, due:'2026-12-30'},
+    {id:'unscheduled', title:'No date'}
+  ];
+  assert.deepEqual(workflow.schedule(steps, '2027-01-01'),
+    {overdue:1, today:1, undated:1, blocked:1, next:'Now'});
+  assert.equal(steps[0].id,'later');
+  assert.equal(workflow.schedule([], '2027-01-01').next, '');
+});

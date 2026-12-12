@@ -102,8 +102,8 @@ export function universe() {
     for (const candidate of alternatives) info.append(button(candidate.name, () => {
       search.value = '';
       categoryFilter.value = candidate.category;
+      categoryFilter.onchange();
       select(candidate);
-      refresh();
     }));
     draw();
   }
@@ -159,6 +159,60 @@ export function universe() {
     button('←', () => rotate(1)), button('→', () => rotate(-1)),
     button('↑', () => move(0,40)), button('↓', () => move(0,-40)),
     button(t('إعادة ضبط الخريطة', 'Reset map'), () => { zoom = 1; rotation = .38; xOffset = yOffset = 0; draw(); }));
+  const tourStatus = el('output');
+  tourStatus.setAttribute('aria-live', 'polite');
+  let timer, stops = [], stopIndex = -1;
+  function pauseTour() {
+    clearInterval(timer);
+    timer = undefined;
+    play.textContent = t('تشغيل الجولة', 'Play tour');
+    play.setAttribute('aria-pressed', 'false');
+  }
+  function advance() {
+    if (!stops.length || stopIndex === stops.length - 1) {
+      const filtered = matches();
+      stops = categoryFilter.value || search.value.trim() ? filtered :
+        categories.map(category => filtered.find(tool => tool.category === category)).filter(Boolean);
+      stopIndex = -1;
+    }
+    const tool = stops[++stopIndex];
+    if (!tool) {
+      tourStatus.textContent = t('لا توجد محطات تطابق البحث.', 'No matching stops.');
+      pauseTour();
+      return;
+    }
+    spatial = true;
+    dimension.setAttribute('aria-pressed', 'true');
+    // Center the selected category in the projected viewport without animating the camera.
+    const index = categories.indexOf(tool.category);
+    rotation = .38;
+    zoom = 1;
+    xOffset = 330 - (73 + index % 4 * 162) - Math.tan(rotation) * (index % 3 - 1) * 85;
+    yOffset = 190 - (62 + Math.floor(index / 4) * 122);
+    select(tool);
+    tourStatus.textContent = t('محطة', 'Stop') + ' ' + (stopIndex + 1) + '/' + stops.length + ' · ' + cat(tool);
+    if (stopIndex === stops.length - 1) pauseTour();
+  }
+  const play = button('', () => {
+    if (timer !== undefined) { pauseTour(); return; }
+    play.textContent = t('إيقاف الجولة مؤقتًا', 'Pause tour');
+    play.setAttribute('aria-pressed', 'true');
+    timer = setInterval(() => {
+      if (document.hidden || !root.isConnected || !$('modal').open) pauseTour();
+      else advance();
+    }, 5000);
+    advance();
+  });
+  pauseTour();
+  const next = button(t('المحطة التالية', 'Next stop'), () => { pauseTour(); advance(); });
+  controls.append(play, next, tourStatus);
+  root.addEventListener('pointerdown', event => {
+    if (event.target !== play) pauseTour();
+  });
+  root.addEventListener('keydown', event => {
+    if (event.target !== play) pauseTour();
+  });
+  $('modal').addEventListener('close', pauseTour, {once:true});
   let pointer, dragged = false;
   canvas.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -195,7 +249,15 @@ export function universe() {
     if (!filtered.length) list.append(el('p', t('لا توجد نتائج.', 'No results.')));
     draw();
   }
-  search.oninput = categoryFilter.onchange = refresh;
+  search.oninput = categoryFilter.onchange = () => {
+    pauseTour();
+    stops = [];
+    stopIndex = -1;
+    selected = undefined;
+    info.replaceChildren();
+    tourStatus.textContent = '';
+    refresh();
+  };
   root.append(controls, canvas, info, list);
   show(el('h2', 'Atlas Universe'), el('p', t('استكشف التصنيفات أو اختر أداة من القائمة النصية.', 'Explore category clusters or select a tool from the text list.')), root);
   refresh();
@@ -304,6 +366,98 @@ export function promptStudio(initialGoal = '') {
   goal.focus();
 }
 
+function requestHistory(input) {
+  const panel = el('details');
+  panel.append(el('summary', t('سجل الطلبات على هذا الجهاز', 'Request history on this device')));
+  const key = 'atlas-agent-history-v1';
+  const optIn = 'atlas-agent-remember';
+  const label = el('label');
+  const remember = el('input');
+  remember.type = 'checkbox';
+  remember.checked = preferences.get(optIn) === '1';
+  label.append(remember, document.createTextNode(t(' احفظ آخر 20 طلبًا على هذا المتصفح', ' Remember the last 20 requests in this browser')));
+  const status = el('p');
+  status.setAttribute('role', 'status');
+  const list = el('ol');
+  const actions = el('div');
+  actions.className = 'bar';
+  const valid = value => typeof value === 'string' && value.trim() && value.length <= 200;
+  const read = () => personalList(key).filter(valid).slice(0, 20);
+  function renderHistory() {
+    const items = read();
+    list.replaceChildren();
+    for (const text of items) {
+      const row = el('li');
+      row.append(button(text, () => {
+        input.value = text;
+        input.dispatchEvent(new Event('input'));
+        input.focus();
+      }));
+      list.append(row);
+    }
+    erase.disabled = download.disabled = !items.length;
+  }
+  function save(items) {
+    try {
+      if (items.length) localStorage.setItem(key, JSON.stringify(items));
+      else localStorage.removeItem(key);
+      renderHistory();
+      status.textContent = t('عدد الطلبات المحفوظة: ', 'Saved requests: ') + items.length;
+    } catch {
+      status.textContent = t('تعذّر تحديث سجل الجهاز.', 'Could not update device history.');
+      panel.open = true;
+    }
+  }
+  remember.onchange = () => {
+    preferences.set(optIn, remember.checked ? '1' : '0');
+    if ((preferences.get(optIn) === '1') !== remember.checked) {
+      remember.checked = !remember.checked;
+      status.textContent = t('تعذّر حفظ التفضيل.', 'Could not store this preference.');
+    }
+  };
+  const download = button(t('تصدير السجل', 'Export history'), () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(read())], {type:'application/json'}));
+    const link = el('a');
+    link.href = url;
+    link.download = 'atlas-requests.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  const erase = button(t('مسح السجل', 'Clear history'), () => {
+    if (confirm(t('حذف كل الطلبات المحفوظة هنا؟', 'Delete all requests saved here?'))) save([]);
+  });
+  const file = el('input');
+  file.type = 'file';
+  file.accept = 'application/json,.json';
+  file.setAttribute('aria-label', t('استيراد سجل الطلبات', 'Import request history'));
+  file.onchange = async () => {
+    const selected = file.files[0];
+    if (!selected) return;
+    file.value = '';
+    try {
+      if (selected.size > 32768) throw Error();
+      const rows = JSON.parse(await selected.text());
+      if (!Array.isArray(rows) || !rows.length || rows.length > 20 || !rows.every(valid)) throw Error();
+      const merged = [...new Set([...read(), ...rows.map(text => text.trim())])];
+      if (merged.length > 20) {
+        status.textContent = t('يتجاوز المجموع 20 طلبًا. احتفظ بنسخة قبل مسح السجل.', 'More than 20 requests. Export a copy before clearing history.');
+        return;
+      }
+      save(merged);
+    } catch {
+      status.textContent = t('ملف سجل غير صالح.', 'Invalid request history file.');
+    }
+  };
+  actions.append(download, erase);
+  panel.append(label, list, actions, el('p', t('استيراد سجل JSON', 'Import JSON history')), file, status);
+  renderHistory();
+  return {panel, record(query) {
+    if (preferences.get(optIn) === '1' && valid(query)) {
+      save([query, ...read().filter(item => item !== query)].slice(0, 20));
+    }
+  }};
+}
+
 export function agent() {
   const form = el('form');
   form.className = 'v6-fields';
@@ -313,10 +467,14 @@ export function agent() {
   const submit = el('button', t('حلّل الطلب', 'Analyze request'));
   const result = el('div');
   result.setAttribute('aria-live', 'polite');
+  const history = requestHistory(input);
+  input.oninput = () => result.replaceChildren();
   form.append(submit);
   form.onsubmit = event => {
     event.preventDefault();
     const query = input.value.trim();
+    if (!query) return;
+    history.record(query);
     const action = atlasIntelligence.intent(query);
     const named = atlasIntelligence.named(query, tools);
     result.replaceChildren();
@@ -368,18 +526,20 @@ export function agent() {
     enhanceRanking(query, drawMatches);
   };
   show(el('h2', 'Atlas Agent'), el('p', t('مساعد محلي يستخدم قواعد وبيانات الدليل. راجع الإجراء واضغط لتنفيذه.',
-    'A local assistant using rules and catalog evidence. Review an action and select it to run it.')), form, result);
+    'A local assistant using rules and catalog evidence. Review an action and select it to run it.')), form, result, history.panel);
   input.focus();
 }
 
 export async function localLab() {
-  const { models, labTasks, modelCache, sentenceList, localAudioSamples } = await import('./atlas-models.js?v=11.5');
+  const { models, labTasks, modelCache, keywordCandidates, topicLabels, sentenceList, localAudioSamples } = await import('./atlas-models.js?v=11.8');
   const form = el('form');
   form.className = 'v6-fields';
   const operation = field(form, el('select'), t('المهمة', 'Task'));
   for (const [key, [, arabic, english]] of Object.entries(labTasks)) operation.add(new Option(t(arabic, english), key));
   const a = field(form, el('textarea'), t('النص الأول', 'First text'));
   const b = field(form, el('textarea'), t('النص الثاني', 'Second text'));
+  const topics = field(form, el('textarea'), t('الفئات المرشّحة', 'Candidate topics'));
+  topics.maxLength = 500;
   const file = field(form, el('input'), t('ملف محلي', 'Local file'));
   file.type = 'file';
   a.maxLength = b.maxLength = 1000;
@@ -485,6 +645,9 @@ export async function localLab() {
     a.required = !kind;
     a.parentElement.hidden = !!kind;
     a.parentElement.style.display = kind ? 'none' : '';
+    topics.required = operation.value === 'topic';
+    topics.parentElement.hidden = !topics.required;
+    topics.parentElement.style.display = topics.required ? '' : 'none';
     b.required = similarity;
     b.parentElement.hidden = !similarity;
     b.parentElement.style.display = similarity ? '' : 'none';
@@ -499,6 +662,8 @@ export async function localLab() {
       `Model weights: ${(model.bytes / 1e6).toFixed(1)} MB plus configuration and WASM. Running approves download. Input stays in your browser.`);
     if (kind === 'image') help.textContent += t(' اختر JPEG أو PNG أو WebP حتى 10 ميغابايت. الأسماء من ImageNet بالإنجليزية.', ' Choose a JPEG, PNG or WebP up to 10 MB. Labels are in English from ImageNet.');
     if (kind === 'audio') help.textContent += t(' اختر تسجيلًا إنجليزيًا حتى 30 ثانية و10 ميغابايت. راجع دقة التفريغ.', ' Choose English audio up to 30 seconds and 10 MB. Review the transcript for errors.');
+    if (topics.required) help.textContent += t(' أدخل من فئتين إلى ثماني فئات تفصل بينها فواصل أو أسطر. يعرض النموذج أقرب فئة في المعنى.', ' Enter two to eight topics separated by commas or lines. The model returns the closest semantic match.');
+    if (operation.value === 'keywords') help.textContent += t(' يرتّب النموذج حتى 24 كلمة مرشحة من النص ويعرض أقرب خمس كلمات لمعناه.', ' Ranks up to 24 candidate words from the text and returns up to five by semantic similarity.');
     if (operation.value === 'summary') help.textContent += t(' أدخل جملتين على الأقل. يختار النموذج جملًا أصلية من النص.', ' Provide at least two sentences. The model selects original sentences.');
     if (operation.value === 'generation') help.textContent += t(' جرّب تعليمات إنجليزية قصيرة وراجع الناتج.', ' Try a short English instruction and review the output.');
     result.textContent = status.textContent = device.textContent = '';
@@ -517,7 +682,16 @@ export async function localLab() {
     const task = operation.value;
     const kind = labTasks[task][3];
     const chosen = file.files[0];
-    const texts = [a.value.trim(), b.value.trim()];
+    const texts = [a.value.trim(), task === 'topic' ? topics.value : b.value.trim()];
+    if (task === 'keywords' && !keywordCandidates(texts[0]).length) {
+      status.textContent = t('أدخل نصًا يحتوي على كلمات دالّة من ثلاثة أحرف أو أكثر.', 'Include meaningful words of three or more letters.');
+      return;
+    }
+    if (task === 'topic' && !topicLabels(texts[1]).length) {
+      status.textContent = t('أدخل من فئتين إلى ثماني فئات مختلفة، حتى 60 حرفًا لكل فئة.', 'Enter two to eight distinct topics, up to 60 characters each.');
+      topics.focus();
+      return;
+    }
     if (!kind && (!texts[0] || (task === 'similarity' && !texts[1]))) return;
     if (kind && (!chosen?.size || chosen.size > 10_000_000)) {
       status.textContent = t('اختر ملفًا صالحًا حتى 10 ميغابايت.', 'Choose a valid file up to 10 MB.');
@@ -562,7 +736,7 @@ export async function localLab() {
       refreshCache();
     };
     try {
-      worker ??= new Worker(new URL('./search-worker.js?v=11.5', import.meta.url), { type: 'module' });
+      worker ??= new Worker(new URL('./search-worker.js?v=11.8', import.meta.url), { type: 'module' });
       loadedModel = currentModel();
     }
     catch { failed(); return; }

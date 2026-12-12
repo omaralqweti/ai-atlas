@@ -64,3 +64,17 @@ test('one evidence policy applies to Gulf free requests, numeric caps and platfo
   assert.equal(engine.fits({ price: ['8', '', '', false] }, requirements), false);
   assert.equal(engine.fits({ price: ['50', '', '', true], evidence: { platforms: ['android'] } }, requirements), true);
 });
+
+test('dated evidence preserves live deletions, pricing and later editorial changes', () => {
+  const release = tools.find(tool => tool.id === 'rytr');
+  const original = { ...release, ...release.prior_listing, pricing: 'paid' };
+  const [updated] = engine.mergeCatalog([release], [original]);
+  assert.equal(updated.description_ar, release.description_ar);
+  assert.equal(updated.pricing, 'paid');
+  assert.equal(updated.verification, release.verification);
+  const [edited] = engine.mergeCatalog([release], [{...original, description_ar:'تحرير أحدث'}], [updated]);
+  assert.equal(edited.description_ar, 'تحرير أحدث');
+  assert.equal(edited.verification, undefined);
+  assert.equal(edited.description_en, undefined);
+  assert.equal(original.description_ar, release.prior_listing.description_ar);
+});

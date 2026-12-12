@@ -41,6 +41,30 @@ async function main() {
     await dialog.getByLabel('What do you want to do?').fill(query);
     await dialog.getByRole('button',{name:'Analyze request'}).click();
     await dialog.getByRole('button',{name:'ChatGPT',exact:true}).waitFor();
+    const history = dialog.locator('details');
+    await history.locator('summary').click();
+    assert.equal(await history.locator('li').count(), 0);
+    await history.getByRole('checkbox').check();
+    const input = dialog.getByLabel('What do you want to do?');
+    await input.fill('Compare Gemini and ChatGPT');
+    const analyze = dialog.getByRole('button', {name:'Analyze request'});
+    await analyze.click();
+    await analyze.click();
+    assert.equal(await history.locator('li').count(), 1);
+    const downloading = page.waitForEvent('download');
+    await history.getByRole('button', {name:'Export history'}).click();
+    const content = readFileSync(await (await downloading).path());
+    assert.deepEqual(JSON.parse(content), ['Compare Gemini and ChatGPT']);
+    page.once('dialog', prompt => prompt.accept());
+    await history.getByRole('button', {name:'Clear history'}).click();
+    assert.equal(await history.locator('li').count(), 0);
+    const file = history.getByLabel('Import request history');
+    await file.setInputFiles({name:'invalid.json', mimeType:'application/json', buffer:Buffer.from('[null]')});
+    await history.getByText('Invalid request history file.').waitFor();
+    await file.setInputFiles({name:'saved.json', mimeType:'application/json', buffer:content});
+    await history.locator('li button').click();
+    assert.equal(await input.inputValue(), 'Compare Gemini and ChatGPT');
+    assert.equal(await dialog.getByRole('button', {name:'Open comparison'}).count(), 0);
     await page.locator('#close').click();
     await page.locator('#lang').click();
     await page.locator('#search').fill('أبي فيديو من صورة بدون ما أدفع');
@@ -61,6 +85,14 @@ async function main() {
       return summary;
     },{});
     console.log(JSON.stringify(metrics));
+    assert.ok(diagnostic.filter(row => row.top5).length >= 47, 'Keep the expected category in the top five for at least 47 queries');
+    const extra = await page.evaluate(() => [
+      rankAdvisor('prototype a website in the browser', '', false).map(row => row.tool.id),
+      rankAdvisor('أريد تعليق صوتي لمقطع قصير', '', false)[0]?.tool.category,
+      rankAdvisor('لخص المستند', '', false)[0]?.tool.category
+    ]);
+    assert.ok(extra[0].includes('replit'));
+    assert.deepEqual(extra.slice(1), ['Audio', 'Chat']);
     if (process.env.ATLAS_TEST_SEMANTIC === '1') {
       const worker = page.waitForEvent('worker');
       await page.locator('#atlas-semantic-toggle').click();
