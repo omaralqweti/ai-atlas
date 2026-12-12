@@ -24,7 +24,7 @@ let officialIcons = {};
 let localIcons = {};
 async function loadPreviewManifest() {
   try {
-    const response = await fetch('./assets/previews/manifest.json?v=visual-8', { cache: 'no-cache' });
+    const response = await fetch('./assets/previews/manifest.json?v=visual-9', { cache: 'no-cache' });
     if (!response.ok) return;
     const manifest = await response.json();
     if (manifest.version !== 3 || !Array.isArray(manifest.tools)) return;
@@ -88,7 +88,7 @@ function brandImage(tool) {
   // A repository host's favicon identifies the host rather than the listed project.
   const publisher = url?.hostname !== 'github.com' ? url : null;
   const directoryIcon = publisher && 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(publisher.hostname);
-  const candidates = [...new Set([local, known, directoryIcon, publisher?.origin && publisher.origin + '/favicon.ico'].filter(Boolean))];
+  const candidates = [...new Set([local, known, publisher?.origin && publisher.origin + '/favicon.ico', directoryIcon].filter(Boolean))];
   if (!candidates.length) return badge;
   const image = el('img');
   image.alt = '';
