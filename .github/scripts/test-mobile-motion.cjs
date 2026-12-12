@@ -50,6 +50,22 @@ async function main() {
     await page.waitForFunction(() => document.documentElement.dataset.motion === 'balanced');
     await page.locator('#search').fill('Argilla');
     await page.locator('#grid article').filter({hasText:'Argilla'}).first().waitFor();
+    const menu = page.locator('#atlas-nav-menu');
+    await menu.locator('summary').click();
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.evaluate(node => node.open),false);
+    assert.ok(await menu.locator('summary').evaluate(node => node === document.activeElement));
+    await menu.locator('summary').click();
+    await page.locator('#search').focus();
+    assert.equal(await menu.evaluate(node => node.open),false);
+    await page.locator('#lang').click();
+    await page.getByRole('button',{name:'Toggle theme'}).waitFor();
+    assert.equal(await page.locator('.hero-graphic img').getAttribute('alt'),'Atlas wordmark among the stars');
+    await page.locator('#search').fill('EasyOCR');
+    const badge = page.locator('#grid article').filter({hasText:'EasyOCR'}).first().locator('.logo');
+    assert.equal(await badge.textContent(),'E');
+    await page.locator('#lang').click();
+    await page.getByRole('button',{name:'تبديل المظهر'}).waitFor();
     assert.deepEqual(errors,[]);
     console.log('Mobile stars, cinematic canvas, menu, persistence, reduced motion and search passed.');
   } finally { await browser.close(); }

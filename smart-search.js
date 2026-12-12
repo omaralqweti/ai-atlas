@@ -132,7 +132,7 @@
 
   const originalLabels = labels;
   function updatePlaceholder() {
-    search.placeholder = ar ? 'وش تريد تنجز؟ صف احتياجك…' : 'What do you want to achieve?';
+    search.placeholder = ar ? 'ابحث باسم الأداة أو صِف مهمتك…' : 'What do you want to achieve?';
     search.setAttribute('aria-label', search.placeholder);
   }
   labels = function () {

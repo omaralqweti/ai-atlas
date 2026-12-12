@@ -76,7 +76,9 @@ const examples = {
 const focus = tool => ar ? tool.focus_ar || toolFocus.get(tool.focus) || tool.focus : tool.focus;
 
 function brandImage(tool) {
-  const badge = el('span', '◈');
+  const words = tool.name.match(/[\p{L}\p{N}]+/gu) || [];
+  const initials = words.slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase();
+  const badge = el('span', initials || '◈');
   badge.className = 'logo';
   badge.translate = false;
   badge.setAttribute('aria-hidden', 'true');
@@ -105,7 +107,10 @@ function brandImage(tool) {
   };
   image.onload = () => {
     if (candidates[index] === directoryIcon && image.naturalWidth <= 16) next();
-    else badge.classList.add('has-image');
+    else {
+      if (badge.firstChild?.nodeType === Node.TEXT_NODE) badge.firstChild.remove();
+      badge.classList.add('has-image');
+    }
   };
   image.onerror = next;
   image.src = candidates[index];
@@ -1372,7 +1377,7 @@ $('account').onclick = async () => {
       signOut.disabled = false;
     }
   });
-  const studio = el('a', 'Atlas Studio');
+  const studio = el('a', t('استوديو أطلس', 'Atlas Studio'));
   studio.href = './studio-v3.html';
   const saved = button(t('المفضلة', 'Favorites'), () => {
     if (!onlyFav) $('fav').click();

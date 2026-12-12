@@ -109,11 +109,11 @@ html{scroll-behavior:smooth;scroll-padding-top:115px}body{font-family:system-ui,
     </details>
   </nav>
   <div class="header-actions">
-    <button type="button" id="atlas-v6-command" aria-keyshortcuts="Control+k Meta+k" class="atlas-command" aria-label="Command Center / مركز الأوامر"><span aria-hidden="true">⌘</span><span class="atlas-command-label" data-ar="الأوامر" data-en="Commands">الأوامر</span></button>
+    <button type="button" id="atlas-v6-command" aria-keyshortcuts="Control+k Meta+k" class="atlas-command" aria-label="Command Center / مركز الأوامر"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><span class="atlas-command-label" data-ar="الأوامر" data-en="Commands">الأوامر</span></button>
     <button type="button" id="lang" aria-label="Language / اللغة">EN</button>
-    <button type="button" id="theme" aria-label="تبديل المظهر / Toggle theme">◐</button>
+    <button type="button" id="theme" aria-label="تبديل المظهر / Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
     <details class="atlas-motion-menu" id="atlas-motion-menu">
-      <summary aria-label="Motion level / مستوى الحركة"><span aria-hidden="true">∿</span><span id="atlas-motion-current">متوازن</span></summary>
+      <summary aria-label="Motion level / مستوى الحركة"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg><span id="atlas-motion-current">متوازن</span></summary>
       <div class="atlas-motion-options">
         <button type="button" data-motion-value="cinematic"><span aria-hidden="true">✦</span><span><strong data-ar="سينمائي" data-en="Cinematic">سينمائي</strong><small data-ar="نجوم وشهب وتفاعل مع المؤشر" data-en="Stars, meteors and pointer effects">نجوم وشهب وتفاعل مع المؤشر</small></span></button>
         <button type="button" data-motion-value="balanced"><span aria-hidden="true">◐</span><span><strong data-ar="متوازن" data-en="Balanced">متوازن</strong><small data-ar="تأثيرات فضائية أخف" data-en="Lighter space effects">تأثيرات فضائية أخف</small></span></button>
@@ -131,9 +131,9 @@ html{scroll-behavior:smooth;scroll-padding-top:115px}body{font-family:system-ui,
 <button id="recommend" class="primary">رشّح لي أداة</button>
 <button type="button" id="atlas-v6-agent" class="atlas-hero-agent" data-ar="مساعد أطلس" data-en="Atlas Agent">مساعد أطلس</button>
 <a class="atlas-hero-studio" href="#directory" data-ar="تصفّح الأدوات" data-en="Browse tools">تصفّح الأدوات</a>
-<a href="./studio-v3.html" class="atlas-hero-studio">Atlas Studio</a>
+<a href="./studio-v3.html" class="atlas-hero-studio" data-ar="استوديو أطلس" data-en="Atlas Studio">استوديو أطلس</a>
 </div><div class="hero-graphic"><picture><source media="(max-width: 760px)" srcset="./assets/atlas-hero-mobile.webp"><img src="./assets/atlas-hero.webp" fetchpriority="high" decoding="async" width="850" height="478" alt="أطلس بالفيروزي بين النجوم وسهم يحمل شارة AI"></picture></div></div>
-<nav class="atlas-jump" aria-label="Atlas sections"><a href="#atlas-discover" data-ar="المسارات والاكتشاف" data-en="Workflows and discovery">المسارات والاكتشاف</a><a href="#directory" data-ar="دليل الأدوات" data-en="Tool directory">دليل الأدوات</a><a href="./studio-v3.html">Atlas Studio</a></nav><section id="atlas-discover" class="atlas-discover" aria-label="Atlas workflows"></section><section class="field-section" id="task-picker"><label for="atlas-task" id="task-label">ماذا تريد أن تنجز؟</label><select id="atlas-task" style="display:block;margin-top:8px;max-width:100%"></select></section><section class="field-section" id="fields" aria-labelledby="fields-title"><h2 id="fields-title" data-ar="تصفح حسب المجال" data-en="Browse by category">تصفح حسب المجال</h2><div id="field-list" class="field-list"></div></section>
+<nav class="atlas-jump" aria-label="Atlas sections"><a href="#atlas-discover" data-ar="المسارات والاكتشاف" data-en="Workflows and discovery">المسارات والاكتشاف</a><a href="#directory" data-ar="دليل الأدوات" data-en="Tool directory">دليل الأدوات</a><a href="./studio-v3.html" data-ar="استوديو أطلس" data-en="Atlas Studio">استوديو أطلس</a></nav><section id="atlas-discover" class="atlas-discover" aria-label="Atlas workflows"></section><section class="field-section" id="task-picker"><label for="atlas-task" id="task-label">ماذا تريد أن تنجز؟</label><select id="atlas-task" style="display:block;margin-top:8px;max-width:100%"></select></section><section class="field-section" id="fields" aria-labelledby="fields-title"><h2 id="fields-title" data-ar="تصفح حسب المجال" data-en="Browse by category">تصفح حسب المجال</h2><div id="field-list" class="field-list"></div></section>
 <section class="directory-section" id="directory" aria-labelledby="directory-title"><div class="directory-heading"><div><h2 id="directory-title" data-ar="دليل الأدوات" data-en="Tool directory">دليل الأدوات</h2><span id="count" aria-live="polite"></span></div><div class="bar"><select id="category" aria-label="تصفية حسب المجال"><option value="">جميع المجالات</option></select><button id="compare">مقارنة (0)</button><button type="button" id="clear-filters" data-ar="مسح الفلاتر" data-en="Clear filters" hidden>مسح الفلاتر</button></div></div><p id="status" role="status"></p><details class="atlas-advanced"><summary id="atlas-advanced-title">فلاتر متقدمة</summary><div class="atlas-advanced-grid"><label><span id="atlas-price-filter-label">السعر</span><select id="atlas-price-filter"></select></label><label><span id="atlas-language-filter-label">اللغة</span><select id="atlas-language-filter"></select></label><label><span id="atlas-platform-filter-label">المنصة</span><select id="atlas-platform-filter"></select></label><label><span id="atlas-feature-filter-label">الميزة أو المهمة</span><select id="atlas-feature-filter"></select></label></div><p id="atlas-advanced-help"></p><button type="button" id="atlas-advanced-reset">مسح الفلاتر المتقدمة</button></details><div id="grid"></div><button type="button" id="directory-more" hidden></button></section><section id="admin" hidden></section>
 <nav aria-label="أدلة أدوات الذكاء الاصطناعي / AI tool guides" class="bar">
 <span><a lang="ar" href="./ar/guides/free/">أدوات مجانية</a> · <a lang="en" href="./en/guides/free/">Free AI tools</a></span>
@@ -143,7 +143,7 @@ html{scroll-behavior:smooth;scroll-padding-top:115px}body{font-family:system-ui,
 <span><a lang="ar" href="./ar/guides/chatgpt-alternatives/">بدائل ChatGPT</a> · <a lang="en" href="./en/guides/chatgpt-alternatives/">ChatGPT alternatives</a></span>
 </nav>
 </main>
-<footer class="atlas-footer"><a href="#top" translate="no">AI Atlas</a><span id="disclaimer"></span><a href="#top" data-ar="أعلى الصفحة ↑" data-en="Back to top ↑">أعلى الصفحة ↑</a></footer><dialog id="modal"><button id="close" aria-label="إغلاق / Close">×</button><div id="content"></div></dialog><script src="config.js" defer></script><script src="./catalog-facts.js?v=4" defer></script><script src="./workflow-builder.js?v=12.0" defer></script><script src="./atlas-discovery.js?v=7" defer></script><script src="./atlas-lab.js?v=11.4" defer></script><script src="./atlas-experience.js?v=11.6" defer></script><script src="./atlas-covers.js?v=visual-1" defer></script><script src="./atlas-filters.js?v=11.8" defer></script><script src="./atlas-motion.js?v=12.4" defer></script><script src="./atlas-intelligence.js?v=12.3" defer></script><script src="app.js?v=12.5" defer></script><script>
+<footer class="atlas-footer"><a href="#top" translate="no">AI Atlas</a><span id="disclaimer"></span><a href="#top" data-ar="أعلى الصفحة ↑" data-en="Back to top ↑">أعلى الصفحة ↑</a></footer><dialog id="modal"><button id="close" aria-label="إغلاق / Close">×</button><div id="content"></div></dialog><script src="config.js" defer></script><script src="./catalog-facts.js?v=4" defer></script><script src="./workflow-builder.js?v=12.0" defer></script><script src="./atlas-discovery.js?v=7" defer></script><script src="./atlas-lab.js?v=11.4" defer></script><script src="./atlas-experience.js?v=11.6" defer></script><script src="./atlas-covers.js?v=visual-1" defer></script><script src="./atlas-filters.js?v=11.8" defer></script><script src="./atlas-motion.js?v=12.4" defer></script><script src="./atlas-intelligence.js?v=12.3" defer></script><script src="app.js?v=12.6" defer></script><script>
 document.addEventListener('DOMContentLoaded', () => {
   const byId = id => document.getElementById(id);
   const category = byId('category');
@@ -158,6 +158,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function sync() {
     for (const label of document.querySelectorAll('[data-ar][data-en]')) label.textContent = local(label.dataset.ar, label.dataset.en);
+    for (const [selector, ar, en] of [
+      ['#site-nav', 'التنقل الرئيسي', 'Main navigation'],
+      ['.atlas-jump', 'أقسام أطلس', 'Atlas sections'],
+      ['#atlas-discover', 'مسارات أطلس', 'Atlas workflows'],
+      ['#atlas-v6-command', 'مركز الأوامر', 'Command Center'],
+      ['#theme', 'تبديل المظهر', 'Toggle theme'],
+      ['#lang', 'التبديل إلى الإنجليزية', 'Switch to Arabic'],
+      ['#atlas-motion-menu summary', 'مستوى الحركة', 'Motion level']
+    ]) {
+      const control = document.querySelector(selector);
+      control.setAttribute('aria-label', local(ar, en));
+      if (control.matches('button,summary')) control.title = local(ar, en);
+    }
+    document.querySelector('.hero-graphic img').alt = local('شعار أطلس بين النجوم', 'Atlas wordmark among the stars');
     const title = local('اكتشف أداة الذكاء الاصطناعي المناسبة لك', 'Find the right AI tool for your work');
     byId('headline').textContent = title;
     byId('intro').textContent = local('ابحث في الدليل، اكتشف الاستخدامات والميزات، وقارن الأدوات حسب احتياجك.', 'Explore the directory, discover uses and features, and compare tools for your needs.');
@@ -196,6 +210,9 @@ document.addEventListener('DOMContentLoaded', () => {
   byId('nav-compare').addEventListener('click', () => byId('compare').click());
   const panels = [byId('atlas-nav-menu'), byId('atlas-motion-menu')];
   for (const panel of panels) {
+    panel.addEventListener('focusout', event => {
+      if (event.relatedTarget && !panel.contains(event.relatedTarget)) panel.open = false;
+    });
     panel.addEventListener('toggle', () => {
       if (panel.open) for (const other of panels) if (other !== panel) other.open = false;
     });
@@ -229,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script src="./semantic-language.js?v=4.2" defer></script>
-<script src="./smart-search.js?v=11.8" defer></script>
+<script src="./smart-search.js?v=12.6" defer></script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("./atlas-offline.js").catch(()=>{});});</script></body>
 </html>
 
