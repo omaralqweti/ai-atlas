@@ -21,9 +21,12 @@ async function main() {
     await page.locator('#grid article').first().waitFor();
     const released = await (await page.request.get(new URL('tools.json',base).href)).json();
     assert.ok(released.length >= 417);
-    assert.ok(released.filter(tool => tool.verification?.source && tool.verification.checked).length >= 300);
-    for (const { id, name } of [{id:'librechat',name:'LibreChat'},{id:'chainner',name:'chaiNNer'},
-      {id:'doccano',name:'doccano'},{id:'label-studio',name:'Label Studio'}]) {
+    assert.ok(released.filter(tool => tool.verification?.source && tool.verification.checked).length >= 415);
+    const manifest = await (await page.request.get(new URL('assets/previews/manifest.json',base).href)).json();
+    assert.ok(manifest.tools.length >= 29);
+    assert.ok(Object.keys(manifest.logos).length >= 130);
+    for (const id of manifest.tools) {
+      const { name } = released.find(tool => tool.id === id);
       await page.locator('#search').fill(name);
       const card = page.locator('#grid article').filter({has:page.getByRole('heading',{name,exact:true})});
       const preview = card.locator('img.atlas-tool-preview');
@@ -37,7 +40,7 @@ async function main() {
       if (process.env.ATLAS_CARD_ARTIFACTS) await card.screenshot({path:process.env.ATLAS_CARD_ARTIFACTS + '/' + id + '.png'});
       await card.getByRole('button',{name:/Details/}).click();
       const dialog = page.locator('dialog[open]');
-      assert.match(await dialog.getByRole('link',{name:'Preview source'}).getAttribute('href'), /github\.com/);
+      assert.equal(await dialog.getByRole('link',{name:'Preview source'}).getAttribute('href'), manifest.credits[id].source);
       await dialog.getByRole('button',{name:/Enlarge preview/}).click();
       assert.equal(await dialog.getByRole('button',{name:/Close enlarged preview/}).getAttribute('aria-pressed'),'true');
       await page.locator('#close').click();
@@ -45,7 +48,7 @@ async function main() {
     await page.locator('#search').fill('EasyOCR');
     const easyocr = page.locator('#grid article').filter({has:page.getByRole('heading',{name:'EasyOCR',exact:true})});
     await easyocr.waitFor();
-    assert.equal(await easyocr.locator('img.logo').count(),0);
+    assert.equal(await easyocr.locator('.logo img').count(),0);
     for (const lang of ['ar','en']) {
       const profile = new URL(lang + '/tools/easyocr/',base).href;
       const response = await page.goto(profile);
@@ -57,7 +60,7 @@ async function main() {
     const xml = await (await page.request.get(new URL('sitemap.xml',base).href)).text();
     assert.ok(xml.includes('/en/tools/easyocr/') && xml.includes('/ar/tools/easyocr/'));
     assert.deepEqual(errors,[]);
-    console.log(released.length + ' catalog records, 4 decoded interface previews, rights/zoom, correct icon fallback, bilingual profiles and sitemap passed.');
+    console.log(released.length + ' catalog records, ' + manifest.tools.length + ' decoded interface previews, rights/zoom, correct icon fallback, bilingual profiles and sitemap passed.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

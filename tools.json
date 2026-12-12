@@ -7,7 +7,14 @@
     "category_ar": "المحادثة",
     "focus": "General assistance",
     "description_ar": "مساعد محادثة من OpenAI للكتابة والتلخيص والبرمجة والإجابة عن الأسئلة، ويتعامل مع الملفات والصور حسب الخطة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "المساعدة العامة",
+    "description_en": "Draft text, discuss a question or summarize material in a conversation.",
+    "verification": {
+      "source": "https://chatgpt.com/overview/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "claude",
@@ -17,7 +24,14 @@
     "category_ar": "المحادثة",
     "focus": "Long documents",
     "description_ar": "مساعد ذكاء اصطناعي من Anthropic معروف بتعامله مع المستندات الطويلة، ويساعد في الكتابة والتحليل والبرمجة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحليل المستندات",
+    "description_en": "Discuss a document, revise prose or get help understanding code.",
+    "verification": {
+      "source": "https://claude.ai/login",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "gemini",
@@ -27,7 +41,14 @@
     "category_ar": "المحادثة",
     "focus": "Multimodal assistance",
     "description_ar": "مساعد ذكاء اصطناعي من Google يتعامل مع النصوص والصور والملفات، ويرتبط بخدمات Google المختلفة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "المساعدة متعددة الوسائط",
+    "description_en": "Ask questions about text and images with Google's assistant.",
+    "verification": {
+      "source": "https://gemini.google.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "microsoft-copilot",
@@ -37,7 +58,14 @@
     "category_ar": "المحادثة",
     "focus": "Everyday assistance",
     "description_ar": "مساعد من Microsoft للمحادثة والبحث والكتابة، ويرتبط بويندوز وتطبيقات Microsoft.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "المساعدة اليومية",
+    "description_en": "Explore ideas and draft everyday messages with Microsoft's chat assistant.",
+    "verification": {
+      "source": "https://copilot.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "le-chat",
@@ -46,8 +74,18 @@
     "category": "Chat",
     "category_ar": "المحادثة",
     "focus": "General assistance",
-    "description_ar": "مساعد محادثة من شركة Mistral AI الفرنسية للأسئلة والكتابة والبرمجة.",
-    "pricing": "unknown"
+    "description_ar": "مساعد Mistral للعمل والبرمجة، ويظهر الآن باسم Vibe Work بعد أن عُرف باسم Le Chat.",
+    "pricing": "unknown",
+    "focus_ar": "المحادثة والعمل",
+    "description_en": "Vibe Work, formerly Le Chat, is Mistral's assistant for work and coding.",
+    "verification": {
+      "source": "https://chat.mistral.ai/work",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "description_ar": "مساعد محادثة من شركة Mistral AI الفرنسية للأسئلة والكتابة والبرمجة."
+    }
   },
   {
     "id": "poe",
@@ -57,7 +95,14 @@
     "category_ar": "المحادثة",
     "focus": "Multiple models",
     "description_ar": "منصة من Quora تجمع عدة نماذج وروبوتات ذكاء اصطناعي في مكان واحد لتجربتها ومقارنتها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "نماذج متعددة",
+    "description_en": "Try different conversational bots and models from one account.",
+    "verification": {
+      "source": "https://poe.com",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "deepseek",
@@ -67,7 +112,14 @@
     "category_ar": "المحادثة",
     "focus": "Reasoning",
     "description_ar": "مساعد من شركة DeepSeek الصينية، معروف بقدراته في الاستدلال وحل المسائل والبرمجة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الاستدلال",
+    "description_en": "Work through a reasoning or programming question in chat.",
+    "verification": {
+      "source": "https://chat.deepseek.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "qwen",
@@ -77,7 +129,14 @@
     "category_ar": "المحادثة",
     "focus": "Multilingual assistance",
     "description_ar": "مساعد ذكاء اصطناعي من Alibaba يدعم عدة لغات، وتتوفر عدة نماذج من عائلته بأوزان مفتوحة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "محادثة متعددة اللغات",
+    "description_en": "Use Qwen's chat interface to work with text and visual prompts.",
+    "verification": {
+      "source": "https://qwen.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "huggingchat",
@@ -87,7 +146,14 @@
     "category_ar": "المحادثة",
     "focus": "Open models",
     "description_ar": "واجهة محادثة من Hugging Face تتيح تجربة نماذج مفتوحة المصدر دون إعداد تقني.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "النماذج المفتوحة",
+    "description_en": "Chat with community models hosted through Hugging Face.",
+    "verification": {
+      "source": "https://huggingface.co/chat/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "you-com",
@@ -97,7 +163,14 @@
     "category_ar": "المحادثة",
     "focus": "Research assistance",
     "description_ar": "محرك بحث ومساعد ذكي يجمع نتائج الويب مع إجابات محادثية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "البحث على الويب",
+    "description_en": "Retrieve web information for research and AI applications.",
+    "verification": {
+      "source": "https://you.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "perplexity",
@@ -107,7 +180,14 @@
     "category_ar": "البحث",
     "focus": "Source discovery",
     "description_ar": "محرك إجابات يبحث في الويب ويقدم ردوداً مختصرة مع عرض المصادر التي اعتمد عليها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "اكتشاف المصادر",
+    "description_en": "Ask a question and follow the cited web sources to verify the answer.",
+    "verification": {
+      "source": "https://www.perplexity.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "elicit",
@@ -117,7 +197,14 @@
     "category_ar": "البحث",
     "focus": "Literature review",
     "description_ar": "مساعد بحثي يساعد في العثور على الأوراق العلمية وتلخيصها واستخراج المعلومات منها للمراجعات الأدبية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "مراجعة الأدبيات",
+    "description_en": "Search research papers and compare findings for a literature review.",
+    "verification": {
+      "source": "https://elicit.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "consensus",
@@ -127,7 +214,14 @@
     "category_ar": "البحث",
     "focus": "Scientific questions",
     "description_ar": "محرك بحث أكاديمي يجيب عن الأسئلة العلمية اعتماداً على نتائج الأبحاث المنشورة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الأسئلة العلمية",
+    "description_en": "Explore what published studies say about a research question.",
+    "verification": {
+      "source": "https://consensus.app/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "scite",
@@ -137,7 +231,14 @@
     "category_ar": "البحث",
     "focus": "Citation context",
     "description_ar": "يبيّن كيف استشهدت الأبحاث الأخرى بالورقة العلمية: بالتأييد أو التعارض أو مجرد الذكر.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "سياق الاستشهادات",
+    "description_en": "Inspect how later papers discuss a cited study.",
+    "verification": {
+      "source": "https://scite.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "researchrabbit",
@@ -179,7 +280,14 @@
     "category_ar": "البحث",
     "focus": "Academic search",
     "description_ar": "محرك بحث أكاديمي من معهد Allen للذكاء الاصطناعي يعرض ملخصات قصيرة للأوراق العلمية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "البحث الأكاديمي",
+    "description_en": "Find academic papers and explore related publications and citations.",
+    "verification": {
+      "source": "https://www.semanticscholar.org/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "scispace",
@@ -198,8 +306,18 @@
     "category": "Research",
     "category_ar": "البحث",
     "focus": "Source-based notes",
-    "description_ar": "أداة من Google تبني ملخصات وملاحظات وأسئلة وأجوبة من المصادر التي ترفعها أنت.",
-    "pricing": "unknown"
+    "description_ar": "تظهر الأداة الآن باسم Gemini Notebook، وتساعد على تلخيص المصادر التي تختارها وتدوين الملاحظات منها.",
+    "pricing": "unknown",
+    "focus_ar": "ملاحظات مستندة إلى مصادر",
+    "description_en": "Gemini Notebook, previously NotebookLM, summarizes material from sources you select.",
+    "verification": {
+      "source": "https://notebook.google.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "description_ar": "أداة من Google تبني ملخصات وملاحظات وأسئلة وأجوبة من المصادر التي ترفعها أنت."
+    }
   },
   {
     "id": "wolfram-alpha",
@@ -209,7 +327,14 @@
     "category_ar": "البحث",
     "focus": "Computational answers",
     "description_ar": "محرك معرفة حسابي يحل المسائل الرياضية والعلمية ويعرض حسابات وبيانات منظمة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الإجابات الحسابية",
+    "description_en": "Compute a result from a mathematical expression or a structured factual query.",
+    "verification": {
+      "source": "https://www.wolframalpha.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "midjourney",
@@ -219,7 +344,14 @@
     "category_ar": "الصور",
     "focus": "Artistic imagery",
     "description_ar": "مولّد صور بالذكاء الاصطناعي معروف بأسلوبه الفني، ينشئ الصور من وصف نصي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الصور الفنية",
+    "description_en": "Turn a written scene into an image and refine its composition with variations.",
+    "verification": {
+      "source": "https://docs.midjourney.com/hc/en-us",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "adobe-firefly",
@@ -229,7 +361,14 @@
     "category_ar": "الصور",
     "focus": "Creative imagery",
     "description_ar": "أدوات توليد الصور وتعديلها من Adobe، وتتكامل مع تطبيقات Adobe الإبداعية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التصميم التوليدي",
+    "description_en": "Generate and edit visual assets using Adobe's creative tools.",
+    "verification": {
+      "source": "https://firefly.adobe.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "ideogram",
@@ -239,7 +378,14 @@
     "category_ar": "الصور",
     "focus": "Text in images",
     "description_ar": "مولّد صور يتميز بقدرته على كتابة نصوص واضحة داخل الصور مثل الملصقات والشعارات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "النص داخل الصور",
+    "description_en": "Compose images with lettering for posters and other graphics.",
+    "verification": {
+      "source": "https://ideogram.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "leonardo-ai",
@@ -249,7 +395,14 @@
     "category_ar": "الصور",
     "focus": "Visual assets",
     "description_ar": "منصة لتوليد الصور والأصول البصرية، تُستخدم كثيراً في التصميم وتطوير الألعاب.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الأصول المرئية",
+    "description_en": "Explore visual concepts and generate reusable design assets from prompts.",
+    "verification": {
+      "source": "https://leonardo.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "recraft",
@@ -259,7 +412,14 @@
     "category_ar": "الصور",
     "focus": "Vector design",
     "description_ar": "مولّد صور وتصاميم يدعم إنشاء رسوم متجهة وتصاميم بأسلوب موحّد.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التصميم المتجهي",
+    "description_en": "Create and revise illustrations and vector graphics for design projects.",
+    "verification": {
+      "source": "https://www.recraft.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "krea",
@@ -269,7 +429,14 @@
     "category_ar": "الصور",
     "focus": "Visual exploration",
     "description_ar": "أداة لتوليد الصور وتحسينها ورفع دقتها، مع إمكانية التوليد الفوري أثناء الرسم.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تجريب الأفكار البصرية",
+    "description_en": "Generate, edit and enhance images while exploring visual directions.",
+    "verification": {
+      "source": "https://www.krea.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "playground",
@@ -279,7 +446,14 @@
     "category_ar": "الصور",
     "focus": "Design assets",
     "description_ar": "منصة لتوليد الصور وتعديلها وتصميم الأفكار البصرية بواجهة شبيهة بلوحة التصميم.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تصميم الرسومات",
+    "description_en": "Create graphics for social posts, logos and printed products.",
+    "verification": {
+      "source": "https://playgroundai.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "freepik",
@@ -288,8 +462,18 @@
     "category": "Images",
     "category_ar": "الصور",
     "focus": "Creative assets",
-    "description_ar": "منصة أصول بصرية من صور وأيقونات وقوالب، مع أدوات توليد صور وفيديو بالذكاء الاصطناعي.",
-    "pricing": "unknown"
+    "description_ar": "تجمع منصة Magnific من Freepik بين الأصول الإبداعية وأدوات توليد الصور وتحريرها.",
+    "pricing": "unknown",
+    "focus_ar": "الأصول الإبداعية",
+    "description_en": "Magnific by Freepik combines generative image tools and creative assets.",
+    "verification": {
+      "source": "https://www.magnific.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "description_ar": "منصة أصول بصرية من صور وأيقونات وقوالب، مع أدوات توليد صور وفيديو بالذكاء الاصطناعي."
+    }
   },
   {
     "id": "nightcafe",
@@ -299,7 +483,14 @@
     "category_ar": "الصور",
     "focus": "Digital art",
     "description_ar": "منصة لتوليد الفن الرقمي بعدة نماذج، مع مجتمع لمشاركة الأعمال.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الفن الرقمي",
+    "description_en": "Create AI artwork and explore other artists' published creations.",
+    "verification": {
+      "source": "https://creator.nightcafe.studio/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "clipdrop",
@@ -309,7 +500,14 @@
     "category_ar": "الصور",
     "focus": "Image editing",
     "description_ar": "أدوات سريعة لتعديل الصور بالذكاء الاصطناعي مثل إزالة الخلفية والعناصر ورفع الدقة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحرير الصور",
+    "description_en": "Clean up an image by removing objects or separating the background.",
+    "verification": {
+      "source": "https://clipdrop.co/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "photoroom",
@@ -319,7 +517,14 @@
     "category_ar": "الصور",
     "focus": "Product photos",
     "description_ar": "تطبيق لتحرير صور المنتجات: إزالة الخلفية وإنشاء خلفيات ومشاهد مناسبة للمتاجر.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "صور المنتجات",
+    "description_en": "Isolate a product and prepare a new background for its listing.",
+    "verification": {
+      "source": "https://www.photoroom.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "runway",
@@ -329,7 +534,14 @@
     "category_ar": "الفيديو",
     "focus": "Video generation",
     "description_ar": "منصة لتوليد الفيديو وتحريره بالذكاء الاصطناعي، تُستخدم في المحتوى الإبداعي والأفلام القصيرة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "توليد الفيديو",
+    "description_en": "Develop video shots from text or visual references and refine the result.",
+    "verification": {
+      "source": "https://runway.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "pika",
@@ -339,7 +551,14 @@
     "category_ar": "الفيديو",
     "focus": "Short clips",
     "description_ar": "أداة لتوليد مقاطع فيديو قصيرة من النص أو الصور مع مؤثرات إبداعية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "المقاطع القصيرة",
+    "description_en": "Animate a still image or create short clips using video effects.",
+    "verification": {
+      "source": "https://pika.art/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "luma",
@@ -349,7 +568,14 @@
     "category_ar": "الفيديو",
     "focus": "Motion generation",
     "description_ar": "أدوات من Luma لتوليد الفيديو والصور من النصوص والصور المرجعية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "توليد الحركة",
+    "description_en": "Explore generated motion and video concepts with Luma's creative tools.",
+    "verification": {
+      "source": "https://lumalabs.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "kling",
@@ -359,7 +585,14 @@
     "category_ar": "الفيديو",
     "focus": "Video generation",
     "description_ar": "مولّد فيديو من شركة Kuaishou يحوّل النصوص أو الصور إلى مقاطع.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "توليد الفيديو",
+    "description_en": "Create video sequences from a prompt or reference image.",
+    "verification": {
+      "source": "https://kling.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "synthesia",
@@ -369,7 +602,14 @@
     "category_ar": "الفيديو",
     "focus": "Presenter videos",
     "description_ar": "ينتج فيديوهات بمقدّمين افتراضيين (أفاتار) يقرؤون نصاً تكتبه، مناسب للتدريب والعروض داخل الشركات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "فيديو بمقدّم افتراضي",
+    "description_en": "Turn a training script into a presentation with an avatar and narration.",
+    "verification": {
+      "source": "https://www.synthesia.io:443/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "heygen",
@@ -379,7 +619,14 @@
     "category_ar": "الفيديو",
     "focus": "Avatar videos",
     "description_ar": "ينشئ فيديوهات بأفاتار ناطق، ويدعم ترجمة الفيديو ودبلجته إلى عدة لغات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الفيديو بالشخصيات الرقمية",
+    "description_en": "Create narrated videos with digital presenters and localized speech.",
+    "verification": {
+      "source": "https://www.heygen.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "veed",
@@ -389,7 +636,14 @@
     "category_ar": "الفيديو",
     "focus": "Video editing",
     "description_ar": "محرر فيديو عبر المتصفح مع ترجمات تلقائية وأدوات ذكاء اصطناعي للتحسين.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحرير الفيديو",
+    "description_en": "Cut footage, add captions and prepare a video in a browser editor.",
+    "verification": {
+      "source": "https://www.veed.io/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "kapwing",
@@ -399,7 +653,14 @@
     "category_ar": "الفيديو",
     "focus": "Social videos",
     "description_ar": "محرر فيديو عبر الويب لمحتوى التواصل الاجتماعي مع ترجمات وأدوات ذكية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "فيديو الشبكات الاجتماعية",
+    "description_en": "Edit clips collaboratively and adapt subtitles and framing for social platforms.",
+    "verification": {
+      "source": "https://www.kapwing.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "descript",
@@ -409,7 +670,14 @@
     "category_ar": "الفيديو",
     "focus": "Transcript editing",
     "description_ar": "يحرر الفيديو والصوت عن طريق تعديل النص المفرَّغ منهما كأنه مستند.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحرير النص المفرغ",
+    "description_en": "Edit audio and video by changing the corresponding transcript.",
+    "verification": {
+      "source": "https://www.descript.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "opusclip",
@@ -419,7 +687,14 @@
     "category_ar": "الفيديو",
     "focus": "Short clips",
     "description_ar": "يحوّل الفيديوهات الطويلة إلى مقاطع قصيرة جاهزة للنشر على منصات التواصل.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "استخراج المقاطع",
+    "description_en": "Identify highlights in long recordings and reframe them for short videos.",
+    "verification": {
+      "source": "https://www.opus.pro/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "invideo",
@@ -429,7 +704,14 @@
     "category_ar": "الفيديو",
     "focus": "Script to video",
     "description_ar": "ينتج فيديو من نص أو فكرة تلقائياً مع مشاهد وتعليق صوتي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "من النص إلى الفيديو",
+    "description_en": "Build a video draft from a brief and adjust its scenes in the editor.",
+    "verification": {
+      "source": "https://invideo.io/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "fliki",
@@ -439,7 +721,14 @@
     "category_ar": "الفيديو",
     "focus": "Narrated videos",
     "description_ar": "يحوّل النصوص والمقالات إلى فيديوهات بتعليق صوتي واقعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "فيديو بالتعليق الصوتي",
+    "description_en": "Combine a written script, synthetic narration and visuals in a video.",
+    "verification": {
+      "source": "https://fliki.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "cursor",
@@ -449,7 +738,14 @@
     "category_ar": "البرمجة",
     "focus": "Code editing",
     "description_ar": "محرر أكواد مبني حول الذكاء الاصطناعي، يتيح الدردشة مع مشروعك وتعديل الملفات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحرير الشفرة",
+    "description_en": "Ask a coding agent to explain or edit files within a project.",
+    "verification": {
+      "source": "https://cursor.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "github-copilot",
@@ -459,7 +755,14 @@
     "category_ar": "البرمجة",
     "focus": "Code suggestions",
     "description_ar": "مساعد برمجة من GitHub يقترح الأكواد داخل المحرر ويجيب عن أسئلة البرمجة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "اقتراحات البرمجة",
+    "description_en": "Get coding suggestions and delegate development tasks within GitHub's tooling.",
+    "verification": {
+      "source": "https://github.com/features/copilot",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "windsurf",
@@ -468,8 +771,18 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "IDE assistance",
-    "description_ar": "بيئة تطوير مدعومة بالذكاء الاصطناعي مع وكيل برمجي يساعد في تعديل المشاريع.",
-    "pricing": "unknown"
+    "description_ar": "ينتقل رابط Windsurf الآن إلى Devin Desktop، وهي بيئة تطوير للعمل مع وكلاء البرمجة.",
+    "pricing": "unknown",
+    "focus_ar": "مساعدة بيئة التطوير",
+    "description_en": "The Windsurf link now leads to Devin Desktop, a development environment for working with coding agents.",
+    "verification": {
+      "source": "https://docs.devin.ai/desktop/getting-started",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "description_ar": "بيئة تطوير مدعومة بالذكاء الاصطناعي مع وكيل برمجي يساعد في تعديل المشاريع."
+    }
   },
   {
     "id": "replit",
@@ -479,17 +792,35 @@
     "category_ar": "البرمجة",
     "focus": "Browser development",
     "description_ar": "بيئة برمجة داخل المتصفح مع مساعد ذكي لبناء التطبيقات ونشرها بسرعة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التطوير في المتصفح",
+    "description_en": "Prototype an application in a browser workspace with an AI development agent.",
+    "verification": {
+      "source": "https://replit.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "tabnine",
     "name": "Tabnine",
-    "url": "https://tabnine.com",
+    "url": "https://docs.tabnine.com/",
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "Code completion",
-    "description_ar": "مساعد لإكمال الأكواد داخل المحرر، يركّز على الخصوصية ويوفر خيارات للمؤسسات.",
-    "pricing": "unknown"
+    "description_ar": "يوثّق مستودع Tabnine إضافة إكمال الشفرة في VS Code. تحقّق من توفرها الحالي قبل التثبيت.",
+    "pricing": "unknown",
+    "focus_ar": "إكمال الشفرة",
+    "description_en": "Tabnine's published VS Code client documents code completion. Check current availability before installing.",
+    "verification": {
+      "source": "https://github.com/codota/tabnine-vscode",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "url": "https://tabnine.com",
+      "description_ar": "مساعد لإكمال الأكواد داخل المحرر، يركّز على الخصوصية ويوفر خيارات للمؤسسات."
+    }
   },
   {
     "id": "continue",
@@ -498,8 +829,18 @@
     "category": "Code",
     "category_ar": "البرمجة",
     "focus": "IDE integration",
-    "description_ar": "إضافة مفتوحة المصدر للمحررات تربط نماذج الذكاء الاصطناعي بمشروعك البرمجي.",
-    "pricing": "unknown"
+    "description_ar": "وكيل برمجة مفتوح المصدر. يعرض مستودع المشروع تعليمات الإعداد والاستخدام.",
+    "pricing": "unknown",
+    "focus_ar": "مساعد برمجي مفتوح المصدر",
+    "description_en": "Inspect the open-source Continue coding agent and its documented setup.",
+    "verification": {
+      "source": "https://github.com/continuedev/continue",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "description_ar": "إضافة مفتوحة المصدر للمحررات تربط نماذج الذكاء الاصطناعي بمشروعك البرمجي."
+    }
   },
   {
     "id": "aider",
@@ -509,7 +850,14 @@
     "category_ar": "البرمجة",
     "focus": "Terminal coding",
     "description_ar": "أداة مفتوحة المصدر تعمل من الطرفية لتعديل الكود بالتعاون مع نموذج ذكاء اصطناعي، وتحفظ التعديلات في git.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "البرمجة في الطرفية",
+    "description_en": "Discuss changes to a Git repository with an assistant in the terminal.",
+    "verification": {
+      "source": "https://aider.chat/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "sourcegraph",
@@ -519,7 +867,14 @@
     "category_ar": "البرمجة",
     "focus": "Code search",
     "description_ar": "منصة للبحث في قواعد الأكواد الكبيرة وفهمها وتتبع التغييرات فيها، مع مساعدات ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "البحث في الشفرة",
+    "description_en": "Search across repositories and inspect code context for developers and agents.",
+    "verification": {
+      "source": "https://sourcegraph.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "v0",
@@ -529,7 +884,14 @@
     "category_ar": "البرمجة",
     "focus": "UI prototypes",
     "description_ar": "أداة من Vercel تولّد واجهات مواقع (React) من وصف نصي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "نماذج الواجهات",
+    "description_en": "Describe an interface and iterate on a working web application with Vercel's builder.",
+    "verification": {
+      "source": "https://v0.app/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "bolt",
@@ -539,7 +901,14 @@
     "category_ar": "البرمجة",
     "focus": "Web prototypes",
     "description_ar": "يبني تطبيقات ويب من وصف نصي داخل المتصفح ويشغّلها فوراً.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "نماذج الويب",
+    "description_en": "Build and refine a website or app prototype through browser-based prompts.",
+    "verification": {
+      "source": "https://bolt.new/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "lovable",
@@ -549,7 +918,14 @@
     "category_ar": "البرمجة",
     "focus": "App prototypes",
     "description_ar": "يحوّل فكرتك إلى تطبيق ويب عبر المحادثة، دون الحاجة إلى خبرة برمجية كبيرة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "نماذج التطبيقات",
+    "description_en": "Describe an app's screens and behavior and iterate on a generated project.",
+    "verification": {
+      "source": "https://lovable.dev/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "coderabbit",
@@ -559,7 +935,14 @@
     "category_ar": "البرمجة",
     "focus": "Code review",
     "description_ar": "مراجع أكواد آلي يعلّق على طلبات الدمج (Pull Requests) ويقترح تحسينات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "مراجعة الشفرة",
+    "description_en": "Review proposed code changes and examine feedback before merging.",
+    "verification": {
+      "source": "https://www.coderabbit.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "grammarly",
@@ -569,7 +952,14 @@
     "category_ar": "الكتابة",
     "focus": "Grammar",
     "description_ar": "مدقق للكتابة يصحح القواعد والإملاء ويحسّن الأسلوب، ويعمل بشكل أساسي مع الإنجليزية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تدقيق القواعد",
+    "description_en": "Check grammar, tone and clarity while drafting in supported apps.",
+    "verification": {
+      "source": "https://www.grammarly.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "quillbot",
@@ -579,7 +969,14 @@
     "category_ar": "الكتابة",
     "focus": "Paraphrasing",
     "description_ar": "أداة لإعادة صياغة النصوص وتلخيصها وتدقيقها لغوياً.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "إعادة الصياغة",
+    "description_en": "Compare paraphrases of a passage and check its grammar.",
+    "verification": {
+      "source": "https://quillbot.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "wordtune",
@@ -589,7 +986,14 @@
     "category_ar": "الكتابة",
     "focus": "Rewriting",
     "description_ar": "يعيد صياغة الجمل ويقترح بدائل لتحسين الأسلوب والوضوح.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحسين الأسلوب",
+    "description_en": "Try alternative sentence structures and adjust the tone of a draft.",
+    "verification": {
+      "source": "https://wordtune.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "jasper",
@@ -599,7 +1003,14 @@
     "category_ar": "الكتابة",
     "focus": "Marketing copy",
     "description_ar": "منصة كتابة تسويقية للشركات مع قوالب ودعم لنبرة العلامة التجارية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "النصوص التسويقية",
+    "description_en": "Develop campaign material using marketing workflows and brand context.",
+    "verification": {
+      "source": "https://www.jasper.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "copy-ai",
@@ -609,7 +1020,14 @@
     "category_ar": "الكتابة",
     "focus": "Business copy",
     "description_ar": "يولّد نصوصاً تسويقية ويساعد في أتمتة مهام المحتوى والمبيعات للفرق.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "المحتوى التجاري",
+    "description_en": "Coordinate sales and marketing content through go-to-market workflows.",
+    "verification": {
+      "source": "https://www.copy.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "writesonic",
@@ -617,9 +1035,20 @@
     "url": "https://writesonic.com",
     "category": "Writing",
     "category_ar": "الكتابة",
-    "focus": "Content drafts",
-    "description_ar": "منصة لكتابة المقالات والإعلانات والمحتوى التسويقي، مع أدوات لتحسين الظهور في محركات البحث.",
-    "pricing": "unknown"
+    "focus": "AI search visibility",
+    "description_ar": "تحليل ظهور العلامة التجارية في نتائج البحث بالذكاء الاصطناعي وتخطيط تحسينات المحتوى.",
+    "pricing": "unknown",
+    "focus_ar": "الظهور في البحث",
+    "description_en": "Analyze brand visibility in AI search and plan content improvements.",
+    "verification": {
+      "source": "https://writesonic.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "focus": "Content drafts",
+      "description_ar": "منصة لكتابة المقالات والإعلانات والمحتوى التسويقي، مع أدوات لتحسين الظهور في محركات البحث."
+    }
   },
   {
     "id": "sudowrite",
@@ -629,7 +1058,14 @@
     "category_ar": "الكتابة",
     "focus": "Creative writing",
     "description_ar": "أداة كتابة إبداعية للروائيين تساعد في تطوير القصص والمشاهد والأفكار.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الكتابة الإبداعية",
+    "description_en": "Develop characters, expand scenes and revise narrative prose.",
+    "verification": {
+      "source": "https://sudowrite.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "languagetool",
@@ -639,7 +1075,14 @@
     "category_ar": "الكتابة",
     "focus": "Proofreading",
     "description_ar": "مدقق إملائي ونحوي يدعم عشرات اللغات، ومنها العربية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التدقيق اللغوي",
+    "description_en": "Check spelling, grammar and style across supported languages.",
+    "verification": {
+      "source": "https://languagetool.org/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "prowritingaid",
@@ -649,7 +1092,14 @@
     "category_ar": "الكتابة",
     "focus": "Editing",
     "description_ar": "محرر ومدقق للكتابة يقدم تقارير مفصلة عن الأسلوب والبنية، مفيد للكتّاب.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحرير المخطوطات",
+    "description_en": "Review a manuscript for repeated phrasing, readability and style.",
+    "verification": {
+      "source": "https://prowritingaid.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "rytr",
@@ -657,9 +1107,20 @@
     "url": "https://rytr.me",
     "category": "Writing",
     "category_ar": "الكتابة",
-    "focus": "Short drafts",
-    "description_ar": "أداة لكتابة مسودات قصيرة مثل المنشورات والإعلانات والرسائل بسرعة.",
-    "pricing": "unknown"
+    "focus": "Client follow-up",
+    "description_ar": "ينظّم معلومات العملاء ويساعد على كتابة رسائل المتابعة بناءً على سياق التواصل السابق.",
+    "pricing": "unknown",
+    "focus_ar": "متابعة العملاء",
+    "description_en": "Organize client context and draft follow-up messages with Rytr's relationship assistant.",
+    "verification": {
+      "source": "https://rytr.me/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "focus": "Short drafts",
+      "description_ar": "أداة لكتابة مسودات قصيرة مثل المنشورات والإعلانات والرسائل بسرعة."
+    }
   },
   {
     "id": "elevenlabs",
@@ -669,7 +1130,14 @@
     "category_ar": "الصوت",
     "focus": "Voice synthesis",
     "description_ar": "تحويل النص إلى كلام بأصوات واقعية، مع استنساخ الأصوات والدبلجة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "توليد الأصوات",
+    "description_en": "Render scripts as synthetic speech and build voice applications.",
+    "verification": {
+      "source": "https://elevenlabs.io/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "murf",
@@ -679,7 +1147,14 @@
     "category_ar": "الصوت",
     "focus": "Narration",
     "description_ar": "استوديو تعليق صوتي يحوّل النص إلى كلام بأصوات متعددة للعروض والفيديوهات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التعليق الصوتي",
+    "description_en": "Produce voiceovers and align spoken lines with presentation media.",
+    "verification": {
+      "source": "https://murf.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "speechify",
@@ -689,7 +1164,14 @@
     "category_ar": "الصوت",
     "focus": "Reading aloud",
     "description_ar": "تطبيق يقرأ لك النصوص والمستندات بصوت عالٍ، مفيد للدراسة وتوفير وقت القراءة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "القراءة بصوت مرتفع",
+    "description_en": "Listen to web pages, documents and books with text-to-speech voices.",
+    "verification": {
+      "source": "https://speechify.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "auphonic",
@@ -699,7 +1181,14 @@
     "category_ar": "الصوت",
     "focus": "Audio cleanup",
     "description_ar": "يحسّن جودة التسجيلات الصوتية تلقائياً: ضبط مستوى الصوت وتقليل الضجيج، مفيد للبودكاست.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "معالجة الصوت",
+    "description_en": "Balance audio levels and clean up recordings during post-production.",
+    "verification": {
+      "source": "https://auphonic.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "krisp",
@@ -709,7 +1198,14 @@
     "category_ar": "الصوت",
     "focus": "Noise reduction",
     "description_ar": "يزيل ضجيج الخلفية والصدى من المكالمات والاجتماعات، ويفرّغ الاجتماعات نصياً.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "خفض الضوضاء",
+    "description_en": "Reduce background noise on calls and capture meeting notes.",
+    "verification": {
+      "source": "https://krisp.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "adobe-podcast",
@@ -719,7 +1215,14 @@
     "category_ar": "الصوت",
     "focus": "Speech enhancement",
     "description_ar": "أدوات من Adobe لتحسين الصوت البشري وإزالة الضجيج وجعل التسجيلات أوضح.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تحسين الكلام",
+    "description_en": "Record and enhance spoken audio with Adobe's web podcast tools.",
+    "verification": {
+      "source": "https://podcast.adobe.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "suno",
@@ -729,7 +1232,14 @@
     "category_ar": "الصوت",
     "focus": "Music generation",
     "description_ar": "يولّد أغاني كاملة بكلمات وموسيقى من وصف نصي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "توليد الأغاني",
+    "description_en": "Develop a song from a style description and optional lyrics.",
+    "verification": {
+      "source": "https://suno.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "udio",
@@ -739,7 +1249,14 @@
     "category_ar": "الصوت",
     "focus": "Music generation",
     "description_ar": "يولّد موسيقى وأغاني من وصف نصي مع خيارات للأنماط والتعديل.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "توليد الموسيقى",
+    "description_en": "Explore AI music and create tracks from musical descriptions.",
+    "verification": {
+      "source": "https://www.udio.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "soundraw",
@@ -759,7 +1276,14 @@
     "category_ar": "التصميم",
     "focus": "Graphic design",
     "description_ar": "منصة تصميم سهلة بالسحب والإفلات للعروض والمنشورات والشعارات، مع أدوات ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التصميم الجرافيكي",
+    "description_en": "Create visual designs in Canva and connect external assets through its documented APIs.",
+    "verification": {
+      "source": "https://www.canva.dev/docs/apps/rest-apis/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "gamma",
@@ -769,7 +1293,14 @@
     "category_ar": "التصميم",
     "focus": "Presentations",
     "description_ar": "ينشئ عروضاً تقديمية ومستندات وصفحات ويب من وصف نصي بسرعة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "إعداد العروض",
+    "description_en": "Generate a presentation or document from a brief and adapt it to a brand.",
+    "verification": {
+      "source": "https://developers.gamma.app/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "beautiful-ai",
@@ -779,7 +1310,14 @@
     "category_ar": "التصميم",
     "focus": "Slide layouts",
     "description_ar": "أداة عروض تقديمية تنسّق الشرائح تلقائياً بحسب قوالب ذكية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تنسيق الشرائح",
+    "description_en": "Arrange presentation content with layouts that adjust as material changes.",
+    "verification": {
+      "source": "https://www.beautiful.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "pitch",
@@ -789,7 +1327,14 @@
     "category_ar": "التصميم",
     "focus": "Presentations",
     "description_ar": "أداة عروض تقديمية تعاونية للفرق، مع قوالب ومزايا ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "العروض التعاونية",
+    "description_en": "Draft, edit and share slide decks with a team.",
+    "verification": {
+      "source": "https://pitch.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "slidesai",
@@ -799,7 +1344,14 @@
     "category_ar": "التصميم",
     "focus": "Slide drafts",
     "description_ar": "يحوّل النصوص إلى مسودات شرائح عروض تقديمية جاهزة للتحرير.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "مسودات الشرائح",
+    "description_en": "Turn a document, prompt or block of text into presentation slides.",
+    "verification": {
+      "source": "https://www.slidesai.io/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "figma",
@@ -809,7 +1361,14 @@
     "category_ar": "التصميم",
     "focus": "Interface design",
     "description_ar": "أداة لتصميم الواجهات والتعاون على التصاميم عبر المتصفح، مع مزايا ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تصميم الواجهات",
+    "description_en": "Design interfaces collaboratively and share design context with development tools through Figma's MCP server.",
+    "verification": {
+      "source": "https://github.com/figma/mcp-server-guide",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "uizard",
@@ -819,7 +1378,14 @@
     "category_ar": "التصميم",
     "focus": "UI mockups",
     "description_ar": "ينتج نماذج أولية لواجهات التطبيقات والمواقع من وصف نصي أو رسم يدوي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "نماذج الواجهات",
+    "description_en": "Sketch screens and assemble editable mockups for web and mobile apps.",
+    "verification": {
+      "source": "https://uizard.io/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "framer",
@@ -829,7 +1395,14 @@
     "category_ar": "التصميم",
     "focus": "Web design",
     "description_ar": "أداة لتصميم المواقع ونشرها بصرياً، مع مزايا ذكاء اصطناعي لإنشاء الصفحات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تصميم المواقع",
+    "description_en": "Design responsive pages and publish a website from the same editor.",
+    "verification": {
+      "source": "https://www.framer.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "relume",
@@ -839,7 +1412,14 @@
     "category_ar": "التصميم",
     "focus": "Site planning",
     "description_ar": "يخطط هيكل المواقع (خريطة الموقع والمخططات الأولية) بالذكاء الاصطناعي، ويصدّرها لأدوات مثل Figma وWebflow.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تخطيط المواقع",
+    "description_en": "Map site structure and generate wireframes before detailed design.",
+    "verification": {
+      "source": "https://www.relume.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "looka",
@@ -849,7 +1429,14 @@
     "category_ar": "التصميم",
     "focus": "Logo concepts",
     "description_ar": "يولّد أفكاراً لشعارات وهوية بصرية بحسب اسم نشاطك واختياراتك.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تصورات الشعارات",
+    "description_en": "Compare logo concepts and build a visual identity around a chosen design.",
+    "verification": {
+      "source": "https://looka.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "notion-ai",
@@ -859,7 +1446,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Workspace writing",
     "description_ar": "مساعد ذكاء اصطناعي داخل Notion للكتابة والتلخيص والبحث في مساحة عملك.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الكتابة في مساحة العمل",
+    "description_en": "Find workspace information and turn notes into organized drafts.",
+    "verification": {
+      "source": "https://www.notion.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "clickup",
@@ -869,7 +1463,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Task management",
     "description_ar": "منصة شاملة لإدارة المهام والمشاريع، مع مساعد ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "إدارة المهام",
+    "description_en": "Organize tasks, documents and project updates in a shared workspace.",
+    "verification": {
+      "source": "https://clickup.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "asana",
@@ -879,7 +1480,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Project workflows",
     "description_ar": "أداة لإدارة المشاريع وسير العمل في الفرق، مع مزايا ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "سير المشاريع",
+    "description_en": "Assign project responsibilities and coordinate dependent tasks across teams.",
+    "verification": {
+      "source": "https://asana.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "monday",
@@ -889,7 +1497,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Work management",
     "description_ar": "منصة بصرية لإدارة العمل والمشاريع، مع مزايا ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "إدارة العمل",
+    "description_en": "Track team assignments and automate updates on shared work boards.",
+    "verification": {
+      "source": "https://monday.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "zapier",
@@ -899,7 +1514,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Automation",
     "description_ar": "يربط بين آلاف التطبيقات لأتمتة المهام المتكررة دون برمجة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "أتمتة التطبيقات",
+    "description_en": "Trigger actions in one application when an event occurs in another.",
+    "verification": {
+      "source": "https://zapier.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "make",
@@ -909,7 +1531,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Workflow automation",
     "description_ar": "منصة أتمتة مرئية تربط التطبيقات وتبني سيناريوهات عمل متقدمة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "أتمتة مسارات العمل",
+    "description_en": "Connect services visually and route data through conditional steps.",
+    "verification": {
+      "source": "https://www.make.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "otter",
@@ -919,7 +1548,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Meeting notes",
     "description_ar": "يسجّل الاجتماعات ويفرّغها نصياً ويلخصها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "ملاحظات الاجتماعات",
+    "description_en": "Transcribe a meeting and review key discussion points in written notes.",
+    "verification": {
+      "source": "https://otter.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "fireflies",
@@ -929,7 +1565,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Meeting summaries",
     "description_ar": "يسجّل اجتماعات الفيديو ويفرّغها ويلخصها ويتيح البحث فيها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "ملخصات الاجتماعات",
+    "description_en": "Search meeting transcripts and revisit summaries and action items.",
+    "verification": {
+      "source": "https://fireflies.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "fathom",
@@ -939,7 +1582,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Meeting notes",
     "description_ar": "مساعد لتسجيل اجتماعات الفيديو وتلخيصها واستخراج النقاط المهمة منها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "توثيق الاجتماعات",
+    "description_en": "Capture a meeting and share selected highlights with a summary.",
+    "verification": {
+      "source": "https://www.fathom.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "tactiq",
@@ -949,7 +1599,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Transcripts",
     "description_ar": "إضافة للمتصفح تفرّغ اجتماعات Google Meet وZoom وTeams نصياً وتلخصها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تفريغ الاجتماعات",
+    "description_en": "Follow a live meeting transcript and extract follow-up tasks.",
+    "verification": {
+      "source": "https://tactiq.io/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "mem",
@@ -959,7 +1616,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Knowledge notes",
     "description_ar": "تطبيق ملاحظات يرتّب أفكارك ويساعدك على استرجاعها بالذكاء الاصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تنظيم المعرفة",
+    "description_en": "Capture notes and retrieve related ideas from a personal knowledge base.",
+    "verification": {
+      "source": "https://mem.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "taskade",
@@ -969,7 +1633,14 @@
     "category_ar": "الإنتاجية",
     "focus": "Task planning",
     "description_ar": "مساحة عمل للمهام والملاحظات والخرائط الذهنية، مع وكلاء ذكاء اصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تخطيط المهام",
+    "description_en": "Break a goal into collaborative tasks and organize automated project work.",
+    "verification": {
+      "source": "https://www.taskade.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "khan-academy",
@@ -979,7 +1650,14 @@
     "category_ar": "التعليم",
     "focus": "Guided learning",
     "description_ar": "منصة تعليمية مجانية بدروس وتمارين في مواد كثيرة، مع مساعد تعليمي بالذكاء الاصطناعي اسمه Khanmigo.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التعلّم الموجّه",
+    "description_en": "Use Khan Academy's Khanmigo for guided tutoring and lesson preparation.",
+    "verification": {
+      "source": "https://www.khanmigo.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "quizlet",
@@ -989,7 +1667,14 @@
     "category_ar": "التعليم",
     "focus": "Flashcards",
     "description_ar": "بطاقات تعليمية واختبارات للمراجعة والحفظ، مع أدوات مذاكرة ذكية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "بطاقات المراجعة",
+    "description_en": "Build flashcards and practice recall with study questions.",
+    "verification": {
+      "source": "https://quizlet.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "photomath",
@@ -999,7 +1684,14 @@
     "category_ar": "التعليم",
     "focus": "Math explanations",
     "description_ar": "يحل مسائل الرياضيات عبر تصويرها ويشرح خطوات الحل.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "شرح مسائل الرياضيات",
+    "description_en": "Scan a math problem and inspect the steps used to solve it.",
+    "verification": {
+      "source": "https://photomath.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "socratic",
@@ -1007,9 +1699,20 @@
     "url": "https://socratic.org",
     "category": "Learning",
     "category_ar": "التعليم",
-    "focus": "Study support",
-    "description_ar": "تطبيق من Google يساعد طلاب المدارس على فهم الواجبات بشروحات ومصادر.",
-    "pricing": "unknown"
+    "focus": "Legacy study support",
+    "description_ar": "وثّقت Google تطبيق Socratic لمساعدة الطلاب على فهم الدروس. ينتقل رابط التطبيق الأصلي الآن إلى Google Lens.",
+    "pricing": "unknown",
+    "focus_ar": "دعم الدراسة سابقًا",
+    "description_en": "Google documented Socratic as a study aid. Its original link now redirects to Google Lens.",
+    "verification": {
+      "source": "https://blog.google/products-and-platforms/products/education/socratic-by-google/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "focus": "Study support",
+      "description_ar": "تطبيق من Google يساعد طلاب المدارس على فهم الواجبات بشروحات ومصادر."
+    }
   },
   {
     "id": "duolingo",
@@ -1019,7 +1722,14 @@
     "category_ar": "التعليم",
     "focus": "Language practice",
     "description_ar": "تطبيق لتعلم اللغات بتمارين قصيرة وتحديات يومية.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "ممارسة اللغات",
+    "description_en": "Practice vocabulary and sentence patterns in short interactive lessons.",
+    "verification": {
+      "source": "https://www.duolingo.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "deepl",
@@ -1029,7 +1739,14 @@
     "category_ar": "التعليم",
     "focus": "Translation",
     "description_ar": "مترجم يشتهر بجودة صياغة الترجمة، ويدعم عدداً كبيراً من اللغات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "ترجمة المستندات",
+    "description_en": "Translate passages and documents between supported languages.",
+    "verification": {
+      "source": "https://www.deepl.com/en",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "google-translate",
@@ -1039,7 +1756,14 @@
     "category_ar": "التعليم",
     "focus": "Translation",
     "description_ar": "مترجم من Google للنصوص والمواقع والمحادثات والصور بعدد كبير من اللغات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "الترجمة السريعة",
+    "description_en": "Translate words, longer passages and web content between languages.",
+    "verification": {
+      "source": "https://translate.google.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "mathway",
@@ -1049,7 +1773,14 @@
     "category_ar": "التعليم",
     "focus": "Math practice",
     "description_ar": "يحل مسائل الرياضيات ويعرض خطوات الحل.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تمارين الرياضيات",
+    "description_en": "Enter an equation or math problem to explore a solution.",
+    "verification": {
+      "source": "https://www.mathway.com:443/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "brisk-teaching",
@@ -1059,7 +1790,14 @@
     "category_ar": "التعليم",
     "focus": "Teaching support",
     "description_ar": "إضافة للمعلمين تساعد في إعداد الدروس والتقييم والتغذية الراجعة داخل أدوات مثل Google Docs.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "دعم المعلّمين",
+    "description_en": "Create learning resources and draft feedback in classroom tools.",
+    "verification": {
+      "source": "https://www.briskteaching.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "magicschool",
@@ -1069,7 +1807,14 @@
     "category_ar": "التعليم",
     "focus": "Lesson planning",
     "description_ar": "منصة تساعد المعلمين في تخطيط الدروس وإعداد الاختبارات والأنشطة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تخطيط الدروس",
+    "description_en": "Prepare lesson plans and classroom activities with educator-focused tools.",
+    "verification": {
+      "source": "https://www.magicschool.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "diffit",
@@ -1079,7 +1824,14 @@
     "category_ar": "التعليم",
     "focus": "Learning materials",
     "description_ar": "ينشئ مواد تعليمية مكيّفة لمستويات القراءة المختلفة من نص أو موضوع.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "تكييف المواد التعليمية",
+    "description_en": "Adapt reading material and exercises to different learner levels.",
+    "verification": {
+      "source": "https://app.diffit.me/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "explainpaper",
@@ -1089,7 +1841,14 @@
     "category_ar": "التعليم",
     "focus": "Paper explanations",
     "description_ar": "يشرح مقاطع الأوراق العلمية المعقدة بلغة أبسط.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "شرح الأوراق العلمية",
+    "description_en": "Select a difficult passage in a research paper to request a simpler explanation.",
+    "verification": {
+      "source": "https://www.explainpaper.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "julius-ai",
@@ -1099,7 +1858,14 @@
     "category_ar": "البيانات",
     "focus": "Data exploration",
     "description_ar": "يحلل البيانات ويرسم المخططات عبر الدردشة بعد رفع ملفات Excel أو CSV.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "استكشاف البيانات",
+    "description_en": "Ask questions about a spreadsheet and explore charts and calculations.",
+    "verification": {
+      "source": "https://julius.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "rows",
@@ -1109,7 +1875,14 @@
     "category_ar": "البيانات",
     "focus": "Spreadsheets",
     "description_ar": "جدول بيانات حديث يتكامل مع مصادر البيانات ويضيف تحليلاً بالذكاء الاصطناعي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "جداول البيانات",
+    "description_en": "Analyze tabular data and prepare spreadsheet reports with AI assistance.",
+    "verification": {
+      "source": "https://rows.com/product",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "akkio",
@@ -1117,9 +1890,20 @@
     "url": "https://akkio.com",
     "category": "Data",
     "category_ar": "البيانات",
-    "focus": "Analytics",
-    "description_ar": "منصة تحليلات وتنبؤات للأعمال دون الحاجة إلى برمجة.",
-    "pricing": "unknown"
+    "focus": "Campaign analytics",
+    "description_ar": "تحليل بيانات الجمهور والحملات الإعلانية باستخدام وكلاء موجهين لفرق الإعلام.",
+    "pricing": "unknown",
+    "focus_ar": "تحليل الحملات",
+    "description_en": "Investigate audience and campaign data with analytics agents for media teams.",
+    "verification": {
+      "source": "https://www.akkio.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true,
+    "prior_listing": {
+      "focus": "Analytics",
+      "description_ar": "منصة تحليلات وتنبؤات للأعمال دون الحاجة إلى برمجة."
+    }
   },
   {
     "id": "datarobot",
@@ -1129,7 +1913,14 @@
     "category_ar": "البيانات",
     "focus": "Predictive analytics",
     "description_ar": "منصة مؤسسية لبناء نماذج التعلم الآلي ونشرها وإدارتها.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التحليلات التنبؤية",
+    "description_en": "Develop and manage predictive AI applications and enterprise agents.",
+    "verification": {
+      "source": "https://www.datarobot.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "obviously-ai",
@@ -1139,7 +1930,14 @@
     "category_ar": "البيانات",
     "focus": "Predictive modeling",
     "description_ar": "يبني نماذج تنبؤية من بياناتك دون كتابة كود.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "النمذجة التنبؤية",
+    "description_en": "Build predictions from tabular data without writing model code.",
+    "verification": {
+      "source": "https://obviously.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "tableau",
@@ -1149,7 +1947,14 @@
     "category_ar": "البيانات",
     "focus": "Visual analytics",
     "description_ar": "أداة لعرض البيانات ولوحات المتابعة التفاعلية، تُستخدم كثيراً في المؤسسات.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التحليل المرئي",
+    "description_en": "Explore datasets through interactive charts and share dashboards.",
+    "verification": {
+      "source": "https://www.tableau.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "power-bi",
@@ -1159,7 +1964,14 @@
     "category_ar": "البيانات",
     "focus": "Business analytics",
     "description_ar": "أداة من Microsoft لتحليل البيانات وبناء التقارير ولوحات المتابعة.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "ذكاء الأعمال",
+    "description_en": "Connect business data and publish interactive reports in Microsoft Power BI.",
+    "verification": {
+      "source": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "hex",
@@ -1169,7 +1981,14 @@
     "category_ar": "البيانات",
     "focus": "Data notebooks",
     "description_ar": "مساحة عمل تعاونية لدفاتر البيانات (SQL وPython) مع لوحات ومساعد ذكي.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "دفاتر تحليل البيانات",
+    "description_en": "Combine queries, notebooks and interactive reports in a collaborative analytics workspace.",
+    "verification": {
+      "source": "https://hex.tech/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "dataiku",
@@ -1179,7 +1998,14 @@
     "category_ar": "البيانات",
     "focus": "Data workflows",
     "description_ar": "منصة مؤسسية لبناء مشاريع البيانات والتعلم الآلي بتعاون الفرق.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "مسارات البيانات",
+    "description_en": "Prepare datasets, train models and coordinate data workflows across a team.",
+    "verification": {
+      "source": "https://www.dataiku.com/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "h2o-ai",
@@ -1189,7 +2015,14 @@
     "category_ar": "البيانات",
     "focus": "Machine learning",
     "description_ar": "منصة تعلم آلي ونماذج ذكاء اصطناعي، منها مكتبات مفتوحة المصدر.",
-    "pricing": "unknown"
+    "pricing": "unknown",
+    "focus_ar": "التعلّم الآلي",
+    "description_en": "Develop machine learning models and deploy AI applications with H2O's platform.",
+    "verification": {
+      "source": "https://h2o.ai/",
+      "checked": "2026-12-12"
+    },
+    "live_managed": true
   },
   {
     "id": "ollama",
