@@ -1545,29 +1545,22 @@ function atlasNormalizeV3(value) {
     .trim();
 }
 
-function atlasDistanceV3(a, b) {
-  const row = Array.from(
-    {length: b.length + 1}, (_, i) => i
-  );
-
-  for (let i = 1; i <= a.length; i++) {
-    let previous = row[0];
-    row[0] = i;
-
-    for (let j = 1; j <= b.length; j++) {
-      const old = row[j];
-
-      row[j] = Math.min(
-        row[j] + 1,
-        row[j - 1] + 1,
-        previous + (a[i - 1] === b[j - 1] ? 0 : 1)
-      );
-
-      previous = old;
+// Search only accepts a single substitution, insertion or deletion.
+function withinOneEdit(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edited = false;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+      continue;
     }
+    if (edited) return false;
+    edited = true;
+    if (a.length >= b.length) i++;
+    if (b.length >= a.length) j++;
   }
-
-  return row[b.length];
+  return true;
 }
 
 let atlasScoreV3;
@@ -1683,10 +1676,7 @@ let atlasScoreV3;
         matches.push(word);
       } else if (
         word.length >= 4 &&
-        tokens.some(token =>
-          Math.abs(token.length - word.length) <= 1 &&
-          atlasDistanceV3(token, word) <= 1
-        )
+        tokens.some(token => withinOneEdit(token, word))
       ) {
         points += 5;
         matches.push(word);
