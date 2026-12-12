@@ -1480,7 +1480,10 @@ function initSupabase() {
   if (!config?.url || !config.anonKey) return Promise.resolve();
   return new Promise(resolve => {
     const script = el('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+    script.integrity = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
+    script.crossOrigin = 'anonymous';
+    script.referrerPolicy = 'no-referrer';
     const timer = setTimeout(() => {
       script.remove();
       resolve();
