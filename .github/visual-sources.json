@@ -34,5 +34,33 @@
     "author": "Copyright (c) 2023 Truera, Inc.",
     "sha256": "02bec189c6545689ed0fd7fa3a10be805b0c6e5eb0010eb79896c2c6d0ecf4f8",
     "lfs": true
+  },
+  "goose": {
+    "source": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/documentation/docs/assets/guides/ui-session-interface.png",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/LICENSE",
+    "author": "Copyright 2024 Block, Inc.",
+    "sha256": "5fc6025e7b6039a5e09766f032c5e04936a2075607f36663ab60e6b90c5df140"
+  },
+  "litellm": {
+    "source": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/litellm/ui/litellm-dashboard/public/assets/audit-logs-preview.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/LICENSE",
+    "author": "Copyright (c) 2023 Berri AI",
+    "sha256": "9427070edb040a6d0648a0ea6c8769303bfd57be5f7150a1d0e36bc822326614"
+  },
+  "gpt4all": {
+    "source": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-bindings/python/docs/assets/chat_window.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/LICENSE.txt",
+    "author": "Copyright (c) 2023 Nomic, Inc.",
+    "sha256": "a9c836e502ef2c1e78cd891ffa26a86cdd11c91648d5850c4fd012a46e718505"
+  },
+  "crewai": {
+    "source": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/docs/images/enterprise/crew-studio-interface.png",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/LICENSE",
+    "author": "Copyright (c) 2025 crewAI, Inc.",
+    "sha256": "01f80900cbe43bb1c9025d0dd87118fcb173ab22286eb13e577420930c41cf87"
   }
 }

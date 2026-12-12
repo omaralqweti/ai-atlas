@@ -8,12 +8,15 @@
     "chatgpt",
     "cline",
     "continue",
+    "crewai",
     "cvat",
     "deepseek",
     "doccano",
     "gemini",
     "github-copilot",
     "google-translate",
+    "goose",
+    "gpt4all",
     "h2o-ai",
     "huggingchat",
     "interpretml",
@@ -23,6 +26,7 @@
     "langflow",
     "languagetool",
     "librechat",
+    "litellm",
     "mlflow",
     "nextchat",
     "opencode",
@@ -308,6 +312,38 @@
       "author": "Copyright (c) 2023 Truera, Inc.",
       "date": "2026-12-12",
       "sha256": "5175ecf766f9f4a544aaec9a9a26bc560a4ee9b51e35376404abee585eae38ce"
+    },
+    "goose": {
+      "source": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/documentation/docs/assets/guides/ui-session-interface.png",
+      "license": "Apache-2.0 (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/aaif-goose/goose/blob/b87aff279222ebf269f228651120043023c749bf/LICENSE",
+      "author": "Copyright 2024 Block, Inc.",
+      "date": "2026-12-12",
+      "sha256": "0dfacbf3d78883912251ac0343737e3e50e6c795b70325f99f95ceb6bc0079f8"
+    },
+    "litellm": {
+      "source": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/litellm/ui/litellm-dashboard/public/assets/audit-logs-preview.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/BerriAI/litellm/blob/b126e5fb2aeeecefa11aeaf90cbac4831ff711c7/LICENSE",
+      "author": "Copyright (c) 2023 Berri AI",
+      "date": "2026-12-12",
+      "sha256": "54d5e3dfaf0a056172462052d9f5e18dea21dba3832d26308d4fdfb9afd58133"
+    },
+    "gpt4all": {
+      "source": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-bindings/python/docs/assets/chat_window.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/LICENSE.txt",
+      "author": "Copyright (c) 2023 Nomic, Inc.",
+      "date": "2026-12-12",
+      "sha256": "06aa1bc48a5563845d37e0a5aff7741349d1f5cbc7aea274e4aeb8893d04aca1"
+    },
+    "crewai": {
+      "source": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/docs/images/enterprise/crew-studio-interface.png",
+      "license": "MIT (resized and padded, WebP)",
+      "licenseUrl": "https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/LICENSE",
+      "author": "Copyright (c) 2025 crewAI, Inc.",
+      "date": "2026-12-12",
+      "sha256": "e700cf2195319ed7557e0a29ff65b48068b075cd8d3ccbe51a5638c7f0c60efa"
     }
   },
   "logos": {
