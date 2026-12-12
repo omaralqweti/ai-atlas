@@ -366,6 +366,98 @@ export function promptStudio(initialGoal = '') {
   goal.focus();
 }
 
+function requestHistory(input) {
+  const panel = el('details');
+  panel.append(el('summary', t('سجل الطلبات على هذا الجهاز', 'Request history on this device')));
+  const key = 'atlas-agent-history-v1';
+  const optIn = 'atlas-agent-remember';
+  const label = el('label');
+  const remember = el('input');
+  remember.type = 'checkbox';
+  remember.checked = preferences.get(optIn) === '1';
+  label.append(remember, document.createTextNode(t(' احفظ آخر 20 طلبًا على هذا المتصفح', ' Remember the last 20 requests in this browser')));
+  const status = el('p');
+  status.setAttribute('role', 'status');
+  const list = el('ol');
+  const actions = el('div');
+  actions.className = 'bar';
+  const valid = value => typeof value === 'string' && value.trim() && value.length <= 200;
+  const read = () => personalList(key).filter(valid).slice(0, 20);
+  function renderHistory() {
+    const items = read();
+    list.replaceChildren();
+    for (const text of items) {
+      const row = el('li');
+      row.append(button(text, () => {
+        input.value = text;
+        input.dispatchEvent(new Event('input'));
+        input.focus();
+      }));
+      list.append(row);
+    }
+    erase.disabled = download.disabled = !items.length;
+  }
+  function save(items) {
+    try {
+      if (items.length) localStorage.setItem(key, JSON.stringify(items));
+      else localStorage.removeItem(key);
+      renderHistory();
+      status.textContent = t('عدد الطلبات المحفوظة: ', 'Saved requests: ') + items.length;
+    } catch {
+      status.textContent = t('تعذّر تحديث سجل الجهاز.', 'Could not update device history.');
+      panel.open = true;
+    }
+  }
+  remember.onchange = () => {
+    preferences.set(optIn, remember.checked ? '1' : '0');
+    if ((preferences.get(optIn) === '1') !== remember.checked) {
+      remember.checked = !remember.checked;
+      status.textContent = t('تعذّر حفظ التفضيل.', 'Could not store this preference.');
+    }
+  };
+  const download = button(t('تصدير السجل', 'Export history'), () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(read())], {type:'application/json'}));
+    const link = el('a');
+    link.href = url;
+    link.download = 'atlas-requests.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  const erase = button(t('مسح السجل', 'Clear history'), () => {
+    if (confirm(t('حذف كل الطلبات المحفوظة هنا؟', 'Delete all requests saved here?'))) save([]);
+  });
+  const file = el('input');
+  file.type = 'file';
+  file.accept = 'application/json,.json';
+  file.setAttribute('aria-label', t('استيراد سجل الطلبات', 'Import request history'));
+  file.onchange = async () => {
+    const selected = file.files[0];
+    if (!selected) return;
+    file.value = '';
+    try {
+      if (selected.size > 32768) throw Error();
+      const rows = JSON.parse(await selected.text());
+      if (!Array.isArray(rows) || !rows.length || rows.length > 20 || !rows.every(valid)) throw Error();
+      const merged = [...new Set([...read(), ...rows.map(text => text.trim())])];
+      if (merged.length > 20) {
+        status.textContent = t('يتجاوز المجموع 20 طلبًا. احتفظ بنسخة قبل مسح السجل.', 'More than 20 requests. Export a copy before clearing history.');
+        return;
+      }
+      save(merged);
+    } catch {
+      status.textContent = t('ملف سجل غير صالح.', 'Invalid request history file.');
+    }
+  };
+  actions.append(download, erase);
+  panel.append(label, list, actions, el('p', t('استيراد سجل JSON', 'Import JSON history')), file, status);
+  renderHistory();
+  return {panel, record(query) {
+    if (preferences.get(optIn) === '1' && valid(query)) {
+      save([query, ...read().filter(item => item !== query)].slice(0, 20));
+    }
+  }};
+}
+
 export function agent() {
   const form = el('form');
   form.className = 'v6-fields';
@@ -375,10 +467,14 @@ export function agent() {
   const submit = el('button', t('حلّل الطلب', 'Analyze request'));
   const result = el('div');
   result.setAttribute('aria-live', 'polite');
+  const history = requestHistory(input);
+  input.oninput = () => result.replaceChildren();
   form.append(submit);
   form.onsubmit = event => {
     event.preventDefault();
     const query = input.value.trim();
+    if (!query) return;
+    history.record(query);
     const action = atlasIntelligence.intent(query);
     const named = atlasIntelligence.named(query, tools);
     result.replaceChildren();
@@ -430,7 +526,7 @@ export function agent() {
     enhanceRanking(query, drawMatches);
   };
   show(el('h2', 'Atlas Agent'), el('p', t('مساعد محلي يستخدم قواعد وبيانات الدليل. راجع الإجراء واضغط لتنفيذه.',
-    'A local assistant using rules and catalog evidence. Review an action and select it to run it.')), form, result);
+    'A local assistant using rules and catalog evidence. Review an action and select it to run it.')), form, result, history.panel);
   input.focus();
 }
 
