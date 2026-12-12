@@ -2,6 +2,16 @@
 
 Status reflects evidence available in this repository and verified browser runs. Partial features must not be treated as complete releases.
 
+## Review checkpoint — 2026-12-12
+
+[Integration PR #43](https://github.com/omaralqweti/ai-atlas/pull/43) combines #34–42 and subsequent fixes through `50312ab`. Main was `91bd348`. Review the combined diff once and reconcile the component PRs before merging. No release or independent approval is recorded here.
+
+- Local directory validation found 417 tools, 301 with dated source evidence, 866 generated pages and 12,126 internal links across 871 pages. Both languages displayed all 19 credited interfaces. The other 398 covers remain labelled. The published catalog returned 202 records during the read-only check. Search, ChatGPT profiles, Studio, Community and the verification tag were reachable there.
+- Chromium ran E5 and FLAN-T5 with downloaded weights. Arabic/English similarity was 0.892. The lab passed keyphrase extraction, custom topic ranking, extractive summary, English to French translation, positive and negative classification, generation and selective cache removal. This checks the fixtures only. The shared ranker selected the expected first category on 50/50 tuning queries (previously 36/50). Median warm batch time fell from 651 to 87 ms.
+- Browser checks covered optional local Agent history and JSON transfer, evidence comparisons, Community draft retention during SDK retry, offline workflow editing and bilingual project handoff. Run `test-studio-handoff.cjs` for stale drafts, private-field exclusion and project prompt collections. Run `test-workspace-browser.cjs` with and without `--touch` for dependency changes and Timeline recommendations. Use the setup in the runbook with ATLAS_URL pointing at the checkout. The Node suite including #42's isolated permissions fixture passed 20/20. These counts do not establish 200 distinct functional scenarios.
+- On the local homepage with Chromium 156 and Lighthouse 12.8.2, HTTPS blocked, simulated throttling, cold loads, Python static HTTP with gzip level 6 for text assets, the latest mobile run at `9ccacd1` scored 89 with 2.59 s LCP. Desktop scored 99 with 0.825 s LCP. An earlier compressed run scored 91 / 3.34 s mobile and 99 / 0.834 s desktop. Earlier uncompressed mobile scored 80 / 5.32 s. Repeat at least three times per preset before accepting mobile targets. These are lab measurements, not Pages results.
+- Resume with the mobile hero render delay and independent search queries. Then review the 116 remaining catalog records, secure additional permitted interfaces, expand distinct scenarios, and check physical devices and isolated account flows. After approved deployment recheck Pages, cached upgrades, metadata and language routes. No production writes or paid dependencies were introduced.
+
 ## Execution queue
 
 1. **A / E · Local inference.** Verify the published E5 download first. Reuse the same runtime for bounded additional tasks and test real weights before shipping.
@@ -16,28 +26,28 @@ Status reflects evidence available in this repository and verified browser runs.
 | 01 Audit | Partial. Base status, visual inventory, generated-directory and link checks | Full feature-by-feature audit |
 | 02 Architecture | Partial. Shared atlas-intelligence graph and lazy atlas-v6 module | Common state, cache and events |
 | 03 AI Core | Partial. One lexical/hybrid path and documented constraints across Search, Advisor and Agent. Browser diagnostic uses the existing 50-query corpus | Expand tricky-query coverage, evaluate WebGPU and benchmark memory |
-| 04 Local AI Lab | Partial. Browser inference with downloaded weights for E5, FLAN-T5, ResNet-18 and Whisper Tiny English. Added image classification and English speech transcription, verified alongside the five existing text tasks | OCR, more languages, keyword extraction, evaluation across devices |
-| 05 Agent | Partial. V7 commands and confirmed favorites, V7 browser smoke | Optional history and import/export |
-| 06 Workflows | Partial. JSON drafts, browser mouse reorder, prerequisites and private inputs/outputs validated. Interactive dependency map opens the selected step | Conditional/optional nodes and touch reorder verification |
-| 07 Mission Control | Partial. Mission creates connected tasks; three-state Kanban and timeline verify dependencies | Schedule planning and progress reports |
+| 04 Local AI Lab | Partial. Browser inference with downloaded weights for E5, FLAN-T5, ResNet-18 and Whisper Tiny English. Added image classification and English speech transcription, verified alongside the five existing text tasks | OCR, more languages beyond tested fixtures, evaluation across devices |
+| 05 Agent | Partial. V7 commands and confirmed favorites, opt-in history and validated JSON transfer | Cross-browser persistence checks |
+| 06 Workflows | Partial. JSON drafts, browser mouse reorder, prerequisites and private inputs/outputs validated. Interactive dependency map opens the selected step | Conditional/optional nodes and physical touch testing |
+| 07 Mission Control | Partial. Mission creates connected tasks; three-state Kanban and timeline verify dependencies | Calendar planning beyond the local deadline summary and Markdown report |
 | 08 Workspace | Partial. Workflow projects migrate to IndexedDB and keep working offline. Tested saved drafts, stale-tab conflict, dependency map and private share boundary | Studio storage convergence and isolated account sync |
-| 09 Universe 3D | Partial. Mouse/touch pan/rotation, category filter, related node overlay and accessible tool list | Automatic tour and publisher-documented integrations |
+| 09 Universe 3D | Partial. Mouse/touch pan/rotation, category filter, related node overlay and accessible tool list | Physical-device tour QA and publisher-documented integrations |
 | 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 84 entries | Verified integrations, hardware and privacy |
 | 11 Directory expansion | Partial. 417 tools, including 301 entries with official project evidence and Arabic and English profiles | Review the remaining 116 legacy entries for dated evidence and expand documented pricing where available |
 | 12 Previews | Partial. Manifest and Sharp audit cover 19 interface images and 28 reviewed publisher icons. Two icons are served from Atlas | Additional authorized captures for the 398 entries with labelled covers |
 | 13 Academy | Partial. 12 bilingual practice tracks with device-local checklists, quizzes and handoff to Workflow Builder tested in Chromium | More advanced exercises, resources and cross-device progress |
-| 14 Prompts | Partial. 102 bilingual templates, editable fields, local diagnostics, version comparison and text export tested in Chromium | Reusable project-linked collections and expanded categories |
-| 15 Compare | Partial. Existing comparison route tested in previous releases | Advanced criteria and evidence |
+| 14 Prompts | Partial. 102 bilingual templates, editable fields, local diagnostics, version comparison and text export tested in Chromium | Expand categories beyond the tested local project collections |
+| 15 Compare | Partial. Difference filter, license, platform and evidence export tested | Expand source coverage |
 | 16 Costs | Partial. Existing calculator and Mission estimates | Broader verified price coverage |
 | 17 Hardware Match | Partial. Local lab checks browser support and device-local storage estimates against published model weight sizes. CPU/WASM path tested in Chromium | Document tested RAM/OS combinations and optional GPU models |
 | 18 Discovery | Partial. Existing role discovery and opt-out | Advanced discovery |
 | 19 Community | Partial. Existing forms and reporting route | Moderation and isolation fixtures |
-| 20 Owner Center | Partial. Existing admin flow | Non-production authorization QA |
-| 21 Automation | Partial. Existing Pages, directory and review workflows | Price content change detection |
+| 20 Owner Center | Partial. Existing admin flow | Hosted staging validation after isolated permission tests |
+| 21 Automation | Partial. Existing Pages, directory and review workflows | Expand monitored sources beyond seven pricing pages |
 | 22 UI/UX | Partial. Grouped Explore and motion menus, clearer hero links and updated bilingual navigation | Full usability review |
 | 23 Cinematic | Partial. V5 Canvas stars retained. Four motion presets and system preference override tested | Longer frame pacing measurements on devices |
 | 24 Mobile | Partial. Chromium tests at 320 and 390 px cover RTL navigation, project menus and map | Physical devices and broader coverage |
-| 25 PWA | Partial. Homepage offline reload and IndexedDB workflow edit in Chromium | Offline navigation and cross-browser update fixtures |
+| 25 PWA | Partial. Homepage offline reload and IndexedDB workflow edit in Chromium | Cross-browser updates after visited-route offline tests |
 | 26 Localization | Partial. Current bilingual interface and language URLs | Unified translation dictionary |
 | 27 Security | Partial. Local import validation, scoped cache and existing RLS review | Staging auth and isolation, dependency review |
 | 28 Performance | Partial. Lazy module and explicit model download | New Lighthouse and memory measurements |

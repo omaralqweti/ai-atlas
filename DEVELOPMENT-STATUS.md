@@ -1,3 +1,7 @@
+# Project Infinity V10 — 2026-12-12
+
+See the [36-axis review checkpoint](INFINITY-STATUS.md) for integration PR #43, measured results and remaining work. The V3 sections below describe earlier releases.
+
 # AI Atlas V3 development status
 
 Branch `development/v3-platform` continues the search foundation from `5a6b3fd` on top of production baseline `6264dd1`. GitHub Pages last reported a successful deployment for the baseline in run [47370592538](https://github.com/omaralqweti/ai-atlas/actions/runs/47370592538). The V3 branch is staged for review. GitHub Pages production remains on its configured production branch.
