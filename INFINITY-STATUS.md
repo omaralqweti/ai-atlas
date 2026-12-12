@@ -2,19 +2,34 @@
 
 Status reflects evidence available in this repository and verified browser runs. Partial features must not be treated as complete releases.
 
-## Review checkpoint — 2026-12-12
+## Quality checkpoint — 2026-12-12
 
-[Integration PR #43](https://github.com/omaralqweti/ai-atlas/pull/43) combines #34–42 and subsequent fixes through `50312ab`. Main was `91bd348`. Review the combined diff once and reconcile the component PRs before merging. No release or independent approval is recorded here.
+[PR #43](https://github.com/omaralqweti/ai-atlas/pull/43) targets main `91bd348`. Tested application head `70b1538`. The PR includes #34–42. Reconcile those overlapping branches before release. No deployment, migration, production data changes or independent sign-off in this checkpoint.
 
-- Local directory validation found 417 tools, 301 with dated source evidence, 866 generated pages and 12,126 internal links across 871 pages. Both languages displayed all 19 credited interfaces. The other 398 covers remain labelled. The published catalog returned 202 records during the read-only check. Search, ChatGPT profiles, Studio, Community and the verification tag were reachable there.
+| Commit | Change and evidence |
+|---|---|
+| `074038e` | Ten additional interfaces from pinned MIT and Apache project sources. Sharp checked all 29 WebPs and Chromium opened their 58 localized profiles. Original license and source links remain in the manifest. |
+| `eeb3ddf` | 102 additional publisher icon links. Chromium decoded downloaded bytes for 130/130 sources. Two icons have local copies. Remote availability can change. Missing images fall back to initials. |
+| `ed822f4` | 114 of 116 older records gained dated primary evidence and bilingual summaries. Scope is identity and primary use. Pricing, privacy, endorsement and current plan access cannot be inferred. No ID added or removed. An initial merge test exposed unintended restoration of deleted rows. Live management is now separate from verification and later edits invalidate stale evidence. |
+| `da7697d` | Balanced touch mode uses animated CSS star layers. Cinematic canvas remains selectable. Mobile tests exercised all modes, persistence, system override and search. Offline editing and stale-tab handling passed. |
+| `e2df2a5` | Pinned Supabase JS 2.120.0, anonymous CORS, no referrer and SHA-384 on four entry points and retry. In isolated Chromium, the original CDN file initialized the SDK and appending one space blocked execution on every page. Community kept the draft through a blocked retry. |
+| `70b1538` | Localized controls and alternative text, keyboard focus dismissal and icon fallback. Checked 320, 390 and 1366 px layouts. The catalog browser fixture exercised all 29 previews, source links and zoom. |
+
+**Validation.** 25 Node tests including isolated role permissions passed. Two profile contracts check 834 pages across both languages against the manifest, structured data, canonical URLs, sitemap and localized handoff. Directory build checked 866 pages and the link check covered 12,150 internal links across 871 HTML files. Parameterized checks do not count as 200 distinct scenarios.
+
+**Performance.** At `70b1538`, Lighthouse 12.8.2, cold headless Chromium 156, local Python HTTP, gzip level 6 for HTML, CSS, JS, JSON and XML, external HTTPS blocked, simulated throttling. Mobile scores 96 / 95 / 98 with LCP 2.487 / 2.531 / 2.495 seconds. Desktop preset 99 with LCP 0.918 seconds. Mobile median 96 meets the score target locally. Mobile LCP remains above two seconds. Published performance remains unverified.
+
+**Resume.** Confirm SciSpace and SOUNDRAW via accessible publisher documentation. The SciSpace page returned 202 without usable evidence and SOUNDRAW returned 403. Keep both unverified until reviewed. Continue permission review for the 388 remaining covers, real-device performance and accessibility, isolated hosted auth tests, independent review and approved post-deploy checks. Do not duplicate these 417 records. Review the 36 criteria below before closing any axis.
+
+**Integration reruns.** Chromium passed 12 courses, 102 prompts, bilingual handoff, local prompt collections, touch reorder, Kanban and Timeline, 3D text selection, comparison export and opt-in Agent history including malformed imports. Shared ranking retained 50/50 top categories on the existing tuning corpus. This is not an independent accuracy estimate.
+
+### Earlier inference evidence at 9cb7c55
+
 - Chromium ran E5 and FLAN-T5 with downloaded weights. Arabic/English similarity was 0.892. The lab passed keyphrase extraction, custom topic ranking, extractive summary, English to French translation, positive and negative classification, generation and selective cache removal. This checks the fixtures only. The shared ranker selected the expected first category on 50/50 tuning queries (previously 36/50). Median warm batch time fell from 651 to 87 ms.
-- Browser checks covered optional local Agent history and JSON transfer, evidence comparisons, Community draft retention during SDK retry, offline workflow editing and bilingual project handoff. Run `test-studio-handoff.cjs` for stale drafts, private-field exclusion and project prompt collections. Run `test-workspace-browser.cjs` with and without `--touch` for dependency changes and Timeline recommendations. Use the setup in the runbook with ATLAS_URL pointing at the checkout. The Node suite including #42's isolated permissions fixture passed 20/20. These counts do not establish 200 distinct functional scenarios.
-- On the local homepage with Chromium 156 and Lighthouse 12.8.2, HTTPS blocked, simulated throttling, cold loads, Python static HTTP with gzip level 6 for text assets, the latest mobile run at `9ccacd1` scored 89 with 2.59 s LCP. Desktop scored 99 with 0.825 s LCP. An earlier compressed run scored 91 / 3.34 s mobile and 99 / 0.834 s desktop. Earlier uncompressed mobile scored 80 / 5.32 s. Repeat at least three times per preset before accepting mobile targets. These are lab measurements, not Pages results.
-- Resume with the mobile hero render delay and independent search queries. Then review the 116 remaining catalog records, secure additional permitted interfaces, expand distinct scenarios, and check physical devices and isolated account flows. After approved deployment recheck Pages, cached upgrades, metadata and language routes. No production writes or paid dependencies were introduced.
 
-## Execution queue
+## Workstreams
 
-1. **A / E · Local inference.** Verify the published E5 download first. Reuse the same runtime for bounded additional tasks and test real weights before shipping.
+1. **A / E · Local inference.** Repeat the real-weight suite on supported devices and verify the E5 download on Pages after publication.
 2. **B / E · Catalog and preview evidence.** Verify upstream sources, preserve released URLs, then make the signed-in/live and static catalog paths agree. Regenerate indexable pages only after validation. Audit only new previews.
 3. **A / C · Shared decisions.** Reuse fit constraints and ranking across search, Advisor, Agent and plans. Validate against the checked-in Arabic, Gulf and English queries.
 4. **C / D · Project handoff and interaction.** Build on the saved-workflow format, timeline and board. Test mouse, keyboard and narrow-view behavior before publishing.
@@ -32,9 +47,9 @@ Status reflects evidence available in this repository and verified browser runs.
 | 07 Mission Control | Partial. Mission creates connected tasks; three-state Kanban and timeline verify dependencies | Calendar planning beyond the local deadline summary and Markdown report |
 | 08 Workspace | Partial. Workflow projects migrate to IndexedDB and keep working offline. Tested saved drafts, stale-tab conflict, dependency map and private share boundary | Studio storage convergence and isolated account sync |
 | 09 Universe 3D | Partial. Mouse/touch pan/rotation, category filter, related node overlay and accessible tool list | Physical-device tour QA and publisher-documented integrations |
-| 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 84 entries | Verified integrations, hardware and privacy |
-| 11 Directory expansion | Partial. 417 tools, including 301 entries with official project evidence and Arabic and English profiles | Review the remaining 116 legacy entries for dated evidence and expand documented pricing where available |
-| 12 Previews | Partial. Manifest and Sharp audit cover 19 interface images and 28 reviewed publisher icons. Two icons are served from Atlas | Additional authorized captures for the 398 entries with labelled covers |
+| 10 Knowledge Graph | Partial. Catalog graph and merge tests; source dates and available code licenses on 270 entries | Verified integrations, hardware and privacy |
+| 11 Directory expansion | Partial. 417 tools, including 415 entries with dated first-party evidence and Arabic and English profiles | Review SciSpace and SOUNDRAW for dated evidence and expand documented pricing where available |
+| 12 Previews | Partial. Manifest and Sharp audit cover 29 interface images and 130 reviewed publisher icons. Two icons are served from Atlas | Additional authorized captures for the 388 entries with labelled covers |
 | 13 Academy | Partial. 12 bilingual practice tracks with device-local checklists, quizzes and handoff to Workflow Builder tested in Chromium | More advanced exercises, resources and cross-device progress |
 | 14 Prompts | Partial. 102 bilingual templates, editable fields, local diagnostics, version comparison and text export tested in Chromium | Expand categories beyond the tested local project collections |
 | 15 Compare | Partial. Difference filter, license, platform and evidence export tested | Expand source coverage |
@@ -49,9 +64,9 @@ Status reflects evidence available in this repository and verified browser runs.
 | 24 Mobile | Partial. Chromium tests at 320 and 390 px cover RTL navigation, project menus and map | Physical devices and broader coverage |
 | 25 PWA | Partial. Homepage offline reload and IndexedDB workflow edit in Chromium | Cross-browser updates after visited-route offline tests |
 | 26 Localization | Partial. Current bilingual interface and language URLs | Unified translation dictionary |
-| 27 Security | Partial. Local import validation, scoped cache and existing RLS review | Staging auth and isolation, dependency review |
-| 28 Performance | Partial. Lazy module and explicit model download | New Lighthouse and memory measurements |
-| 29 SEO | Partial. Established canonicals retained; 168 profiles added with source and verification date | Indexing and content audit |
+| 27 Security | Partial. SDK integrity, isolated permission tests, local import validation and scoped cache | Staging auth and isolation, dependency review |
+| 28 Performance | Partial. Lazy module and explicit model download | Mobile LCP below 2 seconds, hosted and memory measurements |
+| 29 SEO | Partial. Established canonicals retained; 834 bilingual tool pages checked against the sitemap | Indexing and content audit |
 | 30 Innovation | Pending | Competitor analysis and 20 evaluated ideas |
 | 31 Testing | Partial. CI Node tests and reusable browser fixtures for Academy, prompts, workflow, map and search | More browser engines and production account fixtures |
 | 32 Accessibility | Partial. Labeled inputs, accessible map list, skip link, keyboard-accessible disclosure menus and tested motion preferences | WCAG audit |
