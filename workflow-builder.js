@@ -596,6 +596,29 @@ const flowBuilder = (() => {
       file.click();
       setTimeout(() => URL.revokeObjectURL(address), 1000);
     }
+    const studio = button(t('نسخ إلى الاستوديو', 'Copy to Studio'), () => {
+      if (!plan.title.trim() || !plan.steps.length || plan.steps.some(step => !step.title.trim())) {
+        status.textContent = t('أضف عنوانًا للمشروع ولكل خطوة.', 'Add a project title and name each step.');
+        return;
+      }
+      const key = 'atlas-workflow-inbox-v1';
+      try {
+        if (localStorage.getItem(key) && !confirm(t('استبدال نسخة المسار غير المحفوظة في الاستوديو؟',
+          'Replace the unsaved workflow copy in Studio?'))) return;
+        const steps = plan.steps.map(({title, tool, done}) => ({title, tool, done}));
+        localStorage.setItem(key, JSON.stringify({title: plan.title, category: plan.steps[0].category, steps}));
+      } catch {
+        status.textContent = t('تعذّر نسخ المسار محليًا.', 'Could not copy the workflow locally.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.href = './studio-v3.html#workflow';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = t('فتح النسخة في الاستوديو', 'Open copy in Studio');
+      status.replaceChildren(t('نُسخت العناوين والأدوات وحالة الإنجاز فقط. ', 'Copied titles, tools and completion only. '), link);
+      link.click();
+    });
     const download = button(t('تصدير JSON', 'Export JSON'), () => exportPlan(false));
     const markdown = button(t('تصدير Markdown', 'Export Markdown'), () => exportPlan(true));
     const importFile = el('input');
@@ -638,7 +661,7 @@ const flowBuilder = (() => {
         retry.hidden = false;
       }).finally(controlsReady);
     }
-    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, showMap, timeline, map, board, steps, add, save, remove, share, shareField, download, markdown, importFile, retry, status);
+    root.append(projectSearch, projectSelect, template, title, group, notes, progress, toggleBoard, toggleTimeline, showMap, timeline, map, board, steps, add, save, studio, remove, share, shareField, download, markdown, importFile, retry, status);
     updateProjects();
     draw();
     show(el('h2', t('محرر سير العمل', 'Workflow builder')),

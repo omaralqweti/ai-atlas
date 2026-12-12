@@ -25,16 +25,19 @@ const studioWorkspace = (() => {
   }
 
   function draft() {
-    if (location.hash !== '#advisor') return null;
-    const value = read(inbox, null);
+    const workflow = location.hash === '#workflow';
+    if (!workflow && location.hash !== '#advisor') return null;
+    const key = workflow ? 'atlas-workflow-inbox-v1' : inbox;
+    const value = read(key, null);
     if (!value || typeof value.title !== 'string' || !value.title.trim() || !Array.isArray(value.steps)) return null;
     const steps = value.steps.slice(0,12).filter(step => step && typeof step.title === 'string' && step.title.trim())
       .map(step => ({
+        done: workflow && step.done === true,
         title: step.title.trim().slice(0, 160),
         tool: typeof step.tool === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(step.tool) ? step.tool.slice(0, 80) : ''
       }));
     if (!steps.length) return null;
-    return { title: value.title.trim().slice(0, 200), category: value.category, steps };
+    return { key, workflow, snapshot: JSON.stringify(value), title: value.title.trim().slice(0, 200), category: value.category, steps };
   }
 
   function notes(project) {
@@ -76,11 +79,15 @@ const studioWorkspace = (() => {
           'Sign out to save this as a local project, or keep the plan here for later.');
         return;
       }
+      if (JSON.stringify(read(received.key, null)) !== received.snapshot) {
+        feedback.textContent = tr('تغيّرت المسودة. أعد تحميل الصفحة.', 'Draft changed. Reload the page.');
+        return;
+      }
       const current = read('atlas-studio-v1', []);
       const field = Object.hasOwn(fields, received.category) ? received.category : 'Writing';
       const project = {
         id: crypto.randomUUID(), goal: received.title, field,
-        steps: received.steps.map(step => step.title), done: received.steps.map(() => false),
+        steps: received.steps.map(step => step.title), done: received.steps.map(step => step.done),
         tools: [...new Set(received.steps.map(step => step.tool).filter(Boolean))],
         updated: new Date().toISOString()
       };
@@ -91,12 +98,12 @@ const studioWorkspace = (() => {
       }
       projects = updated.filter(item => item && typeof item.goal === 'string' && Object.hasOwn(fields, item.field) &&
         Array.isArray(item.steps) && Array.isArray(item.done));
-      try { localStorage.removeItem(inbox); } catch {}
+      try { localStorage.removeItem(received.key); } catch {}
       history.replaceState(null, '', location.pathname + location.search);
       renderProjects();
       $('projects').scrollIntoView({ block: 'start' });
     });
-    panel.append(el('h2', tr('مسار من مستشار أطلس', 'Plan from Atlas Advisor')),
+    panel.append(el('h2', received.workflow ? tr('نسخة من محرر المسارات', 'Workflow editor copy') : tr('مسار من مستشار أطلس', 'Plan from Atlas Advisor')),
       el('p', received.title), list, receive, feedback);
   }
 
